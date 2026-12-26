@@ -2912,7 +2912,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.0.0</div>
+<div id="versao">v1.1.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4418,7 +4418,7 @@ let _vidroNH3 = null;
 function vidroNH3(aparece) {   // o vidro de amônia do 1.1B: fica montado e escondido até a fala citar a exceção
   if (!_vidroNH3) {
     _vidroNH3 = frascoComRotulo('NH3', 'amônia', 0xe3f0f6, { liquido: true, nivel: 0.68, tampa: matMadeiraEsc });
-    _vidroNH3.position.set(12.95, 15.17, SALA.z0 + 1.2); _vidroNH3.rotation.y = -Math.PI / 2;
+    _vidroNH3.position.set(12.95, 10.7, SALA.z0 + 1.2); _vidroNH3.rotation.y = -Math.PI / 2;
     _vidroNH3.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (m.material.map && renderer.initTexture) renderer.initTexture(m.material.map); } });
     pratConj.bases.g.add(_vidroNH3);
   }
@@ -4505,14 +4505,14 @@ scene.add(armario);
       fr.position.set(cx - 0.2, yPrat + 0.15, (W - 2.2) / 2 - passo * (i + 0.5));   // 1º item à esquerda de quem olha
       fr.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       armario.add(fr);
-      if (k) armOutros.push(fr);
+      if (k) { fr.userData.grupo = k; armOutros.push(fr); }
     });
-    if (k) armOutros.push(placa, papel);
+    if (k) { placa.userData.grupo = papel.userData.grupo = k; armOutros.push(placa, papel); }
   });
   // (v1.512) as bases, os sais e os óxidos escurecem sozinhos (sem pano na frente): cada mesh ganha uma cópia do material
   armOutros.splice(0).forEach(obj => obj.traverse(o => {
     if (!o.isMesh) return;
-    o.material = o.material.clone(); o.userData.cor0 = o.material.color.clone(); armOutros.push(o);
+    o.material = o.material.clone(); o.userData.cor0 = o.material.color.clone(); o.userData.grupo = obj.userData.grupo; armOutros.push(o);
   }));
   // panos escuros na frente da estante: [0] só os ácidos, [1] as outras três prateleiras
   const corte = y1 - hComp + 0.18;
@@ -6822,13 +6822,13 @@ function irParaCamera(pos, suave = true, dur = 1100, real = false, passeio = fal
 
 // Faixas na ordem de reprodução. Edite os títulos do sumário aqui.
 const FAIXAS = [
-  { id: 'dialogo0',     arquivo: 'audios/dialogo0_v3.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
+  { id: 'dialogo0',     arquivo: 'audios/dialogo0.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
   { id: 'dialogo1',     arquivo: 'audios/dialogo1_v7.mp3',     titulo: 'Diálogo 1', toque: true },   // termina com "toque na tela"
-  { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1_v3.mp3', titulo: 'Diálogo 1.1', toque: true },
+  { id: 'dialogo1.1',   arquivo: 'audios/dialogo1.1.mp3', titulo: 'Diálogo 1.1', toque: true },
   { id: 'dialogo1.1A',  arquivo: 'audios/dialogo1.1A_v4.mp3',  titulo: 'Diálogo 1.1A', ok: true },
-  { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B_v4.mp3',  titulo: 'Diálogo 1.1B', ok: true },
+  { id: 'dialogo1.1B',  arquivo: 'audios/dialogo1.1B.mp3',  titulo: 'Diálogo 1.1B', ok: true },
   { id: 'dialogo1.1C',  arquivo: 'audios/dialogo1.1C_v4.mp3',  titulo: 'Diálogo 1.1C', ok: true },
-  { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D_v5.mp3',  titulo: 'Diálogo 1.1D' },
+  { id: 'dialogo1.1D',  arquivo: 'audios/dialogo1.1D.mp3',  titulo: 'Diálogo 1.1D' },
   // quiz dos grupos (v1.247): uma faixa por pergunta; as rodadas e as dicas ficam em QG
   { id: 'dialogo1.1Q1', arquivo: 'audios/quizg-1_v4.mp3',  titulo: 'Quiz dos grupos: ácidos', semPlay: true },
   { id: 'dialogo1.1Q2', arquivo: 'audios/quizg-2_v4.mp3',  titulo: 'Quiz dos grupos: bases',  semPlay: true },
@@ -6979,57 +6979,57 @@ const FAIXAS = [
 // EVENTOS: cada função roda quando a faixa correspondente COMEÇA a tocar.
 // É aqui que entram as animações da cena 3D durante cada narração.
 const EVENTOS = {
-  // dialogo0_v3 (regravado): toca no botão TUTORIAL da capa — apresentação + tutorial da navegação (o antigo dialogo0.1 não existe mais).
+  // dialogo0: toca no botão TUTORIAL da capa — apresentação + tutorial da navegação (o antigo dialogo0.1 não existe mais).
   // A mãozinha só DEMONSTRA; nada é clicado de verdade. O play do fim leva ao dialogo1.
   'dialogo0': () => rodarStory([
     { t: 0.0,  fn: () => { $id('veuTut').classList.add('on'); stShow('top', 'Olá!'); } },   // o fundo escurece 90 % no tutorial todo                    // "Olá…"
     { t: 1.2,  fn: () => stShow('center', 'Bem-Vindo') },               // "bem-vindo"
     { t: 3.6,  fn: stSair },
-    { t: 4.2,  fn: () => stShow('center', '<img class="st-foto" src="imagens/amauri_jr.jpg" alt="">Desenvolvido por<br>Amauri Junior', 'st-credito') },   // "desenvolvida pelo professor Amauri Junior"
-    { t: 8.2,  fn: stSair },                                            // "éé…"
-    { t: 9.1,  fn: () => stShow('center', 'Bases', 'st-grande') },     // "ácidos!"
-    { t: 11.5, fn: () => stShow('center', 'Inorgânicas', 'st-medio') }, // "inorgânicos"
-    { t: 13.3, fn: stSair },
-    { t: 15.7, fn: () => stShow('center', 'Não vamos aprofundar') },    // "nada de aprofundar"
+    { t: 4.3,  fn: () => stShow('center', '<img class="st-foto" src="imagens/amauri_jr.jpg" alt="">Desenvolvido por<br>Amauri Junior', 'st-credito') },   // "desenvolvida pelo professor Amauri Junior"
+    { t: 8.1,  fn: stSair },                                            // "éé…"
+    { t: 9.2,  fn: () => stShow('center', 'Bases', 'st-grande') },     // "bases!"
+    { t: 11.4, fn: () => stShow('center', 'Inorgânicas', 'st-medio') }, // "inorgânicas"
+    { t: 13.0, fn: stSair },
+    { t: 15.6, fn: () => stShow('center', 'Não vamos aprofundar') },    // "nada de aprofundar"
     { t: 17.3, fn: stSair },
     { t: 18.9, fn: () => stShow('center', '<b>1.</b> Substâncias inorgânicas', 'st-lista') },   // "os tipos de substâncias inorgânicas"
     { t: 25.0, fn: () => stShow('center', '<b>2.</b> Definição de Arrhenius', 'st-lista') },     // "a definição"
-    { t: 28.9, fn: () => stShow('center', '<b>3.</b> Classificação', 'st-lista') },              // "critérios de classificação"
-    { t: 32.2, fn: () => stShow('center', '<b>4.</b> Nomenclatura', 'st-lista') },               // "regras de nomenclatura"
-    { t: 36.7, fn: () => stShow('bottom', '1º ano do E. Médio', 'st-ano') },                     // "1º ano do ensino médio"
-    { t: 41.4, fn: stSair },                                            // pausa antes de "A navegação"
+    { t: 28.3, fn: () => stShow('center', '<b>3.</b> Classificação', 'st-lista') },              // "critérios de classificação"
+    { t: 31.6, fn: () => stShow('center', '<b>4.</b> Nomenclatura', 'st-lista') },               // "regras de nomenclatura"
+    { t: 36.8, fn: () => stShow('bottom', '1º ano do E. Médio', 'st-ano') },                     // "1º ano do ensino médio"
+    { t: 41.7, fn: stSair },                                            // pausa antes de "A navegação"
     // "clique aqui pra entrar no assunto": a capa volta e a mão clica no INICIAR
-    { t: 41.6, fn: () => { tut0Capa(true); maoMostrar({ x: innerWidth * 0.5, y: innerHeight * 0.85 }); } },
-    { t: 42.4, fn: () => maoMover(centro($id('btnComecar'), 14), 1400) },   // "clique aqui pra entrar no assunto" = o COMEÇAR
-    { t: 44.3, fn: () => { maoClique(); tut0Capa(false); } },           // "aqui" (só demonstração: o tutorial continua)
+    { t: 41.9, fn: () => { tut0Capa(true); maoMostrar({ x: innerWidth * 0.5, y: innerHeight * 0.85 }); } },
+    { t: 42.7, fn: () => maoMover(centro($id('btnComecar'), 14), 1400) },   // "clique aqui pra entrar no assunto" = o COMEÇAR
+    { t: 44.4, fn: () => { maoClique(); tut0Capa(false); } },           // "aqui" (só demonstração: o tutorial continua)
     // "Quando tiver piscando, clique no play pra ouvir a aula e clique de novo pra pausar"
-    { t: 45.6, fn: () => { setIconePlay(false); maoMover(centro($id('playBtn'), 14), 1100); } },
-    { t: 46.7, fn: () => $id('playBtn').classList.add('pisca') },       // "piscando"
-    { t: 48.0, fn: () => { maoClique(); $id('playBtn').classList.remove('pisca'); setIconePlay(true); } },   // "play"
-    { t: 49.7, fn: () => { maoClique(); setIconePlay(false); } },       // "de novo" (o ícone vira play = pausado)
-    { t: 50.9, fn: () => setIconePlay(!player.paused) },
+    { t: 45.9, fn: () => { setIconePlay(false); maoMover(centro($id('playBtn'), 14), 1100); } },
+    { t: 46.8, fn: () => $id('playBtn').classList.add('pisca') },       // "piscando"
+    { t: 48.1, fn: () => { maoClique(); $id('playBtn').classList.remove('pisca'); setIconePlay(true); } },   // "play"
+    { t: 49.9, fn: () => { maoClique(); setIconePlay(false); } },       // "de novo" (o ícone vira play = pausado)
+    { t: 51.1, fn: () => setIconePlay(!player.paused) },
     // "Se precisar voltar a última fala, você clica bem aqui" (↺)
-    { t: 51.4, fn: () => maoMover(centro($id('repete'), 12), 1000) },
-    { t: 54.2, fn: maoClique },                                         // "aqui"
+    { t: 51.6, fn: () => maoMover(centro($id('repete'), 12), 1000) },
+    { t: 54.4, fn: maoClique },                                         // "aqui"
     // "clique aqui no sumário"
     { t: 55.4, fn: () => maoMover(centro($id('quickNav'), 12), 1200) },
-    { t: 57.9, fn: () => { maoClique(); abrirSumario(); } },            // "aqui no sumário"
-    { t: 58.7, fn: () => maoMover(centro($id('navVel'), 10), 700) },
-    { t: 59.9, fn: () => { maoClique(); tut0Vel(); } },                 // "velocidade"
-    { t: 60.9, fn: () => maoMover(centro($id('navLeg'), 10), 600) },
-    { t: 61.8, fn: () => { maoClique(); $id('navLeg').classList.add('ligada'); } },      // "legendas": liga…
-    { t: 62.6, fn: () => { maoClique(); $id('navLeg').classList.remove('ligada'); } },   // …e desliga
-    { t: 63.3, fn: () => maoMover(centro($id('sheetList').children[0]), 700) },          // "ir direto pra qualquer parte"
+    { t: 58.1, fn: () => { maoClique(); abrirSumario(); } },            // "aqui no sumário"
+    { t: 59.0, fn: () => maoMover(centro($id('navVel'), 10), 700) },
+    { t: 60.2, fn: () => { maoClique(); tut0Vel(); } },                 // "velocidade"
+    { t: 61.2, fn: () => maoMover(centro($id('navLeg'), 10), 600) },
+    { t: 62.1, fn: () => { maoClique(); $id('navLeg').classList.add('ligada'); } },      // "legendas": liga…
+    { t: 62.8, fn: () => { maoClique(); $id('navLeg').classList.remove('ligada'); } },   // …e desliga
+    { t: 63.4, fn: () => maoMover(centro($id('sheetList').children[0]), 700) },          // "ir direto pra qualquer parte"
     { t: 64.2, fn: () => maoMover(centro($id('sheetList').children[1]), 700) },
     { t: 65.1, fn: () => maoMover(centro($id('sheetList').children[2]), 700) },
-    { t: 66.2, fn: () => maoMover(centro($id('sheetClose')), 600) },
-    { t: 67.0, fn: () => { maoClique(); fecharSumario(); Velocidade.botao(); LEGENDA.botao(); } },   // fecha o sumário antes do "No mais"
+    { t: 66.0, fn: () => maoMover(centro($id('sheetClose')), 600) },
+    { t: 66.9, fn: () => { maoClique(); fecharSumario(); Velocidade.botao(); LEGENDA.botao(); } },   // fecha o sumário antes do "No mais"
     { t: 67.5, fn: () => maoMover(centro($id('homeBtn'), 12), 650) },                   // "No mais…"
-    { t: 68.2, fn: () => { maoClique(); tut0Capa(true, true); } },   // "…É isso": clica na casinha e volta pra capa
+    { t: 68.4, fn: () => { maoClique(); tut0Capa(true, true); } },   // "…É isso": clica na casinha e volta pra capa
     // "Quando quiser, clique no play ali pra começar" — na capa, o play é o COMEÇAR
-    { t: 69.0, fn: () => maoMover(centro($id('btnComecar'), 14), 1100) },
-    { t: 70.36, fn: () => { maoClique(); $id('btnComecar').classList.add('pisca'); } },  // "play": o COMEÇAR pisca até o aluno apertar
-    { t: 71.4, fn: () => tutorHand.classList.remove('show') },
+    { t: 69.1, fn: () => maoMover(centro($id('btnComecar'), 14), 1100) },
+    { t: 70.3, fn: () => { maoClique(); $id('btnComecar').classList.add('pisca'); } },  // "play": o COMEÇAR pisca até o aluno apertar
+    { t: 71.2, fn: () => tutorHand.classList.remove('show') },
   ]),
   // (v1.229) dialogo1_v5: "Um – O que são…" na voz 2 (Leonardo); 1 s de silêncio; o resto na voz 1 (Lendário).
   // Termina com "toque na tela" (FAIXAS: toque) — o toque leva ao dialogo1.1.
@@ -7057,24 +7057,24 @@ const EVENTOS = {
     { t: 44.72, fn: () => mostrarSubstTitulo('Substâncias Inorgânicas') },  // "as substâncias inorgânicas"
     { t: 46.64, fn: () => mostrarSubstDesc('Reúnem quase todo o resto da tabela periódica') },   // "que reúnem quase todo o resto da tabela periódica"
   ]),
-  // (v1.233) dialogo1.1_v3: regravado na voz 1 (Lendário) · (v1.234) a cena é na estante 3D, com a mesa do centro transparente
+  // dialogo1.1: na voz 1 (Lendário) · (v1.234) a cena é na estante 3D, com a mesa do centro transparente
   'dialogo1.1':   () => rodarStory([
     { t: 0.0,  fn: iniciarCena11 },                                   // título "Substâncias Inorgânicas" no meio; a estante fica sem os nomes
     { t: 2.0,  fn: subirCena11 },                                     // a câmera vai até a estante (chega aos 5.5) e o título sobe pro topo
-    { t: 9.3,  fn: () => armPapeis.forEach((p, i) => grudar11(p, i * 130)) },   // "quatro grandes grupos": papéis 1 a 4 na coluna da esquerda
+    { t: 9.0,  fn: () => armPapeis.forEach((p, i) => grudar11(p, i * 130)) },   // "quatro grandes grupos": papéis 1 a 4 na coluna da esquerda
     { t: 10.8, fn: () => grudar11(armPlacas[0]) },                    // "os ácidos"
     { t: 11.8, fn: () => grudar11(armPlacas[1]) },                    // "as bases"
-    { t: 12.7, fn: () => grudar11(armPlacas[2]) },                    // "os sais"
-    { t: 13.6, fn: () => grudar11(armPlacas[3]) },                    // "e os óxidos"
-    { t: 17.9, fn: () => zoomAcidos11(true) },                        // "nos ácidos": aproxima dos ácidos e escurece as outras
-    { t: 20.9, fn: () => zoomAcidos11(false) },                       // "por uma questão puramente didática": a câmera volta
-    { t: 26.1, fn: () => { irParaCamera(CAM_ESTANTE_PERTO, true, 1500); substTitle.classList.remove('show'); } },   // "só olhando pra fórmula química": aproxima das fórmulas (o título sai: cairia em cima da placa ÁCIDOS)
+    { t: 12.8, fn: () => grudar11(armPlacas[2]) },                    // "os sais"
+    { t: 13.8, fn: () => grudar11(armPlacas[3]) },                    // "e os óxidos"
+    { t: 18.0, fn: () => zoomBases11(true) },                         // "nas bases": aproxima das bases e escurece os outros grupos
+    { t: 20.8, fn: () => zoomBases11(false) },                       // "por uma questão puramente didática": a câmera volta
+    { t: 26.2, fn: () => { irParaCamera(CAM_ESTANTE_PERTO, true, 1500); substTitle.classList.remove('show'); } },   // "só olhando pra fórmula química": aproxima das fórmulas (o título sai: cairia em cima da placa ÁCIDOS)
     { t: 29.2, fn: () => { $id('veuTut').classList.add('on'); substTitle.classList.add('show'); } },   // "Uma coisa importante antes": o fundo todo escurece 90 % (some ao trocar de faixa ou no Home)
-    { t: 30.9, fn: () => stShow('center', '"Esse método é um macete"', 'st-titulo2 st-branco') },   // "essa diferenciação pela fórmula é só um macete"
-    { t: 34.9, fn: stSair },   // antes de "Do ponto de vista"
-    { t: 36.2, fn: () => stShow('center', '"Cada grupo tem um critério químico"', 'st-titulo2 st-branco') },   // "cada grupo é definido pelo comportamento"
-    { t: 42.0, fn: stSair },   // depois do "ok?"
-    { t: 43.4, fn: () => stShow('center', 'Vamos começar?', 'st-titulo2') },   // "Vamos começar?"
+    { t: 31.2, fn: () => stShow('center', '"Esse método é um macete"', 'st-titulo2 st-branco') },   // "essa diferenciação pela fórmula é só um macete"
+    { t: 35.3, fn: stSair },   // antes de "Do ponto de vista"
+    { t: 37.0, fn: () => stShow('center', '"Cada grupo tem um critério químico"', 'st-titulo2 st-branco') },   // "cada grupo é definido pelo comportamento"
+    { t: 42.3, fn: stSair },   // depois do "ok?"
+    { t: 43.9, fn: () => stShow('center', 'Vamos começar?', 'st-titulo2') },   // "Vamos começar?"
   ]),
   'dialogo1.1A': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11A },                            // "Substâncias Inorgânicas" continua no topo; "Vamos começar?" sai em fade
@@ -7099,22 +7099,22 @@ const EVENTOS = {
   ]),
   'dialogo1.1B': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11B },                            // some tudo do 1.1A (saída dramática)
-    { t: 1.1,  fn: () => { irParaCamera(CAM_11A, true, 2200); tituloNaParede(2200, c11bTitulo); } },   // "pras bases": a câmera vira para a parede da frente, onde está escrito "Bases"
-    { t: 6.2,  fn: () => { digitarFala(DEF_11B); prateleira('bases'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com bases
-    { t: 11.45, fn: () => toqueNoMeio(12.0) },                   // silêncio depois de "química": espera o toque na tela
-    { t: 12.05, fn: stSair },                                    // "Dá uma olhada": a definição sai
-    { t: 12.8, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11bTitulo.classList.add('prat'); } },   // "nesses exemplos": a câmera vira para a prateleira das bases
-    { t: 16.1, fn: () => irParaCamera(CAM_PRAT_FIM, true, 7200, false, true) },   // "Percebe que todos terminam em OH?": passeia para a direita
-    { t: 23.95, fn: () => $id('veuTut').classList.add('on') },   // "Ah! Tem uma exceção importante": o fundo escurece 90 %
-    { t: 24.6, fn: () => c11bExc.classList.add('show') },       // "exceção": "⚠️ Exceção"
-    { t: 27.0, fn: () => { c11bNH3.classList.add('show'); vidroNH3(true); } },   // "amônia, NH3": o texto; no escuro, o vidro de amônia entra na ponta direita da prateleira
-    { t: 27.5, fn: () => c11bNH3.classList.add('cresce') },     // a fórmula NH3 cresce por 2 s
-    { t: 29.5, fn: () => c11bNH3.classList.remove('cresce') },
-    { t: 43.5, fn: () => {                                      // "Olha aí" (a fala cita a amônia de novo até ali): a exceção sai, a tela acende e a câmera aproxima do vidro de amônia
+    { t: 1.0,  fn: () => { irParaCamera(CAM_11A, true, 2200); tituloNaParede(2200, c11bTitulo); } },   // "pras bases": a câmera vira para a parede da frente, onde está escrito "Bases"
+    { t: 7.85, fn: () => { digitarFala(DEF_11B); prateleira('bases'); } },   // voz 2, "Quase todas as bases": a definição é digitada com a fala; atrás da câmera, a prateleira fica só com bases
+    { t: 12.9, fn: () => toqueNoMeio(13.35) },                   // silêncio depois de "química": espera o toque na tela
+    { t: 13.4, fn: stSair },                                     // "Dá uma olhada": a definição sai
+    { t: 14.1, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11bTitulo.classList.add('prat'); } },   // "nesses exemplos": a câmera vira para a prateleira das bases
+    { t: 17.35, fn: () => irParaCamera(CAM_PRAT_FIM, true, 7200, false, true) },   // "Percebe que todos terminam em OH?": passeia para a direita
+    { t: 25.15, fn: () => $id('veuTut').classList.add('on') },   // "Ah! Tem uma exceção": o fundo escurece 90 %
+    { t: 25.85, fn: () => c11bExc.classList.add('show') },      // "exceção": "⚠️ Exceção"
+    { t: 28.0, fn: () => { digitarNH3(); vidroNH3(true); } },   // "a amônia, NH₃": digita "Amônia" e depois "NH₃"; no escuro, o vidro entra na ponta direita da prateleira de baixo
+    { t: 30.3, fn: () => c11bNH3.classList.add('cresce') },     // a fórmula NH₃ cresce por 2 s ("Ela não tem OH na fórmula")
+    { t: 32.3, fn: () => c11bNH3.classList.remove('cresce') },
+    { t: 44.5, fn: () => irParaCamera(CAM_NH3, true, 1300) },   // "deve ser uma base": ainda no escuro, a câmera vai até o vidro de amônia
+    { t: 46.0, fn: () => {                                      // "Olha aí": a exceção sai, a tela acende no vidro de amônia e a câmera desliza dele para a esquerda (depois fica indo e vindo)
         $id('veuTut').classList.remove('on'); c11bExc.classList.remove('show'); c11bNH3.classList.remove('show');
-        irParaCamera(CAM_NH3, true, 1400); } },
-    { t: 44.4, fn: okMostrar },                                 // "toca no OK": o botão OK entra no lugar do play
-    { t: 45.4, fn: () => vaiVemPrat(CAM_NH3_ESQ, CAM_NH3, 15000) },   // e vem vindo para a esquerda, de perto (depois fica indo e vindo)
+        vaiVemPrat(CAM_NH3_ESQ, CAM_NH3, 15000); } },
+    { t: 47.5, fn: okMostrar },                                 // "toca no OK": o botão OK entra no lugar do play
   ]),
   'dialogo1.1C': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11C },                            // some tudo do 1.1B (saída dramática)
@@ -7129,16 +7129,16 @@ const EVENTOS = {
   ]),
   'dialogo1.1D': () => rodarStory([
     { t: 0.0,  fn: iniciarCena11D },                            // some tudo do 1.1C (saída dramática)
-    { t: 1.2,  fn: () => { irParaCamera(CAM_11A, true, 1800); tituloNaParede(1800, c11dTitulo); } },   // "pra fechar, os sais": a câmera vira para a parede da frente, onde está escrito "Sais"
-    { t: 5.1,  fn: () => { digitarFala(DEF_11D); prateleira('sais'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com sais
-    { t: 17.05, fn: () => toqueNoMeio(17.6) },                   // silêncio depois de "deve ser um sal!": espera o toque na tela
-    { t: 17.65, fn: stSair },                                    // "Ok": a definição sai
-    { t: 18.4, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11dTitulo.classList.add('prat'); } },   // "vamos ver alguns exemplos": a câmera vira para a prateleira dos sais
-    { t: 21.9, fn: () => irParaCamera(CAM_PRAT_FIM, true, 12500, false, true) },   // "Observe bem as fórmulas": passeia devagar para a direita
-    { t: 32.5, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },   // "então não são óxidos"
-    { t: 34.5, fn: () => { stSair(); vaiVemPrat(); } },         // "Por isso, todos aí são sais!": fica indo e vindo até o botão QUIZ
-    { t: 42.1, fn: () => toqueNoMeio(42.6, true) },             // silêncio depois de "é difícil errar": espera o toque na tela (a câmera continua passeando)
-    { t: 52.8, fn: () => playVira('QUIZ') },                    // "Clica no botão de quiz ali": o play vira QUIZ e leva à pergunta 1
+    { t: 1.6,  fn: () => { irParaCamera(CAM_11A, true, 1800); tituloNaParede(1800, c11dTitulo); } },   // "pra fechar, os sais": a câmera vira para a parede da frente, onde está escrito "Sais"
+    { t: 5.35,  fn: () => { digitarFala(DEF_11D); prateleira('sais'); } },   // voz 2: a definição é digitada com a fala; atrás da câmera, a prateleira fica só com sais
+    { t: 18.2, fn: () => toqueNoMeio(18.7) },                   // silêncio depois de "deve ser um sal!": espera o toque na tela
+    { t: 18.75, fn: stSair },                                    // "Ok": a definição sai
+    { t: 19.5, fn: () => { tituloSolta(); irParaCamera(CAM_PRAT, true, 1700); c11dTitulo.classList.add('prat'); } },   // "vamos ver alguns exemplos": a câmera vira para a prateleira dos sais
+    { t: 23.1, fn: () => irParaCamera(CAM_PRAT_FIM, true, 12700, false, true) },   // "Observe bem as fórmulas": passeia devagar para a direita
+    { t: 34.2, fn: () => stShow('bottom', 'Não são óxidos', 'st-credito st-branco') },   // "então não são óxidos"
+    { t: 36.0, fn: () => { stSair(); vaiVemPrat(); } },         // "Por isso, todos aí são sais!": fica indo e vindo até o botão QUIZ
+    { t: 43.5, fn: () => toqueNoMeio(43.95, true) },             // silêncio depois de "é difícil errar": espera o toque na tela (a câmera continua passeando)
+    { t: 54.6, fn: () => playVira('QUIZ') },                    // "Clica no botão de quiz ali": o play vira QUIZ e leva à pergunta 1
   ]),
   'dialogo1.1Q1': () => rodarStory([
     { t: 0.0,  fn: () => { qgAbrir(0); tituloNaParede(2000, quizGEl.querySelector('.qg-tit')); } },   // "Quiz" já está escrito na parede enquanto a câmera vira para ela
@@ -9502,6 +9502,7 @@ function cadeiasParar() {   // some em fade; o movimento acaba junto
 // (v1.234) a estante é o armário 3D do laboratório (a estante desenhada em SVG, montarPrateleira, não é mais usada)
 const CAM_ESTANTE = { theta: 1.563, phi: 1.536, dist: 9.54, target: [-7.06, 2.57, 9.49] };
 const CAM_ESTANTE_ACIDOS = { theta: 1.566, phi: 1.551, dist: 5, target: [-15.54, 7.13, 9.37] };
+const CAM_ESTANTE_BASES = { ...CAM_ESTANTE_ACIDOS, target: [-15.54, 3.03, 9.37] };   // a prateleira logo abaixo
 const CAM_ESTANTE_PERTO = { theta: 1.563, phi: 1.536, dist: 5, target: [-13.3, 2.63, 9.16] };
 let cena11Id = 0;   // muda no reset: cancela as animações em andamento
 function anima11(ms, fn) {
@@ -9521,14 +9522,16 @@ function grudar11(obj, atraso = 0) {   // placa ou papel entra crescendo, com um
   });
 }
 let armOutrasEsc = 0;   // (v1.512) 0 = normal … 1 = preto
-function armOutrasPor(v) { armOutrasEsc = v; armOutros.forEach(o => o.material.color.copy(o.userData.cor0).multiplyScalar(1 - v)); }
+let armPoupa = -1;       // grupo que fica aceso enquanto os outros escurecem (1 = bases; -1 = nenhum)
+function armOutrasPor(v) { armOutrasEsc = v; armOutros.forEach(o => o.material.color.copy(o.userData.cor0).multiplyScalar(o.userData.grupo === armPoupa ? 1 : 1 - v)); }
+let escGen = 0;
 function escuro11(acidos, outras, ms = 1000) {
-  if (armOutrasEsc !== outras) { const de = armOutrasEsc; anima11(ms, k => armOutrasPor(de + (outras - de) * k)); }   // (v1.512) escurece os frascos, nomes e números das outras categorias, no lugar do pano escuro
-  [acidos].forEach((alvo, i) => {
-    const m = armEscuro[i], de = m.material.opacity;
-    if (de === alvo) return;
-    m.visible = true;
-    anima11(ms, k => { m.material.opacity = de + (alvo - de) * k; if (k === 1) { m.material.opacity = alvo; m.visible = alvo > 0; } });
+  const g = ++escGen, de = armOutrasEsc, m = armEscuro[0], dm = m.material.opacity;   // uma chamada nova cancela a anterior (senão, ao pular na faixa, o escuro ficava)
+  if (de !== outras || dm !== acidos) m.visible = true;
+  anima11(ms, k => {
+    if (g !== escGen) return;
+    armOutrasPor(k === 1 ? outras : de + (outras - de) * k);   // (v1.512) escurece os frascos, nomes e números das outras categorias, no lugar do pano escuro
+    m.material.opacity = k === 1 ? acidos : dm + (acidos - dm) * k; if (k === 1) m.visible = acidos > 0;
   });
 }
 function iniciarCena11() {
@@ -9546,15 +9549,16 @@ function subirCena11() {
   substTitle.classList.add('topo');       // encolhe 50% e sobe pro topo (t2 -> t5)
   irParaCamera(CAM_ESTANTE, true, 3500);  // chega aos 5,5 s
 }
-function zoomAcidos11(on) {
-  irParaCamera(on ? CAM_ESTANTE_ACIDOS : CAM_ESTANTE, true, 1400);
-  escuro11(0, on ? 0.74 : 0);
+function zoomBases11(on) {   // aproxima das bases; os ácidos escurecem pelo pano, os sais e os óxidos pelos materiais
+  if (on) armPoupa = 1;
+  irParaCamera(on ? CAM_ESTANTE_BASES : CAM_ESTANTE, true, 1400);
+  escuro11(on ? 0.74 : 0, on ? 0.74 : 0);
 }
 function resetCena11() {
-  cena11Id++;
+  cena11Id++; escGen++;
   armPlacas.forEach(p => { p.visible = true; p.scale.setScalar(1); });   // fora do 1.1 a estante tem os nomes
   armPapeis.forEach(p => { p.visible = false; });
-  armEscuro.forEach(m => { m.visible = false; m.material.opacity = 0; }); armOutrasPor(0);
+  armEscuro.forEach(m => { m.visible = false; m.material.opacity = 0; }); armOutrasPor(0); armPoupa = -1;
   substTitle.classList.remove('show', 'topo', 'jogo');
   substDesc.classList.remove('show');
   cadeiasParar();
@@ -9591,9 +9595,9 @@ const CAM_ARRHENIUS = { theta: 1.706, phi: 1.365, dist: 7.46, target: [-17.55, 1
 const CAM_PRAT_FIM = { theta: 0.093, phi: 1.296, dist: 5, target: [3, 16.71, -13.87] };
 // passeio devagar pela prateleira: vai para a esquerda, volta, e assim até outro movimento de câmera (o OK leva ao 1.1B)
 const VAIVEM_MS = 14000;   // cada ida (ou volta)
-// (v1.254) de perto no vidro de amônia, na ponta direita da prateleira de cima, e o outro extremo desse passeio
-const CAM_NH3 = { theta: 0.093, phi: 1.296, dist: 5, target: [12.8, 16.9, -19.2] };
-const CAM_NH3_ESQ = { ...CAM_NH3, target: [-13.2, 16.9, -19.2] };
+// (v1.254) de perto no vidro de amônia, na ponta direita da prateleira de baixo, e o outro extremo desse passeio
+const CAM_NH3 = { theta: 0.093, phi: 1.296, dist: 5, target: [12.8, 12.43, -19.2] };
+const CAM_NH3_ESQ = { ...CAM_NH3, target: [-13.2, 12.43, -19.2] };
 function vaiVemPrat(esq = CAM_PRAT, dir = CAM_PRAT_FIM, ms = VAIVEM_MS) {
   irParaCamera(dir, false);
   const gen = camGen, t0 = animNow(), a = dir.target[0], b = esq.target[0];
@@ -9607,14 +9611,14 @@ function vaiVemPrat(esq = CAM_PRAT, dir = CAM_PRAT_FIM, ms = VAIVEM_MS) {
 // a definição, [palavra, início, fim] da fala (dialogo1.1A_v4)
 const DEF_11A = [['Nas', 9.06, 9.22], ['substâncias', 9.42, 9.86], ['inorgânicas,', 9.94, 10.98], ['a', 11.06, 11.14], ['fórmula', 11.22, 11.62], ['dos', 11.70, 11.78], ['ácidos', 11.86, 12.42], ['sempre', 12.50, 12.82], ['vai', 12.90, 12.98], ['começar', 13.06, 13.46], ['com', 13.54, 13.70], ['o', 13.74, 13.78], ['H', 13.86, 14.26], ['na', 14.34, 14.42], ['frente.', 14.50, 15.14]];
 
-// idem no 1.1B (dialogo1.1B_v4)
-const DEF_11B = [['Quase', 6.34, 6.66], ['todas', 6.82, 7.06], ['as', 7.14, 7.30], ['bases', 7.38, 7.78], ['terminam', 7.86, 8.26], ['com', 8.34, 8.42], ['o', 8.50, 8.54], ['grupo', 8.58, 8.98], ['OH', 9.14, 9.70], ['na', 9.86, 9.94], ['fórmula', 10.02, 10.34], ['química.', 10.42, 11.14]];
+// idem no 1.1B (dialogo1.1B)
+const DEF_11B = [['Quase', 7.90, 8.22], ['todas', 8.38, 8.70], ['as', 8.78, 8.86], ['bases', 8.94, 9.34], ['terminam', 9.42, 9.90], ['com', 9.94, 9.98], ['o', 10.06, 10.14], ['grupo', 10.34, 10.54], ['OH', 10.70, 11.34], ['na', 11.42, 11.58], ['fórmula', 11.61, 11.90], ['química.', 12.06, 12.78]];
 
 // e no 1.1C (dialogo1.1C_v4)
 const DEF_11C = [['Se', 4.18, 4.34], ['a', 4.37, 4.39], ['substância', 4.42, 4.98], ['tiver', 5.02, 5.38], ['só', 5.42, 5.54], ['dois', 5.70, 5.94], ['elementos,', 6.02, 6.90], ['e', 6.94, 6.98], ['um', 7.06, 7.14], ['deles', 7.22, 7.54], ['for', 7.62, 7.78], ['o', 7.81, 7.83], ['oxigênio', 7.86, 8.50], ['escrito', 8.62, 8.98], ['do', 9.02, 9.06], ['lado', 9.14, 9.38], ['direito', 9.46, 9.86], ['da', 9.90, 9.94], ['fórmula,', 10.10, 10.82], ['pronto:', 10.90, 11.54], ['é', 11.62, 11.66], ['um', 11.70, 11.78], ['óxido!', 11.86, 12.58]];
 
-// e no 1.1D (dialogo1.1D_v5)
-const DEF_11D = [['Se', 5.22, 5.38], ['o', 5.41, 5.43], ['composto', 5.46, 5.94], ['não', 6.02, 6.10], ['começa', 6.18, 6.66], ['com', 6.74, 6.82], ['H,', 6.98, 7.54], ['não', 7.62, 7.78], ['termina', 7.86, 8.30], ['em', 8.34, 8.50], ['OH', 8.58, 8.98], ['nem', 9.30, 9.54], ['é', 9.58, 9.62], ['binário', 9.74, 10.02], ['com', 10.10, 10.18], ['oxigênio,', 10.30, 11.14], ['ou', 11.18, 11.22], ['seja,', 11.30, 11.94], ['se', 12.02, 12.10], ['não', 12.15, 12.26], ['é', 12.34, 12.42], ['ácido,', 12.58, 13.14], ['base,', 13.38, 13.78], ['nem', 13.82, 14.02], ['óxido,', 14.10, 14.82], ['pronto,', 14.90, 15.46], ['deve', 15.54, 15.78], ['ser', 15.86, 15.94], ['um', 16.02, 16.10], ['sal!', 16.18, 16.74]];
+// e no 1.1D (dialogo1.1D)
+const DEF_11D = [['Se', 5.42, 5.58], ['o', 5.62, 5.66], ['composto', 5.78, 6.22], ['não', 6.30, 6.38], ['começa', 6.46, 6.86], ['com', 6.94, 7.02], ['H,', 7.10, 7.74], ['não', 7.82, 7.98], ['termina', 8.06, 8.46], ['em', 8.54, 8.62], ['OH,', 8.70, 9.50], ['não', 9.58, 9.74], ['é', 9.78, 9.82], ['binário', 9.90, 10.30], ['com', 10.38, 10.46], ['oxigênio', 10.58, 11.26], ['e', 11.30, 11.34], ['não', 11.50, 11.74], ['é', 11.82, 11.90], ['a', 11.94, 11.98], ['amônia,', 12.10, 12.78], ['ou', 12.86, 12.94], ['seja,', 13.02, 13.58], ['se', 13.66, 13.74], ['não', 13.78, 13.90], ['é', 13.98, 14.06], ['ácido,', 14.22, 14.70], ['base,', 14.78, 15.26], ['nem', 15.30, 15.50], ['óxido,', 15.62, 16.30], ['pronto,', 16.34, 16.94], ['deve', 17.02, 17.18], ['ser', 17.34, 17.42], ['um', 17.50, 17.58], ['sal!', 17.66, 18.14]];
 
 // O SOM DAS TECLAS (o mesmo do app da tabela periódica): o arquivo tem 1 s com sete toques; cada
 // letra nova toca um deles, sorteado, com altura e volume um pouco diferentes, para não soar em loop.
@@ -9756,12 +9760,25 @@ const cena11bEl = $id('cena11b');
 const c11bTitulo = cena11bEl.querySelector('.c11b-titulo');
 const c11bNH3 = cena11bEl.querySelector('.c11b-nh3'), c11bExc = cena11bEl.querySelector('.c11a-exc');
 
+// "Amônia" e depois "NH₃", letra a letra, no tempo da fala; o que falta já ocupa o lugar, invisível
+function digitarNH3() {
+  const L = [...'Amônia,'].map((c, i) => [c, 28.04 + i * 0.11]).concat([['N', 28.92], ['H', 29.28], ['<sub>3</sub>', 29.64]]);
+  c11bNH3.innerHTML = L.slice(0, 7).map(l => '<span>' + l[0] + '</span>').join('') + ' <span class="f">' + L.slice(7).map(l => '<span>' + l[0] + '</span>').join('') + '</span>';
+  const el = [...c11bNH3.querySelectorAll('span:not(.f)')], meu = c11bNH3._dig = (c11bNH3._dig || 0) + 1, conta = contaTeclas();
+  c11bNH3.classList.add('show');
+  (function passo() {
+    if (c11bNH3._dig !== meu) return;
+    const n = L.filter(l => player.currentTime >= l[1]).length;
+    if (conta(n)) el.forEach((e, i) => { e.style.visibility = i < n ? '' : 'hidden'; });
+    if (n < L.length) requestAnimationFrame(passo);
+  })();
+}
 function iniciarCena11B() {
   cena11bEl.classList.remove('saindo');    // reverte a saída dramática caso volte pra cá
   // some tudo do 1.1A com saída dramática (zoom + blur + fade)
   substTitle.classList.remove('show');
   cena11aEl.classList.add('saindo');
-  c11bNH3.innerHTML = 'Amônia, <span class="f">' + fmtFormula('NH3') + '</span>';
+  c11bNH3._dig = 0;
   vidroNH3(false);
   prepararPrat('bases');
 }
