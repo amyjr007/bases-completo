@@ -260,46 +260,47 @@ var LEGENDAS = {
     [8.94, 10.24, "Agora é sua vez."],
     [10.36, 13.12, "Arraste um por um para o quadro corretamente."]
   ],
-  "quiz3_v4": [
-    [0, 5.44, "Questão 4: observando a molécula do ácido bromídrico, HBr,"],
-    [5.56, 9.76, "qual alternativa contém os íons que essa molécula produz em solução?"]
+  "quiz3": [
+    [0.0, 4.24, "Questão 4: observando a fórmula do hidróxido de potássio,"],
+    [4.24, 9.88, "KOH, qual alternativa contém os íons que essa base produz em solução?"]
   ],
-  "quiz2_v4": [
-    [0, 4.24, "Questão 3: usando papel de tornassol azul aí embaixo,"],
-    [4.28, 7.68, "diga qual substância contém um ácido de Arrhenius."]
+  "quiz2": [
+    [0.0, 4.36, "Questão 3: usando o papel de tornassol vermelho aí embaixo,"],
+    [4.36, 8.28, "diga qual substância contém uma base de Arrhenius."]
   ],
-  "quiz1_v4": [
-    [0, 3.04, "Questão 1: observe os frascos a seguir"],
-    [3.28, 6.4, "e marque aquele que contém um ácido de Arrhenius."]
+  "quiz1": [
+    [0.0, 3.92, "Questão 1: observe os frascos a seguir e marque"],
+    [3.92, 7.08, "aquele que contém uma base de Arrhenius."]
   ],
-  "dicaQ5b_v2": [
-    [0.0, 7.68, "O H₂S tem dois hidrogênios, e cada um sai como H⁺. Então, quantos H⁺ se formam?"]
+  "dicaQ5b": [
+    [0.0, 6.44, "O Ba(OH)₂ tem dois grupos OH, e cada um sai como OH⁻."],
+    [6.44, 9.64, "Então, quantos OH⁻ se formam?"]
   ],
-  "quiz2_extra_v4": [
-    [0, 1.73, "Questão 2:"],
-    [1.73, 7.12, "use a pipeta aí pra tirar um pouco de cada substância e misture na água à esquerda."],
-    [7.12, 10.08, "Veja na lupa mágica os íons que elas produzem"],
-    [10.08, 13.36, "e marque a alternativa que contém uma substância ácida."]
+  "quiz2_extra": [
+    [0.0, 3.44, "Questão 2: use a espátula aí pra pegar um pouco"],
+    [3.44, 7.12, "de cada substância e misture na água à esquerda."],
+    [7.12, 10.52, "Veja na lupa mágica os íons que elas produzem e marque"],
+    [10.52, 14.04, "a alternativa que contém uma substância básica."]
   ],
   "dicaQ5e": [
-    [0.0, 6.48, "Faça o caminho de volta: quatro H⁺ e um SiO₄⁴⁻ formam um ácido só."],
-    [6.48, 9.12, "Quantos hidrogênios ele precisa ter na fórmula?"]
+    [0.0, 7.56, "Faça o caminho de volta: um Pb⁴⁺ e quatro OH⁻ formam uma base só."],
+    [7.56, 11.32, "Quantos grupos OH ela precisa ter na fórmula?"]
   ],
   "dicaQ5d": [
-    [0.0, 5.2, "Faça o caminho de volta: junte os dois H⁺ com o CO₃²⁻."],
-    [5.2, 9.76, "A fórmula do ácido tem dois hidrogênios e o CO₃, sem carga."]
+    [0.0, 5.84, "Faça o caminho de volta: junte o Mg²⁺ com os dois OH⁻."],
+    [5.84, 11.0, "A fórmula da base tem o magnésio e dois grupos OH, sem carga."]
   ],
   "dicaQ5c": [
-    [0.0, 3.76, "Os dois H⁺ levaram duas cargas positivas."],
-    [3.76, 8.96, "Então, o que sobra, o SO₄, fica com duas cargas negativas."]
+    [0.0, 3.84, "Os três OH⁻ levaram três cargas negativas."],
+    [3.84, 9.56, "Então, o metal que sobra, o ferro, fica com três cargas positivas."]
   ],
   "dicaQ5a": [
-    [0.0, 4.52, "O hidrogênio sai do ácido sempre como um cátion de carga +1."],
-    [4.52, 6.8, "E o HI só tem um hidrogênio."]
+    [0.0, 4.44, "A hidroxila sai da base sempre como um ânion de carga −1."],
+    [4.44, 8.12, "E o LiOH só tem um OH."]
   ],
   "dicaQ2": [
-    [0.0, 3.88, "Pegue cada substância com a pipeta e pingue na água."],
-    [3.88, 9.76, "Observe os íons que aparecem: o ácido de Arrhenius é o que libera cátions H⁺ na água."]
+    [0.0, 3.92, "Pegue cada substância com a espátula e coloque na água."],
+    [3.92, 11.0, "Observe os íons que aparecem: a base de Arrhenius é a que libera ânions OH⁻ na água."]
   ],
   "quizg-1b_v3": [
     [0, 2.24, "Quais desses frascos têm ácidos?"]
@@ -433,13 +434,14 @@ var LEGENDAS = {
   "quiz4-1Eo_v2": [
     [0.0, 5.44, "Não, calma. Oxiácidos têm oxigênio na fórmula, lembra? Tenta de novo."]
   ],
-  "dica3_v3": [
-    [0, 3.84, "O íon liberado pelos ácidos é sempre o H⁺."],
-    [3.84, 9.2, "Já o ânion será formado com o que sobra da molécula, ou seja, Br⁻."]
+  "dica3": [
+    [0.0, 4.16, "O ânion liberado pelas bases é sempre o OH⁻."],
+    [4.16, 9.08, "Já o cátion será formado pelo metal, ou seja, K⁺."]
   ],
-  "dica2_v3": [
-    [0, 6.08, "Para saber qual frasco contém o ácido, basta mergulhar o tornassol azul em cada solução."],
-    [6.08, 8.64, "Na presença de ácido, ele fica vermelho."]
+  "dica2": [
+    [0.0, 2.6, "Para saber qual frasco contém a base,"],
+    [2.6, 6.24, "basta mergulhar o tornassol vermelho em cada solução."],
+    [6.24, 9.4, "Na presença de base, ele fica azul."]
   ],
   "Ex. lávaia1a": [
     [0.0, 1.54, "Lá vai a primeira."]
@@ -708,10 +710,10 @@ var LEGENDAS = {
     [22.16, 26.64, "Só um detalhe: no lugar de HIPER, é muito mais comum usar PER."],
     [26.72, 30.08, "Por isso, ele é mais conhecido como ácido periódico."]
   ],
-  "dialogo1.5D_v3": [
-    [0.0, 4.16, "Olha, sobre equações de ionização, é basicamente isso."],
-    [4.16, 8.0, "Vamos fazer um quiz rapidinho pra ver o que você já aprendeu até aqui?"],
-    [8.0, 9.36, "Toca ali pra gente começar!"]
+  "dialogo1.5D": [
+    [0.0, 4.4, "Olha, sobre equações de dissociação, é basicamente isso."],
+    [4.4, 8.32, "Vamos fazer um quiz rapidinho pra ver o que você já aprendeu até aqui?"],
+    [8.32, 10.44, "Toca ali pra gente começar!"]
   ],
   "dialogo1.6_v3": [
     [0, 2.68, "Muito bem, vamos dar continuidade ao assunto!"],
@@ -1137,9 +1139,9 @@ var LEGENDAS = {
     [8.3, 13.6, "Tem o prefixo HIPO… e a terminação OSO… Ácido hipocloroso!"],
     [14, 15.68, "É isso! Conseguimos!"]
   ],
-  "dica1_v3": [
-    [0.0, 5.18, "Para saber qual frasco contém o ácido, basta olhar para os íons em solução."],
-    [5.18, 8.16, "Procure o frasco que contém cátions H⁺."]
+  "dica1": [
+    [0.0, 5.16, "Para saber qual frasco contém a base, basta olhar para os íons em solução."],
+    [5.16, 9.32, "Procure o frasco em que o único ânion é o OH⁻."]
   ],
   "dialogo0": [
     [0.0, 3.6, "Olá… Seja bem-vindo a mais uma aula audiovisual"],
@@ -1235,39 +1237,47 @@ var LEGENDAS = {
     [40.4, 42.75, "como você vai ver mais à frente, ok?"],
     [43.08, 45.4, "Então é isso! Vamos começar?"]
   ],
-  "dialogo1.2_v3": [
-    [0.0, 5.16, "Pronto! Agora que você já sabe diferenciar as principais substâncias inorgânicas,"],
-    [5.16, 9.08, "vamos voltar pro foco do aplicativo: os ácidos."],
-    [9.51, 14.32, "A palavra ácido vem do latim acidus, que quer dizer “azedo”."],
-    [14.32, 18.52, "Por isso, no dia a dia, coisas azedas, como o limão e o vinagre,"],
-    [18.52, 19.96, "costumam ter ácidos."],
-    [19.96, 20.84, "Sacou?"],
-    [21.25, 26.24, "Porém… você sabe que não dá pra sair provando produtos químicos por aí pra saber se"],
-    [26.24, 31.28, "são azedos, né? Ainda mais porque alguns ácidos são extremamente corrosivos e"],
-    [31.28, 36.8, "perigosos! Por isso, os químicos precisavam de uma definição que não dependesse do"],
-    [36.8, 42.08, "paladar. Uma das mais importantes foi criada no fim do século 19 pelo químico"],
-    [42.08, 44.32, "sueco Svante Arrhenius."],
-    [44.32, 49.28, "Ela explica o que é um ácido pelo que acontece quando ele é misturado à água."],
-    [49.28, 51.8, "Deixa eu te mostrar logo essa definição."]
+  "dialogo1.2": [
+    [0.0, 5.12, "Pronto! Agora que você já sabe diferenciar as principais substâncias inorgânicas,"],
+    [5.12, 9.36, "vamos voltar pro foco do aplicativo: as bases."],
+    [9.49, 13.04, "Antigamente, essas substâncias eram chamadas de álcalis,"],
+    [13.04, 17.16, "do árabe al-qali, que quer dizer “cinzas de plantas”."],
+    [17.16, 21.34, "Era das cinzas que se tirava uma substância usada pra fazer sabão."],
+    [21.6, 26.08, "E, no dia a dia, as bases ainda estão por toda parte: no sabão,"],
+    [26.08, 31.16, "nos produtos de limpeza, no desentupidor de pia e até no remédio pra azia!"],
+    [31.16, 34.48, "Sacou? O nome “base” veio depois,"],
+    [34.48, 39.04, "no século 18, com o químico francês Guillaume-François Rouelle."],
+    [39.04, 43.88, "Ele chamou de base a substância que, junto com um ácido, forma um sal."],
+    [43.88, 47.48, "Ou seja, a base era a “base” do sal!"],
+    [47.76, 49.6, "Mas, assim como os ácidos,"],
+    [49.6, 54.16, "as bases não podem ser identificadas provando ou pegando com a mão, né?"],
+    [54.16, 59.4, "Ainda mais porque algumas são extremamente corrosivas, como a soda cáustica!"],
+    [59.58, 61.28, "Por isso, também pra elas,"],
+    [61.28, 65.68, "os químicos precisavam de uma definição que não dependesse dos sentidos."],
+    [65.68, 68.24, "E uma das mais importantes também foi criada"],
+    [68.24, 72.8, "no fim do século 19 pelo químico sueco Svante Arrhenius."],
+    [72.8, 77.72, "Ela explica o que é uma base pelo que acontece quando ela é misturada à água."],
+    [77.84, 80.36, "Deixa eu te mostrar logo essa definição."]
   ],
-  "dialogo1.3A_v3": [
-    [0.0, 2.56, "Olha esta outra substância aqui…"],
-    [2.56, 4.32, "Também tá sem rótulo."],
-    [4.32, 5.76, "Será que é um ácido?"],
-    [5.76, 7.8, "Só tem um jeito de saber…"],
-    [7.8, 12.32, "Eeeencheeee… agora coloca na água eeeeee…"],
-    [12.32, 19.1, "pronto. Agora é só esperar e olhar bem de perto pela lupa mágica eeee…"],
-    [20.29, 22.56, "Olha aí… liberou H⁺!"],
-    [22.56, 25.6, "Então essa substância também é um ácido."],
-    [25.6, 27.72, "Num é bem fácil de identificar?!"],
-    [27.76, 33.68, "Só pra você saber: esse é o ácido carbônico, de fórmula H₂CO₃."],
-    [33.68, 38.64, "Ele é um dos responsáveis pelo sabor azedinho dos refrigerantes e da água com gás."],
-    [38.64, 42.4, "Para produzi-lo, basta borbulhar gás carbônico na água."],
-    [42.4, 43.96, "Simples assim."]
+  "dialogo1.3A": [
+    [0.0, 2.72, "Olha esta outra substância aqui…"],
+    [2.72, 4.48, "Também tá sem rótulo."],
+    [4.48, 5.92, "Será que é uma base?"],
+    [5.92, 7.84, "Só tem um jeito de saber…"],
+    [7.84, 12.0, "Eeeencheeee… agora coloca na água eeeeee…"],
+    [12.0, 18.93, "pronto. Agora é só esperar e olhar bem de perto pela lupa mágica eeee…"],
+    [18.93, 21.28, "Olha aí… liberou OH⁻!"],
+    [21.28, 23.24, "Pouquinho, mas liberou."],
+    [23.24, 26.2, "Então essa substância também é uma base."],
+    [26.2, 28.44, "Num é bem fácil de identificar?!"],
+    [28.46, 35.18, "Só pra você saber: esse é o hidróxido de magnésio, de fórmula Mg(OH)₂."],
+    [35.18, 40.42, "Ele é o famoso leite de magnésia, usado como antiácido, pra aliviar a azia."],
+    [40.45, 46.3, "E sabe por quê? A azia é o excesso de ácido no estômago, lembra do ácido clorídrico?"],
+    [46.3, 50.06, "A base reage com esse ácido e neutraliza o excesso."],
+    [50.06, 51.62, "Simples assim."]
   ],
-  "dialogo1.3B1_v3": [
-    [0.0, 6.08, "Pronto… Agora, arraste a pipeta até a água e aperte de novo a ponta pra soltar o"],
-    [6.08, 7.8, "líquido no béquer."]
+  "dialogo1.3B1": [
+    [0.0, 6.28, "Pronto… Agora, arraste a espátula até a água e solte o pó no béquer."]
   ],
   "quizf-0": [
     [0.0, 2.24, "Certo, vamos ver se você entendeu."],
@@ -1306,175 +1316,167 @@ var LEGENDAS = {
   "dialogo1.3Bn": [
     [0.0, 2.96, "Não, pera. Tem que jogar na água, lembra?"]
   ],
-  "dialogo1.3B2_v3": [
-    [0.0, 2.6, "Isso! Agora, olha aqui…"],
-    [2.96, 5.92, "Olha só. Também liberou H⁺."],
-    [5.92, 9.92, "Ou seja, essa substância também é um ácido de Arrhenius."],
-    [9.92, 13.36, "Vou colocar a etiqueta aqui pra você saber que ácido é esse."],
-    [13.36, 14.36, "Olha aí:"],
-    [14.79, 16.96, "é o ácido fosfórico!"],
-    [17.32, 19.58, "Ficou mais claro pra você?"],
-    [19.58, 25.04, "Um detalhe legal sobre esse ácido: todo refrigerante com gás tem ácido carbônico,"],
-    [25.04, 29.28, "mas os refrigerantes de cola também levam ácido fosfórico."],
-    [29.28, 34.2, "É ele que dá aquele sabor azedinho mais marcante, que equilibra a quantidade enorme"],
-    [34.2, 36.0, "de açúcar dessas bebidas."],
-    [36.0, 37.64, "Bacana, né?!"]
+  "dialogo1.3B2": [
+    [0.0, 2.76, "Isso! Agora, olha aqui…"],
+    [3.25, 6.56, "Olha só. Também liberou OH⁻."],
+    [6.56, 10.56, "Ou seja, essa substância também é uma base de Arrhenius."],
+    [10.56, 13.92, "Vou colocar a etiqueta aqui pra você saber que base é essa."],
+    [13.92, 19.0, "Olha aí: é o hidróxido de cálcio, a cal hidratada!"],
+    [19.12, 21.16, "Ficou mais claro pra você?"],
+    [21.18, 25.94, "Um detalhe legal sobre essa base: a cal hidratada é usada nas obras,"],
+    [25.94, 29.54, "na argamassa e na pintura das paredes com cal."],
+    [29.65, 32.94, "E ela também ajuda a corrigir a acidez do solo."],
+    [32.94, 36.74, "Aqui na Amazônia, muitos solos são naturalmente ácidos,"],
+    [36.74, 41.9, "e os agricultores usam cal ou calcário pra deixar a terra boa pro plantio."],
+    [41.9, 43.54, "Bacana, né?!"]
   ],
-  "dialogo1.3B_v3": [
-    [0.0, 3.04, "Tá, vamo pra só mais um exemplo."],
-    [3.04, 6.78, "Olha esta outra substância sem rótulo aqui…"],
-    [6.78, 8.64, "Será que é um ácido?"],
-    [8.64, 12.04, "Só tem um jeito de saber: testando na água."],
-    [12.04, 15.91, "Mas, agora, quem vai fazer o teste é você, tá bom?!"],
-    [15.91, 21.63, "Vamos lá! Primeiro, arraste a pipeta até a substância desconhecida e aperte a ponta"],
-    [21.63, 24.2, "dela pra sugar um pouco do líquido."]
+  "dialogo1.3B": [
+    [0.0, 2.96, "Tá, vamo pra só mais um exemplo."],
+    [2.96, 6.28, "Olha esta outra substância sem rótulo aqui…"],
+    [6.56, 8.38, "Será que é uma base?"],
+    [8.38, 11.64, "Só tem um jeito de saber: testando na água."],
+    [11.64, 15.43, "Mas, agora, quem vai fazer o teste é você, tá bom?!"],
+    [15.43, 16.84, "Vamos lá! Primeiro,"],
+    [16.84, 21.88, "arraste a espátula até a substância desconhecida pra pegar um pouco do pó."]
   ],
-  "dialogo1.3R_v3": [
-    [0.0, 5.72, "Só pra você saber: esse é o ácido clorídrico, de fórmula HCl."],
-    [5.72, 10.28, "E, por curiosidade, ele está no nosso estômago: é um dos componentes do suco"],
-    [10.28, 11.48, "gástrico."],
-    [11.92, 16.88, "Ele deixa o estômago bem ácido, o que ajuda na digestão dos alimentos e ainda mata"],
-    [16.88, 20.52, "muitos micro-organismos que chegam junto com a comida."]
+  "dialogo1.3R": [
+    [0.0, 7.83, "Só pra você saber: essa é a soda cáustica, de fórmula NaOH, o hidróxido de sódio."],
+    [7.83, 11.76, "Ela é usada em desentupidores de pia e na fabricação de sabão."],
+    [11.76, 17.52, "Mas cuidado: ela é extremamente corrosiva e pode causar queimaduras graves na pele!"],
+    [17.52, 22.28, "Por isso, sempre se usa luva e óculos de proteção pra manusear."]
   ],
-  "dialogo1.3_v7": [
-    [0.0, 5.32, "Segundo Arrhenius, ácidos são substâncias que, quando dissolvidas em água,"],
-    [5.32, 9.48, "liberam como único cátion o íon H⁺."],
-    [9.8, 12.76, "Ok, parece complicado, mas não é não!"],
-    [12.76, 14.92, "Na verdade, é bem simples."],
-    [14.92, 18.52, "Vamo pro nosso experimento lúdico pra entender essa definição."],
-    [18.52, 23.68, "Tudo que a gente precisa é de um pouco de água, como essa que tá bem aqui no béquer."],
-    [24.1, 27.16, "Agora, vamos pegar uma substância como exemplo."],
-    [27.16, 31.04, "Essa aqui… Repare que ela não tem rótulo."],
-    [31.23, 35.28, "Pra saber se ela é um ácido de Arrhenius, a gente pega uma porção dela,"],
-    [35.28, 38.72, "assim… e coloca na água, bem assim."],
-    [39.14, 44.1, "Agora, vamos usar uma lupa mágica pra ver o que aparece nessa solução…"],
-    [45.54, 48.08, "Tá aí… o H⁺!"],
-    [48.25, 53.88, "Então, sim: se liberou H⁺ em água, a substância é um ácido de Arrhenius."],
-    [53.88, 58.49, "Bem simples, né? Repare que até tem uns ânions cloreto ali no fundo,"],
-    [58.49, 61.77, "mas, pra ser ácido, o ânion é indiferente."],
-    [61.77, 66.29, "O importante é que apareça o H⁺, como é o caso do exemplo aqui."]
+  "dialogo1.3": [
+    [0.0, 5.2, "Segundo Arrhenius, bases são substâncias que, quando dissolvidas em água,"],
+    [5.2, 10.36, "liberam como único ânion o íon OH⁻, a hidroxila."],
+    [10.38, 13.5, "Ok, parece complicado, mas não é não!"],
+    [13.5, 15.74, "Na verdade, é bem simples."],
+    [15.74, 19.34, "Vamo pro nosso experimento lúdico pra entender essa definição."],
+    [19.34, 24.34, "Tudo que a gente precisa é de um pouco de água, como essa que tá bem aqui no béquer."],
+    [24.7, 27.82, "Agora, vamos pegar uma substância como exemplo."],
+    [27.82, 33.72, "Essa aqui… Repare que ela não tem rótulo e que, dessa vez, é um sólido."],
+    [33.72, 36.06, "Pra saber se ela é uma base de Arrhenius,"],
+    [36.06, 39.57, "a gente pega uma porção dela com a espátula, assim…"],
+    [39.57, 42.02, "e coloca na água, bem assim."],
+    [42.22, 47.5, "Agora, vamos usar a nossa lupa mágica pra ver o que aparece nessa solução…"],
+    [47.5, 53.62, "Tá aí… o OH⁻! Então, sim: se liberou OH⁻ em água,"],
+    [53.62, 56.3, "a substância é uma base de Arrhenius."],
+    [56.3, 60.62, "Bem simples, né? Repare que até tem uns cátions sódio ali no fundo,"],
+    [60.62, 63.74, "mas, pra ser base, o cátion é indiferente."],
+    [63.74, 68.9, "O importante é que apareça o OH⁻, como é o caso do exemplo aqui."]
   ],
-  "dialogo1.4A_v3": [
-    [0.0, 5.28, "Existem vários indicadores, mas um dos mais usados em laboratório é o papel de"],
-    [5.28, 8.47, "tornassol. Um papelzinho como este aqui."],
-    [9.08, 11.44, "Este é o papel de tornassol azul."],
-    [11.44, 13.6, "Basta encostar ele na solução."],
-    [13.6, 17.68, "Em contato com um ácido, essa versão do tornassol fica vermelha."],
-    [17.68, 19.2, "Quer ver? Testa aí!"],
-    [19.2, 22.6, "É só pegar um e soltar na solução ácida."]
+  "dialogo1.4A": [
+    [0.0, 3.92, "Com as bases, a gente também pode usar o papel de tornassol."],
+    [3.92, 6.24, "Mas agora a versão é outra."],
+    [6.24, 8.6, "Este é o papel de tornassol vermelho."],
+    [8.6, 10.64, "Basta encostar ele na solução."],
+    [10.64, 14.52, "Em contato com uma base, essa versão do tornassol fica azul."],
+    [14.52, 16.16, "Quer ver? Testa aí!"],
+    [16.16, 19.48, "É só pegar um e soltar na solução básica."]
   ],
-  "dialogo1.4B_v4": [
-    [0.0, 2.52, "Pronto, olha como ficou vermelho…"],
-    [2.86, 7.04, "O vermelho aí indica a presença de íons H⁺ na solução."],
-    [7.04, 11.52, "E, se tem H⁺, pela definição de Arrhenius, a solução é ácida,"],
-    [11.52, 12.36, "certo?"],
-    [12.72, 15.8, "Se precisar de outro papel, é só puxar do bloquinho."],
-    [15.8, 19.4, "Se não, quando quiser, aperta o play pra continuar."]
+  "dialogo1.4B": [
+    [0.0, 3.32, "Pronto, olha como ficou azul…"],
+    [3.42, 8.0, "O azul aí indica a presença de íons OH⁻ na solução."],
+    [8.0, 13.64, "E, se tem OH⁻, pela definição de Arrhenius, a solução é básica, certo?"],
+    [14.0, 19.2, "Ah, e tem outro indicador muito usado com as bases: a fenolftaleína."],
+    [19.2, 23.4, "Ela é incolor, mas, numa solução básica, fica rosa!"],
+    [23.92, 27.16, "Se precisar de outro papel, é só puxar do bloquinho."],
+    [27.16, 30.84, "Se não, quando quiser, aperta o play pra continuar."]
   ],
-  "dialogo1.4_v3": [
-    [0.0, 4.88, "Perfeito! Agora você já sabe o que Arrhenius dizia sobre os ácidos."],
-    [4.88, 9.68, "Mas deixa eu esclarecer uma coisa: é claro que não dá pra ver os íons H⁺ numa"],
-    [9.68, 14.32, "solução. Eles são pequenos demais, menores até que um átomo!"],
-    [14.32, 18.77, "Isso aqui é só um recurso didático, pra facilitar o entendimento."],
-    [18.77, 23.68, "Então, pra saber se uma solução tem H⁺, a gente usa substâncias que mudam de"],
-    [23.68, 25.6, "cor na presença desse íon."],
-    [25.6, 29.24, "São os chamados indicadores ácido-base."]
+  "dialogo1.4": [
+    [0.0, 4.84, "Perfeito! Agora você já sabe o que Arrhenius dizia sobre as bases."],
+    [5.37, 10.92, "Mas, assim como nos ácidos, é claro que não dá pra ver os íons OH⁻ numa solução."],
+    [10.92, 12.72, "Eles são pequenos demais!"],
+    [12.72, 17.0, "Isso aqui é só um recurso didático, pra facilitar o entendimento."],
+    [17.31, 20.48, "Então, pra saber se uma solução tem OH⁻,"],
+    [20.48, 23.96, "a gente usa de novo aquelas substâncias que mudam de cor."],
+    [23.96, 28.44, "São os nossos velhos conhecidos indicadores ácido-base."]
   ],
-  "dialogo1.5A1_v3": [
-    [0.0, 4.04, "Hoje, a gente escreve essa equação de um jeito um pouco diferente."],
-    [4.04, 5.32, "Vamo lá!"],
-    [5.84, 10.48, "Arrhenius dizia que o ácido, na água, libera H⁺."],
-    [10.48, 14.4, "Mas hoje a gente sabe que esse H⁺ não fica sozinho:"],
-    [14.4, 19.24, "ele é capturado por uma molécula de água e forma o H₃O⁺,"],
-    [19.24, 21.0, "o íon hidrônio."],
-    [21.45, 25.29, "Então, reescrevendo a equação com a água, fica assim:"],
-    [25.29, 29.21, "HCl… mais… H₂O…"],
-    [29.21, 32.45, "forma… H₃O⁺…"],
-    [32.45, 35.01, "mais… Cl⁻."],
-    [35.12, 39.41, "Pronto! Esse é o jeito moderno de escrever a ionização."],
-    [41.03, 44.59, "Mas, como o nosso foco aqui é a abordagem de Arrhenius,"],
-    [44.59, 47.59, "vamos seguir com a equação do jeito que ele escrevia."],
-    [47.59, 50.15, "Ela não está errada, só é mais simples."],
-    [50.15, 53.67, "E simplificar a química pra você também é o nosso objetivo,"],
-    [53.67, 54.59, "né?"]
+  "dialogo1.5A1": [
+    [0.0, 2.32, "E a amônia, que eu prometi explicar?"],
+    [2.32, 5.0, "Ela não tem OH na fórmula, lembra?"],
+    [5.19, 11.36, "O que acontece é que, na água, a amônia captura um H⁺ de uma molécula de água."],
+    [11.36, 15.84, "A amônia vira o íon amônio, NH₄⁺."],
+    [15.84, 18.52, "E o que sobra da água é justamente…"],
+    [18.52, 23.96, "o OH⁻! Então, a equação fica assim: NH₃…"],
+    [23.96, 28.16, "mais… H₂O… forma… NH₄⁺…"],
+    [28.16, 31.92, "mais… OH⁻. Pronto!"],
+    [31.92, 37.8, "Liberou OH⁻, então, pela definição de Arrhenius, a amônia também é uma base."],
+    [37.8, 43.88, "E repare: aqui a água participa da reação, como na forma moderna dos ácidos."]
   ],
-  "dialogo1.5A2_v3": [
-    [0.0, 3.28, "Antes de continuar, dois detalhes importantes."],
-    [3.28, 6.96, "O primeiro: o HCl é uma molécula, certo?!"],
-    [6.96, 12.8, "Mas, ao reagir com água, ele se transforma em íons: um cátion e um ânion."],
-    [12.8, 16.16, "A gente chama essa transformação de ionização."],
-    [16.16, 19.1, "Vem daí o nome \"equação de ionização\","],
-    [19.1, 23.3, "nesse caso, a equação de ionização do ácido clorídrico."],
-    [23.6, 28.5, "O segundo detalhe: numa solução, a quantidade de cargas positivas"],
-    [28.5, 32.1, "é sempre igual à de cargas negativas, tá bom?!"],
-    [32.15, 35.4, "Como tem uma carga positiva aqui, no H⁺,"],
-    [35.7, 38.3, "tem que ter uma negativa aqui, no cloreto."],
-    [38.7, 42.25, "A gente diz que a solução é eletricamente neutra."],
-    [42.3, 46.5, "Ou seja, a soma das cargas sempre vai ser zero!"],
-    [46.55, 49.2, "Lembre-se disso, vai ser importante mais à frente."]
+  "dialogo1.5A2": [
+    [0.0, 3.12, "Antes de continuar, dois detalhes importantes."],
+    [3.12, 8.0, "O primeiro: lembra que, nos ácidos, a gente falava em ionização?"],
+    [8.0, 13.8, "É que o ácido é uma molécula, e os íons só se formam quando ele reage com a água."],
+    [14.3, 19.16, "Já o NaOH é um composto iônico: ele já é formado por íons,"],
+    [19.16, 23.16, "o Na⁺ e o OH⁻, presos uns aos outros."],
+    [23.16, 27.16, "A água só separa esses íons, um cátion e um ânion."],
+    [27.16, 30.36, "Por isso, a gente chama de dissociação iônica."],
+    [30.36, 36.48, "A amônia é a exceção: ela é molecular, então, com ela, é ionização mesmo!"],
+    [36.48, 39.72, "O segundo detalhe você já conhece: numa solução,"],
+    [39.72, 44.96, "a quantidade de cargas positivas é sempre igual à de cargas negativas, tá bom?!"],
+    [44.96, 47.92, "Como tem uma carga positiva aqui, no sódio,"],
+    [47.92, 50.68, "tem que ter uma negativa aqui, na hidroxila."],
+    [50.68, 53.4, "A solução é eletricamente neutra."],
+    [53.4, 57.24, "Ou seja, a soma das cargas sempre vai ser zero!"],
+    [57.24, 60.6, "Lembre-se disso, vai ser importante mais à frente."]
   ],
-  "dialogo1.5A_v7": [
-    [0, 3.3, "Certo, deixa eu te mostrar como se monta essa equação."],
-    [3.3, 5.1, "É bem fácil, você vai ver."],
-    [5.1, 8.4, "A gente vai usar os mesmos ácidos de ainda há pouco, tá?"],
-    [8.68, 11.1, "Vamos começar pelo HCl aqui."],
-    [11.1, 14.5, "Vamos lá. Primeiro, do jeito que Arrhenius fazia."],
-    [14.75, 18.9, "H… Cl… Dissolve na água…"],
-    [19.05, 22.5, "E o resultado é… um cátion H⁺."],
-    [22.75, 25.35, "E um ânion Cl⁻ bem aqui."],
-    [25.35, 26.85, "Pronto! É isso!"],
-    [26.9, 30.15, "Essa é a equação de ionização do HCl."],
-    [30.15, 31.6, "Facinho, né?"]
+  "dialogo1.5A": [
+    [0.0, 3.2, "Certo, deixa eu te mostrar como se monta essa equação."],
+    [3.2, 4.8, "É bem fácil, você vai ver."],
+    [4.8, 8.08, "A gente vai usar as mesmas bases de ainda há pouco, tá?"],
+    [8.08, 11.04, "Vamos começar pelo NaOH aqui."],
+    [11.04, 15.8, "Vamos lá. Na… OH… Dissolve na água…"],
+    [15.8, 19.44, "E o resultado é… um cátion Na⁺."],
+    [19.44, 22.08, "E um ânion OH⁻ bem aqui."],
+    [22.08, 27.52, "Pronto! É isso! Essa é a equação de dissociação do NaOH."],
+    [27.52, 29.08, "Facinho, né?"]
   ],
-  "dialogo1.5B_v3": [
-    [0.0, 5.73, "Vejamos o próximo exemplo: o ácido carbônico, H₂CO₃."],
-    [5.73, 8.08, "Como fica a equação de ionização dele?"],
-    [8.08, 11.76, "Vamo ver… H₂CO₃…"],
-    [11.76, 14.64, "Coloca na água… e libera…"],
-    [14.64, 19.6, "hum, pera aí. Nesse ácido, cada hidrogênio pode sair como um H⁺,"],
-    [19.6, 22.72, "certo? E tem dois hidrogênios na molécula."],
-    [22.72, 26.72, "Se os dois saírem, teremos dois H⁺ liberados, concorda?"],
-    [26.72, 28.12, "É isso!"],
-    [28.64, 32.72, "Só toma cuidado pra não escrever H₂⁺ no lugar."],
-    [32.72, 37.4, "Arrhenius falava em H⁺: cada hidrogênio sai sozinho,"],
-    [37.4, 43.8, "como um H⁺. Então: dois hidrogênios aqui, dois H⁺ aqui."],
-    [44.32, 49.08, "Agora, o ânion… O ânion é todo o resto da fórmula."],
-    [49.08, 51.72, "Assim! Falta a carga."],
-    [51.72, 55.76, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
-    [55.76, 60.08, "Se tem dois H⁺, a carga do ânion tem que ser dois menos,"],
-    [60.08, 62.04, "certo? Pronto, tá aí!"],
-    [62.04, 63.48, "Deu pra pegar?!"]
+  "dialogo1.5B": [
+    [0.0, 5.97, "Vejamos o próximo exemplo: o hidróxido de cálcio, Ca(OH)₂."],
+    [5.97, 8.24, "Como fica a equação de dissociação dele?"],
+    [8.24, 12.08, "Vamo ver… Ca(OH)₂…"],
+    [12.08, 15.0, "Coloca na água… e libera…"],
+    [15.0, 19.12, "hum, pera aí. Repare nesse parêntese com o 2 do lado."],
+    [19.12, 22.48, "Ele quer dizer que tem dois grupos OH na fórmula."],
+    [22.48, 26.8, "Se os dois saírem, teremos dois OH⁻ liberados, concorda?"],
+    [26.8, 32.08, "É isso! Só toma cuidado pra não escrever (OH)₂⁻ no lugar."],
+    [32.08, 35.76, "Cada hidroxila sai sozinha, como um OH⁻."],
+    [35.76, 39.84, "Então: dois OH aqui, dois OH⁻ aqui."],
+    [39.84, 45.28, "Agora, o cátion… O cátion é o metal, que fica do lado esquerdo da fórmula."],
+    [45.28, 47.68, "Assim! Falta a carga."],
+    [47.68, 51.76, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
+    [51.76, 56.72, "Se tem dois OH⁻, a carga do cátion tem que ser dois mais, certo?"],
+    [56.72, 59.32, "Pronto, tá aí! Deu pra pegar?!"]
   ],
-  "dialogo1.5Cn_v3": [
-    [0.0, 5.48, "Quase! Vamos pensar juntos: cada H⁺ tem uma carga positiva,"],
-    [5.48, 10.04, "e aqui são três. Lembra que a soma das cargas tem que dar zero?"],
-    [10.04, 13.8, "Então, quantas cargas negativas o ânion precisa ter?"],
-    [13.8, 15.32, "Tenta de novo!"]
+  "dialogo1.5Cn": [
+    [0.0, 7.24, "Quase! Vamos pensar juntos: cada OH⁻ tem uma carga negativa, e aqui são três."],
+    [7.24, 9.96, "Lembra que a soma das cargas tem que dar zero?"],
+    [9.96, 13.72, "Então, quantas cargas positivas o cátion precisa ter?"],
+    [13.72, 15.24, "Tenta de novo!"]
   ],
-  "dialogo1.5C_v3": [
-    [0.0, 3.04, "Só mais um exemplo: o ácido fosfórico aqui."],
-    [3.04, 5.28, "Vamos direto ao ponto!"],
-    [5.33, 7.04, "H₃PO₄."],
-    [7.04, 10.96, "Coloca na água… Agora são três hidrogênios no ácido."],
-    [10.96, 15.0, "Se os três saírem, teremos três H⁺, assim!"],
-    [15.52, 18.84, "Já o resto da molécula forma o ânion, certo?"],
-    [18.84, 21.12, "Então fica PO₄!"],
-    [21.12, 23.0, "Agora falta a carga…"],
-    [23.0, 25.12, "A gente já sabe que é negativa."],
-    [25.12, 26.84, "Mas de quanto?"]
+  "dialogo1.5C": [
+    [0.0, 3.36, "Só mais um exemplo: o hidróxido de alumínio aqui."],
+    [3.36, 4.8, "Vamos direto ao ponto!"],
+    [4.8, 8.2, "Al(OH)₃. Coloca na água…"],
+    [8.2, 10.92, "Agora são três grupos OH na base."],
+    [10.92, 14.68, "Se os três saírem, teremos três OH⁻, assim!"],
+    [14.68, 17.0, "Já o metal forma o cátion, certo?"],
+    [17.0, 20.2, "Então fica Al! Agora falta a carga…"],
+    [20.2, 22.24, "A gente já sabe que é positiva."],
+    [22.24, 23.8, "Mas de quanto?"]
   ],
   "dialogo1.5Cy_v3": [
     [0.08, 3.72, "Perfeito! Parabéns, você entendeu!"]
   ],
-  "dialogo1.5_v5": [
-    [0.0, 3.44, "Muito bem! Ácido na água libera íons."],
-    [3.44, 4.96, "Isso a gente já sabe."],
-    [4.96, 9.16, "Agora, precisamos aprender a representar isso numa equação química,"],
-    [9.16, 12.45, "a chamada equação de ionização."],
-    [12.45, 17.01, "Mas, assim… a gente vai usar a forma simplificada da equação,"],
-    [17.01, 20.69, "do jeito que Arrhenius fazia lá no fim do século 19."],
-    [20.69, 25.49, "Eu também vou te mostrar a forma mais moderna, em que a água participa da reação,"],
-    [25.49, 29.37, "mas o nosso foco aqui é a abordagem de Arrhenius, tá bom?!"]
+  "dialogo1.5": [
+    [0.0, 3.04, "Muito bem! Base na água libera íons."],
+    [3.04, 4.56, "Isso a gente já sabe."],
+    [4.56, 8.92, "Agora, precisamos aprender a representar isso numa equação química,"],
+    [8.92, 12.52, "a chamada equação de dissociação iônica."],
+    [12.77, 17.12, "Repare que o nome é diferente do dos ácidos, que era ionização."],
+    [17.12, 19.36, "Daqui a pouco eu te explico por quê, tá bom?!"],
+    [19.36, 23.04, "E, como nos ácidos, a gente vai usar a forma simplificada,"],
+    [23.04, 25.48, "do jeito que Arrhenius escrevia."]
   ],
   "dialogo1_v7": [
     [0.00, 5.12, "Certo, vamo começar nossa aula já abordando uma questão-chave sobre esse assunto:"],
