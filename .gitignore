@@ -1,0 +1,7 @@
+_teste*
+*.docx
+~$*
+Prompt_Claude_Code_App_Bases.md
+prompt_template.md
+quiz_app/
+.claude/
