@@ -1402,10 +1402,10 @@
   .c11d-titulo {
     position: absolute; top: 14%; left: 0; right: 0; text-align: center;
     font-family: system-ui, sans-serif; font-weight: 900; letter-spacing: 1px;
-    font-size: clamp(40px, 13vw, 76px); color: var(--rosa);
+    font-size: clamp(40px, 13vw, 76px); color: var(--azul);
     opacity: 0; transform: translateY(24px) scale(.9);
     transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .25, 1.35);
-    animation: pulsarNeonRosa 3s ease-in-out infinite;
+    animation: pulsarNeonAzul 3s ease-in-out infinite;
   }
   .c11d-titulo.show { opacity: 1; transform: none; transform-origin: 50% 0; }
   .c11d-titulo.show.prat { transform: translateY(-4vh) scale(.6); }
@@ -1525,10 +1525,10 @@
   .c11b-titulo {
     position: absolute; top: 14%; left: 0; right: 0; text-align: center;
     font-family: system-ui, sans-serif; font-weight: 900; letter-spacing: 1px;
-    font-size: clamp(40px, 13vw, 76px); color: var(--base);
+    font-size: clamp(40px, 13vw, 76px); color: var(--rosa);
     opacity: 0; transform: translateY(24px) scale(.9);
     transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .25, 1.35);
-    animation: pulsarNeon 3s ease-in-out infinite;
+    animation: pulsarNeonRosa 3s ease-in-out infinite;
   }
   .c11b-titulo.show { opacity: 1; transform: none; transform-origin: 50% 0; }
   .c11b-titulo.show.prat { transform: translateY(-4vh) scale(.6); }
@@ -2912,7 +2912,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.1.0</div>
+<div id="versao">v1.1.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -9807,13 +9807,13 @@ const QG = [
   { cor: 'var(--verde)', dicas: ['ac1', 'ac2', 'ac3'],
     def: [['Questão 1.', 5.22, 5.84], ['Qual', 6.96, 7.04], ['desses', 7.12, 7.44], ['frascos', 7.52, 8.00], ['tem', 8.08, 8.16], ['um', 8.24, 8.32], ['ácido?', 8.44, 9.04]],   // (v1.316) quizg-1_v4: "Questão um"    // (v1.305) quizg-1_v3, voz 2
     rodadas: [[['HCl'], ['NaOH', 'NaCl']], [['H2SO4', 'HNO3'], ['KOH', 'CaO']], [['HBr', 'H3PO4', 'H2S'], ['H2O', 'Mg(OH)2', 'KNO3']]] },
-  { cor: 'var(--base)', dicas: ['ba1', 'ba2', 'ba3'],
+  { cor: 'var(--rosa)', dicas: ['ba1', 'ba2', 'ba3'],
     def: [['Questão 2.', 2.43, 3.12], ['Clique', 3.64, 3.92], ['nas', 4.00, 4.08], ['bases.', 4.16, 4.88]],   // (v1.316) quizg-2_v4
     rodadas: [[['NaOH', 'KOH'], ['HCl', 'CaO']], [['Ca(OH)2', 'LiOH', 'Al(OH)3'], ['HNO3', 'NaCl']], [['Mg(OH)2', 'NH3', 'Fe(OH)3', 'Ba(OH)2'], ['H2SO4', 'CuSO4']]] },
   { cor: 'var(--ferrugem)', dicas: ['ox1', 'ox2', 'ox3'],
     def: [['Questão 3.', 2.44, 3.20], ['Clique', 3.84, 4.08], ['nos', 4.16, 4.32], ['óxidos.', 4.40, 5.28]],   // (v1.316) quizg-3_v4
     rodadas: [[['CaO', 'Fe2O3'], ['HCl', 'KOH']], [['SiO2', 'MgO', 'Al2O3'], ['CaCO3', 'NaOH']], [['CuO', 'TiO2', 'ZnO', 'Na2O'], ['H2CO3', 'KNO3']]] },
-  { cor: 'var(--rosa)', dicas: ['sa1', 'sa2', 'sa3'],
+  { cor: 'var(--azul)', dicas: ['sa1', 'sa2', 'sa3'],
     def: [['Questão 4.', 1.97, 2.64], ['Clique', 3.28, 3.60], ['nos', 3.72, 3.84], ['sais.', 3.88, 4.56]],   // (v1.316) quizg-4_v4
     rodadas: [[['NaCl', 'KNO3'], ['HCl', 'NaOH']], [['CaCO3', 'FeCl3', 'CuSO4'], ['H2SO4', 'MgO']], [['KCl', 'Na2SO4', 'AgNO3', 'NaHCO3'], ['Ca(OH)2', 'Fe2O3']]] },
 ];
