@@ -2970,7 +2970,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.7.2</div>
+<div id="versao">v1.7.3</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7390,7 +7390,7 @@ const EVENTOS = {
     { t: 52.24, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar a nossa lupa": câmera aproxima da água
     { t: 53.14, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
     { t: 53.94, fn: pipetaSome },                                   // com a lupa no lugar, a espátula sai
-    { t: 56.34, fn: () => lupaIons() },                             // "nessa solução… Tá aí…": os OH⁻ e, escuros ao fundo, os Na⁺
+    { t: 56.34, fn: () => { lupaIons(); falaEspera(2550); } },      // (v1.7.3) silêncio depois de "nessa solução…": a fala para, os íons aparecem (1,55 s) e, 1 s depois, vem "Tá aí…"
     { t: 62.84, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.add('longe'); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1200); } } },   // "a substância": em pé, a câmera recua pra caber o béquer sem rótulo
     { t: 64.24, fn: () => { limparRotuloAcido(); mostrarRotuloAcido(AC_X[0]); } },   // "é uma base de Arrhenius": "Base" em cima do béquer sem rótulo
     { t: 65.64, fn: () => playSfx('funfare') },                     // "Bem simples, né?": efeito sonoro
@@ -8890,6 +8890,17 @@ function pausarAudio(ms) {
   player.pause();
   clearTimeout(_pausaTimer);
   _pausaTimer = setTimeout(() => { const p = player.play(); if (p && p.catch) p.catch(() => {}); }, ms);
+}
+
+// (v1.7.3) igual, mas a cena continua andando enquanto a fala espera. Só retoma se o aluno ainda estiver no mesmo ponto (não foi pra capa nem pra outra faixa)
+function falaEspera(ms) {
+  if (player.paused) return;
+  const src = player.src, t = player.currentTime;
+  cenaSegue = true; player.pause(); clearTimeout(_pausaTimer);
+  _pausaTimer = setTimeout(() => {
+    cenaSegue = false;
+    if (player.paused && player.src === src && Math.abs(player.currentTime - t) < .3 && $id('cover').classList.contains('saindo')) { const p = player.play(); if (p && p.catch) p.catch(() => {}); }
+  }, ms);
 }
 
 // Anel de progresso do tempo ao redor do play
