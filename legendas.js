@@ -2,6 +2,47 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.3B7": [
+    [0.0, 5.44, "Só pra você saber: essa solução de amônia em água é o famoso amoníaco,"],
+    [5.44, 7.84, "usado em vários produtos de limpeza."],
+    [7.84, 11.03, "Por isso eles têm aquele cheiro forte!"],
+    [11.03, 14.76, "E a amônia também é muito usada pra fabricar fertilizantes,"],
+    [14.76, 16.92, "que ajudam as plantas a crescer."],
+    [16.92, 18.28, "Legal, né?!"]
+  ],
+  "dialogo1.3B6": [
+    [0.0, 4.46, "E a explicação química de como isso acontece é bem interessante."],
+    [4.6, 8.24, "Quando a amônia, NH₃, é misturada na água,"],
+    [8.24, 11.84, "ela captura um H⁺ de uma molécula de água."],
+    [11.84, 17.19, "Com isso, ela vira o cátion NH₄⁺, chamado de amônio."],
+    [17.19, 22.2, "E o que sobra da água é justamente o ânion OH⁻, aqui."],
+    [22.22, 25.32, "É por isso que, mesmo sem ter OH na fórmula,"],
+    [25.32, 30.32, "a amônia é uma base: o OH⁻ não vem dela, vem da água!"],
+    [30.32, 31.48, "Sacou?"]
+  ],
+  "dialogo1.3B5": [
+    [0.0, 2.84, "Olha que legal o que aparece na solução!"],
+    [2.96, 6.48, "Na água, a amônia produz o ânion OH⁻."],
+    [6.48, 8.48, "Pouquinho, mas produz!"],
+    [8.48, 12.12, "Por isso, pela definição de Arrhenius, ela é uma base."],
+    [12.12, 13.24, "Sacou?"]
+  ],
+  "dialogo1.3B4": [
+    [0.0, 2.4, "Pura, a amônia é um gás."],
+    [2.4, 5.96, "Mas, aqui, a gente vai usar uma solução aquosa dela,"],
+    [5.96, 9.4, "ou seja, amônia dissolvida em água."],
+    [9.68, 12.56, "Tá, agora desça a pipeta até a amônia,"],
+    [12.56, 16.84, "toque na ponta pra encher e despeje na água, apertando a ponta de novo."],
+    [16.84, 18.04, "Vai lá!"]
+  ],
+  "dialogo1.3B3": [
+    [0.0, 5.4, "Tá, antes de seguir, deixa eu te mostrar só mais um exemplo prático: a amônia."],
+    [5.76, 8.08, "Lembra lá do começo do app, quando a gente falou"],
+    [8.08, 12.08, "que dá pra reconhecer as bases pelo grupo OH na fórmula?"],
+    [12.08, 16.55, "Então… a amônia é a exceção mais famosa dessa regra."],
+    [16.55, 19.96, "Ela não tem OH na fórmula, mas é uma base."],
+    [19.96, 22.44, "E agora você vai entender por quê."]
+  ],
   "quiz5-fim-va": [
     [0.0, 2.8, "Muito bem, você chegou até o fim!"],
     [2.8, 7.64, "Mas ó, a nomenclatura das bases de NOX variável ainda pode melhorar."],
