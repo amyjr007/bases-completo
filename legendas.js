@@ -1348,11 +1348,11 @@ var LEGENDAS = {
     [15.43, 16.84, "Vamos lá! Primeiro,"],
     [16.84, 21.88, "arraste a espátula até a substância desconhecida pra pegar um pouco do pó."]
   ],
-  "dialogo1.3R": [
-    [0.0, 7.83, "Só pra você saber: essa é a soda cáustica, de fórmula NaOH, o hidróxido de sódio."],
-    [7.83, 11.76, "Ela é usada em desentupidores de pia e na fabricação de sabão."],
-    [11.76, 17.52, "Mas cuidado: ela é extremamente corrosiva e pode causar queimaduras graves na pele!"],
-    [17.52, 22.28, "Por isso, sempre se usa luva e óculos de proteção pra manusear."]
+  "dialogo1.3R_v2": [
+    [0.0, 7.08, "Só pra você saber: essa é a soda cáustica, de fórmula NaOH, o hidróxido de sódio."],
+    [7.11, 11.08, "Ela é usada em desentupidores de pia e na fabricação de sabão."],
+    [11.08, 16.96, "Mas cuidado: ela é extremamente corrosiva e pode causar queimaduras graves na pele!"],
+    [16.96, 21.64, "Por isso, sempre se usa luva e óculos de proteção pra manusear."]
   ],
   "dialogo1.2_sem_introdução": [
     [0.0, 4.96, "Pronto. Como você já tá familiarizado com as principais substâncias inorgânicas,"],
