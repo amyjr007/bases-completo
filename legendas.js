@@ -1143,6 +1143,15 @@ var LEGENDAS = {
     [0.0, 5.16, "Para saber qual frasco contém a base, basta olhar para os íons em solução."],
     [5.16, 9.32, "Procure o frasco em que o único ânion é o OH⁻."]
   ],
+  "dialogo_0.1": [
+    [0.0, 3.84, "Muito bem. Antes de começar, deixa eu te dizer uma coisa:"],
+    [3.84, 8.52, "esse aplicativo de bases tem a mesma introdução do aplicativo sobre ácidos."],
+    [8.52, 13.52, "Ou seja, antes de falar sobre bases, a gente discute sobre o que são substâncias"],
+    [13.52, 20.28, "inorgânicas e como identificar ácidos, bases, óxidos e sais pela fórmula química."],
+    [20.77, 26.0, "Então, você pode escolher pular direto pra falar sobre bases ou começar do zero,"],
+    [26.0, 30.8, "ideal pra quem não viu o aplicativo de ácidos ou quer rever os conceitos gerais."],
+    [30.8, 32.28, "Como vai ser?"]
+  ],
   "dialogo0": [
     [0.0, 3.6, "Olá… Seja bem-vindo a mais uma aula audiovisual"],
     [3.6, 7.0, "interativa desenvolvida pelo professor Amauri Junior!"],
