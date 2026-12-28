@@ -2,6 +2,10 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dica1.7-nh": [
+    [0.0, 6.96, "Opa! Lembra da amônia: ela não tem OH na fórmula, mas, na água, libera um OH⁻."],
+    [6.96, 8.44, "Tenta de novo!"]
+  ],
   "dialogo1.6S": [
     [0.0, 5.32, "Não, calma aí. As bases da família 2A são pouco solúveis, lembra?"],
     [5.32, 7.96, "Menos o berílio e o magnésio."]
@@ -208,9 +212,9 @@ var LEGENDAS = {
     [0.00, 1.12, "Vamo pra questão 1:"],
     [2.08, 7.84, "Organize os ácidos das prateleiras abaixo de acordo com a presença ou não de oxigênio."]
   ],
-  "dialogo1.7B_v4": [
-    [0, 2.24, "Muito bem, vamos ver se você entendeu."],
-    [2.88, 6.16, "Questão 1: esse ácido aqui é…"]
+  "dialogo1.7B": [
+    [0.0, 2.64, "Muito bem, vamos ver se você entendeu."],
+    [2.64, 6.28, "Questão 1: essa base aqui é…"]
   ],
   "dialogo1.6A": [
     [0.0, 1.84, "Vamos ver se você entendeu."],
@@ -380,21 +384,21 @@ var LEGENDAS = {
     [1.84, 7.32, "Esse ácido tem três H na fórmula, mas só dois ionizam, por isso é um diácido."],
     [7.32, 8.56, "Pode olhar na equação aí."]
   ],
-  "dialogo1.7R4_v3": [
-    [0, 2.24, "Que pena, você errou."],
-    [2.24, 7.2, "Nesse ácido tem quatro H ionizáveis, então só pode ser um tetrácido."]
+  "dialogo1.7R4": [
+    [0.0, 2.16, "Que pena, você errou."],
+    [2.16, 7.64, "Essa base libera quatro hidróxidos, então só pode ser uma tetrabase."]
   ],
-  "dialogo1.7R3_v3": [
-    [0, 2.16, "Que pena, você errou."],
-    [2.16, 6.96, "Nesse ácido tem três H ionizáveis, então só pode ser um triácido."]
+  "dialogo1.7R3": [
+    [0.0, 2.32, "Que pena, você errou."],
+    [2.32, 7.56, "Essa base libera três hidróxidos, então só pode ser uma tribase."]
   ],
-  "dialogo1.7R2_v3": [
-    [0, 2.28, "Que pena! Você errou."],
-    [2.28, 6.88, "Nesse ácido tem dois H ionizáveis, então é um diácido."]
+  "dialogo1.7R2": [
+    [0.0, 2.24, "Que pena! Você errou."],
+    [2.24, 7.0, "Essa base libera dois hidróxidos, então é uma dibase."]
   ],
-  "dialogo1.7R1_v3": [
-    [0, 2.32, "Que pena, você errou."],
-    [2.32, 5.76, "Se só tem um H ionizável, é um monoácido."]
+  "dialogo1.7R1": [
+    [0.0, 2.24, "Que pena, você errou."],
+    [2.24, 5.88, "Se só libera um hidróxido, é uma monobase."]
   ],
   "dialogo1.6R": [
     [0.0, 3.76, "Não, calma aí. Se é de um metal da família 1A,"],
@@ -747,62 +751,49 @@ var LEGENDAS = {
     [77.84, 80.96, "O resto: praticamente insolúveis!"],
     [80.96, 82.56, "Moleza, né?!"]
   ],
-  "dialogo1.7_v3": [
-    [0, 2.95, "A próxima classificação também é bem simples."],
-    [3.05, 7.1, "Ela leva em conta quantos hidrogênios são liberados na ionização,"],
-    [7.1, 9.9, "os chamados hidrogênios ionizáveis."],
-    [10.4, 13.2, "Vejamos esses quatro exemplos aqui."],
-    [16.3, 21.0, "Agora… deixa eu montar a equação de ionização deles rapidinho…"],
-    [26.6, 27.2, "Pronto!"],
-    [27.3, 31.8, "Agora vamo classificar um por um, começando pelo HCl aqui:"],
-    [31.9, 35.6, "Repare que esse ácido tem apenas um hidrogênio ionizável."],
-    [35.8, 41.2, "Pela classificação, então, a gente chama ele de… mono… ácido."],
-    [41.4, 43.2, "Monoácido!"]
+  "dialogo1.7": [
+    [0.0, 3.2, "A próxima classificação também é bem simples."],
+    [3.2, 9.84, "Ela leva em conta quantos hidróxidos, os íons OH⁻, a base libera na dissociação."],
+    [9.84, 12.32, "Vejamos esses quatro exemplos aqui."],
+    [12.32, 17.44, "Agora… deixa eu montar a equação de dissociação delas rapidinho…"],
+    [17.44, 22.76, "Pronto! Agora vamo classificar uma por uma, começando pelo NaOH aqui:"],
+    [22.94, 26.13, "Repare que essa base libera apenas um hidróxido."],
+    [26.13, 29.44, "Pela classificação, então, a gente chama ela de…"],
+    [29.44, 32.68, "mono… base. Monobase!"]
   ],
-  "dialogo1.71": [
-    [0, 2.9, "Agora olhe pro H₂S aqui."],
-    [3.55, 6.1, "Ele tem dois hidrogênios ionizáveis."],
-    [6.1, 9.9, "Nesse caso, chamamos ele de di… ácido."],
-    [10.1, 11.8, "Diácido!"]
+  "dialogo1.71_v2": [
+    [0.0, 2.48, "Agora olhe pro Ca(OH)₂ aqui."],
+    [2.48, 4.72, "Ele libera dois hidróxidos."],
+    [4.72, 7.2, "Nesse caso, chamamos ele de di…"],
+    [7.2, 9.64, "base. Dibase!"]
   ],
-  "dialogo1.72": [
-    [0, 2.7, "Tá, H₃PO₄ agora:"],
-    [2.9, 6.4, "Repare, ele tem três hidrogênios ionizáveis."],
-    [6.4, 8.5, "É um tri… ácido!"],
-    [8.8, 10.4, "Triácido!"]
+  "dialogo1.72_v2": [
+    [0.0, 5.28, "Tá, Al(OH)₃ agora: Repare, ele libera três hidróxidos."],
+    [5.28, 9.0, "É uma tri… base! Tribase!"]
   ],
-  "dialogo1.73_v3": [
-    [0, 3.8, "Por último, o H₄SiO₄:"],
-    [3.88, 6.8, "Veja, tem quatro hidrogênios ionizáveis."],
-    [6.87, 9.3, "É um tetra… ácido."],
-    [9.48, 10.6, "Tetrácido!"],
-    [10.63, 12.2, "Facinho, né?!"]
+  "dialogo1.73": [
+    [0.0, 5.4, "Por último, o Pb(OH)₄: Veja, libera quatro hidróxidos."],
+    [5.4, 7.92, "É uma tetra… base."],
+    [7.92, 11.32, "Tetrabase! Facinho, né?!"]
   ],
-  "dialogo1.7A_v4": [
-    [0, 0.8, "Muito bem."],
-    [1.04, 4.08, "Mas alguém pode olhar pra esse resumo e se perguntar:"],
-    [4.64, 8.64, "Pra que colocar a equação de ionização pra classificar esses ácidos?"],
-    [8.88, 12.32, "Não é mais fácil olhar pra fórmula química deles direto"],
-    [12.4, 15.12, "pra saber se é mono, di, tri ou tetrácido?"],
-    [16.22, 20.68, "Na maioria esmagadora dos ácidos, como é o caso desses exemplos, sim."],
-    [20.96, 23.28, "Mas nem sempre os hidrogênios da fórmula"],
-    [23.36, 26.64, "coincidem com o número de hidrogênios ionizáveis em água!"],
-    [27.44, 31.04, "Vou te dar três exceções importantes pra você ficar ligado:"],
-    [31.12, 36.56, "o H₃PO₃, o H₃PO₂ e o H₃BO₃."],
-    [36.8, 39.2, "Com esses você precisa tomar cuidado."],
-    [39.36, 40.0, "Quer ver?"]
+  "dialogo1.7A": [
+    [0.0, 5.64, "Muito bem. E aqui, diferente dos ácidos, a boa notícia é que, nas bases,"],
+    [5.64, 10.48, "o número de OH na fórmula coincide com o número de hidróxidos liberados."],
+    [10.48, 14.04, "Não tem aquelas pegadinhas dos hidrogênios ionizáveis!"],
+    [14.38, 18.28, "Mas tem dois cuidados que você precisa tomar pra contar certo:"],
+    [18.28, 20.32, "o parêntese e a amônia."],
+    [20.32, 21.56, "Quer ver?"]
   ],
-  "dialogo1.7A1_v2": [
-    [0, 3.08, "Vamo começar pelo H₃PO₃."],
-    [3.73, 7.36, "Perceba, ele tem três hidrogênios na fórmula, logo,"],
-    [7.4, 10.48, "um aluno desavisado o chamaria de triácido, certo?"],
-    [11.12, 11.87, "Errado!"],
-    [12.6, 15.36, "Se você pesquisar a equação de ionização dele,"],
-    [15.41, 19.8, "vai descobrir que, dos três, só dois hidrogênios são ionizáveis."],
-    [19.92, 20.41, "Olha aqui."],
-    [23.04, 25.84, "Ora, se tem dois hidrogênios ionizáveis, ele é um di… ácido,"],
-    [26.04, 30.48, "apesar de ter três hidrogênios na fórmula."],
-    [30.6, 31.04, "Sacou?!"]
+  "dialogo1.7A1": [
+    [0.0, 2.08, "Vamo começar pelo parêntese."],
+    [2.08, 4.72, "Olha o Ba(OH)₂ aqui."],
+    [4.72, 8.24, "Um aluno desavisado poderia olhar pro OH e dizer:"],
+    [8.24, 11.88, "“Só tem um OH, então é monobase”, certo?"],
+    [11.92, 16.48, "Errado! Repare no 2 do lado de fora do parêntese."],
+    [16.48, 18.84, "Ele multiplica tudo o que está dentro."],
+    [18.84, 22.72, "Então, na verdade, tem dois grupos OH na fórmula."],
+    [22.72, 26.52, "Ora, se libera dois hidróxidos, ele é uma di…"],
+    [26.52, 31.48, "base. Sacou?! É só olhar o número do lado de fora do parêntese."]
   ],
   "dialogo1.7A1B": [
     [0, 3.6, "Antes de seguir, deixa eu te mostrar por que isso acontece."],
@@ -817,38 +808,30 @@ var LEGENDAS = {
     [41.3, 42.1, "Sacou?"],
     [42.15, 45.0, "É por isso que ele é um diácido."]
   ],
-  "dialogo1.7A2_v3": [
-    [0, 4.0, "Certo, por um motivo semelhante, o H₃PO₂,"],
-    [4.04, 6.56, "que também tem três hidrogênios na fórmula,"],
-    [6.6, 8.85, "só tem um hidrogênio ionizável."],
-    [8.88, 10.7, "Olha aqui!"],
-    [11.2, 14.5, "Bom, se só tem um H ionizável em água,"],
-    [14.55, 17.2, "então ele é um monoácido, certo?"],
-    [17.9, 21.95, "Vou deixar a fórmula aqui pra você ver como os hidrogênios estão ligados,"],
-    [21.98, 26.2, "pra você ver que a lógica é a mesma do exemplo anterior."]
+  "dialogo1.7A2": [
+    [0.0, 3.2, "Agora, a amônia, NH₃."],
+    [3.2, 5.6, "Ela não tem nenhum OH na fórmula."],
+    [5.6, 8.96, "Então, quantos hidróxidos ela libera?"],
+    [8.96, 10.56, "Lembra da equação dela?"],
+    [10.56, 15.58, "Cada molécula de amônia, reagindo com a água, forma um OH⁻."],
+    [15.76, 21.24, "Bom, se libera um hidróxido, então ela é uma monobase, certo?"]
   ],
-  "dialogo1.7A3_v2": [
-    [0, 4.0, "Por fim, o ácido bórico, H₃BO₃."],
-    [4.05, 7.1, "Olha a ionização dele!"],
-    [7.3, 9.4, "Também é um monoácido!"],
-    [9.55, 11.65, "Mas aqui tem uma pegadinha."],
-    [11.7, 14.5, "Olha a estrutura dele."],
-    [15.3, 19.15, "Perceba que os três hidrogênios estão ligados a oxigênios!"],
-    [19.2, 23.7, "Pela regra, ele devia ser um triácido, certo? Mas não é."],
-    [23.85, 26.1, "É que o boro é um caso especial."],
-    [26.15, 32.5, "Em vez de soltar um hidrogênio, ele \"puxa\" um pedacinho da água, o OH."],
-    [33.5, 37.5, "E, com isso, sobra o H⁺ da água, solto na solução."],
-    [37.53, 42.2, "Ou seja, o H⁺ que aparece nem é do ácido: vem da água!"],
-    [42.7, 46.1, "Como sai um H⁺ só, ele é um monoácido."],
-    [46.13, 47.6, "Sacou?"]
+  "dialogo1.7A3": [
+    [0.0, 3.32, "Por fim, um detalhe sobre a amônia: nos livros,"],
+    [3.32, 10.44, "você vai encontrar muito esta fórmula aqui, NH₄OH, o hidróxido de amônio."],
+    [10.79, 13.92, "É um jeito de representar a amônia dissolvida na água,"],
+    [13.92, 18.92, "juntando o NH₄⁺ e o OH⁻ numa fórmula só."],
+    [18.92, 22.16, "Na verdade, essa substância não existe isolada,"],
+    [22.16, 25.28, "mas a representação ajuda a ver o OH."],
+    [25.28, 30.44, "E aí, contando os OH, dá um só: monobase, do mesmo jeito."],
+    [30.44, 31.48, "Sacou?"]
   ],
-  "dialogo1.7A4": [
-    [0, 2.7, "Nos livros, você vai ver a equação assim,"],
-    [2.72, 7.05, "com o ânion escrito como H₂BO₃⁻,"],
-    [7.08, 8.9, "que é uma forma simplificada."],
-    [8.95, 12.9, "Mas o H⁺ aqui mostra que é um monoácido."],
-    [13.55, 15.85, "Muito bem, vamos ver se você entendeu?"],
-    [15.9, 18.3, "Clica ali no quiz pra gente treinar."]
+  "dialogo1.7A4_v2": [
+    [0.0, 3.44, "Então, resumindo: conte os OH da fórmula,"],
+    [3.44, 6.8, "sem esquecer o número do lado de fora do parêntese."],
+    [6.8, 9.36, "E a amônia é uma monobase."],
+    [9.36, 11.76, "Muito bem, vamos ver se você entendeu?"],
+    [11.76, 14.28, "Clica ali no quiz pra gente treinar."]
   ],
   "próxima_v2": [
     [0, 0.97, "Próxima!"]
@@ -963,17 +946,16 @@ var LEGENDAS = {
     [20.9, 23.5, "Vamos começar pelo ácido isociânico."],
     [23.53, 25.84, "Pegue a pipeta aí e encha com o ácido!"]
   ],
-  "dica1.7-a": [
-    [0, 3.95, "Quase! Olha a fórmula de novo e conta os hidrogênios."],
-    [4.0, 6.88, "Aqui, todos eles são ionizáveis."],
-    [6.9, 7.95, "Tenta de novo!"]
+  "dica1.7-a_v2": [
+    [0.0, 3.72, "Quase! Olha o número do lado de fora do parêntese:"],
+    [3.72, 6.8, "ele diz quantos grupos OH tem a fórmula."],
+    [6.8, 8.28, "Tenta de novo!"]
   ],
-  "dica1.7-b": [
-    [0, 1.2, "Ainda não!"],
-    [1.25, 4.45, "O nome vem do número de hidrogênios ionizáveis:"],
-    [4.5, 10.1, "mono é um, di é dois, tri é três e tetra é quatro."],
-    [10.15, 11.45, "Quantos tem nesse?"],
-    [11.48, 12.6, "Tenta de novo!"]
+  "dica1.7-b_v2": [
+    [0.0, 3.92, "Ainda não! O nome vem do número de hidróxidos:"],
+    [3.92, 9.48, "mono é um, di é dois, tri é três e tetra é quatro."],
+    [9.48, 10.72, "Quantos tem nessa?"],
+    [10.72, 12.28, "Tenta de novo!"]
   ],
   "dica1.7-po": [
     [0, 3.2, "Opa! Esse aí é uma das três exceções."],
