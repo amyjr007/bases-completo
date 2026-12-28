@@ -1335,23 +1335,23 @@ var LEGENDAS = {
   "dialogo1.3Bn": [
     [0.0, 2.96, "Não, pera. Tem que jogar na água, lembra?"]
   ],
-  "dialogo1.3B2_v2": [
+  "dialogo1.3B2_v3": [
     [0.0, 2.6, "Isso! Agora, olha aqui…"],
     [3.01, 7.2, "Olha só. Também liberou OH⁻, mas bem pouquinho,"],
     [7.2, 10.48, "porque essa substância quase não se dissolve na água."],
     [10.48, 13.28, "Mesmo assim, ela é uma base de Arrhenius."],
     [13.28, 16.56, "Vou colocar a etiqueta aqui pra você saber que base é essa."],
     [16.56, 22.84, "Olha aí: é o hidróxido de alumínio, de fórmula Al(OH)₃!"],
-    [22.95, 24.92, "Ficou mais claro pra você?"],
-    [24.94, 28.14, "E essa base tem tudo a ver com a nossa região!"],
-    [28.14, 31.1, "A bauxita, o minério de onde sai o alumínio,"],
-    [31.1, 35.26, "é extraída aqui no Pará, em Paragominas e Oriximiná."],
-    [35.26, 38.78, "E ela é formada principalmente por hidróxido de alumínio."],
-    [38.78, 42.85, "Ou seja, a latinha de alumínio começa como essa base!"],
-    [42.85, 47.47, "E tem mais: ele também ajuda a limpar a água que chega na sua casa."],
-    [47.47, 49.06, "Nas estações de tratamento,"],
-    [49.06, 54.38, "ele forma uma espécie de gel que agarra a sujeira e leva tudo pro fundo do tanque."],
-    [54.38, 55.94, "Bacana, né?!"]
+    [22.9, 27.28, "Ficou claro pra você por que essa substância é uma base?"],
+    [27.28, 30.48, "E essa base tem tudo a ver com a nossa região!"],
+    [30.48, 33.44, "A bauxita, o minério de onde sai o alumínio,"],
+    [33.44, 37.6, "é extraída aqui no Pará, em Paragominas e Oriximiná."],
+    [37.6, 41.12, "E ela é formada principalmente por hidróxido de alumínio."],
+    [41.12, 45.19, "Ou seja, a latinha de alumínio começa como essa base!"],
+    [45.19, 49.82, "E tem mais: ele também ajuda a limpar a água que chega na sua casa."],
+    [49.82, 51.4, "Nas estações de tratamento,"],
+    [51.4, 56.72, "ele forma uma espécie de gel que agarra a sujeira e leva tudo pro fundo do tanque."],
+    [56.72, 58.28, "Bacana, né?!"]
   ],
   "dialogo1.3B": [
     [0.0, 2.96, "Tá, vamo pra só mais um exemplo."],

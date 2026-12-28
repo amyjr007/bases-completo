@@ -2775,7 +2775,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.14.0</div>
+<div id="versao">v1.14.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6714,7 +6714,7 @@ const FAIXAS = [
   { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A_v2.mp3',  titulo: 'Diálogo 1.3A', toque: true },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
   { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
-  { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2_v2.mp3', titulo: 'Diálogo 1.3B2', toque: true },
+  { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2_v3.mp3', titulo: 'Diálogo 1.3B2', toque: true },
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v2.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
@@ -7173,12 +7173,12 @@ const EVENTOS = {
     { t: 11.6, fn: () => mostrarRotuloAcido(AC_X[2]) },             // "ela é uma base"
     { t: 16.9, fn: () => mostrarEtiqueta(2) },                      // "Olha aí:": etiqueta Al(OH)₃
     { t: 18.0, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[2], 'Hidróxido de Alumínio', 3.55, AC_X[2] - 0.7); } },   // "é o hidróxido de alumínio" (até o "toque na tela")
-    { t: 24.45, fn: () => { lupaSair(); esconderNomesFade(); toqueNoMeio(24.85, true); } },     // silêncio depois de "Ficou mais claro pra você?": a lupa e o nome em cima do copo somem em fade (o nome não volta mais) e espera o toque
-    { t: 27.7, fn: () => curio('p-alum') },                         // "a nossa região!": escurece
-    { t: 28.2, fn: () => curio('t1') },                             // "A bauxita": a mina
-    { t: 39.5, fn: () => curio('t2') },                             // "a latinha de alumínio"
-    { t: 47.2, fn: () => curio('t3') },                             // "Nas estações de tratamento": o tanque com a água suja
-    { t: 49.4, fn: () => curio('t4') },                             // "forma uma espécie de gel…": o gel agarra a sujeira e desce. Fica até o toque do fim
+    { t: 26.7, fn: () => { lupaSair(); esconderNomesFade(); toqueNoMeio(27.15, true); } },     // silêncio depois de "por que essa substância é uma base?": a lupa e o nome em cima do copo somem em fade (o nome não volta mais) e espera o toque
+    { t: 30.05, fn: () => curio('p-alum') },                         // "a nossa região!": escurece
+    { t: 30.55, fn: () => curio('t1') },                             // "A bauxita": a mina
+    { t: 41.85, fn: () => curio('t2') },                             // "a latinha de alumínio"
+    { t: 49.55, fn: () => curio('t3') },                             // "Nas estações de tratamento": o tanque com a água suja
+    { t: 51.75, fn: () => curio('t4') },                             // "forma uma espécie de gel…": o gel agarra a sujeira e desce. Fica até o toque do fim
   ]),
   'dialogo1.4': () => rodarStory([
     { t: 0.0,  fn: iniciarCena14 },                                          // bases escuras voltam ao normal (fade) + espátula some
