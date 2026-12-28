@@ -1152,6 +1152,9 @@ var LEGENDAS = {
     [26.0, 30.8, "ideal pra quem não viu o aplicativo de ácidos ou quer rever os conceitos gerais."],
     [30.8, 32.28, "Como vai ser?"]
   ],
+  "dialogo_0.2": [
+    [0.0, 2.92, "Tá, vamo direto pra definição."]
+  ],
   "dialogo0": [
     [0.0, 3.6, "Olá… Seja bem-vindo a mais uma aula audiovisual"],
     [3.6, 7.0, "interativa desenvolvida pelo professor Amauri Junior!"],
