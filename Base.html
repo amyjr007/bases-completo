@@ -2968,7 +2968,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.6.0</div>
+<div id="versao">v1.6.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6960,8 +6960,8 @@ const FAIXAS = [
   { id: 'dialogo1.1Q3', arquivo: 'audios/quizg-3_v4.mp3',  titulo: 'Quiz dos grupos: óxidos', semPlay: true },
   { id: 'dialogo1.1Q4', arquivo: 'audios/quizg-4_v4.mp3',  titulo: 'Quiz dos grupos: sais',   semPlay: true },
   { id: 'dialogo1.1E',  arquivo: 'audios/dialogo1.1E_v3.mp3',  titulo: 'Diálogo 1.1E' },
-  { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2.mp3',   titulo: 'Diálogo 1.2' },
-  { id: 'dialogo1.2_sem_introdução', arquivo: 'audios/dialogo1.2_sem_introdução.mp3', titulo: 'Diálogo 1.2 (sem introdução)' },   // (v1.6.0) botão "Bases" do dialogo_0.1; na sequência normal, o 1.2 vai direto ao 1.3
+  { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2.mp3',   titulo: 'Diálogo 1.2', toque: true },
+  { id: 'dialogo1.2_sem_introdução', arquivo: 'audios/dialogo1.2_sem_introdução.mp3', titulo: 'Diálogo 1.2 (sem introdução)', toque: true },   // (v1.6.0) botão "Bases" do dialogo_0.1; na sequência normal, o 1.2 vai direto ao 1.3
   { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3.mp3',   titulo: 'Diálogo 1.3' },
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R.mp3',  titulo: 'Diálogo 1.3R', auto: true, toque: true },
   { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A.mp3',  titulo: 'Diálogo 1.3A', toque: true },
@@ -8830,7 +8830,6 @@ $id('playBtn').addEventListener('click', () => {
   if (faixaTerminou) {
     // fim do 1.5C (acerto): o play pula o 1.5Cn (narração do erro) e vai direto pro 1.5D
     const _cur = FAIXAS[faixaAtual];
-    if (_cur && _cur.id === 'dialogo1.2') { tocarFaixa(idxFaixa('dialogo1.3')); return; }   // (v1.6.0) pula o 1.2 sem introdução
     if (_cur && _cur.id === 'dialogo1.5Cy') { const d = idxFaixa('dialogo1.5D'); if (d >= 0) { tocarFaixa(d); return; } }
     // fim do 1.9G (acerto): o play pula o 1.9GW (re-dedução do erro) e vai direto pro 1.9H
     if (_cur && _cur.id === 'dialogo1.9GR') { const h = idxFaixa('dialogo1.9H'); if (h >= 0) { tocarFaixa(h); return; } }
@@ -8947,6 +8946,7 @@ $id('toqueTela').addEventListener('click', () => {
   toqueEstourar();
   if (toqueMeio) { toqueEsconder(); $id('playBtn').style.display = ''; const p = player.play(); if (p && p.catch) p.catch(() => {}); return; }
   toqueEsconder();
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.2') { tocarFaixa(idxFaixa('dialogo1.3')); return; }   // (v1.6.1) pula o 1.2 sem introdução
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G3forte') { tocarFaixa(idxFaixa('dialogo1.8G3')); return; }   // pula a versão "fraco"
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8I') { tocarFaixa(idxFaixa('dialogo1.8J')); return; }   // (v1.410) o 1.8J já começa com "vamos pros oxiácidos": pula o 1.8I1
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.9GR') { tocarFaixa(idxFaixa('dialogo1.9H')); return; }   // (v1.451) o acerto pula o 1.9GW
