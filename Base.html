@@ -2775,7 +2775,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.12.3</div>
+<div id="versao">v1.13.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4988,15 +4988,14 @@ scene.add(waterBeaker);
 // ---------- 3 béqueres com etiquetas ----------
 const reagents = [
   { name: 'NaOH', nome: 'hidróxido de sódio', parts: [{ t: 'NaOH' }], pos: [AC_X[0], 0.3, 1.5], solido: 'bolinhas' },
-  { name: 'Mg(OH)₂', nome: 'hidróxido de magnésio', parts: [{ t: 'Mg(OH)' }, { t: '2', sub: true }], pos: [AC_X[1], 0.3, 1.5], leitoso: true },
+  { name: 'Mg(OH)₂', nome: 'hidróxido de magnésio', parts: [{ t: 'Mg(OH)' }, { t: '2', sub: true }], pos: [AC_X[1], 0.3, 1.5], solido: 'po' },
   { name: 'Ca(OH)₂', nome: 'hidróxido de cálcio', parts: [{ t: 'Ca(OH)' }, { t: '2', sub: true }], pos: [AC_X[2], 0.3, 1.5], solido: 'po' },
 ];
 
 reagents.forEach(r => {
   const b = makeBeaker(1.1, 2.6, 0xe6f2fa, 0.5, 0.14);
   r.solucao = b.children.slice(-2);                   // o líquido transparente: só na questão do tornassol
-  r.conteudo = r.solido ? makeSolido(r.solido, 1.1) : new THREE.Group();
-  if (r.leitoso) makeBeaker(1.1, 2.6, 0xf7f8f5, 0.5, 0.97).children.slice(-2).forEach(o => { if (o.geometry.type === 'CircleGeometry') o.material.opacity = 1; r.conteudo.add(o); });   // leite de magnésia
+  r.conteudo = makeSolido(r.solido, 1.1);
   b.add(r.conteudo);
   r.label = addLabel(b, r.parts, 1.1, 2.6, r.nome);   // etiqueta da fórmula (pode ser escondida/revelada)
   b.position.set(...r.pos);
@@ -5749,7 +5748,7 @@ function espatulaMexe(cx) {
   })();
 }
 function pipetaSome() { if (pipette.visible) fade3D(pipette, 0, 700); }
-function pipetaVoltaH2CO3() { ferramenta('pipeta'); pipette.position.set(AC_X[1], 3.4, PLANE_Z); fade3D(pipette, 1, 700); }
+function pipetaVoltaH2CO3() { ferramenta('espatula', 'po'); pipFill = pipTargetFill = 0; pipette.position.set(AC_X[1], 3.4, PLANE_Z); fade3D(pipette, 1, 700); }
 function pipetaVaiMergulhaH2CO3() {
   tweenPipPos(AC_X[1], 3.4, 500, () => tweenPipPos(AC_X[1], 1.35, 600));   // pipeta vai e mergulha no ácido
 }
@@ -6689,7 +6688,7 @@ const FAIXAS = [
   { id: 'dialogo1.2_sem_introdução', arquivo: 'audios/dialogo1.2_sem_introdução.mp3', titulo: 'Diálogo 1.2 (sem introdução)', toque: true },   // (v1.6.0) botão "Bases" do dialogo_0.1; na sequência normal, o 1.2 vai direto ao 1.3
   { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v2.mp3',   titulo: 'Diálogo 1.3' },
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R_v2.mp3',  titulo: 'Diálogo 1.3R', auto: true, toque: true },
-  { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A.mp3',  titulo: 'Diálogo 1.3A', toque: true },
+  { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A_v2.mp3',  titulo: 'Diálogo 1.3A', toque: true },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
   { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
   { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2.mp3', titulo: 'Diálogo 1.3B2', toque: true },
@@ -7114,25 +7113,26 @@ const EVENTOS = {
   ]),
   'dialogo1.3A': () => rodarStory([
     { t: 0.0,  fn: iniciarCena13A },
-    { t: 0.2,  fn: () => { mostrarH2CO3(); irParaCamera(camExp(CAM_13A), true, 1500); } },   // "Olha esta outra substância": copo com o líquido branco, sem etiqueta
-    { t: 3.8,  fn: pipetaVoltaH2CO3 },                             // 2 s antes de ser usada: a pipeta aparece em cima do copo
-    { t: 5.9,  fn: pipetaVaiMergulhaH2CO3 },                       // "Só tem um jeito de saber": a pipeta vai e mergulha
-    { t: 7.8,  fn: pipetaEncheSemMover },                          // "Eeeencheeee…"
-    { t: 9.3,  fn: pipetaVaiPraAgua },                             // "agora coloca na água"
-    { t: 11.2, fn: pipetaExpele },                                 // "eeeeee…": pinga na água
-    { t: 14.3, fn: () => irParaCamera(CAM_4, true, 1500) },        // "esperar e olhar bem de perto": aproxima da água
-    { t: 16.1, fn: lupaEntrar },                                   // "pela lupa mágica"
-    { t: 16.8, fn: pipetaSome },                                   // a pipeta sai
-    { t: 18.4, fn: () => lupaIons(MG_HTML, ...LUPA_MG) },          // "Olha aí…": poucos OH⁻ e, escuro ao fundo, o Mg²⁺
-    { t: 23.9, fn: () => { lupaEl.classList.add('longe'); irParaCamera(innerWidth < innerHeight ? { theta: 0.024, phi: 1.438, dist: 29.5, target: [0.3, 2.56, -3.54] } : cam13A(0), true, 1400); } },   // "Então essa substância": recua pra caber o copo e a lupa
+    { t: 0.2,  fn: () => { mostrarH2CO3(); irParaCamera(camExp(CAM_13A), true, 1500); } },   // "Olha esta outra substância": copo com um pó branco, sem etiqueta
+    { t: 5.7,  fn: pipetaVoltaH2CO3 },                             // "Só tem um jeito de saber": a espátula aparece em cima do copo
+    { t: 7.2,  fn: () => tweenPipPos(AC_X[1], 1.4, 1100) },        // "Pega um pouquinho": a espátula mergulha no pó
+    { t: 8.4,  fn: pipetaEncheSemMover },                          // "com a espátula…": pega o pó
+    { t: 9.7,  fn: pipetaVaiPraAgua },                             // "agora coloca na água…"
+    { t: 11.65, fn: pipetaExpele },                                // "eee…": o pó cai na água
+    { t: 13.2, fn: () => { espatulaMexe(WATER_X); falaEspera(MEXE_MS + 100); } },   // silêncio depois de "pronto": a fala espera a espátula mexer a solução
+    { t: 14.6, fn: () => irParaCamera(CAM_4, true, 1500) },        // "olhar bem de perto": aproxima da água
+    { t: 16.4, fn: lupaEntrar },                                   // "pela lupa mágica"
+    { t: 17.1, fn: pipetaSome },                                   // a espátula sai
+    { t: 18.6, fn: () => lupaIons(MG_HTML, ...LUPA_MG) },          // na pausa, antes de "Olha aí…": poucos OH⁻ e, escuro ao fundo, o Mg²⁺
+    { t: 23.85, fn: () => { lupaEl.classList.add('longe'); irParaCamera(innerWidth < innerHeight ? { theta: 0.024, phi: 1.438, dist: 29.5, target: [0.3, 2.56, -3.54] } : cam13A(0), true, 1400); } },   // "Então essa substância": recua pra caber o copo e a lupa
     { t: 25.4, fn: () => mostrarRotuloAcido(AC_X[1]) },            // "também é uma base"
-    { t: 27.95, fn: () => toqueNoMeio(28.4) },                     // silêncio depois de "de identificar?!": espera o toque na tela
-    { t: 30.4, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[1], 'Hidróxido de Magnésio', 4.1, AC_X[1] - 0.6); } },   // "o hidróxido de magnésio"
-    { t: 32.7, fn: () => { mostrarEtiqueta(1); esconderNomesFade(); } },   // "de fórmula ême gê ó agá dois": entra o rótulo e o nome em cima do copo some (não volta mais)
-    { t: 35.3, fn: () => curio('p-leite') },                       // "o famoso": a tela escurece
-    { t: 35.7, fn: () => curio('t1') },                            // "leite de magnésia"
-    { t: 41.8, fn: () => curio('t2') },                            // "A azia é o excesso de ácido no estômago"
-    { t: 46.4, fn: () => curio('t3') },                            // "A base reage com esse ácido e neutraliza"
+    { t: 28.75, fn: () => toqueNoMeio(29.15) },                    // silêncio depois de "de identificar?!": espera o toque na tela
+    { t: 31.4, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[1], 'Hidróxido de Magnésio', 4.1, AC_X[1] - 0.6); } },   // "o hidróxido de magnésio"
+    { t: 33.0, fn: () => { mostrarEtiqueta(1); esconderNomesFade(); } },   // "de fórmula ême gê óagá dois": entra o rótulo e o nome em cima do copo some (não volta mais)
+    { t: 37.4, fn: () => curio('p-leite') },                       // "No famoso": a tela escurece
+    { t: 38.3, fn: () => curio('t1') },                            // "leite de magnésia": o frasco
+    { t: 58.3, fn: () => curio('t2') },                            // "A azia é o excesso de ácido no estômago"
+    { t: 62.8, fn: () => curio('t3') },                            // "A base reage com esse ácido e neutraliza"
   ]),
   'dialogo1.3B': () => rodarStory([
     { t: 0.0,  fn: () => { iniciarCena13B(); reagents[2].beaker.visible = false; irParaCamera(camExp(CAM_8), true, 1500); } },   // escurece o NaOH e o Mg(OH)₂
