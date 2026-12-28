@@ -1425,17 +1425,18 @@ var LEGENDAS = {
     [23.69, 26.09, "Se você já estudou pelo aplicativo de ácidos,"],
     [26.09, 30.97, "vai lembrar deles: são os famosos indicadores ácido-base."]
   ],
-  "dialogo1.5A1": [
-    [0.0, 2.32, "E a amônia, que eu prometi explicar?"],
-    [2.32, 5.0, "Ela não tem OH na fórmula, lembra?"],
-    [5.19, 11.36, "O que acontece é que, na água, a amônia captura um H⁺ de uma molécula de água."],
-    [11.36, 15.84, "A amônia vira o íon amônio, NH₄⁺."],
-    [15.84, 18.52, "E o que sobra da água é justamente…"],
-    [18.52, 23.96, "o OH⁻! Então, a equação fica assim: NH₃…"],
-    [23.96, 28.16, "mais… H₂O… forma… NH₄⁺…"],
-    [28.16, 31.92, "mais… OH⁻. Pronto!"],
-    [31.92, 37.8, "Liberou OH⁻, então, pela definição de Arrhenius, a amônia também é uma base."],
-    [37.8, 43.88, "E repare: aqui a água participa da reação, como na forma moderna dos ácidos."]
+  "dialogo1.5A1_v2": [
+    [0.0, 5.16, "Certo, vamo pro próximo exemplo: a amônia, NH₃."],
+    [5.49, 9.28, "Você lembra que a amônia é uma base que não tem OH na fórmula?"],
+    [9.28, 11.35, "Agora vamo entender o porquê."],
+    [11.35, 16.96, "Quando a gente joga a amônia na água, ela captura um H⁺ de uma molécula de água."],
+    [16.96, 21.35, "E ela vira o íon amônio, NH₄⁺."],
+    [21.35, 23.96, "E o que sobra da água é justamente…"],
+    [23.96, 30.44, "o OH⁻! Então, a equação química desse fenômeno fica assim: NH₃…"],
+    [30.44, 34.88, "mais… H₂O… forma… NH₄⁺…"],
+    [34.88, 38.72, "mais… OH⁻. Pronto!"],
+    [38.72, 44.4, "Liberou OH⁻, então, pela definição de Arrhenius, a amônia também é uma base."],
+    [44.4, 50.52, "E repare: aqui a água participa da reação, como na forma moderna dos ácidos."]
   ],
   "dialogo1.5A2_v2": [
     [0.0, 3.12, "Antes de continuar, dois detalhes importantes."],

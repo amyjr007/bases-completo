@@ -2970,7 +2970,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.7.6</div>
+<div id="versao">v1.7.7</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6994,7 +6994,7 @@ const FAIXAS = [
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A.mp3',  titulo: 'Diálogo 1.5A', toque: true },
-  { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1.mp3', titulo: 'Diálogo 1.5A1', toque: true },
+  { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v2.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v2.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
@@ -7504,18 +7504,19 @@ const EVENTOS = {
   ]),
   'dialogo1.5A1': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); ligSair(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A deixou
-    { t: 5.0,  fn: () => { $id('veuTut').classList.add('on'); ligEntrar(5.0); } },     // "O que acontece é que, na água": a tela escurece e entram as moléculas (tempos em _ligDesenha)
-    { t: 20.3, fn: () => { ligSair(); $id('veuTut').classList.remove('on'); lousaApaga('arr'); } },   // "Então, a equação": a tela volta e o apagador limpa o NaOH
-    { t: 22.2, fn: () => { lousaEscreve('m-nh3', 'rot2'); lousaTamanho('m-nh3', 1.35); } },   // "ene agá três…"
-    { t: 23.9, fn: () => { lousaEscreve('m-m1'); lousaTamanho('m-m1', 1.5); } },  // "mais…"
-    { t: 24.8, fn: () => { lousaEscreve('m-agua'); lousaTamanho('m-agua', 1.35); } },   // "agá dois ó…"
-    { t: 26.3, fn: () => { lousaTamanho('m-agua', 1); lousaEscreve('m-seta'); } },     // "forma…"
-    { t: 27.0, fn: () => { lousaEscreve('m-nh4'); lousaTamanho('m-nh4', 1.35); } },     // "ene agá quatro mais…"
-    { t: 29.0, fn: () => { lousaEscreve('m-m2'); lousaTamanho('m-m2', 1.5); } },  // "mais…"
-    { t: 29.8, fn: () => { lousaEscreve('m-ohm'); lousaTamanho('m-ohm', 1.35); } },     // "ó agá menos"
-    { t: 31.4, fn: () => { lousaTamanho('m-ohm', 1); lousaFesta(); } },           // "Pronto!": a equação brilha
-    { t: 39.4, fn: () => lousaTamanho('m-agua', 1.35) },                          // "aqui a água participa da reação"
-    { t: 41.2, fn: () => lousaTamanho('m-agua', 1) },
+    { t: 2.3,  fn: () => { $id('veuTut').classList.add('on'); ligEntrar(2.3); } },     // "a amônia, êni agá três": a tela escurece e entra a molécula (tempos em _ligAmonia)
+    { t: 25.6, fn: () => { ligSair(); $id('veuTut').classList.remove('on'); lousaApaga('arr'); } },   // "Então, a equação": a tela volta e o apagador limpa o NaOH
+    { t: 28.7, fn: () => { lousaEscreve('m-nh3', 'rot2'); lousaTamanho('m-nh3', 1.35); } },   // "êni agá três…"
+    { t: 30.4, fn: () => { lousaEscreve('m-m1'); lousaTamanho('m-m1', 1.5); } },  // "mais…"
+    { t: 31.3, fn: () => { lousaEscreve('m-agua'); lousaTamanho('m-agua', 1.35); } },   // "agá dois ó…"
+    { t: 32.8, fn: () => { lousaTamanho('m-agua', 1); lousaEscreve('m-seta'); } },     // "forma…"
+    { t: 33.6, fn: () => { lousaEscreve('m-nh4'); lousaTamanho('m-nh4', 1.35); } },     // "êni agá quatro mais…"
+    { t: 35.8, fn: () => { lousaEscreve('m-m2'); lousaTamanho('m-m2', 1.5); } },  // "mais…"
+    { t: 36.6, fn: () => { lousaEscreve('m-ohm'); lousaTamanho('m-ohm', 1.35); } },     // "ó agá menos"
+    { t: 38.0, fn: () => { lousaTamanho('m-ohm', 1); } },                           // "Pronto!"
+    { t: 44.0, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); falaEspera(2000); } },   // depois de "também é uma base": brilho, confetes e fanfarra; a fala espera 2 s
+    { t: 45.9, fn: () => lousaTamanho('m-agua', 1.35) },                          // "aqui a água participa da reação"
+    { t: 47.9, fn: () => lousaTamanho('m-agua', 1) },
   ]),
   'dialogo1.5A2': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // de volta à equação do NaOH
@@ -14846,8 +14847,14 @@ function _ligBorico(x, T) {
   com(k(45.2, 45.6), () => formula('H_3BO_3: monoácido', 200, 42, 32, VD));
 }
 // 1.5A1: a amônia (à esquerda) pega um H⁺ da água (à direita). O par livre do N vira a ligação nova; o par da ligação O–H fica com o O: sobra o OH⁻.
-function _ligDesenha(x, T, esq, dir, fundo) {   // esq, dir, fundo: as bordas da tela, na medida do desenho
-  const { k, mix, pt, polar, treme, soma, com, bola, eletrons, traco, carga, formula, AM, AZ, VD, LIVRE, H1, H2 } = _ligKit(x, T);
+// [segundo da fala, momento do desenho]: a amônia entra em 5,3; a água, em 6,6; a captura do H⁺, de 8,3 a 9,9; NH₄⁺ em 12,4; o OH⁻ brilha em 17,6 e ganha o nome em 17,8
+const LIG_AMONIA = [[2.4, 5.3], [3.1, 5.95], [11.85, 6.55], [13.4, 8.05], [13.7, 8.3], [15.5, 9.95], [16.9, 11.3], [17.8, 12.4], [18.5, 13.05], [22.8, 17.55], [24.0, 17.8], [24.6, 18.4]];
+function _ligAmonia(t) {
+  const L = LIG_AMONIA, n = L.length - 1; if (t <= L[0][0]) return t - L[0][0] + L[0][1]; if (t >= L[n][0]) return t - L[n][0] + L[n][1];
+  const i = L.findIndex(p => t < p[0]), [a, u] = L[i - 1], [b, v] = L[i]; return u + (v - u) * (t - a) / (b - a);
+}
+function _ligDesenha(x, TF, esq, dir, fundo) {   // TF: segundos da fala; esq, dir, fundo: as bordas da tela, na medida do desenho
+  const { k, mix, pt, polar, soma, com, bola, eletrons, traco, carga, formula, AM, AZ, VD, LIVRE, H1, H2 } = _ligKit(x, _ligAmonia(TF)), { treme } = _ligKit(x, TF), T = TF;   // o tremor, as ondas e o brilho andam no tempo real
   com(k(6.6, 7.3), () => {   // "na água"
     const top = mix(fundo, 62, k(6.6, 7.7)), onda = () => { for (let q = esq; q <= dir + 12; q += 12) x[q === esq ? 'moveTo' : 'lineTo'](q, top + Math.sin(q * 0.058 + T * 2) * 4); };
     x.beginPath(); onda(); x.lineTo(dir + 12, fundo); x.lineTo(esq, fundo); x.closePath(); x.fillStyle = 'rgba(80,170,255,.15)'; x.fill();
