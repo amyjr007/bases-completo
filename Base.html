@@ -323,6 +323,16 @@
   }
   #sheetList li.ativa .sm-num { color: #180810; background: linear-gradient(135deg, #ffa4d3, var(--base-2)); border-color: transparent; box-shadow: 0 0 14px var(--base-glow); }
   #sheetList li.ativa::after { content: "agora"; flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #180810; background: var(--base); }
+  /* subtópicos: abrem embaixo da seção */
+  #sheetList .sm-seta { flex: none; width: 20px; height: 20px; color: var(--base); transition: transform .25s ease; }
+  #sheetList li.aberta .sm-seta { transform: rotate(180deg); }
+  #sheetList li.ativa .sm-seta { order: 2; }
+  #sheetList li.ativa.aberta::after { content: none; }   /* aberta, o "agora" fica no subtópico */
+  #sheetList li.sub { margin-left: 34px; padding-top: 7px; padding-bottom: 7px; font-size: 14.5px; animation: smSub .25s ease both; }
+  #sheetList li.sub[hidden] { display: none; }
+  #sheetList li.sub .sm-num { width: auto; min-width: 38px; height: 26px; border-radius: 13px; font-size: 12px; }
+  #sheetList li sub { font-size: .72em; line-height: 0; }
+  @keyframes smSub { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
   @media (max-width: 520px) { #sheetList li { white-space: normal; } }   /* celular: o título longo quebra a linha em vez de passar da tela */
   /* VELOCIDADE DA FALA e LEGENDAS no sumário (lado a lado, acima da lista) */
   .sheet-opcoes { display: flex; gap: 10px; padding: 12px 18px 4px; }
@@ -2775,7 +2785,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.14.1</div>
+<div id="versao">v1.15.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -8689,7 +8699,11 @@ const SUMARIO = [
   { titulo: 'Quiz dos grupos', faixa: idxFaixa('dialogo1.1Q1') },
   { titulo: 'Minigame', faixa: idxFaixa('dialogo1.1E') },
   { titulo: 'Bases de Arrhenius', faixa: idxFaixa('dialogo1.3') },
-  { titulo: 'Exemplo prático de dissociação', faixa: idxFaixa('dialogo1.3B') },
+  { titulo: 'Exemplo prático de dissociação', faixa: idxFaixa('dialogo1.3'), desde: 24.7, subs: [   // clicar abre os subtópicos, um para cada exemplo
+    { titulo: 'Exemplo 1: NaOH', faixa: idxFaixa('dialogo1.3'), desde: 24.7 },   // no meio da 1.3: "Vamo pro nosso experimento"
+    { titulo: 'Exemplo 2: Mg(OH)<sub>2</sub>', faixa: idxFaixa('dialogo1.3A') },
+    { titulo: 'Exemplo 3: Al(OH)<sub>3</sub>', faixa: idxFaixa('dialogo1.3B') },
+  ] },
   { titulo: 'Os indicadores ácido-base', faixa: idxFaixa('dialogo1.4'), acao: irParaIndicadores },
   { titulo: 'A equação de dissociação', faixa: idxFaixa('dialogo1.5'), acao: irParaEquacao },
   { titulo: 'Quiz', faixa: idxFaixa('dialogo1.5D') },
@@ -8718,17 +8732,31 @@ const SUMARIO = [
   { titulo: 'Quiz 5', faixa: idxFaixa('quiz5-1'), acao: abrirQuiz5 },
 ];
 
+function irParaItem(item) {
+  fecharSumario();
+  if (typeof item.acao === 'function') { item.acao(); return; }
+  if (item.desde) player.addEventListener('loadedmetadata', () => { if (faixaAtual === item.faixa) player.currentTime = item.desde; }, { once: true });
+  tocarFaixa(item.faixa);
+}
+function abrirSubs(item, abre) { item.li.classList.toggle('aberta', abre); item.li.setAttribute('aria-expanded', abre); item.subs.forEach(x => { x.li.hidden = !abre; }); }
 SUMARIO.forEach((item, i) => {
-  const li = document.createElement('li');
+  const li = item.li = document.createElement('li');
   const ehQuiz = /^(Quiz|Minigame)/i.test(item.titulo.replace(/<[^>]+>/g, ''));
-  li.innerHTML = `<span class="sm-num">${i + 1}</span><span class="sm-tit">${item.titulo}</span>` + (ehQuiz ? '<span class="sm-tag">' + (/^Minigame/i.test(item.titulo) ? 'jogo' : 'quiz') + '</span>' : '');   // permite subscritos (ex.: H3PO4) nos títulos
+  li.innerHTML = `<span class="sm-num">${i + 1}</span><span class="sm-tit">${item.titulo}</span>` + (ehQuiz ? '<span class="sm-tag">' + (/^Minigame/i.test(item.titulo) ? 'jogo' : 'quiz') + '</span>' : '')   // permite subscritos (ex.: H3PO4) nos títulos
+    + (item.subs ? '<svg class="sm-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '');
   if (ehQuiz) li.classList.add('quiz');
-  li.addEventListener('click', () => {
-    fecharSumario();
-    if (typeof item.acao === 'function') item.acao();
-    else tocarFaixa(item.faixa);
-  });
   $id('sheetList').appendChild(li);
+  if (!item.subs) { li.addEventListener('click', () => irParaItem(item)); return; }
+  item.subs.forEach((x, k) => {
+    const sl = x.li = document.createElement('li'); sl.className = 'sub';
+    sl.innerHTML = `<span class="sm-num">${i + 1}.${k + 1}</span><span class="sm-tit">${x.titulo}</span>`;
+    sl.addEventListener('click', () => irParaItem(x)); $id('sheetList').appendChild(sl);
+  });
+  abrirSubs(item, false);
+  li.addEventListener('click', () => {
+    const abre = !li.classList.contains('aberta'); abrirSubs(item, abre);
+    if (abre) item.subs[item.subs.length - 1].li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
 });
 $id('sheetConta').textContent = SUMARIO.length + ' seções';
 
@@ -8799,7 +8827,9 @@ $id('c18gEscolher').addEventListener('click', () => {
 // opções do exemplo do 1.8K (precisa rodar depois da definição do $id)
 $id('c18kOpcoes').querySelectorAll('button').forEach(b => b.addEventListener('click', () => c18ExResponder(b.dataset.op)));
 
-function abrirSumario()  { sheet.classList.add('open');    sheetOverlay.hidden = false; const at = $id('sheetList').querySelector('li.ativa'); if (at) setTimeout(() => at.scrollIntoView({ block: 'center' }), 60); }   // (v1.513) abre mostrando a seção atual
+function abrirSumario()  {
+  marcarSumario(); SUMARIO.forEach(item => { if (item.subs) abrirSubs(item, item.li.classList.contains('ativa')); });   // os subtópicos já vêm abertos na seção em que o aluno está
+  sheet.classList.add('open');    sheetOverlay.hidden = false; const at = $id('sheetList').querySelector('li.ativa'); if (at) setTimeout(() => at.scrollIntoView({ block: 'center' }), 60); }   // (v1.513) abre mostrando a seção atual
 function fecharSumario() { sheet.classList.remove('open'); sheetOverlay.hidden = true;  }
 
 $id('quickNav').addEventListener('click', abrirSumario);
@@ -8808,10 +8838,12 @@ sheetOverlay.addEventListener('click', fecharSumario);
 
 function marcarSumario() {
   // destaca a seção cuja faixa inicial é a mais próxima (<=) da faixa atual — robusto a itens fora de ordem
-  let ativo = -1, melhor = -1;
-  SUMARIO.forEach((item, i) => { if (item.faixa <= faixaAtual && item.faixa >= melhor) { melhor = item.faixa; ativo = i; } });
-  [...$id('sheetList').children].forEach((li, i) => { li.classList.toggle('ativa', i === ativo); li.classList.toggle('feita', ativo >= 0 && i < ativo); });
-  const at = $id('sheetList').children[ativo]; if (at && $id('sheet').classList.contains('open')) at.scrollIntoView({ block: 'nearest' });
+  // item.desde: a seção começa no meio da faixa
+  const atual = lista => { let ativo = -1, melhor = -1; lista.forEach((x, i) => { if (x.faixa <= faixaAtual && x.faixa >= melhor && !(x.desde && x.faixa === faixaAtual && player.currentTime < x.desde)) { melhor = x.faixa; ativo = i; } }); return ativo; };
+  const pinta = (lista, ativo, tudo) => lista.forEach((x, i) => { x.li.classList.toggle('ativa', i === ativo); x.li.classList.toggle('feita', tudo || (ativo >= 0 && i < ativo)); });
+  const ativo = atual(SUMARIO); pinta(SUMARIO, ativo, false);
+  SUMARIO.forEach((item, i) => { if (item.subs) pinta(item.subs, i === ativo ? atual(item.subs) : -1, i < ativo); });
+  const at = SUMARIO[ativo] && SUMARIO[ativo].li; if (at && $id('sheet').classList.contains('open')) at.scrollIntoView({ block: 'nearest' });
 }
 
 // ---------- Camada de textos: cenas sincronizadas ao áudio ----------
