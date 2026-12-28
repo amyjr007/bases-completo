@@ -1335,19 +1335,23 @@ var LEGENDAS = {
   "dialogo1.3Bn": [
     [0.0, 2.96, "Não, pera. Tem que jogar na água, lembra?"]
   ],
-  "dialogo1.3B2": [
-    [0.0, 2.76, "Isso! Agora, olha aqui…"],
-    [3.25, 6.56, "Olha só. Também liberou OH⁻."],
-    [6.56, 10.56, "Ou seja, essa substância também é uma base de Arrhenius."],
-    [10.56, 13.92, "Vou colocar a etiqueta aqui pra você saber que base é essa."],
-    [13.92, 19.0, "Olha aí: é o hidróxido de cálcio, a cal hidratada!"],
-    [19.12, 21.16, "Ficou mais claro pra você?"],
-    [21.18, 25.94, "Um detalhe legal sobre essa base: a cal hidratada é usada nas obras,"],
-    [25.94, 29.54, "na argamassa e na pintura das paredes com cal."],
-    [29.65, 32.94, "E ela também ajuda a corrigir a acidez do solo."],
-    [32.94, 36.74, "Aqui na Amazônia, muitos solos são naturalmente ácidos,"],
-    [36.74, 41.9, "e os agricultores usam cal ou calcário pra deixar a terra boa pro plantio."],
-    [41.9, 43.54, "Bacana, né?!"]
+  "dialogo1.3B2_v2": [
+    [0.0, 2.6, "Isso! Agora, olha aqui…"],
+    [3.01, 7.2, "Olha só. Também liberou OH⁻, mas bem pouquinho,"],
+    [7.2, 10.48, "porque essa substância quase não se dissolve na água."],
+    [10.48, 13.28, "Mesmo assim, ela é uma base de Arrhenius."],
+    [13.28, 16.56, "Vou colocar a etiqueta aqui pra você saber que base é essa."],
+    [16.56, 22.84, "Olha aí: é o hidróxido de alumínio, de fórmula Al(OH)₃!"],
+    [22.95, 24.92, "Ficou mais claro pra você?"],
+    [24.94, 28.14, "E essa base tem tudo a ver com a nossa região!"],
+    [28.14, 31.1, "A bauxita, o minério de onde sai o alumínio,"],
+    [31.1, 35.26, "é extraída aqui no Pará, em Paragominas e Oriximiná."],
+    [35.26, 38.78, "E ela é formada principalmente por hidróxido de alumínio."],
+    [38.78, 42.85, "Ou seja, a latinha de alumínio começa como essa base!"],
+    [42.85, 47.47, "E tem mais: ele também ajuda a limpar a água que chega na sua casa."],
+    [47.47, 49.06, "Nas estações de tratamento,"],
+    [49.06, 54.38, "ele forma uma espécie de gel que agarra a sujeira e leva tudo pro fundo do tanque."],
+    [54.38, 55.94, "Bacana, né?!"]
   ],
   "dialogo1.3B": [
     [0.0, 2.96, "Tá, vamo pra só mais um exemplo."],
@@ -1476,22 +1480,22 @@ var LEGENDAS = {
     [22.08, 27.52, "Pronto! É isso! Essa é a equação de dissociação do NaOH."],
     [27.52, 29.08, "Facinho, né?"]
   ],
-  "dialogo1.5B_v2": [
-    [0.0, 5.97, "Vejamos o próximo exemplo: o hidróxido de cálcio, Ca(OH)₂."],
-    [5.97, 8.24, "Como fica a equação de dissociação dele?"],
-    [8.24, 12.08, "Vamo ver… Ca(OH)₂…"],
-    [12.08, 15.0, "Coloca na água… e libera…"],
-    [15.0, 19.12, "hum, pera aí. Repare nesse parêntese com o 2 do lado."],
-    [19.12, 22.48, "Ele quer dizer que tem dois grupos OH na fórmula."],
-    [22.48, 26.8, "Se os dois saírem, teremos dois OH⁻ liberados, concorda?"],
-    [26.8, 31.95, "É isso! Só toma cuidado pra não escrever (OH)₂⁻ no lugar."],
-    [31.95, 36.21, "Cada hidróxido sai sozinho, como um OH⁻."],
-    [36.21, 40.29, "Então: dois OH aqui, dois OH⁻ aqui."],
-    [40.29, 45.73, "Agora, o cátion… O cátion é o metal, que fica do lado esquerdo da fórmula."],
-    [45.73, 48.13, "Assim! Falta a carga."],
-    [48.13, 52.21, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
-    [52.21, 57.17, "Se tem dois OH⁻, a carga do cátion tem que ser dois mais, certo?"],
-    [57.17, 59.77, "Pronto, tá aí! Deu pra pegar?!"]
+  "dialogo1.5B_v3": [
+    [0.0, 6.06, "Vejamos o próximo exemplo: o hidróxido de magnésio, Mg(OH)₂."],
+    [6.32, 8.77, "Como fica a equação de dissociação dele?"],
+    [8.77, 12.48, "Vamo ver… Mg(OH)₂…"],
+    [12.48, 15.25, "Coloca na água… e libera…"],
+    [15.25, 19.37, "hum, pera aí. Repare nesse parêntese com o 2 do lado."],
+    [19.37, 22.73, "Ele quer dizer que tem dois grupos OH na fórmula."],
+    [22.73, 27.05, "Se os dois saírem, teremos dois OH⁻ liberados, concorda?"],
+    [27.05, 32.2, "É isso! Só toma cuidado pra não escrever (OH)₂⁻ no lugar."],
+    [32.2, 36.46, "Cada hidróxido sai sozinho, como um OH⁻."],
+    [36.46, 40.54, "Então: dois OH aqui, dois OH⁻ aqui."],
+    [40.54, 45.98, "Agora, o cátion… O cátion é o metal, que fica do lado esquerdo da fórmula."],
+    [45.98, 48.38, "Assim! Falta a carga."],
+    [48.38, 52.46, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
+    [52.46, 57.42, "Se tem dois OH⁻, a carga do cátion tem que ser dois mais, certo?"],
+    [57.42, 60.02, "Pronto, tá aí! Deu pra pegar?!"]
   ],
   "dialogo1.5Cn": [
     [0.0, 7.24, "Quase! Vamos pensar juntos: cada OH⁻ tem uma carga negativa, e aqui são três."],

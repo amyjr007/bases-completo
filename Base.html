@@ -2522,7 +2522,7 @@
     display: flex; align-items: center; justify-content: center; padding: 4vh 16px 14vh; box-sizing: border-box; font-family: system-ui, sans-serif; color: #fbe4f0; }
   #curio.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
   #curio .cu { display: none; flex-direction: column; align-items: center; gap: 3vh; }
-  #curio.p-dia .cu-dia, #curio.p-soda .cu-soda, #curio.p-leite .cu-leite, #curio.p-cal .cu-cal, #curio.p-feno .cu-feno { display: flex; }
+  #curio.p-dia .cu-dia, #curio.p-soda .cu-soda, #curio.p-leite .cu-leite, #curio.p-alum .cu-alum, #curio.p-feno .cu-feno { display: flex; }
   #curio .cu-fila { display: flex; gap: min(6vw, 48px); align-items: flex-end; justify-content: center; }
   #curio .cu-dia .cu-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 3vh 8vw; }
   #curio .it { text-align: center; font-weight: 800; font-size: clamp(16px, 4.4vw, 23px); opacity: 0; transform: translateY(34px) scale(.85); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1.25); }
@@ -2533,19 +2533,19 @@
   #curio .cartao { padding: 11px 18px; border-radius: 14px; background: rgba(251, 228, 240, .09); border: 1.5px solid rgba(251, 228, 240, .28); font-size: clamp(16px, 4.5vw, 23px); line-height: 1.35; max-width: 88vw; box-sizing: border-box; }
   #curio .cartao b { color: #ff9ccf; } #curio .cartao.perigo { border-color: #ff6a52; background: rgba(255, 90, 60, .16); color: #ffd9d0; }
   #curio .cartao.perigo svg { display: inline-block; vertical-align: middle; height: 44px; margin: 0 10px 0 0; filter: none; }
-  #curio .troca { display: grid; } #curio .troca > * { grid-area: 1 / 1; } #curio.t3 .cu-cal .i1 { opacity: 0; transform: translateX(-60px); }
-  #curio .cal-tinta { transform: scaleX(0); transform-origin: 0 0; } #curio.t2 .cal-tinta { animation: cuPinta 2.2s ease-in-out forwards; }
-  #curio .cal-rolo { transform: translateX(0); } #curio.t2 .cal-rolo { animation: cuRolo 2.2s ease-in-out forwards; }
-  #curio .cal-chuva { opacity: 0; } #curio.t3 .cal-chuva { animation: cuChuva 1.5s linear 5; }
-  #curio .broto { transform: scale(0); transform-box: fill-box; transform-origin: 50% 100%; } #curio.t4 .broto { animation: cuBroto 1.1s cubic-bezier(.2, .9, .3, 1.3) var(--d) forwards; }
-  #curio .solo { fill: #a9713f; transition: fill 2.5s ease; } #curio.t4 .solo { fill: #5b3518; }
+  #curio .troca { display: grid; } #curio .troca > * { grid-area: 1 / 1; } #curio.t3 .cu-alum .i1 { opacity: 0; transform: translateX(-60px); }
+  #curio .cena small { font-size: .74em; font-weight: 600; opacity: .85; }
+  #curio .lata { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1.35); } #curio.t2 .lata { opacity: 1; transform: none; }
+  #curio.t1 .caminhao { animation: cuCaminhao 2.6s ease-out both; }
+  #curio .gel { transform: scale(0); transform-box: fill-box; transform-origin: center; } #curio.t4 .gel { animation: cuGel 1.5s ease-out var(--d) forwards; }
+  #curio.t4 .floco { animation: cuFloco 2.6s ease-in calc(2.2s + var(--d)) forwards; }
+  #curio .turva { opacity: .55; } #curio.t4 .turva { opacity: .04; transition: opacity 2.8s ease 2.2s; }
   #curio .fe-gota { opacity: 0; } #curio.t2 .fe-gota { animation: cuGota .8s ease-in 2; }
   #curio .fe-rosa { opacity: 0; transition: opacity 1.1s ease; } #curio.t3 .fe-rosa { opacity: 1; }
   #curio.parado * { animation-play-state: paused !important; }
-  @keyframes cuPinta { to { transform: scaleX(1); } }
-  @keyframes cuRolo { to { transform: translateX(262px); } }
-  @keyframes cuChuva { 0% { opacity: 0; transform: translateY(-26px); } 25%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(66px); } }
-  @keyframes cuBroto { to { transform: scale(1); } }
+  @keyframes cuCaminhao { from { transform: translateX(-130px); } to { transform: none; } }
+  @keyframes cuGel { to { transform: scale(1); } }
+  @keyframes cuFloco { to { transform: translateY(var(--y)); } }
   @keyframes cuGota { 0% { opacity: 1; transform: none; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(112px); } }
   body:has(#curio.on) #toqueTela span { bottom: calc(min(88px, 11.2vh) + env(safe-area-inset-bottom)); }
   @media (min-aspect-ratio: 1/1) { #curio .cu-dia .cu-fila { grid-template-columns: repeat(4, auto); gap: 5vw; align-items: end; } #curio svg { height: 32vh; max-width: 22vw; } #curio .gde svg { height: 44vh; } #curio .cu-leite { flex-direction: row; gap: 5vw; } }
@@ -2775,7 +2775,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.13.1</div>
+<div id="versao">v1.14.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3226,7 +3226,7 @@
   <div class="cu cu-soda"><div class="cu-fila"><div class="it i1 "><svg viewBox="0 0 120 190"><rect x="38" y="6" width="44" height="26" rx="6" fill="#ffd21e"/><path d="M34 32 L86 32 Q88 48 100 58 Q106 63 106 72 L106 170 Q106 184 92 184 L28 184 Q14 184 14 170 L14 72 Q14 63 20 58 Q32 48 34 32 Z" fill="#e8453c"/><rect x="22" y="76" width="76" height="80" rx="8" fill="#fff"/><path d="M42 92 h36 v12 q0 10 -9 10 h-4 v12 h-10 v-12 h-4 q-9 0 -9 -10 z" fill="#8a97a3"/><text x="60" y="146" text-anchor="middle" font-size="19" font-weight="800" fill="#b0211a">NaOH</text></svg>desentupidor</div><div class="it i2 "><svg viewBox="0 0 170 130"><path d="M18 62 Q18 46 34 43 L128 31 Q146 29 150 45 L156 84 Q158 100 142 103 L42 117 Q26 119 23 103 Z" fill="#f6b6d3"/><path d="M18 62 Q18 46 34 43 L128 31 Q146 29 150 45 L152 58 L22 76 Z" fill="#ffd7e8"/><path d="M52 62 L122 53" stroke="#e58bb5" stroke-width="7" stroke-linecap="round"/><g fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="2"><circle cx="30" cy="26" r="13"/><circle cx="54" cy="16" r="8"/><circle cx="146" cy="14" r="10"/><circle cx="122" cy="12" r="5"/><circle cx="162" cy="116" r="8"/></g></svg>sabão</div></div>
     <div class="it i3 cartao perigo" id="curioPerigo">Extremamente corrosiva!</div><div class="cu-fila"><div class="it i4 "><svg style="height:13vh" viewBox="0 0 130 150"><path d="M34 146 L34 92 Q12 76 8 58 Q6 48 14 47 Q21 46 27 57 L36 70 L32 24 Q31 14 39 14 Q47 14 48 24 L52 56 L53 12 Q53 3 61 3 Q69 3 69 12 L70 56 L76 18 Q78 9 85 10 Q93 12 92 21 L86 62 L98 38 Q102 30 109 33 Q116 37 112 46 L96 92 L96 146 Z" fill="#ffb52e" stroke="#c77f0c" stroke-width="3" stroke-linejoin="round"/><path d="M34 122 H96" stroke="#c77f0c" stroke-width="5"/></svg>luva</div><div class="it i4 "><svg style="height:9vh" viewBox="0 0 190 100"><path d="M8 40 L22 26 M182 40 L168 26" stroke="#5b6b78" stroke-width="9" stroke-linecap="round"/><path d="M20 24 Q95 8 170 24 Q180 27 179 40 L172 72 Q168 88 150 88 L122 88 Q108 88 102 74 Q95 62 88 74 Q82 88 68 88 L40 88 Q22 88 18 72 L11 40 Q10 27 20 24 Z" fill="#bfeaff" fill-opacity=".5" stroke="#3f8fc0" stroke-width="7" stroke-linejoin="round"/><path d="M38 40 L56 34 M36 56 L48 52" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/></svg>óculos de proteção</div></div></div>
   <div class="cu cu-leite"><div class="it i1 gde"><svg viewBox="0 0 130 210"><rect x="44" y="4" width="42" height="28" rx="5" fill="#f4f6fa"/><path d="M46 11 v15 M54 11 v15 M62 11 v15 M70 11 v15 M78 11 v15" stroke="#c4ccd8" stroke-width="3"/><path d="M46 32 L84 32 L84 46 Q86 56 104 66 Q114 72 114 84 L114 188 Q114 202 100 202 L30 202 Q16 202 16 188 L16 84 Q16 72 26 66 Q44 56 46 46 Z" fill="#2f6fd0"/><path d="M28 86 Q28 78 36 74" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="16" y="94" width="98" height="78" fill="#fff"/><text x="65" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#1c3f7d">Leite de</text><text x="65" y="141" text-anchor="middle" font-size="16" font-weight="800" fill="#1c3f7d">magnésia</text><text x="65" y="163" text-anchor="middle" font-size="15" font-weight="700" fill="#d6348a">Mg(OH)₂</text></svg></div><div class="cu"  style="display:flex"><div class="it i2 cartao">azia = excesso de <b>ácido</b> no estômago</div><div class="it i3 cartao"><b>base</b> + <b>ácido</b> → neutralização</div></div></div>
-  <div class="cu cu-cal"><div class="troca"><div class="it i1 cena"><svg viewBox="0 0 320 236"><defs><clipPath id="cuPar"><rect width="320" height="236" rx="14"/></clipPath></defs><g clip-path="url(#cuPar)"><rect width="320" height="236" fill="#8c7a6b"/><rect x="-60" y="6" width="56" height="22" rx="2" fill="#bd6044"/><rect x="0" y="6" width="56" height="22" rx="2" fill="#b5553a"/><rect x="60" y="6" width="56" height="22" rx="2" fill="#a94c33"/><rect x="120" y="6" width="56" height="22" rx="2" fill="#bd6044"/><rect x="180" y="6" width="56" height="22" rx="2" fill="#b5553a"/><rect x="240" y="6" width="56" height="22" rx="2" fill="#a94c33"/><rect x="300" y="6" width="56" height="22" rx="2" fill="#bd6044"/><rect x="-30" y="32" width="56" height="22" rx="2" fill="#a94c33"/><rect x="30" y="32" width="56" height="22" rx="2" fill="#bd6044"/><rect x="90" y="32" width="56" height="22" rx="2" fill="#b5553a"/><rect x="150" y="32" width="56" height="22" rx="2" fill="#a94c33"/><rect x="210" y="32" width="56" height="22" rx="2" fill="#bd6044"/><rect x="270" y="32" width="56" height="22" rx="2" fill="#b5553a"/><rect x="330" y="32" width="56" height="22" rx="2" fill="#a94c33"/><rect x="-60" y="58" width="56" height="22" rx="2" fill="#b5553a"/><rect x="0" y="58" width="56" height="22" rx="2" fill="#a94c33"/><rect x="60" y="58" width="56" height="22" rx="2" fill="#bd6044"/><rect x="120" y="58" width="56" height="22" rx="2" fill="#b5553a"/><rect x="180" y="58" width="56" height="22" rx="2" fill="#a94c33"/><rect x="240" y="58" width="56" height="22" rx="2" fill="#bd6044"/><rect x="300" y="58" width="56" height="22" rx="2" fill="#b5553a"/><rect x="-30" y="84" width="56" height="22" rx="2" fill="#bd6044"/><rect x="30" y="84" width="56" height="22" rx="2" fill="#b5553a"/><rect x="90" y="84" width="56" height="22" rx="2" fill="#a94c33"/><rect x="150" y="84" width="56" height="22" rx="2" fill="#bd6044"/><rect x="210" y="84" width="56" height="22" rx="2" fill="#b5553a"/><rect x="270" y="84" width="56" height="22" rx="2" fill="#a94c33"/><rect x="330" y="84" width="56" height="22" rx="2" fill="#bd6044"/><rect x="-60" y="110" width="56" height="22" rx="2" fill="#a94c33"/><rect x="0" y="110" width="56" height="22" rx="2" fill="#bd6044"/><rect x="60" y="110" width="56" height="22" rx="2" fill="#b5553a"/><rect x="120" y="110" width="56" height="22" rx="2" fill="#a94c33"/><rect x="180" y="110" width="56" height="22" rx="2" fill="#bd6044"/><rect x="240" y="110" width="56" height="22" rx="2" fill="#b5553a"/><rect x="300" y="110" width="56" height="22" rx="2" fill="#a94c33"/><rect x="-30" y="136" width="56" height="22" rx="2" fill="#b5553a"/><rect x="30" y="136" width="56" height="22" rx="2" fill="#a94c33"/><rect x="90" y="136" width="56" height="22" rx="2" fill="#bd6044"/><rect x="150" y="136" width="56" height="22" rx="2" fill="#b5553a"/><rect x="210" y="136" width="56" height="22" rx="2" fill="#a94c33"/><rect x="270" y="136" width="56" height="22" rx="2" fill="#bd6044"/><rect x="330" y="136" width="56" height="22" rx="2" fill="#b5553a"/><rect x="-60" y="162" width="56" height="22" rx="2" fill="#bd6044"/><rect x="0" y="162" width="56" height="22" rx="2" fill="#b5553a"/><rect x="60" y="162" width="56" height="22" rx="2" fill="#a94c33"/><rect x="120" y="162" width="56" height="22" rx="2" fill="#bd6044"/><rect x="180" y="162" width="56" height="22" rx="2" fill="#b5553a"/><rect x="240" y="162" width="56" height="22" rx="2" fill="#a94c33"/><rect x="300" y="162" width="56" height="22" rx="2" fill="#bd6044"/><rect x="-30" y="188" width="56" height="22" rx="2" fill="#a94c33"/><rect x="30" y="188" width="56" height="22" rx="2" fill="#bd6044"/><rect x="90" y="188" width="56" height="22" rx="2" fill="#b5553a"/><rect x="150" y="188" width="56" height="22" rx="2" fill="#a94c33"/><rect x="210" y="188" width="56" height="22" rx="2" fill="#bd6044"/><rect x="270" y="188" width="56" height="22" rx="2" fill="#b5553a"/><rect x="330" y="188" width="56" height="22" rx="2" fill="#a94c33"/><path class="cal-tinta" d="M0 0 H292 Q300 30 290 58 Q302 96 291 128 Q300 160 288 212 H0 Z" fill="#fbfaf5"/><rect y="212" width="320" height="24" fill="#5a4738"/><g class="cal-rolo"><rect x="14" y="66" width="30" height="92" rx="12" fill="#f3f0e6" stroke="#cfc8b6" stroke-width="3"/><path d="M29 158 v14 h22 v18" fill="none" stroke="#8d99a5" stroke-width="6"/><rect x="43" y="188" width="16" height="44" rx="7" fill="#c9452f"/></g></g></svg>pintura com cal</div><div class="it i3 cena"><svg viewBox="0 0 320 236"><defs><clipPath id="cuCam"><rect width="320" height="236" rx="14"/></clipPath></defs><g clip-path="url(#cuCam)"><rect width="320" height="176" fill="#8fd0f2"/><circle cx="268" cy="42" r="23" fill="#ffe27a"/><path d="M0 128 Q40 96 84 118 Q128 84 176 114 Q226 88 262 112 Q296 98 320 118 V180 H0 Z" fill="#2f7d3c"/><rect class="solo" y="172" width="320" height="64"/><path d="M0 194 H320 M0 214 H320" stroke="#000" stroke-opacity=".16" stroke-width="5"/><g class="broto" style="--d:0.00s"><path d="M46 176 V132" stroke="#3f9a3a" stroke-width="6" stroke-linecap="round"/><path d="M46 150 Q20 146 18 124 Q42 124 46 150 M46 140 Q72 134 74 112 Q50 112 46 140" fill="#5cc452"/></g><g class="broto" style="--d:0.20s"><path d="M122 176 V132" stroke="#3f9a3a" stroke-width="6" stroke-linecap="round"/><path d="M122 150 Q96 146 94 124 Q118 124 122 150 M122 140 Q148 134 150 112 Q126 112 122 140" fill="#5cc452"/></g><g class="broto" style="--d:0.40s"><path d="M198 176 V132" stroke="#3f9a3a" stroke-width="6" stroke-linecap="round"/><path d="M198 150 Q172 146 170 124 Q194 124 198 150 M198 140 Q224 134 226 112 Q202 112 198 140" fill="#5cc452"/></g><g class="broto" style="--d:0.60s"><path d="M274 176 V132" stroke="#3f9a3a" stroke-width="6" stroke-linecap="round"/><path d="M274 150 Q248 146 246 124 Q270 124 274 150 M274 140 Q300 134 302 112 Q278 112 274 140" fill="#5cc452"/></g><g class="cal-chuva" fill="#fff"><circle cx="12" cy="70" r="2.6"/><circle cx="26" cy="107" r="3.6"/><circle cx="40" cy="92" r="4.6"/><circle cx="54" cy="77" r="2.6"/><circle cx="68" cy="114" r="3.6"/><circle cx="82" cy="99" r="4.6"/><circle cx="96" cy="84" r="2.6"/><circle cx="110" cy="121" r="3.6"/><circle cx="124" cy="106" r="4.6"/><circle cx="138" cy="91" r="2.6"/><circle cx="152" cy="76" r="3.6"/><circle cx="166" cy="113" r="4.6"/><circle cx="180" cy="98" r="2.6"/><circle cx="194" cy="83" r="3.6"/><circle cx="208" cy="120" r="4.6"/><circle cx="222" cy="105" r="2.6"/><circle cx="236" cy="90" r="3.6"/><circle cx="250" cy="75" r="4.6"/><circle cx="264" cy="112" r="2.6"/><circle cx="278" cy="97" r="3.6"/><circle cx="292" cy="82" r="4.6"/><circle cx="306" cy="119" r="2.6"/></g></g></svg>a cal corrige a acidez do solo</div></div></div>
+  <div class="cu cu-alum"><div class="troca"><div class="it i1 cena"><svg viewBox="0 0 320 236"><defs><clipPath id="cuMina"><rect width="320" height="236" rx="14"/></clipPath></defs><g clip-path="url(#cuMina)"><rect width="320" height="236" fill="#8fd0f2"/><circle cx="44" cy="34" r="18" fill="#ffe27a"/><ellipse cx="0" cy="82" rx="24" ry="19" fill="#1f6b34"/><ellipse cx="34" cy="74" rx="24" ry="19" fill="#2a7d3f"/><ellipse cx="70" cy="82" rx="24" ry="19" fill="#1f6b34"/><ellipse cx="106" cy="75" rx="24" ry="19" fill="#2f8745"/><ellipse cx="142" cy="82" rx="24" ry="19" fill="#236f38"/><ellipse cx="178" cy="74" rx="24" ry="19" fill="#2a7d3f"/><ellipse cx="214" cy="82" rx="24" ry="19" fill="#1f6b34"/><ellipse cx="250" cy="75" rx="24" ry="19" fill="#2f8745"/><ellipse cx="286" cy="82" rx="24" ry="19" fill="#236f38"/><ellipse cx="320" cy="76" rx="24" ry="19" fill="#2a7d3f"/><path d="M0 90 H320 V236 H0 Z" fill="#c9693c"/><path d="M0 118 H52 L66 142 H320 V236 H0 Z" fill="#b5552d"/><path d="M0 150 H96 L112 178 H320 V236 H0 Z" fill="#9f4524"/><path d="M0 90 H320 M0 118 H52 L66 142 H320 M0 150 H96 L112 178 H320" fill="none" stroke="#e89a6a" stroke-width="3" stroke-opacity=".7"/><path d="M0 206 H320 V236 H0 Z" fill="#85371c"/><g class="caminhao"><path d="M30 162 H96 L88 186 H38 Z" fill="#f2b21d" stroke="#a8740a" stroke-width="2"/><path d="M36 162 Q46 146 58 152 Q68 142 78 152 Q88 150 92 162 Z" fill="#c25a30"/><path d="M96 168 H118 L124 180 V192 H96 Z" fill="#f2b21d" stroke="#a8740a" stroke-width="2"/><rect x="101" y="171" width="13" height="10" rx="2" fill="#cfeaf7"/><rect x="34" y="185" width="90" height="8" fill="#5a4738"/><g fill="#2a2a2e"><circle cx="50" cy="198" r="12"/><circle cx="78" cy="198" r="12"/><circle cx="110" cy="198" r="12"/></g><g fill="#b9bec6"><circle cx="50" cy="198" r="5"/><circle cx="78" cy="198" r="5"/><circle cx="110" cy="198" r="5"/></g></g><g fill="#c8643a" stroke="#7c3318" stroke-width="2"><path d="M166 208 L172 190 L186 184 L198 194 L200 208 Z"/><path d="M190 210 L196 198 L208 196 L216 210 Z" fill="#d57a4c"/></g><g class="lata"><path d="M212 178 H234 M226 170 L236 178 L226 186" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 142 L256 134 H292 L298 142 V204 L292 212 H256 L250 204 Z" fill="#d9dfe6" stroke="#8d99a5" stroke-width="2.5"/><ellipse cx="274" cy="135" rx="18" ry="4.5" fill="#f3f6f9" stroke="#8d99a5" stroke-width="2"/><rect x="250" y="152" width="48" height="42" fill="#ff5db1"/><path d="M258 146 V206" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/><text x="277" y="181" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Al</text></g></g></svg>bauxita: o minério do alumínio<br><small>Paragominas e Oriximiná, no Pará</small></div><div class="it i3 cena"><svg viewBox="0 0 320 236"><defs><clipPath id="cuEta"><rect width="320" height="236" rx="14"/></clipPath></defs><g clip-path="url(#cuEta)"><rect width="320" height="236" fill="#bfe4f7"/><path d="M0 60 Q60 34 120 52 Q190 30 250 50 Q290 40 320 54 V236 H0 Z" fill="#5aa862"/><rect x="18" y="44" width="284" height="180" rx="6" fill="#9aa5ae"/><rect x="32" y="44" width="256" height="166" fill="#e4f4fd"/><rect x="32" y="58" width="256" height="152" fill="#6cbcea"/><rect class="turva" x="32" y="58" width="256" height="152" fill="#8a6a44"/><path d="M32 60 H288" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><path d="M0 28 H50 V54" fill="none" stroke="#5f6b76" stroke-width="13"/><g class="floco" style="--d:0.00s;--y:100px"><path class="gel" d="M46 88 Q44 70 62 70 Q74 60 86 72 Q100 78 94 94 Q88 108 72 105 Q52 110 46 88 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="57" cy="81" r="2.6"/><circle cx="66" cy="95" r="3.3"/><circle cx="76" cy="77" r="4.0"/><circle cx="83" cy="92" r="2.6"/><circle cx="71" cy="86" r="3.3"/><circle cx="61" cy="98" r="4.0"/></g></g><g class="floco" style="--d:0.16s;--y:54px"><path class="gel" d="M98 134 Q96 116 114 116 Q126 106 138 118 Q152 124 146 140 Q140 154 124 151 Q104 156 98 134 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="109" cy="127" r="2.6"/><circle cx="118" cy="141" r="3.3"/><circle cx="128" cy="123" r="4.0"/><circle cx="135" cy="138" r="2.6"/><circle cx="123" cy="132" r="3.3"/><circle cx="113" cy="144" r="4.0"/></g></g><g class="floco" style="--d:0.32s;--y:94px"><path class="gel" d="M152 94 Q150 76 168 76 Q180 66 192 78 Q206 84 200 100 Q194 114 178 111 Q158 116 152 94 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="163" cy="87" r="2.6"/><circle cx="172" cy="101" r="3.3"/><circle cx="182" cy="83" r="4.0"/><circle cx="189" cy="98" r="2.6"/><circle cx="177" cy="92" r="3.3"/><circle cx="167" cy="104" r="4.0"/></g></g><g class="floco" style="--d:0.48s;--y:48px"><path class="gel" d="M202 140 Q200 122 218 122 Q230 112 242 124 Q256 130 250 146 Q244 160 228 157 Q208 162 202 140 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="213" cy="133" r="2.6"/><circle cx="222" cy="147" r="3.3"/><circle cx="232" cy="129" r="4.0"/><circle cx="239" cy="144" r="2.6"/><circle cx="227" cy="138" r="3.3"/><circle cx="217" cy="150" r="4.0"/></g></g><g class="floco" style="--d:0.64s;--y:102px"><path class="gel" d="M238 86 Q236 68 254 68 Q266 58 278 70 Q292 76 286 92 Q280 106 264 103 Q244 108 238 86 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="249" cy="79" r="2.6"/><circle cx="258" cy="93" r="3.3"/><circle cx="268" cy="75" r="4.0"/><circle cx="275" cy="90" r="2.6"/><circle cx="263" cy="84" r="3.3"/><circle cx="253" cy="96" r="4.0"/></g></g><path d="M32 210 V204 Q90 196 160 203 Q230 197 288 204 V210 Z" fill="#7a5330"/></g></svg>tratamento de água<br><small>o gel de hidróxido de alumínio leva a sujeira pro fundo</small></div></div></div>
   <div class="cu cu-feno"><div class="it i1 gde"><svg viewBox="0 0 230 330"><defs><clipPath id="cuErl"><path d="M92 170 V214 L40 304 Q34 318 50 318 H180 Q196 318 190 304 L138 214 V170 Z"/></clipPath></defs><g><path d="M88 10 Q88 0 98 0 H132 Q142 0 142 10 V42 H88 Z" fill="#d6348a"/><rect x="80" y="40" width="70" height="12" rx="4" fill="#a01f63"/><path d="M96 52 H134 L122 104 H108 Z" fill="#eaf6ff" fill-opacity=".55" stroke="#eaf6ff" stroke-width="3"/><path d="M101 66 H129 L121 102 H109 Z" fill="#fff" fill-opacity=".55"/></g><circle class="fe-gota" cx="115" cy="114" r="7" fill="#eef8ff"/><g clip-path="url(#cuErl)"><rect x="20" y="238" width="190" height="90" fill="#cfeaf8" fill-opacity=".55"/><rect class="fe-rosa" x="20" y="238" width="190" height="90" fill="#ff3fa0"/></g><path d="M92 164 V214 L40 304 Q34 318 50 318 H180 Q196 318 190 304 L138 214 V164" fill="#fff" fill-opacity=".06" stroke="#e8f6ff" stroke-opacity=".85" stroke-width="5" stroke-linejoin="round"/><path d="M84 164 H146" stroke="#e8f6ff" stroke-width="7" stroke-linecap="round"/><path d="M66 284 L98 230" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/></svg></div><div class="troca"><div class="it i1 cartao"><b>Fenolftaleína</b><br>em solução básica: rosa</div></div></div>
 </div>
 <canvas id="ligCv" aria-hidden="true"></canvas>
@@ -4711,14 +4711,14 @@ function _lousaEqPasso() {
 }
 // As três equações, uma embaixo da outra (1.5B e 1.5C): ficam no quadro pra serem comparadas no fim.
 // Uma a cada 92 px da lousa: HCl em 298, H₂CO₃ em 390 e H₃PO₄ em 482. "nova" = a que está sendo montada (é ela que brilha no fim)
-// (Bases) NaOH em 298, Ca(OH)₂ em 390 e Al(OH)₃ em 482. O OH⁻ em rosa, a cor das bases; o cátion em azul
+// (Bases) NaOH em 298, Mg(OH)₂ em 390 e Al(OH)₃ em 482. O OH⁻ em rosa, a cor das bases; o cátion em azul
 const TIT_DISS = 'Equação de dissociação iônica';
 function _linhasTres(nova) {
   const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, de = (q, n) => nova === q ? n : 0;
   return [
     { y: 298, px: 24, pecas: [['a-base', 'NaOH', B, 0, 0, 's'], ['a-seta', '→', B, 6, 50], ['a-nam', 'Na^+', C, 7, 0, 'aq'], ['a-mais', '+', B, 6], ['a-ohm', 'OH^−', A, 6, 0, 'aq']] },
     { y: 277, px: 17, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
-    { y: 390, px: 21, festa: de('c', 1), pecas: [['c-ca', 'Ca', B], ['c-oh', '(OH)_2', B, 0, 0, 's'], ['c-seta', '→', B, 4, 40], ['c-cam', 'Ca', C, 6], ['c-carga', '^2^+', C, 1, 0, 'aq'], ['c-mais', '+', B, 5], ['c-2', '2', A, 5], ['c-ohm', 'OH^−', A, 1, 0, 'aq']] },
+    { y: 390, px: 21, festa: de('c', 1), pecas: [['c-ca', 'Mg', B], ['c-oh', '(OH)_2', B, 0, 0, 's'], ['c-seta', '→', B, 4, 40], ['c-cam', 'Mg', C, 6], ['c-carga', '^2^+', C, 1, 0, 'aq'], ['c-mais', '+', B, 5], ['c-2', '2', A, 5], ['c-ohm', 'OH^−', A, 1, 0, 'aq']] },
     { y: 369, px: 16, festa: de('c', 3), sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B, 0, 0, 'l']] },
     { y: 482, px: 21, festa: de('f', 1), pecas: [['f-al', 'Al', B], ['f-oh', '(OH)_3', B, 0, 0, 's'], ['f-seta', '→', B, 4, 40], ['f-alm', 'Al', C, 6], ['f-carga', '^3^+', C, 1, 0, 'aq'], ['f-mais', '+', B, 5], ['f-3', '3', A, 5], ['f-ohm', 'OH^−', A, 1, 0, 'aq']] },
     { y: 461, px: 16, festa: de('f', 3), sobre: 'f-seta', pecas: [['f-agua', 'H_2O', B, 0, 0, 'l']] },
@@ -4977,7 +4977,7 @@ function addLabel(group, parts, radius, height, nome) {
 
 // posições X dos vidros (a água à esquerda, as bases à direita)
 const WATER_X = -2.7;
-const AC_X = [1.0, 3.8, 6.6];   // NaOH, Mg(OH)2, Ca(OH)2
+const AC_X = [1.0, 3.8, 6.6];   // NaOH, Mg(OH)2, Al(OH)3: mono, di e tribase
 
 // ---------- Béquer principal com água ----------
 const waterBeaker = makeBeaker(1.6, 3.4, 0x4aa8e8, 0.62);
@@ -4989,7 +4989,7 @@ scene.add(waterBeaker);
 const reagents = [
   { name: 'NaOH', nome: 'hidróxido de sódio', parts: [{ t: 'NaOH' }], pos: [AC_X[0], 0.3, 1.5], solido: 'bolinhas' },
   { name: 'Mg(OH)₂', nome: 'hidróxido de magnésio', parts: [{ t: 'Mg(OH)' }, { t: '2', sub: true }], pos: [AC_X[1], 0.3, 1.5], solido: 'po' },
-  { name: 'Ca(OH)₂', nome: 'hidróxido de cálcio', parts: [{ t: 'Ca(OH)' }, { t: '2', sub: true }], pos: [AC_X[2], 0.3, 1.5], solido: 'po' },
+  { name: 'Al(OH)₃', nome: 'hidróxido de alumínio', parts: [{ t: 'Al(OH)' }, { t: '3', sub: true }], pos: [AC_X[2], 0.3, 1.5], solido: 'po' },
 ];
 
 reagents.forEach(r => {
@@ -6714,7 +6714,7 @@ const FAIXAS = [
   { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A_v2.mp3',  titulo: 'Diálogo 1.3A', toque: true },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
   { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
-  { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2.mp3', titulo: 'Diálogo 1.3B2', toque: true },
+  { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2_v2.mp3', titulo: 'Diálogo 1.3B2', toque: true },
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v2.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
@@ -6722,7 +6722,7 @@ const FAIXAS = [
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v2.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
-  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v2.mp3',  titulo: 'Diálogo 1.5B', toque: true },
+  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v3.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
@@ -7166,24 +7166,24 @@ const EVENTOS = {
   'dialogo1.3B1': () => { /* toca ao encher a pipeta; sem coreografia */ },
   'dialogo1.3B2': () => rodarStory([
     { t: 0.1,  fn: () => { reagents[2].label.visible = false; irParaCamera(CAM_7, true, 1000); } },   // "Isso!": aproxima da água
-    { t: 1.1,  fn: lupaEntrar },                                    // "Agora, olha aqui…": a lupa
-    { t: 1.6,  fn: pipetaSome },                                    // a espátula sai
-    { t: 2.7,  fn: () => lupaIons(CA_HTML, LUPA_H2, LUPA_CA) },     // no silêncio: os OH⁻ e, escuros ao fundo, os Ca²⁺
-    { t: 6.6,  fn: () => { const pc = innerWidth >= innerHeight; lupaEl.classList.add(pc ? 'longe' : 'mini'); irParaCamera(camExp(CAM_8), true, 1500); } },   // "Ou seja, essa substância": volta pra bancada
-    { t: 9.0,  fn: () => mostrarRotuloAcido(AC_X[2]) },             // "também é uma base"
-    { t: 13.9, fn: () => mostrarEtiqueta(2) },                      // "Olha aí:": etiqueta Ca(OH)₂
-    { t: 15.6, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[2], 'Hidróxido de Cálcio', 3.55, AC_X[2] - 0.4); } },   // "é o hidróxido de cálcio" (até o "toque na tela")
-    { t: 20.65, fn: () => { lupaSair(); esconderNomesFade(); toqueNoMeio(21.1, true); } },     // silêncio depois de "Ficou mais claro pra você?": a lupa e o nome em cima do copo somem em fade (o nome não volta mais) e espera o toque
-    { t: 24.4, fn: () => curio('p-cal') },                          // "é usada nas obras": escurece
-    { t: 24.8, fn: () => curio('t1') },                             // a parede de tijolos
-    { t: 27.2, fn: () => curio('t2') },                             // "na pintura das paredes com cal": a parede é caiada
-    { t: 30.2, fn: () => curio('t3') },                             // "ajuda a corrigir a acidez do solo": a cal cai no solo
-    { t: 38.4, fn: () => curio('t4') },                             // "usam cal ou calcário pra deixar a terra boa": a plantação cresce. Fica até o toque do fim
+    { t: 0.8,  fn: lupaEntrar },                                    // "Agora, olha aqui…": a lupa
+    { t: 1.3,  fn: pipetaSome },                                    // a espátula sai
+    { t: 2.1,  fn: () => lupaIons(AL_HTML, ...LUPA_AL) },           // no silêncio: pouquíssimos OH⁻ e, escuro ao fundo, o Al³⁺
+    { t: 10.4, fn: () => { const pc = innerWidth >= innerHeight; lupaEl.classList.add(pc ? 'longe' : 'mini'); irParaCamera(camExp(CAM_8), true, 1500); } },   // "Mesmo assim": volta pra bancada
+    { t: 11.6, fn: () => mostrarRotuloAcido(AC_X[2]) },             // "ela é uma base"
+    { t: 16.9, fn: () => mostrarEtiqueta(2) },                      // "Olha aí:": etiqueta Al(OH)₃
+    { t: 18.0, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[2], 'Hidróxido de Alumínio', 3.55, AC_X[2] - 0.7); } },   // "é o hidróxido de alumínio" (até o "toque na tela")
+    { t: 24.45, fn: () => { lupaSair(); esconderNomesFade(); toqueNoMeio(24.85, true); } },     // silêncio depois de "Ficou mais claro pra você?": a lupa e o nome em cima do copo somem em fade (o nome não volta mais) e espera o toque
+    { t: 27.7, fn: () => curio('p-alum') },                         // "a nossa região!": escurece
+    { t: 28.2, fn: () => curio('t1') },                             // "A bauxita": a mina
+    { t: 39.5, fn: () => curio('t2') },                             // "a latinha de alumínio"
+    { t: 47.2, fn: () => curio('t3') },                             // "Nas estações de tratamento": o tanque com a água suja
+    { t: 49.4, fn: () => curio('t4') },                             // "forma uma espécie de gel…": o gel agarra a sujeira e desce. Fica até o toque do fim
   ]),
   'dialogo1.4': () => rodarStory([
     { t: 0.0,  fn: iniciarCena14 },                                          // bases escuras voltam ao normal (fade) + espátula some
     { t: 11.9, fn: () => { irParaCamera(CAM_7, true, 1200); lupaEntrar(); } },   // "Isso aqui…": aproxima da água e a lupa volta
-    { t: 13.0, fn: () => lupaIons(CA_HTML, LUPA_H2, LUPA_CA) },
+    { t: 13.0, fn: () => lupaIons() },                               // OH⁻ e Na⁺: é o NaOH, a base forte, que deixa a solução básica
     { t: 17.5, fn: () => { lupaSair(); irParaCamera(camExp(CAM_8), true, 1500); esconderHmaisFade(); } },  // "Então, pra saber": a lupa some e volta pra bancada
     { t: 18.5, fn: esconderCoposAcidosFade },    // com a câmera chegando, as 3 bases e as sombras delas somem em fade, devagar (2 s); a solução fica
     { t: 27.3, fn: () => focoExperimento(true, 1000) },                      // "são os famosos": a tela escurece (fica assim até o fim do 1.4B)
@@ -7209,7 +7209,7 @@ const EVENTOS = {
     { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); quadroTitulo(TIT_DISS); } },   // o título já fica escrito no quadro, antes de a câmera virar
     { t: 0.4, fn: () => irParaCamera(CAM_7, true, 1200) },         // aproxima da solução (na cena só a água)
     { t: 0.9, fn: lupaEntrar },                                    // "Base na água": a lupa
-    { t: 1.9, fn: () => lupaIons(CA_HTML, LUPA_H2, LUPA_CA) },     // "libera íons": os íons dentro dela
+    { t: 1.9, fn: () => lupaIons() },                                 // "libera íons": OH⁻ e Na⁺, os do primeiro exemplo do quadro (NaOH)
     { t: 7.2, fn: lupaSair },                                      // some em fade antes de a câmera virar
     { t: 8.2, fn: () => irParaCamera(CAM_2, true, 1900) },         // "a chamada equação de dissociação iônica": a câmera vira pro quadro
   ]),
@@ -7267,32 +7267,32 @@ const EVENTOS = {
     { t: 58.0, fn: () => lousaTamanho('s-0', 1) },
   ]),
   'dialogo1.5B': () => rodarStory([
-    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCalc(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
+    { t: 0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCalc(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
     { t: 0.3,  fn: () => lousaSome('s-c', 's-m', 's-a', 's-i', 's-0') },          // a conta "(+1) + (−1) = 0" some em fade
-    { t: 3.6,  fn: () => lousaEscreve('c-ca', 'c-oh') },                          // "cê á ó agá dois": embaixo da equação do NaOH
-    { t: 10.0, fn: () => lousaTamanho(['c-ca', 'c-oh'], 1.25) },                  // "cê á ó agá dois…"
-    { t: 12.0, fn: () => { lousaTamanho(['c-ca', 'c-oh'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
-    { t: 12.6, fn: () => lousaEscreve('c-agua') },                                // "na água"
-    { t: 16.7, fn: () => lousaTamanho('c-oh', 1.4) },                             // "nesse parêntese com o dois do lado"
-    { t: 22.0, fn: () => lousaTamanho('c-oh', 1) },
-    { t: 23.8, fn: () => { lousaEscreve('c-2', 'c-ohm'); lousaTamanho(['c-2', 'c-ohm'], 1.35); } },   // "dois ó agá menos liberados"
-    { t: 27.2, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 29.7, fn: () => lousaEscreve('e-oh') },                                  // "não escrever ó agá dois menos": o jeito errado, em vermelho
-    { t: 31.1, fn: () => lousaEscreve('e-risco') },                               // "no lugar": riscado
-    { t: 32.9, fn: () => lousaSome('e-oh', 'e-risco') },
-    { t: 34.4, fn: () => lousaTamanho('c-ohm', 1.35) },                           // "como um ó agá menos"
-    { t: 36.1, fn: () => lousaTamanho('c-ohm', 1) },
-    { t: 37.1, fn: () => lousaTamanho('c-oh', 1.4) },                             // "dois ó agá aqui"
-    { t: 38.5, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "dois ó agá menos aqui"
-    { t: 40.3, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 43.0, fn: () => lousaTamanho('c-ca', 1.4) },                             // "é o metal, que fica do lado esquerdo"
-    { t: 45.9, fn: () => { lousaEscreve('c-cam', 'c-mais'); lousaTamanho('c-cam', 1.35); } },   // "Assim!": o Ca no produto
-    { t: 47.3, fn: () => lousaTamanho('c-cam', 1) },
-    { t: 52.4, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "Se tem dois ó agá menos"
-    { t: 53.9, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 55.5, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
-    { t: 57.0, fn: () => lousaTamanho('c-carga', 1) },
-    { t: 59.2, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
+    { t: 3.7,  fn: () => lousaEscreve('c-ca', 'c-oh') },                          // "ême gê óagá dois": embaixo da equação do NaOH
+    { t: 9.95, fn: () => lousaTamanho(['c-ca', 'c-oh'], 1.25) },                  // "ême gê óagá dois…"
+    { t: 12.4, fn: () => { lousaTamanho(['c-ca', 'c-oh'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
+    { t: 12.9, fn: () => lousaEscreve('c-agua') },                                // "na água"
+    { t: 16.95, fn: () => lousaTamanho('c-oh', 1.4) },                             // "nesse parêntese com o dois do lado"
+    { t: 22.25, fn: () => lousaTamanho('c-oh', 1) },
+    { t: 24.05, fn: () => { lousaEscreve('c-2', 'c-ohm'); lousaTamanho(['c-2', 'c-ohm'], 1.35); } },   // "dois ó agá menos liberados"
+    { t: 27.45, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 29.95, fn: () => lousaEscreve('e-oh') },                                  // "não escrever ó agá dois menos": o jeito errado, em vermelho
+    { t: 31.35, fn: () => lousaEscreve('e-risco') },                               // "no lugar": riscado
+    { t: 33.15, fn: () => lousaSome('e-oh', 'e-risco') },
+    { t: 34.65, fn: () => lousaTamanho('c-ohm', 1.35) },                           // "como um ó agá menos"
+    { t: 36.35, fn: () => lousaTamanho('c-ohm', 1) },
+    { t: 37.35, fn: () => lousaTamanho('c-oh', 1.4) },                             // "dois ó agá aqui"
+    { t: 38.75, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "dois ó agá menos aqui"
+    { t: 40.55, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 43.25, fn: () => lousaTamanho('c-ca', 1.4) },                             // "é o metal, que fica do lado esquerdo"
+    { t: 46.15, fn: () => { lousaEscreve('c-cam', 'c-mais'); lousaTamanho('c-cam', 1.35); } },   // "Assim!": o Mg no produto
+    { t: 47.55, fn: () => lousaTamanho('c-cam', 1) },
+    { t: 52.65, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "Se tem dois ó agá menos"
+    { t: 54.15, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 55.75, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
+    { t: 57.25, fn: () => lousaTamanho('c-carga', 1) },
+    { t: 59.45, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
   ]),
   'dialogo1.5C': () => rodarStory([
     { t: 0.0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(); irParaCamera(CAM_2, true, 900); } },   // o Al(OH)₃ no quadro, embaixo das outras duas
@@ -10264,7 +10264,14 @@ function avisoForaDaAgua(au = avisoAguaAudio) {
   const p = au.play(); if (p && p.catch) p.catch(() => {});
 }
 // usuário derramou tudo na água -> toca 1.3B2
-function onDerramouPipeta() { $id('ajudaBtn').style.display = 'none'; const i = idxFaixa('dialogo1.3B2'); if (i >= 0) tocarFaixa(i); }
+function onDerramouPipeta() {   // caiu na água: a espátula mexe a solução e só depois vem o 1.3B2, com a lupa
+  $id('ajudaBtn').style.display = 'none';
+  const i = idxFaixa('dialogo1.3B2'), daqui = faixaAtual; if (i < 0) return;
+  pipDrag = null; pipDragBloqueada = true;
+  if (!player.paused) { cenaSegue = true; player.pause(); }   // corta a fala sem congelar a cena
+  setTimeout(espatulaMexe, 500, WATER_X);
+  setTimeout(() => { pipDragBloqueada = cenaSegue = false; if (faixaAtual === daqui && $id('cover').classList.contains('saindo')) tocarFaixa(i); }, 500 + MEXE_MS + 200);
+}
 
 // ---- Cena dos indicadores (dialogo1.4 / 1.4A) ----
 // texto persistente que continua entre 1.4 e 1.4A (sem sumir/voltar)
@@ -13774,10 +13781,9 @@ const lupaIonsEl = lupaEl.querySelector('.ions');
 // seis OH⁻ e, escurecidos no fundo, seis Na⁺ (o NaOH libera um de cada): [x, y, tamanho]
 const LUPA_CL = [[0.72, -0.2, .08], [-0.1, -0.24, .08], [-0.78, -0.16, .075], [0.18, 0.24, .075], [0.4, 0.68, .085], [-0.52, 0.66, .075]];
 const LUPA_H = [[-0.44, -0.44, .125], [0.3, -0.5, .13], [-0.52, 0.12, .13], [0.06, -0.06, .12], [0.55, 0.3, .12], [-0.1, 0.48, .13]];
-const OH_HTML = 'OH<sup>−</sup>', MG_HTML = 'Mg<sup>2+</sup>', CA_HTML = 'Ca<sup>2+</sup>';
+const OH_HTML = 'OH<sup>−</sup>', MG_HTML = 'Mg<sup>2+</sup>', AL_HTML = 'Al<sup>3+</sup>';
 const LUPA_MG = [[[-0.36, -0.2, .17], [0.36, 0.26, .16]], [[0.12, -0.52, .085]]];   // "pouquinho, mas liberou": dois OH⁻ para um Mg²⁺
-const LUPA_CA = [[-0.5, 0.02, .085], [0.1, 0.02, .09]];                             // quatro OH⁻ para dois Ca²⁺
-const LUPA_H2 = [[-0.42, -0.38, .145], [0.36, -0.42, .14], [-0.36, 0.38, .14], [0.42, 0.32, .145]];
+const LUPA_AL = [[[-0.4, -0.3, .14], [0.42, -0.12, .135], [-0.3, 0.4, .14]], [[0.36, 0.42, .095]]];   // pouquíssimos: três OH⁻ para um Al³⁺
 const LUPA_HCO3 = [[0.1, -0.7, .075], [0.02, -0.06, .08], [-0.62, 0.02, .07], [0.06, 0.7, .075]];
 // nas bases, quem vai na frente é o OH⁻; o cátion fica escuro, ao fundo
 function lupaIons(fundo = 'Na<sup>+</sup>', hs = LUPA_H, ans = LUPA_CL, frente = OH_HTML, clsFrente = '') {
