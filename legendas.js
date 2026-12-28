@@ -2,6 +2,10 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.6S": [
+    [0.0, 5.32, "Não, calma aí. As bases da família 2A são pouco solúveis, lembra?"],
+    [5.32, 7.96, "Menos o berílio e o magnésio."]
+  ],
   "dialogo1.9T0": [
     [0.0, 4.68, "Certo, antes de seguirmos, vamos revisar a tabela de NOX pros ácidos."],
     [4.88, 7.12, "Ela é a base pra nossa nomenclatura."],
@@ -208,9 +212,9 @@ var LEGENDAS = {
     [0, 2.24, "Muito bem, vamos ver se você entendeu."],
     [2.88, 6.16, "Questão 1: esse ácido aqui é…"]
   ],
-  "dialogo1.6A_v4": [
-    [0, 1.36, "Vamos ver se você entendeu."],
-    [2.27, 5.28, "Questão 1: esse ácido aqui é…"]
+  "dialogo1.6A": [
+    [0.0, 1.84, "Vamos ver se você entendeu."],
+    [1.84, 5.48, "Questão 1: essa base aqui é…"]
   ],
   "quizg-4_v4": [
     [0, 1.2, "E, pra fechar…"],
@@ -392,11 +396,13 @@ var LEGENDAS = {
     [0, 2.32, "Que pena, você errou."],
     [2.32, 5.76, "Se só tem um H ionizável, é um monoácido."]
   ],
-  "dialogo1.6R_v3": [
-    [0, 5.12, "Não, calma aí. Se tem oxigênio na molécula, é oxiácido, não é?"]
+  "dialogo1.6R": [
+    [0.0, 3.76, "Não, calma aí. Se é de um metal da família 1A,"],
+    [3.76, 8.12, "ou se é o hidróxido de amônio, a base é solúvel, não é?"]
   ],
-  "dialogo1.6W_v3": [
-    [0, 4.24, "Não, calma aí. Se não tem oxigênio, é hidrácido, não é?"]
+  "dialogo1.6W": [
+    [0.0, 6.0, "Não, calma aí. Se não é da família 1A, nem da 2A, nem o amônio,"],
+    [6.0, 8.92, "a base é praticamente insolúvel, não é?"]
   ],
   "quiz4-3E": [
     [0.0, 2.16, "Hmm, não é bem isso."],
@@ -715,21 +721,31 @@ var LEGENDAS = {
     [4.4, 8.32, "Vamos fazer um quiz rapidinho pra ver o que você já aprendeu até aqui?"],
     [8.32, 10.44, "Toca ali pra gente começar!"]
   ],
-  "dialogo1.6_v3": [
-    [0, 2.68, "Muito bem, vamos dar continuidade ao assunto!"],
-    [2.88, 7.08, "Agora, vamos aprender a classificar os ácidos de Arrhenius."],
-    [7.68, 11.28, "Tá, são vários os critérios de classificação de um ácido,"],
-    [11.36, 14.48, "mas vamos começar pela classificação mais direta:"],
-    [14.52, 17.52, "a presença ou não de oxigênio na molécula."],
-    [18.46, 21.92, "Pra começar, vamos analisar essas duas colunas de ácidos."],
-    [22.94, 25.04, "Agora olhe só pra essa coluna aqui."],
-    [25.44, 28.8, "Perceba que nenhum ácido aqui tem oxigênio na fórmula."],
-    [29.12, 32.08, "Nesse caso, chamamos eles de hidrácidos!"],
-    [33.23, 35.92, "Estes são os hidrácidos mais comuns na química!"],
-    [36.88, 41.44, "Agora, olha essa outra coluna: todos os ácidos aqui têm oxigênio."],
-    [41.76, 45.36, "Nesse caso, chamamos eles de oxiácidos! Pegou?!"],
-    [46.24, 49.6, "Sem oxigênio: hidrácidos. Com oxigênio:"],
-    [49.76, 51.76, "oxiácidos! Moleza, né?!"]
+  "dialogo1.6": [
+    [0.0, 2.88, "Muito bem, vamos dar continuidade ao assunto!"],
+    [2.88, 6.88, "Agora, vamos aprender a classificar as bases de Arrhenius."],
+    [6.88, 10.56, "Tá, são vários os critérios de classificação de uma base,"],
+    [10.56, 12.92, "mas vamos começar por um bem prático:"],
+    [12.92, 17.6, "o quanto ela se dissolve na água, ou seja, a solubilidade."],
+    [17.6, 21.28, "Pra começar, vamos analisar essas três colunas de bases."],
+    [21.28, 23.12, "Olhe só pra essa coluna aqui."],
+    [23.12, 27.04, "Perceba que todas essas bases são de metais da família 1A,"],
+    [27.04, 32.56, "os metais alcalinos, mais o hidróxido de amônio, NH₄OH."],
+    [32.56, 35.12, "Elas se dissolvem muito bem na água."],
+    [35.12, 39.16, "Nesse caso, chamamos elas de bases solúveis!"],
+    [39.18, 41.62, "Agora, olha essa outra coluna:"],
+    [41.62, 46.22, "são bases de metais da família 2A, os alcalinoterrosos."],
+    [46.22, 48.42, "Elas se dissolvem só um pouco."],
+    [48.42, 51.49, "São as bases pouco solúveis!"],
+    [51.49, 54.62, "Só fica de olho em duas exceções dessa família:"],
+    [54.62, 59.54, "o hidróxido de berílio e o hidróxido de magnésio, o leite de magnésia."],
+    [59.54, 62.34, "Esses quase não se dissolvem."],
+    [62.36, 68.56, "Por fim, a última coluna: todas as outras bases, como as de ferro, cobre e alumínio."],
+    [68.56, 71.24, "Elas são praticamente insolúveis!"],
+    [71.24, 75.12, "Pegou?! Família 1A e amônio: solúveis."],
+    [75.12, 77.84, "Família 2A: pouco solúveis."],
+    [77.84, 80.96, "O resto: praticamente insolúveis!"],
+    [80.96, 82.56, "Moleza, né?!"]
   ],
   "dialogo1.7_v3": [
     [0, 2.95, "A próxima classificação também é bem simples."],

@@ -2970,7 +2970,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.7.7</div>
+<div id="versao">v1.8.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3205,20 +3205,11 @@
   <div class="c11d-titulo">Sais</div>
 </div>
 
-<!-- Cena do dialogo1.6: classificação dos ácidos (quanto ao oxigênio) -->
+<!-- Cena do dialogo1.6: classificação das bases (quanto à solubilidade); as estantes ficam no quadro (Q16) -->
 <div id="cena16" aria-hidden="true">
-  <div class="c16-titulo">Classificação dos ácidos</div>
-  <div class="c16-sub">a) Quanto à presença de oxigênio</div>
-  <div class="c16-estantes">
-    <div class="c16-col" id="c16Esq">
-      <div class="c16-nome">Hidrácidos</div>
-      <div class="c16-frascos" id="c16fEsq"></div>
-    </div>
-    <div class="c16-col" id="c16Dir">
-      <div class="c16-nome">Oxiácidos</div>
-      <div class="c16-frascos" id="c16fDir"></div>
-    </div>
-  </div>
+  <div class="c16-titulo">Classificação das bases</div>
+  <div class="c16-sub">a) Quanto à solubilidade em água</div>
+  <div class="c16-estantes"></div>
 </div>
 
 <!-- Cena do dialogo1.9: nomenclatura dos ácidos (na parede, câmera na posição 2) -->
@@ -3398,13 +3389,14 @@
   <button data-op="moderado">3. Moderado</button>
 </div>
 
-<!-- Quiz rápido entre 1.6 e 1.7: hidrácido x oxiácido -->
+<!-- Quiz rápido entre 1.6 e 1.7: solubilidade das bases -->
 <div id="quizMini" aria-hidden="true">
   <div class="qm-num" id="qmNum">Questão 1</div>
   <div class="qm-frasco" id="qmFrasco"></div>
   <div class="qm-opts">
-    <button class="qm-opt" data-v="hidra">1. Hidrácido</button>
-    <button class="qm-opt" data-v="oxi">2. Oxiácido</button>
+    <button class="qm-opt" data-v="sol">1. Solúvel</button>
+    <button class="qm-opt" data-v="pou">2. Pouco solúvel</button>
+    <button class="qm-opt" data-v="ins">3. Praticamente insolúvel</button>
   </div>
 </div>
 <div id="qmFim">
@@ -7001,8 +6993,8 @@ const FAIXAS = [
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D.mp3',  titulo: 'Diálogo 1.5D' },
-  { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6_v3.mp3',   titulo: 'Diálogo 1.6', toque: true },   // (v1.318) regravado; termina com "toque na tela" -> 1.6A
-  { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A_v4.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
+  { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6.mp3',   titulo: 'Diálogo 1.6', toque: true },   // (v1.318) regravado; termina com "toque na tela" -> 1.6A
+  { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
   { id: 'dialogo1.7',   arquivo: 'audios/dialogo1.7_v3.mp3', titulo: 'Diálogo 1.7', toque: true },   // (v1.335) desmembrado: 1.7 (HCl), 1.71 (H₂S), 1.72 (H₃PO₄) e 1.73 (H₄SiO₄)
   { id: 'dialogo1.71',  arquivo: 'audios/dialogo1.71.mp3',  titulo: 'Diálogo 1.71', toque: true },
   { id: 'dialogo1.72',  arquivo: 'audios/dialogo1.72.mp3',  titulo: 'Diálogo 1.72', toque: true },
@@ -7597,25 +7589,32 @@ const EVENTOS = {
     { t: 0.0, fn: () => { esconderEquacao(); esconderEqTitulo(); irParaCamera(CAM_2, true, 1500); } },   // vira pro quadro (posição 2)
     { t: 0.4, fn: () => lousaApaga('tudo') },                                     // (v1.331) "Olha, sobre equações…": o apagador passa no quadro inteiro (3,2 s)
   ]),
-  'dialogo1.6':   () => rodarStory([
+  'dialogo1.6':   () => rodarStory([   // três estantes: solúveis | pouco solúveis | praticamente insolúveis
     { t: 0.0,  fn: iniciarCena16 },                                   // prepara a cena (sem texto ainda)
-    { t: 2.0,  fn: () => { limparTelaCena16(); irParaCamera(q16Cam(null), true, 2000); } },  // limpa a cena (fade) + a câmera enquadra o quadro (chega ~4s)
-    { t: 4.05, fn: cena16Titulo },                                   // (v1.321) a câmera já está no quadro: "Classificação dos ácidos" se escreve NO QUADRO, em giz
-    { t: 14.4, fn: mostrarCena16Sub },                               // "a presença ou não de oxigênio": subtítulo "a) Quanto à presença de oxigênio"
-    { t: 19.6, fn: mostrarCena16Estantes },                         // "vamos analisar essas duas colunas": duas colunas de frascos (hidrácidos | oxiácidos)
-    { t: 23.36, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },  // "olhe só pra essa coluna": ilumina a esquerda + zoom enquadrando a coluna esquerda
-    { t: 31.12, fn: () => cena16Nome('esq') },                      // "hidrácidos!": "Hidrácidos" no topo da estante esquerda
-    { t: 36.0, fn: () => { irParaCamera({ theta: -1.571, phi: 1.55, dist: 13.07, target: [27.4, 9.29, 1.54] }, true, 1400); toqueNoMeio(36.5, true); } },   // (v1.323) zoom in fixo (posição do professor) e espera o toque   // silêncio depois de "mais comuns na química!": a câmera sobe e desce pelos frascos e espera o toque na tela
-    { t: 37.6, fn: () => { cena16Ilumina('dir'); cena16FormulaGrande(true); cena16Zoom('dir'); } },  // "essa outra coluna": ilumina a direita + fórmulas grandes (sem nome) + zoom na coluna direita
-    { t: 43.68, fn: () => cena16Nome('dir') },                      // "oxiácidos!": "Oxiácidos" no topo da estante direita
-    { t: 46.24, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },  // "Sem oxigênio": tira o zoom (mostra as duas prateleiras) + clareia a esquerda
-    { t: 47.44, fn: () => cena16Pulsa('esq') },                     // "hidrácidos": pulsa "Hidrácidos"
-    { t: 48.3, fn: () => cena16Ilumina('dir') },                    // "Com oxigênio": inverte a iluminação
-    { t: 49.76, fn: () => cena16Pulsa('dir') },                     // "oxiácidos!": destaca "Oxiácidos"
+    { t: 1.6,  fn: () => { limparTelaCena16(); irParaCamera(q16Cam(null), true, 2000); } },  // limpa a cena (fade) + a câmera enquadra o quadro
+    { t: 4.3, fn: cena16Titulo },                                    // "classificar as bases": o título se escreve em giz
+    { t: 13.1, fn: mostrarCena16Sub },                               // "o quanto ela se dissolve": "a) Quanto à solubilidade em água"
+    { t: 19.1, fn: mostrarCena16Estantes },                          // "essas três colunas"
+    { t: 21.5, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },   // "essa coluna aqui"
+    { t: 36.96, fn: () => cena16Nome('esq') },                       // "bases solúveis!"
+    { t: 38.7, fn: () => toqueNoMeio(39.15) },                       // silêncio: "Toque na tela"
+    { t: 39.95, fn: () => { cena16Ilumina('meio'); cena16Zoom('meio'); } },   // "olha essa outra coluna"
+    { t: 49.35, fn: () => cena16Nome('meio') },                      // "pouco solúveis!"
+    { t: 52.7, fn: () => q16Excecoes(true) },                        // "duas exceções": só o Be(OH)₂ e o Mg(OH)₂ ficam acesos
+    { t: 59.5, fn: () => { q16Escorrega(); cena16Zoom('dir'); } },     // "Esses quase não se dissolvem": os dois escorregam pra terceira estante
+    { t: 61.85, fn: () => toqueNoMeio(62.3) },
+    { t: 62.6, fn: () => { q16Moveu(); cena16Ilumina('dir'); cena16Zoom('dir'); } },   // "a última coluna"
+    { t: 69.05, fn: () => cena16Nome('dir') },                       // "praticamente insolúveis!"
+    { t: 72.17, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },   // "Família 1A e amônio"
+    { t: 74.16, fn: () => cena16Pulsa('esq') },
+    { t: 75.12, fn: () => cena16Ilumina('meio') },
+    { t: 76.6, fn: () => cena16Pulsa('meio') },
+    { t: 77.84, fn: () => cena16Ilumina('dir') },
+    { t: 78.76, fn: () => cena16Pulsa('dir') },
   ]),
   'dialogo1.6A':  () => rodarStory([
     { t: 0.0,  fn: iniciarQuizMini },                               // some as estantes; fica só título + subtítulo
-    { t: 2.10, fn: () => qmMostrar(0) },                            // 1ª questão (o frasco entra dramático), logo antes de "Questão um: esse ácido aqui é" (v1.316)
+    { t: 1.60, fn: () => qmMostrar(0) },                            // 1ª questão (o frasco entra dramático), logo antes de "Questão 1"
   ]),
   'dialogo1.7':   () => rodarStory([
     { t: 0.0,  fn: c17Iniciar },                                    // prepara a cena (mantém o título do 1.6)
@@ -13165,47 +13164,46 @@ function nomen19Transicao() {
     else { esconderCena19(); cena19El.style.transform = ''; cena19El.style.willChange = ''; nomen19Anim = 0; }
   })();
 }
-const C16_HIDRA = [   // 6 hidrácidos mais comuns (sem oxigênio)
-  { f: 'HF', n: 'Fluorídrico' }, { f: 'HCl', n: 'Clorídrico' }, { f: 'HBr', n: 'Bromídrico' },
-  { f: 'HI', n: 'Iodídrico' }, { f: 'H2S', n: 'Sulfídrico' }, { f: 'HCN', n: 'Cianídrico' },
-];
-const C16_OXI = [     // 6 oxiácidos mais famosos (com oxigênio)
-  { f: 'H2SO4', n: 'Sulfúrico' }, { f: 'HNO3', n: 'Nítrico' }, { f: 'H3PO4', n: 'Fosfórico' },
-  { f: 'H2CO3', n: 'Carbônico' }, { f: 'HClO', n: 'Hipocloroso' }, { f: 'HClO4', n: 'Perclórico' },
-];
+// as bases de cada estante; p = [coluna, prateleira] (coluna 0,5 = no meio)
+const C16_ESTANTES = {
+  esq: [ { f: 'NaOH', n: 'sódio', p: [0, 0] }, { f: 'KOH', n: 'potássio', p: [1, 0] }, { f: 'LiOH', n: 'lítio', p: [0, 1] },
+         { f: 'RbOH', n: 'rubídio', p: [1, 1] }, { f: 'CsOH', n: 'césio', p: [0, 2] }, { f: 'NH4OH', n: 'amônio', p: [1, 2] } ],
+  meio: [ { f: 'Ca(OH)2', n: 'cálcio', p: [0, 0] }, { f: 'Sr(OH)2', n: 'estrôncio', p: [1, 0] }, { f: 'Ba(OH)2', n: 'bário', p: [0.5, 1] } ],
+  vj: [ { f: 'Be(OH)2', n: 'berílio', p: [0, 2] }, { f: 'Mg(OH)2', n: 'magnésio', p: [1, 2] } ],   // as exceções da família 2A: escorregam da estante do meio pra terceira
+  dir: [ { f: 'Fe(OH)3', n: 'ferro III', p: [0, 0], c: '#a5552a' }, { f: 'Cu(OH)2', n: 'cobre II', p: [1, 0], c: '#58aee0' },
+         { f: 'Al(OH)3', n: 'alumínio', p: [0, 1] }, { f: 'Zn(OH)2', n: 'zinco', p: [1, 1] } ],
+};
+const C16_FUNDO = { esq: 0, meio: 13, vj: 30, dir: 30 };   // altura do sólido que sobra no fundo do frasco, sem se dissolver
 const C16_CX = [80, 220], C16_BY = [150, 320, 490];
-// monta uma estante (coluna) com 6 frascos: 2 por prateleira, 3 prateleiras finas
-// grande = fórmula maior e SEM o nome do ácido no rótulo
-function montarEstante16(el, itens, idBase, grande, semRotulo) {
-  const defs = []; let bottles = '', shelves = '', id = idBase;
-  itens.forEach((it, i) => {
-    const cx = C16_CX[i % 2], by = C16_BY[(i / 2) | 0];
-    const cfg = { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.8,
-      c: it.c || 'rgba(150,200,225,0.5)', f: it.f, n: grande ? '' : it.n,   // frascos 15% maiores (prateleiras mantêm o tamanho)
-      hs: 0.667, w2: 34.5, lw: 80, lh: grande ? 31 : 38, ff: grande ? 24 : 15, fn: 7.5, lyoff: 17, semRotulo };
-    bottles += fnFrasco(cx, by, cfg, id++, defs);
+// monta o SVG de uma estante: os frascos, o sólido no fundo e as 3 prateleiras finas ("vj" vai sem prateleiras)
+function montarEstante16(lado, idBase) {
+  const defs = [], h = C16_FUNDO[lado]; let bottles = '', shelves = '';
+  C16_ESTANTES[lado].forEach((it, i) => {
+    const cx = C16_CX[0] + (C16_CX[1] - C16_CX[0]) * it.p[0], by = C16_BY[it.p[1]];
+    bottles += fnFrasco(cx, by, { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.8, c: 'rgba(150,200,225,0.5)', f: it.f, n: '', hs: 0.667, w2: 34.5, lw: 80, lh: 38, ff: 15, fn: 7.5, lyoff: 17, semRotulo: true }, idBase + i, defs);
+    if (h) bottles += '<path d="M' + (cx - 30) + ' ' + (by - 8) + ' Q' + (cx - 30) + ' ' + (by - 4) + ' ' + (cx - 25) + ' ' + (by - 4) + ' H' + (cx + 25) + ' Q' + (cx + 30) + ' ' + (by - 4) + ' ' + (cx + 30) + ' ' + (by - 8) +
+      ' V' + (by - h) + ' Q' + cx + ' ' + (by - h - 9) + ' ' + (cx - 30) + ' ' + (by - h) + ' Z" fill="' + (it.c || '#f4f1ea') + '" stroke="rgba(60,40,30,.35)" stroke-width="1"/>';
   });
-  C16_BY.forEach(by => { shelves += '<rect x="6" y="' + (by + 3) + '" width="288" height="8" rx="3" fill="#7a5a30" stroke="#3a2916" stroke-width="1.6"/>'; });
-  const svg = '<svg viewBox="0 0 300 520" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + shelves + bottles + '</svg>';
-  if (el) el.innerHTML = svg;
-  return svg;
+  if (lado !== 'vj') C16_BY.forEach(by => { shelves += '<rect x="6" y="' + (by + 3) + '" width="288" height="8" rx="3" fill="#7a5a30" stroke="#3a2916" stroke-width="1.6"/>'; });
+  return '<svg width="900" height="1560" viewBox="0 0 300 520" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + shelves + bottles + '</svg>';
 }
 // ---- (v1.319) 1.6: os frascos ficam no QUADRO (3D), em dois grupos; a câmera de verdade dá o zoom em cada grupo ----
 // Cada grupo é uma folha no quadro: em cima o nome em giz (escrito letra a letra), embaixo a estante desenhada (o mesmo SVG de antes).
 // Medidas em unidades da cena, no plano do quadro (x para a direita, y para cima, a partir do centro do quadro).
-const Q16_W = 6.4, Q16_CAB = 1.6, Q16_H = Q16_W * 520 / 300 + Q16_CAB, Q16_LX = 4.0, Q16_LY = -1.5, Q16_PX = 160;
+const Q16_W = 5.1, Q16_CAB = 1.6, Q16_H = Q16_W * 520 / 300 + Q16_CAB, Q16_LX = 5.35, Q16_LY = -0.4, Q16_PX = 190;
+const Q16_LADOS = ['esq', 'meio', 'dir', 'vj'], Q16_X = { esq: -Q16_LX, meio: 0, dir: Q16_LX, vj: 0 };   // vj: o Be(OH)₂ e o Mg(OH)₂, que escorregam do meio pra direita
 const Q16_CW = 16, Q16_CH = 3.0, Q16_CY = 6.75, Q16_CPX = 120;   // (v1.321) faixa do título no alto do quadro
 const Q16 = { g: null, grupos: {}, rodando: false };
 (function montarQuadro16() {
   const g = new THREE.Group(); g.position.set(LOUSA.x, LOUSA.y, LOUSA.z); g.rotation.y = -Math.PI / 2; g.visible = false; scene.add(g);
   Q16.g = g;
-  ['esq', 'dir'].forEach(lado => {
+  Q16_LADOS.forEach(lado => {
     const cv = _cv(Math.round(Q16_W * Q16_PX), Math.round(Q16_H * Q16_PX));
     const tex = texCrisp(new THREE.CanvasTexture(cv)); tex.anisotropy = 8;
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, opacity: 0 });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(Q16_W, Q16_H), mat);
-    m.position.set(lado === 'esq' ? -Q16_LX : Q16_LX, Q16_LY, 0.06); m.renderOrder = 2; g.add(m);
-    Q16.grupos[lado] = { cv, tex, mat, img: null, nome: lado === 'esq' ? 'Hidrácidos' : 'Oxiácidos',
+    m.position.set(Q16_X[lado], Q16_LY, lado === 'vj' ? 0.09 : 0.06); m.renderOrder = lado === 'vj' ? 3 : 2; g.add(m);
+    Q16.grupos[lado] = { cv, tex, mat, m, img: null, nome: { esq: 'Solúveis', meio: 'Pouco solúveis', dir: 'Praticamente\ninsolúveis', vj: '' }[lado],
                          nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 };
   });
   // (v1.321) o título e o subtítulo também ficam no quadro, em giz, acima dos grupos
@@ -13214,7 +13212,7 @@ const Q16 = { g: null, grupos: {}, rodando: false };
   const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: false });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(Q16_CW, Q16_CH), mat);
   m.position.set(0, Q16_CY, 0.06); m.renderOrder = 2; g.add(m);
-  Q16.cab = { cv, tex, mat, titulo: 'Classificação dos ácidos', sub: 'a) Quanto à presença de oxigênio', tT: null, sT: null, kt: 0, ks: 0, vis: 1, visAlvo: 1 };
+  Q16.cab = { cv, tex, mat, titulo: 'Classificação das bases', sub: 'a) Quanto à solubilidade em água', tT: null, sT: null, kt: 0, ks: 0, vis: 1, visAlvo: 1 };
 })();
 function q16DesenhaCab() {
   const C = Q16.cab, c = C.cv.getContext('2d'), W = C.cv.width, H = C.cv.height, P = Q16_CPX;
@@ -13232,8 +13230,8 @@ function q16DesenhaCab() {
   c.globalCompositeOperation = 'source-over';
   C.tex.needsUpdate = true;
 }
-function cena16Titulo() { Q16.cab.tT = animNow(); Q16.g.visible = true; q16Anda(); }      // "Classificação dos ácidos" se escreve no quadro
-function mostrarCena16Sub() { Q16.cab.sT = animNow(); Q16.g.visible = true; q16Anda(); }  // "a) Quanto à presença de oxigênio" se escreve
+function cena16Titulo() { Q16.cab.tT = animNow(); Q16.g.visible = true; q16Anda(); }      // "Classificação das bases" se escreve no quadro
+function mostrarCena16Sub() { Q16.cab.sT = animNow(); Q16.g.visible = true; q16Anda(); }  // "a) Quanto à solubilidade em água" se escreve
 (function mascaraGiz() {   // (v1.319) a máscara com o grão do giz, usada no título e nos subtítulos (CSS --giz)
   const cv = _cv(150, 150), g = cv.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, 150, 150); g.globalCompositeOperation = 'destination-out';
@@ -13281,32 +13279,36 @@ function q16Desenha(lado) {
     const s = W / 300, lw = 54, lh = lw * 300 / 512;   // em unidades do SVG: ~3/4 da largura do frasco (69)
     (G.etiquetas || []).forEach(e => etiquetaColada(c, e.cv, e.cx * s, hc + (e.by - 44 - lh / 2) * s, lw * s, lh * s));
   }
-  if (G.k > 0) {   // o nome, em giz verde
+  if (G.k > 0) {   // o nome, em giz
     c.save(); c.beginPath(); c.rect(0, 0, W, hc); c.clip();
-    c.font = '800 ' + Math.round(hc * 0.6) + 'px system-ui, Segoe UI, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left';
-    const x0 = (W - c.measureText(G.nome).width) / 2, y = hc * 0.56, parte = G.nome.slice(0, G.k);
-    c.fillStyle = '#fd7fc0'; c.fillText(parte, x0, y);
-    if (G.br > 0) { c.globalAlpha = G.br; c.shadowColor = '#ffacd7'; c.shadowBlur = 60 * G.br; c.fillStyle = '#ffb8dd'; c.fillText(parte, x0, y); c.fillText(parte, x0, y); }
+    let px = hc * 0.44; const linhas = G.nome.split('\n'), fonte = () => { c.font = '800 ' + Math.round(px) + 'px system-ui, Segoe UI, sans-serif'; };
+    fonte(); const maior = Math.max(...linhas.map(l => c.measureText(l).width)); if (maior > W * 0.96) { px *= W * 0.96 / maior; fonte(); }
+    c.textBaseline = 'middle'; c.textAlign = 'left';
+    let k = G.k;
+    const escreve = () => { k = G.k; linhas.forEach((l, i) => { const p = l.slice(0, Math.max(0, k)); k -= l.length + 1; c.fillText(p, (W - c.measureText(l).width) / 2, hc * 0.5 + (i - (linhas.length - 1) / 2) * px * 1.02); }); };
+    c.fillStyle = '#fd7fc0'; escreve();
+    if (G.br > 0) { c.globalAlpha = G.br; c.shadowColor = '#ffacd7'; c.shadowBlur = 60 * G.br; c.fillStyle = '#ffb8dd'; escreve(); escreve(); }
     c.globalAlpha = 1; c.shadowBlur = 0;
     c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(GRAO_GIZ, 'repeat'); c.fillRect(0, 0, W, hc);   // o grão do giz
     c.restore();
   }
   G.tex.needsUpdate = true;
 }
-function q16Monta(lado, grande) {   // (re)desenha a estante do grupo (fórmula grande sem nome, ou normal)
-  const G = Q16.grupos[lado];
-  const itens = lado === 'esq' ? C16_HIDRA : C16_OXI;
-  const svg = montarEstante16(null, itens, lado === 'esq' ? 1600 : 1620, grande, true).replace('<svg ', '<svg width="900" height="1560" ');
-  // (v1.324) as etiquetas são as de papel dos béqueres (exemplos com pipeta): fórmula + faixa verde com o nome; grande = só a fórmula
-  G.etiquetas = itens.map((it, i) => ({ cv: etiquetaCanvas(partesFormula(it.f), grande ? '' : 'ác. ' + it.n.toLowerCase()),
-                                        cx: C16_CX[i % 2], by: C16_BY[(i / 2) | 0] }));
+function q16Monta(lado) {   // desenha a estante do grupo
+  const G = Q16.grupos[lado], itens = C16_ESTANTES[lado];
+  // (v1.324) as etiquetas são as de papel dos béqueres (exemplos com pipeta): fórmula + faixa com o nome
+  G.etiquetas = itens.map(it => ({ cv: etiquetaCanvas(partesFormula(it.f), 'hidróxido de ' + it.n), cx: C16_CX[0] + (C16_CX[1] - C16_CX[0]) * it.p[0], by: C16_BY[it.p[1]] }));
   const img = new Image(); img.onload = () => { G.img = img; q16Desenha(lado); };
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(montarEstante16(lado, 1600 + 20 * Q16_LADOS.indexOf(lado)));
 }
 function q16Anda() { if (!Q16.rodando) { Q16.rodando = true; requestAnimationFrame(q16Passo); } }
 function q16Passo() {
   const ag = animNow(); let mexe = false;
-  ['esq', 'dir'].forEach(l => {
+  if (Q16.vjT != null) {   // o Be(OH)₂ e o Mg(OH)₂ escorregam pra terceira estante (1,7 s)
+    const p = Math.min(1, (ag - Q16.vjT) / 1700), e = p * p * (3 - 2 * p);
+    Q16.grupos.vj.m.position.x = Q16_LX * e; if (p < 1) mexe = true;
+  }
+  Q16_LADOS.forEach(l => {
     const G = Q16.grupos[l]; let suja = false;
     if (G.nomeT != null) { const k = Math.max(0, Math.min(G.nome.length, Math.floor((ag - G.nomeT) / 85) + 1)); if (k !== G.k) { G.k = k; suja = true; } if (k < G.nome.length) mexe = true; }
     if (G.pulsaT != null) {   // brilha e apaga em 1,3 s
@@ -13328,12 +13330,13 @@ function q16Passo() {
   }
   if (sujaC) q16DesenhaCab();
   { const d = C.visAlvo - C.vis; if (Math.abs(d) > 0.004) { C.vis += d * 0.1; mexe = true; } else C.vis = C.visAlvo; C.mat.opacity = C.vis; }
-  Q16.g.visible = Q16.grupos.esq.vis > 0.002 || Q16.grupos.dir.vis > 0.002 || (C.vis > 0.002 && (C.kt > 0 || C.ks > 0));
+  Q16.g.visible = Q16_LADOS.some(l => Q16.grupos[l].vis > 0.002) || (C.vis > 0.002 && (C.kt > 0 || C.ks > 0));
   if (mexe) requestAnimationFrame(q16Passo); else Q16.rodando = false;
 }
-function q16Some() { ['esq', 'dir'].forEach(l => { Q16.grupos[l].visAlvo = 0; }); Q16.cab.visAlvo = 0; q16Anda(); }
+function q16Some() { Q16_LADOS.forEach(l => { Q16.grupos[l].visAlvo = 0; }); Q16.cab.visAlvo = 0; q16Anda(); }
 function q16Zera() {   // some na hora e apaga os nomes
-  ['esq', 'dir'].forEach(l => { const G = Q16.grupos[l]; Object.assign(G, { nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
+  Q16.vjT = null; Q16.grupos.vj.m.position.x = 0;
+  Q16_LADOS.forEach(l => { const G = Q16.grupos[l]; Object.assign(G, { nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
   Object.assign(Q16.cab, { tT: null, sT: null, kt: 0, ks: 0, vis: 1, visAlvo: 1 }); Q16.cab.mat.opacity = 1; q16DesenhaCab();
   Q16.g.visible = false;
 }
@@ -13346,36 +13349,9 @@ function camQuadro16(lx, ly, w, h, topo = 0.22, emCima = false) {   // emCima: s
   return { theta: -Math.PI / 2, phi: 1.55, dist: d, target: [LOUSA.x - 0.1, ty, LOUSA.z + lx] };
 }
 const Q16_TOPO = Q16_CY + Q16_CH / 2, Q16_BASE = Q16_LY - Q16_H / 2;   // (v1.321) o título faz parte do quadro: enquadra do título até a base dos grupos
-const q16Cam = qual => qual === 'esq' ? camQuadro16(-Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H, 0.02, true)
-                     : qual === 'dir' ? camQuadro16(Q16_LX, Q16_LY, Q16_W + 0.5, Q16_H, 0.02, true)
-                     : camQuadro16(0, (Q16_TOPO + Q16_BASE) / 2, Q16_CW, Q16_TOPO - Q16_BASE, 0.02);
-function cena16FormulaGrande(on) {   // remonta as duas estantes (fórmula grande sem nome, ou normal)
-  q16Monta('esq', on); q16Monta('dir', on);
-  montarEstante16($id('c16fEsq'), C16_HIDRA, 1600, on);
-  montarEstante16($id('c16fDir'), C16_OXI, 1620, on);
-}
-// (v1.319) no toque na tela do 1.6: a câmera chega perto da coluna dos hidrácidos e passeia de cima a baixo (o título sai).
-// O próximo movimento de câmera (camGen) encerra o passeio.
-function cena16Passeia(on) {
-  cena16El.classList.toggle('passeia', on);
-  if (!on) return;
-  const t = Math.tan(25 * Math.PI / 180), asp = innerWidth / innerHeight;
-  const V = Math.max(Q16_W * 0.72 / asp, Q16_H * 0.55), d = V / 2 / t;   // altura que a tela mostra: os frascos cabem de lado a lado e ainda sobra o que percorrer
-  const topo = Q16_LY + Q16_H / 2, base = Q16_LY - Q16_H / 2;
-  const yCima = LOUSA.y + topo - V / 2 + 0.2, yBaixo = LOUSA.y + base + V * 0.33;   // embaixo sobra espaço pro "Toque na tela"
-  const cam = y => ({ theta: -Math.PI / 2, phi: 1.55, dist: d, target: [LOUSA.x - 0.1, y, LOUSA.z - Q16_LX] });
-  irParaCamera(cam(yCima), true, 1100);
-  const gen = camGen;
-  setTimeout(() => {
-    if (gen !== camGen) return;
-    const t0 = animNow();
-    (function passo() {
-      if (gen !== camGen) return;
-      target.y = yCima + (yBaixo - yCima) * (1 - Math.cos(Math.PI * (animNow() - t0) / 4500)) / 2;
-      updateCamera(); requestAnimationFrame(passo);
-    })();
-  }, 1150);
-}
+const q16Cam = qual => { const f = innerWidth > innerHeight ? 1.25 : 1;   // na tela deitada sobra uma faixa embaixo pro "Toque na tela"
+  return qual ? camQuadro16(Q16_X[qual], Q16_LY - Q16_H * (f - 1) / 2, Q16_W + 0.5, Q16_H * f, 0.02, true)
+              : camQuadro16(0, (Q16_TOPO + Q16_BASE) / 2, Q16_CW, Q16_TOPO - Q16_BASE, 0.02); };
 function cena16Zoom(qual) {   // (v1.319) a câmera enquadra o grupo da esquerda, o da direita ou os dois (null)
   irParaCamera(q16Cam(qual), true, 1400);
 }
@@ -13386,7 +13362,7 @@ function iniciarCena16() {
   cena16El.querySelectorAll('.c16-nome').forEach(n => n.classList.remove('show', 'pulsa'));
   cena16El.querySelector('.c16-sub').classList.remove('show');
   q16Zera();
-  cena16FormulaGrande(false);   // (re)monta no tamanho normal, com nomes
+  Q16_LADOS.forEach(q16Monta);
   cena16El.querySelector('.c16-titulo').classList.remove('show');   // (v1.320) o título só se escreve quando a câmera chega no quadro (4,05 s)
 }
 // t2: some o cenário 3D em fade, deixando só o quadro + o título
@@ -13401,13 +13377,15 @@ function limparTelaCena16() {
   pipette.visible = false;
 }
 function mostrarCena16Estantes() {   // (v1.319) os dois grupos aparecem no quadro e a câmera enquadra os dois
-  ['esq', 'dir'].forEach(l => { const G = Q16.grupos[l]; G.visAlvo = 1; G.luzAlvo = 1; });
+  Q16_LADOS.forEach(l => { const G = Q16.grupos[l]; G.visAlvo = 1; G.luzAlvo = 1; });
   q16Anda(); irParaCamera(q16Cam(null), true, 1500);
 }
-function cena16Ilumina(qual) {   // acende um grupo e apaga o outro (fade)
-  Q16.grupos.esq.luzAlvo = qual === 'esq' ? 1 : 0.28; Q16.grupos.dir.luzAlvo = qual === 'dir' ? 1 : 0.28; q16Anda();
-}
-function cena16IluminaAmbas() { Q16.grupos.esq.luzAlvo = Q16.grupos.dir.luzAlvo = 1; q16Anda(); }   // os dois acesos (fade)
+function q16Luz(acesas) { Q16_LADOS.forEach(l => { Q16.grupos[l].luzAlvo = acesas.includes(l) ? 1 : 0.28; }); q16Anda(); }
+function cena16Ilumina(qual) { q16Luz([qual, qual === (Q16.vjT != null ? 'dir' : 'meio') ? 'vj' : '']); }   // acende um grupo e apaga os outros (o Be e o Mg seguem a estante em que estão)
+function cena16IluminaAmbas() { q16Luz(Q16_LADOS); }   // todos acesos (fade)
+function q16Excecoes() { q16Luz(['vj']); }             // só o Be(OH)₂ e o Mg(OH)₂ acesos
+function q16Escorrega() { Q16.vjT = animNow(); q16Anda(); }
+function q16Moveu() { if (Q16.vjT == null) Q16.vjT = animNow() - 1700; }   // garante os dois na terceira estante
 function cena16Nome(qual) { const G = Q16.grupos[qual]; if (G.nomeT == null) { G.nomeT = animNow(); q16Anda(); } }   // o nome se escreve em giz
 function cena16Pulsa(qual) { Q16.grupos[qual].pulsaT = animNow(); q16Anda(); }
 function esconderCena16() {
@@ -13994,7 +13972,7 @@ function c18eIniciar() {
   setTimeout(montarAparelho18e, 1900);                             // quando a câmera para: aparelho em fade in (lâmpada apagada, eletrodo fora)
 }
 
-// ---- Quiz rápido entre 1.6 e 1.7 (hidrácido x oxiácido) ----
+// ---- Quiz rápido entre 1.6 e 1.7 (solubilidade: solúvel, pouco solúvel, praticamente insolúvel) ----
 const quizMiniEl = $id('quizMini');
 // esconde TODOS os overlays de quiz/card (evita que uma cena fique sobreposta a outra)
 function limparOverlaysQuiz() {
@@ -14008,16 +13986,17 @@ const qmIssoAudio = new Audio('audios/isso!_v2.mp3');
 const qmElogios = [qmIssoAudio, new Audio('audios/muitobem!_v2.mp3'), new Audio('audios/boa!_v2.mp3'), new Audio('audios/perfeito!.mp3'), new Audio('audios/excelente!.mp3')];
 const qmElogio = () => qmElogios[Math.floor(Math.random() * qmElogios.length)];
 const qmApplause = new Audio('audios/applause.mp3');
-const qmD16W = new Audio('audios/dialogo1.6W_v3.mp3');   // (v1.303) erros do mini-quiz com a voz 2
-const qmD16R = new Audio('audios/dialogo1.6R_v3.mp3');
+const qmD16W = new Audio('audios/dialogo1.6W.mp3');   // (v1.303) erros do mini-quiz com a voz 2
+const qmD16R = new Audio('audios/dialogo1.6R.mp3'), qmD16S = new Audio('audios/dialogo1.6S.mp3');   // R: era solúvel; S: pouco solúvel (e o Be e o Mg); W: insolúvel
 // transições: 1->2 eesseaqui, 2->3 maisesse, 3->4 eesseaqui, 4->5 maisesse, 5->6 sómaisesse
 const qmTransAudios = [
   new Audio('audios/eesseaqui_v2.mp3'), new Audio('audios/maisesse_v2.mp3'),
   new Audio('audios/eesseaqui_v2.mp3'), new Audio('audios/maisesse_v2.mp3'), new Audio('audios/sómaisesse_v2.mp3'),
 ];
 const QM_POOL = [
-  { f: 'HF', t: 'hidra' }, { f: 'HCl', t: 'hidra' }, { f: 'HBr', t: 'hidra' }, { f: 'HI', t: 'hidra' }, { f: 'H2S', t: 'hidra' }, { f: 'HCN', t: 'hidra' },
-  { f: 'H2SO4', t: 'oxi' }, { f: 'HNO3', t: 'oxi' }, { f: 'H3PO4', t: 'oxi' }, { f: 'H2CO3', t: 'oxi' }, { f: 'HClO', t: 'oxi' }, { f: 'HClO4', t: 'oxi' }, { f: 'H4SiO4', t: 'oxi' },
+  { f: 'NaOH', t: 'sol' }, { f: 'KOH', t: 'sol' }, { f: 'LiOH', t: 'sol' }, { f: 'RbOH', t: 'sol' }, { f: 'CsOH', t: 'sol' }, { f: 'NH4OH', t: 'sol' },
+  { f: 'Ca(OH)2', t: 'pou' }, { f: 'Sr(OH)2', t: 'pou' }, { f: 'Ba(OH)2', t: 'pou' },
+  { f: 'Fe(OH)3', t: 'ins' }, { f: 'Cu(OH)2', t: 'ins' }, { f: 'Al(OH)3', t: 'ins' }, { f: 'Zn(OH)2', t: 'ins' }, { f: 'Mg(OH)2', t: 'ins', exc: true }, { f: 'Be(OH)2', t: 'ins', exc: true },
 ];
 let qmQuestoes = [], qmIdx = 0, qmResp = false, qmAcertos = 0, qmToken = 0, qmUltimaCerta = true;
 // frasco grande com a fórmula em destaque (sem nome)
@@ -14043,9 +14022,7 @@ function iniciarQuizMini() {
   const est = cena16El.querySelector('.c16-estantes'); est.style.cssText = '';
   cena16El.classList.remove('montada', 'zoom-esq', 'zoom-dir', 'passeia', 'anda'); cena16El.querySelector('.c16-estantes').style.translate = '';   // some as estantes; título + subtítulo ficam
   const emb = arr => arr.slice().sort(() => Math.random() - 0.5);
-  const hidras = emb(QM_POOL.filter(a => a.t === 'hidra')).slice(0, 3);   // 3 hidrácidos
-  const oxis = emb(QM_POOL.filter(a => a.t === 'oxi')).slice(0, 3);       // 3 oxiácidos
-  qmQuestoes = emb(hidras.concat(oxis));                                   // embaralha os 6
+  qmQuestoes = emb(['sol', 'pou', 'ins'].flatMap(t => emb(QM_POOL.filter(a => a.t === t)).slice(0, 2)));   // 2 de cada, embaralhadas
   qmIdx = 0; qmAcertos = 0; qmToken++;
   quizMiniEl.setAttribute('aria-hidden', 'false'); quizMiniEl.classList.remove('show');
   $id('qmFim').classList.remove('show');
@@ -14078,11 +14055,11 @@ function qmResponder(val, btn) {
     qmAcertos++; playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete(); const elg = qmElogio(); tocarAudioQuiz(elg); feedback = elg;   // funfare + applause + confete + elogio aleatório
   } else {
     playSfx('error'); playSfx('lowscore');
-    feedback = (acido.t === 'hidra') ? qmD16W : qmD16R;   // era hidrácido -> 1.6W ; era oxiácido -> 1.6R
+    feedback = acido.t === 'sol' ? qmD16R : acido.t === 'pou' || acido.exc ? qmD16S : qmD16W;
     const fb = feedback, tok = qmToken;
     setTimeout(() => { if (tok === qmToken) tocarAudioQuiz(fb); }, 900);
   }
-  qmUmaVez(feedback, qmDepoisFeedback, certo ? 4000 : 8000);
+  qmUmaVez(feedback, qmDepoisFeedback, certo ? 4000 : 11000);
 }
 function qmDepoisFeedback() {
   const proceder = () => {
@@ -14109,7 +14086,7 @@ function esconderQuizMini() {
   qmToken++; veuQuiz(false);
   quizMiniEl.setAttribute('aria-hidden', 'true'); quizMiniEl.classList.remove('show');
   $id('qmFim').classList.remove('show');
-  qmElogios.concat([qmApplause, qmD16W, qmD16R], qmTransAudios).forEach(pararAudioQuiz);
+  qmElogios.concat([qmApplause, qmD16W, qmD16R, qmD16S], qmTransAudios).forEach(pararAudioQuiz);
 }
 quizMiniEl.querySelectorAll('.qm-opt').forEach(b => { const h = () => qmResponder(b.dataset.v, b); b.addEventListener('click', h); b.addEventListener('pointerup', h); });
 $id('qmRefazer').addEventListener('click', () => { const i = idxFaixa('dialogo1.6A'); if (i >= 0) tocarFaixa(i); });     // refaz o quiz (reinicia o 1.6A)
