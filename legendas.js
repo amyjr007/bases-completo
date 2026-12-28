@@ -2,6 +2,18 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz5-fim-va": [
+    [0.0, 2.8, "Muito bem, você chegou até o fim!"],
+    [2.8, 7.64, "Mas ó, a nomenclatura das bases de NOX variável ainda pode melhorar."],
+    [7.64, 11.88, "Que tal voltar no sumário e revisar a tabela do NOX e os exemplos?"],
+    [11.88, 15.72, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  ],
+  "quiz5-fim-fx": [
+    [0.0, 2.8, "Muito bem, você chegou até o fim!"],
+    [2.8, 7.4, "Mas ó, a nomenclatura das bases de NOX fixo ainda pode melhorar."],
+    [7.4, 10.16, "Que tal voltar no sumário e revisar essa parte?"],
+    [10.16, 13.88, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  ],
   "quiz4-1Ei": [
     [0.0, 6.44, "Não, calma. As da família 2A são pouco solúveis, menos o berílio e o magnésio."],
     [6.44, 8.84, "O resto é praticamente insolúvel."],
@@ -19,203 +31,212 @@ var LEGENDAS = {
     [0.0, 5.32, "Não, calma aí. As bases da família 2A são pouco solúveis, lembra?"],
     [5.32, 7.96, "Menos o berílio e o magnésio."]
   ],
-  "dialogo1.9T0": [
-    [0.0, 4.68, "Certo, antes de seguirmos, vamos revisar a tabela de NOX pros ácidos."],
-    [4.88, 7.12, "Ela é a base pra nossa nomenclatura."],
-    [8.16, 13.76, "Vou colocar aqui duas bolinhas que você vai poder mudar a carga arrastando elas, assim:"]
+  "dialogo1.9T0_v2": [
+    [0.0, 4.84, "Certo, antes de seguirmos, vamos revisar a tabela de NOX dos metais."],
+    [4.84, 7.96, "Ela é a base pra nossa nomenclatura."],
+    [8.0, 10.08, "Vou colocar aqui duas bolinhas que você"],
+    [10.08, 13.88, "vai poder mudar a carga arrastando elas, assim:"]
   ],
-  "dialogo1.9T1_v2": [
-    [0.0, 6.24, "Tá, lá vai a primeira: Pra dar nome aos ácidos, precisamos do NOX do elemento central."],
-    [6.95, 10.8, "O NOX do elemento central varia de quanto até quanto?"]
+  "dialogo1.9T1": [
+    [0.0, 5.8, "Tá, lá vai a primeira: Quais são os dois NOX possíveis do ferro?"]
   ],
-  "dialogo1.9T1W": [
-    [0.0, 7.36, "Quase! O NOX do elemento central nos oxiácidos vai de +1 até +7. Tenta de novo!"]
+  "dialogo1.9T1W_v2": [
+    [0.0, 5.2, "Quase! O ferro pode ter NOX +2 ou +3."],
+    [5.2, 6.68, "Tenta de novo!"]
   ],
-  "dialogo1.9T2": [
-    [0.0, 3.92, "Agora mova a bolinha até um NOX considerado baixo."]
+  "dialogo1.9T2_v2": [
+    [0.0, 5.56, "Agora mova a bolinha até o NOX do ferro que leva a terminação OSO."]
   ],
-  "dialogo1.9T2W": [
-    [0.0, 5.92, "Calma: de +1 a +4, o NOX é considerado baixo. Tenta de novo!"]
+  "dialogo1.9T2W_v2": [
+    [0.0, 3.92, "Calma: a terminação OSO é do menor NOX."],
+    [3.92, 6.0, "Pro ferro, é o +2."],
+    [6.0, 7.56, "Tenta de novo!"]
   ],
-  "dialogo1.9T3_v2": [
-    [0.0, 6.16, "No caso do NOX do elemento central em ácidos, quais são os NOX mais baixos possíveis?"]
+  "dialogo1.9T3": [
+    [0.0, 5.08, "Agora o cobre: quais são os dois NOX possíveis dele?"]
   ],
-  "dialogo1.9T3W": [
-    [0.0, 6.16, "Pensa bem: os menores NOX possíveis são +1 e +2. Tenta de novo!"]
+  "dialogo1.9T3W_v2": [
+    [0.0, 4.68, "Pensa bem: os NOX do cobre são +1 e +2."],
+    [4.68, 6.28, "Tenta de novo!"]
   ],
-  "dialogo1.9T3R": [
-    [0.0, 8.08, "Isso, +1 e +2 são os menores NOX possíveis. Nesse caso, no nome, teremos um prefixo…"]
+  "dialogo1.9T3R_v2": [
+    [0.0, 7.8, "Isso, +1 e +2. Então, quando o cobre tá com +1, a terminação do nome vai ser…"]
   ],
-  "dialogo1.9T3RW": [
-    [0.0, 7.76, "Não… quando o NOX é um dos menores, +1 ou +2, o prefixo é HIPO. Tenta de novo!"]
+  "dialogo1.9T3RW_v2": [
+    [0.0, 5.92, "Não… o +1 é o menor NOX do cobre, então a terminação é OSO."],
+    [5.92, 7.4, "Tenta de novo!"]
   ],
-  "dialogo1.9T4": [
-    [0.0, 3.92, "Agora arraste a bolinha pra um NOX considerado alto."]
+  "dialogo1.9T4_v2": [
+    [0.0, 5.48, "Agora arraste a bolinha pro NOX do estanho que leva a terminação ICO."]
   ],
-  "dialogo1.9T4W": [
-    [0.0, 5.84, "Calma: de +5 a +7, o NOX é considerado alto. Tenta de novo!"]
+  "dialogo1.9T4W_v2": [
+    [0.0, 4.04, "Calma: o estanho pode ter +2 ou +4."],
+    [4.04, 7.6, "A terminação ICO é do maior, o +4."],
+    [7.6, 9.08, "Tenta de novo!"]
   ],
-  "dialogo1.9T4R": [
-    [0.0, 4.48, "Certo, quando o NOX é alto, a terminação do nome vai ser…"]
+  "dialogo1.9T4R_v2": [
+    [0.0, 4.08, "Certo! E, lembrando que o estanho usa o nome em latim,"],
+    [4.08, 7.96, "stannum, o nome da base fica hidróxido…"]
   ],
-  "dialogo1.9T4RW": [
-    [0.0, 5.2, "Não… quando o NOX é alto, a terminação é ICO. Tenta de novo!"]
+  "dialogo1.9T4RW_v2": [
+    [0.0, 6.84, "Não… com o nome em latim, stannum, e a terminação ICO, fica estânico."],
+    [6.84, 8.36, "Tenta de novo!"]
   ],
-  "dialogo1.9T5": [
-    [0.0, 4.32, "Agora, tem um NOX que é o máximo possível no caso dos ácidos."],
-    [4.72, 7.2, "Arraste a bolinha até esse NOX."]
+  "dialogo1.9T5_v2": [
+    [0.0, 5.32, "Agora, o chumbo. Arraste a bolinha até o maior NOX dele."]
   ],
-  "dialogo1.9T5W": [
-    [0.0, 5.92, "Lembra: o maior NOX possível nos oxiácidos é +7. Tenta de novo!"]
+  "dialogo1.9T5W_v2": [
+    [0.0, 3.88, "Lembra: o chumbo pode ter +2 ou +4."],
+    [3.88, 7.4, "O maior é o +4. Tenta de novo!"]
   ],
-  "dialogo1.9T5R": [
-    [0.0, 4.32, "Isso! Quando é o máximo, o prefixo usado no nome é…"]
+  "dialogo1.9T5R_v2": [
+    [0.0, 7.24, "Isso! E, com o nome em latim, plumbum, a base com esse NOX se chama hidróxido…"]
   ],
-  "dialogo1.9T5RW": [
-    [0.0, 6.4, "Não… quando o NOX é o máximo, o prefixo é HIPER, ou PER, que é o mais usado."],
-    [6.44, 7.36, "Tenta de novo!"]
+  "dialogo1.9T5RW_v2": [
+    [0.0, 6.24, "Não… com o nome em latim, plumbum, e a terminação ICO, fica plúmbico."],
+    [6.24, 7.8, "Tenta de novo!"]
   ],
-  "dialogo1.9T6": [
-    [0.0, 6.08, "Perfeito. Pra fechar, coloque uma bolinha num NOX baixo e a outra num NOX alto."]
+  "dialogo1.9T6_v2": [
+    [0.0, 5.48, "Perfeito. Pra fechar, coloque as duas bolinhas nos dois NOX do ouro."]
   ],
-  "dialogo1.9T6W": [
-    [0.0, 7.36, "Lembra: de +1 a +4 é baixo, e de +5 a +7 é alto. Tenta de novo!"]
+  "dialogo1.9T6W_v2": [
+    [0.0, 3.76, "Lembra: o ouro pode ter +1 ou +3."],
+    [3.76, 5.24, "Tenta de novo!"]
   ],
-  "dialogo1.9T7": [
-    [0.0, 4.76, "Muito bem! Agora você está mais preparado pra dar nome aos oxiácidos."],
-    [4.96, 6.96, "Vamos treinar com mais exemplos."]
+  "dialogo1.9T7_v2": [
+    [0.0, 4.64, "Muito bem! Agora você está mais preparado pra dar nome às bases."],
+    [4.64, 7.24, "Vamos treinar com mais exemplos."]
   ],
-  "quiz5-fim-ot": [
-    [0.0, 1.0, "Parabéns!"],
-    [1.12, 6.32, "Você mandou muito bem no quiz e já tá dando nome aos ácidos como um profissional!"],
-    [6.36, 7.52, "Tá craque, hein?!"]
+  "quiz5-fim-ot_v2": [
+    [0.0, 3.2, "Parabéns! Você mandou muito bem no quiz"],
+    [3.2, 6.04, "e já tá dando nome às bases como um profissional!"],
+    [6.04, 7.72, "Tá craque, hein?!"]
   ],
-  "quiz5-fim-hi": [
-    [0.0, 2.8, "Muito bem, você chegou até o fim!"],
-    [2.88, 6.72, "Mas ó, a nomenclatura dos hidrácidos ainda pode melhorar."],
-    [6.76, 9.44, "Que tal voltar no sumário e revisar essa parte?"],
-    [9.52, 12.64, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  "quiz5-fim-nx_v2": [
+    [0.0, 2.72, "Muito bem, você chegou até o fim!"],
+    [2.72, 6.88, "Mas ó, o cálculo do NOX do metal ainda pode melhorar."],
+    [6.88, 12.08, "Que tal voltar no sumário e revisar o exemplo do Fe(OH)₂ e o atalho do NOX?"],
+    [12.08, 15.96, "Depois, refaz o quiz pra ver como você evoluiu!"]
   ],
-  "quiz5-fim-nx": [
-    [0.0, 2.32, "Muito bem, você chegou até o fim!"],
-    [2.72, 7.28, "Mas ó, o cálculo do NOX do elemento central ainda pode melhorar."],
-    [7.52, 12.72, "Que tal voltar no sumário e revisar o exemplo do HClO e o atalho do NOX?"],
-    [12.84, 16.08, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  "dialogo3F_v2": [
+    [0.0, 5.27, "Pra fechar, vamos fazer mais um exemplo: o Pb(OH)₂."],
+    [5.72, 8.16, "Vamos usar o atalho do NOX de novo."],
+    [8.16, 13.24, "Aqui tem 2 OH. Então, o NOX do chumbo é +2."],
+    [13.24, 16.84, "Pronto! Agora, vamos pro nome."]
   ],
-  "quiz5-fim-ox": [
-    [0.0, 2.68, "Muito bem, você chegou até o fim!"],
-    [2.88, 7.12, "Mas ó, a nomenclatura dos oxiácidos ainda pode melhorar."],
-    [7.16, 11.28, "Que tal voltar no sumário e revisar a tabela do NOX e os exemplos?"],
-    [11.4, 14.64, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  "dialogo3G_v2": [
+    [0.0, 2.6, "O NOX do chumbo é +2."],
+    [2.6, 9.72, "Lembrando que o chumbo pode ser +2 ou +4, esse é o menor ou o maior NOX dele?"]
   ],
-  "quiz5-4Ec": [
-    [0.0, 5.92, "Ei, calma, essa é uma das exceções à regra. O nome é ácido carbônico."]
+  "dialogo3GR_v2": [
+    [0.0, 4.36, "Isso! Se é o menor, a terminação é OSO."]
   ],
-  "dialogo3F": [
-    [0.0, 4.64, "Pra fechar, vamos fazer mais um exemplo: o HClO₄."],
-    [5.6, 7.68, "Vamos usar o atalho do NOX de novo."],
-    [8.0, 13.36, "Aqui tem 4 oxigênios. 4… vezes 2… dá… 8!"],
-    [14.08, 17.6, "Agora, subtrai o número de hidrogênios: aqui só tem um."],
-    [18.08, 24.0, "8… menos 1… dá… 7! Pronto, o NOX do cloro é +7."],
-    [24.72, 26.32, "Agora, vamos pro nome."]
+  "dialogo3GW_v2": [
+    [0.0, 5.08, "Calma, vamos lembrar: o chumbo pode ser +2 ou +4."],
+    [5.08, 10.84, "O +2 é o menor. E, se é o menor, a terminação é OSO, não é?"]
   ],
-  "dialogo3G": [
-    [0.0, 5.04, "O NOX do cloro é +7. Esse NOX é alto ou baixo?"]
+  "dialogo3H_v2": [
+    [0.0, 3.0, "E qual o nome do chumbo em latim?"]
   ],
-  "dialogo3GR": [
-    [0.0, 3.52, "Isso! Se é alto, a terminação é ICO."]
+  "dialogo3HR_v2": [
+    [0.0, 4.2, "Perfeito! Plumbum, que é de onde vem o símbolo Pb."],
+    [4.45, 10.76, "Prooonto… Já temos tudo pra dar nome à base: o nome em latim e a terminação OSO!"],
+    [10.93, 13.36, "Então o nome dela é hidróxido…"],
+    [13.36, 16.72, "plumb… oso… Hidróxido plumboso!"],
+    [16.72, 18.88, "Ou hidróxido de chumbo II!"],
+    [18.88, 20.12, "Tá aí!"]
   ],
-  "dialogo3GW": [
-    [0.0, 5.76, "Calma, vamos lembrar: de +5 em diante, o NOX é considerado alto."],
-    [5.88, 9.44, "E, se o NOX é alto, a terminação é ICO, não é?"]
+  "dialogo3HW_v2": [
+    [0.0, 4.16, "Não, pensa bem: o chumbo, em latim, é plumbum."],
+    [4.16, 6.84, "Por isso o símbolo dele é Pb!"],
+    [7.12, 13.4, "Muito bem… Já temos tudo pra dar nome à base: o nome em latim e a terminação OSO!"],
+    [13.57, 16.08, "Então o nome dela é hidróxido…"],
+    [16.08, 19.6, "plumb… oso… Hidróxido plumboso!"],
+    [19.6, 21.76, "Ou hidróxido de chumbo II!"],
+    [21.76, 23.0, "Tá aí!"]
   ],
-  "dialogo3H": [
-    [0.0, 3.68, "E, além de alto, é o maior NOX possível?"]
+  "dialogo3C": [
+    [0.0, 1.76, "Vamo fazer mais um exemplo?"],
+    [1.76, 4.88, "Que tal o Sn(OH)₄ aqui?"],
+    [4.88, 8.28, "A gente pode usar o atalho do NOX pra ser mais rápido."],
+    [8.31, 11.04, "Vamo lá! Aqui tem 4 OH."],
+    [11.04, 14.16, "Então, o NOX do estanho é +4."],
+    [14.16, 17.56, "Pronto! Agora, vamos pro nome."]
   ],
-  "dialogo3HR": [
-    [0.0, 4.88, "Perfeito! Se é o maior NOX possível, usamos o prefixo PER,"],
-    [5.0, 8.16, "que, lembra, é o mais usado no lugar de HIPER."],
-    [9.07, 14.48, "Prooonto… Já temos tudo pra dar nome ao ácido: prefixo PER e terminação ICO!"],
-    [15.25, 21.76, "Então o nome dele é ácido… per… cloro… ico… Ácido perclórico! Tá aí!"]
+  "dialogo3D_v2": [
+    [0.0, 2.6, "O NOX do estanho é +4."],
+    [2.6, 9.56, "Lembrando que o estanho pode ser +2 ou +4, esse é o menor ou o maior NOX dele?"]
   ],
-  "dialogo3HW": [
-    [0.24, 6.56, "Não, pensa bem: o NOX do cloro é +7, e esse é o maior NOX possível!"],
-    [6.68, 8.72, "Então tem o prefixo PER, né?"],
-    [8.97, 14.48, "Muito bem… Já temos tudo pra dar nome ao ácido: prefixo PER e terminação ICO!"],
-    [14.56, 20.64, "Então o nome dele é ácido… per… cloro… ico… Ácido perclórico! Tá aí!"]
+  "dialogo3DR_v2": [
+    [0.0, 5.32, "Isso! Se é o maior, lembre-se: a terminação é ICO."]
   ],
-  "dialogo3C_v2": [
-    [0.0, 4.72, "Vamo fazer mais um exemplo? Que tal o H₂SO₃ aqui?"],
-    [4.96, 7.68, "A gente pode usar o atalho do NOX pra ser mais rápido."],
-    [8.23, 14.4, "Vamo lá! Aqui tem 3 oxigênios. 3… vezes 2… dá… 6!"],
-    [15.02, 18.8, "Agora, subtrai o número de hidrogênios: aqui tem 2."],
-    [18.88, 25.04, "6… menos 2… dá… 4! Pronto, o NOX do enxofre é +4."],
-    [25.66, 27.2, "Agora, vamos pro nome."]
+  "dialogo3DW_v2": [
+    [0.0, 5.16, "Calma, vamos lembrar: o estanho pode ser +2 ou +4."],
+    [5.16, 11.0, "O +4 é o maior. E, se é o maior, a terminação é ICO, não é?"]
   ],
-  "dialogo3D": [
-    [0.0, 5.2, "O NOX do enxofre é +4. Esse NOX é alto ou baixo?"]
+  "dialogo3E_v2": [
+    [0.0, 3.0, "E qual o nome do estanho em latim?"]
   ],
-  "dialogo3DR": [
-    [0.0, 4.56, "Isso! Se é baixo, lembre-se: a terminação é OSO."]
+  "dialogo3ER_v2": [
+    [0.0, 2.36, "Perfeito! Stannum!"],
+    [2.59, 8.79, "Prooonto… Já temos tudo pra dar nome à base: o nome em latim e a terminação ICO!"],
+    [8.92, 11.76, "Então o nome dela é hidróxido…"],
+    [11.76, 15.16, "estân… ico… Hidróxido estânico!"],
+    [15.16, 17.24, "Ou hidróxido de estanho IV!"],
+    [17.24, 18.44, "Tá aí!"]
   ],
-  "dialogo3DW": [
-    [0.0, 5.96, "Calma, vamos lembrar: de +1 a +4, o NOX é considerado baixo."],
-    [6.16, 9.92, "E, se o NOX é baixo, a terminação é OSO, não é?"]
+  "dialogo3EW_v2": [
+    [0.0, 4.4, "Não, pensa bem: o estanho, em latim, é stannum."],
+    [4.4, 8.07, "É de onde vem o símbolo dele, o Sn, lembra?"],
+    [8.07, 14.37, "Muito bem… Já temos tudo pra dar nome à base: o nome em latim e a terminação ICO!"],
+    [14.37, 17.0, "Então o nome dela é hidróxido…"],
+    [17.0, 20.32, "estân… ico… Hidróxido estânico!"],
+    [20.32, 22.52, "Ou hidróxido de estanho IV!"],
+    [22.52, 23.72, "Tá aí!"]
   ],
-  "dialogo3E": [
-    [0.0, 4.0, "E, além de baixo, é um dos menores NOX possíveis?"]
+  "dialogo4": [
+    [0.0, 3.52, "Certo, amigos. Pra encerrar o app, falta só eu te lembrar"],
+    [3.52, 8.0, "quais metais têm um NOX só, ou seja, um NOX fixo."],
+    [8.0, 13.24, "Quando eles aparecerem, nem precisa calcular nada: é só usar a regra simples,"],
+    [13.24, 20.4, "hidróxido de mais o nome do metal, sem algarismo romano e sem terminação OSO ou ICO."],
+    [20.4, 25.8, "São eles: Os metais da família 1A, com NOX +1."],
+    [26.06, 29.56, "Os da família 2A, com NOX +2."],
+    [29.75, 32.2, "O alumínio, com +3."],
+    [32.32, 36.92, "O zinco, com +2. E a prata, com +1."]
   ],
-  "dialogo3ER": [
-    [0.0, 5.2, "Perfeito! O +4 não é um dos menores, então não tem o prefixo HIPO."],
-    [6.11, 12.24, "Prooonto… Já temos tudo pra dar nome ao ácido: sem prefixo e com a terminação OSO!"],
-    [12.64, 16.96, "Só lembra que, pro enxofre, a gente usa o nome em latim, sulfur,"],
-    [17.08, 18.48, "como no ácido sulfídrico."],
-    [19.17, 25.28, "Então o nome dele é ácido… sulfur… oso… Ácido sulfuroso! Tá aí!"]
+  "dialogo4.1_v2": [
+    [0.0, 5.12, "Então, galera… chegamos ao fim do nosso aplicativo sobre bases inorgânicas!"],
+    [5.12, 7.98, "Espero muito que você tenha gostado."],
+    [7.98, 12.48, "Faça o último quiz aí pra ver o que você aprendeu sobre a nomenclatura das bases,"],
+    [12.48, 16.32, "e a gente se vê na próxima aula audiovisual interativa."],
+    [16.32, 17.64, "Valeu!"]
   ],
-  "dialogo3EW": [
-    [0.16, 7.2, "Não, pensa bem: os menores NOX são +1 e +2, e o do enxofre é +4."],
-    [7.44, 9.36, "Então não tem o prefixo HIPO, né?"],
-    [10.12, 15.6, "Muito bem… Já temos tudo pra dar nome ao ácido: sem prefixo e com a terminação OSO!"],
-    [16.23, 20.4, "Só lembra que, pro enxofre, a gente usa o nome em latim, sulfur,"],
-    [20.48, 21.84, "como no ácido sulfídrico."],
-    [22.32, 28.24, "Então o nome dele é ácido… sulfur… oso… Ácido sulfuroso! Tá aí!"]
+  "quiz5-6_v2": [
+    [0.0, 4.12, "Aproveitando que você calculou o NOX do metal em algumas bases,"],
+    [4.12, 5.84, "vamos dar nome a elas?"],
+    [5.84, 9.64, "Vou deixar o NOX que você já calculou pra te ajudar."],
+    [10.47, 12.12, "Lá vai a primeira."]
   ],
-  "dialogo4_v4": [
-    [0.0, 3.36, "Certo, amigos. Pra encerrar o app, falta só eu te mostrar"],
-    [3.52, 7.92, "quais são os oxiácidos que são exceções à regra de nomenclatura."],
-    [7.96, 11.92, "Ou seja, quando eles aparecerem, nem precisa calcular nada,"],
-    [12.04, 14.96, "é só colocar o nome direto, sem pensar muito."],
-    [15.04, 20.08, "Não terá prefixo, e a terminação sempre será ICO. São eles:"],
-    [20.64, 26.56, "Ácido carbônico. Ácido bórico. E ácido silícico."]
+  "quiz5-4E_v2": [
+    [0.0, 3.04, "Calma, olha a tabela aí embaixo da pergunta."],
+    [3.04, 7.04, "Se o metal tá com o menor NOX, a terminação é OSO."],
+    [7.04, 9.28, "Se tá com o maior, é ICO."],
+    [9.28, 13.6, "E lembra dos nomes em latim: cuprum, stannum, plumbum."],
+    [13.6, 15.16, "Tenta de novo."]
   ],
-  "dialogo4.1": [
-    [0.00, 5.20, "Então, galera… chegamos ao fim do nosso aplicativo sobre ácidos inorgânicos!"],
-    [5.28, 7.56, "Espero muito que você tenha gostado."],
-    [8.14, 12.72, "Faça o último quiz aí pra ver o que você aprendeu sobre a nomenclatura dos ácidos,"],
-    [12.80, 17.04, "e a gente se vê na próxima aula audiovisual interativa. Valeu!"],
+  "quiz5-1E_v2": [
+    [0.0, 3.96, "Quase! Lembra da regra das bases de NOX fixo:"],
+    [3.96, 8.64, "hidróxido, mais de, mais o nome do metal."],
+    [8.64, 10.2, "Tenta de novo."]
   ],
-  "quiz5-6": [
-    [0.00, 6.00, "Aproveitando que você calculou o NOX do elemento central em alguns oxiácidos, vamos dar nome a eles?"],
-    [6.32, 9.28, "Vou deixar o NOX que você já calculou pra te ajudar."],
-    [10.48, 11.60, "Lá vai o primeiro."],
+  "quiz5-2E_v2": [
+    [0.0, 4.76, "Pera. Confere o símbolo do metal e quantos OH ele precisa:"],
+    [4.76, 8.08, "o NOX do metal é igual ao número de OH."],
+    [8.08, 9.64, "Tenta de novo."]
   ],
-  "quiz5-4E": [
-    [0.00, 2.76, "Calma, olha a tabela aí embaixo da pergunta."],
-    [3.04, 8.76, "Se o NOX vai de +1 a +4, ele é baixo, e a terminação é OSO."],
-    [9.04, 13.20, "Se for +1 ou +2, ainda tem o prefixo HIPO."],
-    [13.52, 18.64, "Se vai de +5 a +7, ele é alto, e a terminação é ICO."],
-    [18.72, 22.80, "E, se for +7, tem o prefixo PER. Tenta de novo."],
-  ],
-  "quiz5-1E": [
-    [0.00, 7.44, "Quase! Lembra da regra dos hidrácidos: ácido, mais o nome do elemento ligado ao H, mais ídrico."],
-    [7.48, 10.96, "E alguns elementos usam o nome em latim. Tenta de novo."],
-  ],
-  "quiz5-2E": [
-    [0.00, 6.48, "Pera. Se o nome termina em ídrico, é um hidrácido, e hidrácido não tem oxigênio na fórmula."],
-    [6.96, 10.00, "Confere também o símbolo do elemento. Tenta de novo."],
-  ],
-  "quiz5-3E": [
-    [0.00, 7.76, "Calma. Usa o atalho: número de oxigênios vezes 2, menos o número de hidrogênios. Tenta de novo."],
+  "quiz5-3E_v2": [
+    [0.0, 6.0, "Calma. Usa o atalho: o NOX do metal é igual ao número de OH da fórmula."],
+    [6.0, 7.48, "Tenta de novo."]
   ],
   "quiz4-1": [
     [0.0, 4.08, "Vamo pra questão 1: Organize as bases das prateleiras"],
@@ -246,16 +267,16 @@ var LEGENDAS = {
     [0, 4.16, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
     [5.22, 9.04, "Questão 1. Qual desses frascos tem um ácido?"]
   ],
-  "quiz5-5_v4": [
-    [0, 4.32, "Questão 3: vamos trabalhar com os oxiácidos agora."],
-    [4.4, 8.08, "Qual o NOX do elemento central dos oxiácidos a seguir?"]
+  "quiz5-5": [
+    [0.0, 5.12, "Questão 3: vamos trabalhar com as bases de NOX variável agora."],
+    [5.12, 8.28, "Qual o NOX do metal das bases a seguir?"]
   ],
-  "quiz5-2_v4": [
-    [0, 5.04, "Questão 2: agora vou te dar o nome e você marca a fórmula do hidrácido."],
-    [5.99, 8.48, "O primeiro é ácido iodídrico."]
+  "quiz5-2": [
+    [0.0, 5.04, "Questão 2: agora vou te dar o nome e você marca a fórmula da base."],
+    [5.04, 8.44, "A primeira é hidróxido de magnésio."]
   ],
-  "quiz5-1_v4": [
-    [0, 3.68, "Questão 1: qual o nome dos hidrácidos a seguir?"]
+  "quiz5-1": [
+    [0.0, 4.2, "Questão 1: qual o nome das bases a seguir?"]
   ],
   "quiz4-5": [
     [0.0, 3.44, "Questão 5: o professor Amauri Júnior testou"],
@@ -379,8 +400,8 @@ var LEGENDAS = {
   "dicag-ac1_v3": [
     [0.0, 5.04, "Não, calma. Os ácidos começam com H na frente da fórmula, lembra?"]
   ],
-  "quiz5-4_v3": [
-    [0, 2.64, "Mais um: ácido cianídrico."]
+  "quiz5-4": [
+    [0.0, 3.32, "Mais uma: hidróxido de amônio."]
   ],
   "dialogo1.7WH3PO2.H3BO3_v3": [
     [0, 2.08, "Caramba, você errou!"],
@@ -591,131 +612,126 @@ var LEGENDAS = {
     [18.06, 22.0, "Tá, mas tem um tipo de base em que essa regra não basta."],
     [22.0, 24.2, "Toque na tela aí pra gente ver."]
   ],
-  "dialogo1.9E_v3": [
-    [0.0, 4.56, "Muito bem… A regra pros oxiácidos é um pouco mais complicada,"],
-    [4.64, 9.12, "porque não dá pra usar a mesma pra todos, como a gente faz com os hidrácidos."],
-    [9.74, 14.32, "Isso porque o mesmo elemento pode formar vários oxiácidos diferentes,"],
-    [14.48, 16.88, "dependendo do número de oxigênios na molécula."],
-    [17.66, 19.64, "Olha o caso do cloro, por exemplo."],
-    [20.16, 25.04, "Repare que o mesmo elemento central forma quatro oxiácidos diferentes!"],
-    [25.43, 29.36, "E agora? Como fica a regra de nomenclatura pra casos como esse?"]
+  "dialogo1.9E": [
+    [0.0, 4.84, "Muito bem… Agora vem a parte um pouco mais complicada."],
+    [5.26, 8.72, "Alguns metais podem formar mais de uma base diferente,"],
+    [8.72, 11.66, "dependendo do número de OH na fórmula."],
+    [11.66, 13.88, "Olha o caso do ferro, por exemplo."],
+    [14.11, 21.96, "Repare que o mesmo metal forma duas bases diferentes: o Fe(OH)₂ e o Fe(OH)₃!"],
+    [22.0, 27.15, "Se a gente usar a regra de antes, as duas iam se chamar “hidróxido de ferro”."],
+    [27.15, 30.36, "E agora? Como diferenciar uma da outra?"]
   ],
-  "dialogo1.9F_v6": [
-    [0.0, 2.0, "Bom, pra resolver esse problema,"],
-    [2.04, 6.96, "a gente vai usar o número de oxidação, o NOX, do átomo central…"],
-    [7.04, 9.68, "Sim… é isso mesmo que você ouviu…"],
-    [9.76, 14.24, "a gente vai precisar calcular o NOX pra dar nome aos oxiácidos."],
-    [14.8, 18.48, "Dá um pouquinho de trabalho, mas você vai ver que é bem facinho."],
-    [18.56, 23.04, "E, como o assunto aqui não é NOX, não vamos aprofundar o conceito."],
-    [23.12, 25.84, "Vamos usar um jeito de calcular bem objetivo,"],
-    [25.92, 27.84, "só pra aprender a dar nome mesmo, tá bom?!"],
-    [28.63, 32.0, "Tá, vamos lá! Vamos começar por este exemplo aqui:"],
-    [32.04, 33.68, "o HClO."]
+  "dialogo1.9F": [
+    [0.0, 1.96, "Bom, pra resolver esse problema,"],
+    [1.96, 6.8, "a gente vai usar de novo o número de oxidação, o NOX, do metal…"],
+    [6.8, 10.12, "Sim… aquele mesmo dos ácidos!"],
+    [10.22, 12.64, "Mas aqui é bem mais fácil, você vai ver."],
+    [12.64, 17.08, "E, como o assunto aqui não é NOX, não vamos aprofundar o conceito."],
+    [17.08, 19.92, "Vamos usar um jeito de calcular bem objetivo,"],
+    [19.92, 22.47, "só pra aprender a dar nome mesmo, tá bom?!"],
+    [22.47, 28.68, "Tá, vamos lá! Vamos começar por este exemplo aqui: o Fe(OH)₂."]
   ],
-  "dialogo1.9G_v7": [
-    [0.0, 3.68, "Pra calcular o NOX do elemento central, que aqui é o cloro,"],
-    [3.72, 8.48, "a gente usa os elementos das pontas, que nos oxiácidos são sempre os mesmos:"],
-    [8.52, 10.32, "o hidrogênio e o oxigênio."],
-    [10.88, 13.2, "Agora vem a parte importante:"],
-    [13.27, 17.92, "O NOX do oxigênio nos ácidos é, via de regra, −2."],
-    [18.16, 19.36, "Guarde essa informação."],
-    [20.0, 23.44, "Já o hidrogênio aqui na frente é sempre +1."],
-    [23.58, 26.4, "Pronto! Agora dá pra calcular o NOX do cloro,"],
-    [26.48, 30.64, "porque a soma das cargas totais numa molécula é sempre zero!"],
-    [30.72, 35.92, "Então… que número precisamos colocar aqui em cima do cloro pra que a soma dê zero?"]
+  "dialogo1.9G": [
+    [0.0, 5.2, "Pra calcular o NOX do metal, que aqui é o ferro, a gente usa o hidróxido."],
+    [5.2, 8.72, "E o hidróxido, o OH, tem carga −1."],
+    [8.72, 10.44, "Guarde essa informação."],
+    [10.96, 15.36, "Aqui são dois OH, ou seja, menos 1 vezes 2…"],
+    [15.36, 20.64, "dá… −2. Pronto! Agora dá pra calcular o NOX do ferro,"],
+    [20.64, 25.16, "porque a soma das cargas totais numa substância é sempre zero!"],
+    [25.47, 31.16, "Então… que número precisamos colocar aqui em cima do ferro pra que a soma dê zero?"]
   ],
-  "dialogo2_v5": [
-    [0.00, 3.00, "Tá, vamo continuar aplicando nos exemplos a seguir."],
-    [3.20, 6.40, "O próximo é o H₃PO₄."],
-    [7.49, 12.24, "Antes de dar o nome, precisamos do NOX do elemento central, que aqui é o fósforo."],
-    [12.56, 18.48, "Vamos lá: o oxigênio é menos 2. Só que tem 4 oxigênios na molécula…"],
-    [18.52, 23.36, "Ou seja… menos 2 vezes 4… dáááá… menos 8!"],
-    [23.40, 26.88, "A carga total dos oxigênios é menos 8!"],
-    [26.96, 30.64, "O hidrogênio tem NOX fixo nos ácidos: mais 1."],
-    [30.67, 36.32, "Só que são 3 hidrogênios, ou seja, mais 1 vezes 3 ééééé… mais 3!"],
-    [36.36, 39.20, "Pronto… Falta só o NOX do fósforo."],
-    [39.28, 43.36, "Sabendo que a soma tem que dar zero, qual deve ser o NOX do fósforo?"]
+  "dialogo2": [
+    [0.0, 3.12, "Tá, vamo continuar aplicando nos exemplos a seguir."],
+    [3.12, 6.84, "O próximo é o Fe(OH)₃."],
+    [7.04, 11.92, "Antes de dar o nome, precisamos do NOX do metal, que aqui é o ferro de novo."],
+    [11.92, 15.52, "Vamos lá: cada OH é menos 1."],
+    [15.52, 17.8, "Só que tem 3 OH na fórmula…"],
+    [17.8, 20.64, "Ou seja… menos 1 vezes 3…"],
+    [20.64, 27.72, "dáááá… menos 3! Sabendo que a soma tem que dar zero, qual deve ser o NOX do ferro?"]
   ],
-  "dialogo2A_v2": [
-    [0, 3.84, "Muito bem, agora vamos usar a tabela pra dar nome ao ácido."],
-    [4.79, 9.84, "O NOX do fósforo é mais 5. Esse NOX é alto ou baixo?"]
+  "dialogo2A": [
+    [0.0, 4.52, "Muito bem, agora vamos usar a tabela pra dar nome à base."],
+    [4.87, 7.44, "O NOX do ferro é mais 3."],
+    [7.44, 11.16, "Esse é o menor ou o maior NOX do ferro?"]
   ],
-  "dialogo2AR_v2": [
-    [0, 4.48, "Certo! Se é alto, pela tabela, a terminação é ICO."]
+  "dialogo2AR": [
+    [0.0, 5.16, "Certo! Se é o maior, pela tabela, a terminação é ICO."]
   ],
-  "dialogo2AW_v2": [
-    [0, 5.52, "Calma, olhe a tabela: de mais 5 em diante, o NOX é considerado alto."],
-    [5.64, 8.8, "E, se é alto, a terminação é ICO, não é?"]
+  "dialogo2AW": [
+    [0.0, 5.52, "Calma, olhe a tabela: os NOX do ferro são +2 e +3."],
+    [5.52, 11.0, "O +3 é o maior. E, se é o maior, a terminação é ICO, não é?"]
   ],
-  "dialogo2B_v2": [
-    [0, 3.6, "E, além de alto, é o maior NOX possível?"]
+  "dialogo2B": [
+    [0.0, 4.52, "E, no jeito oficial, qual algarismo romano vai no nome?"]
   ],
-  "dialogo2BR_v2": [
-    [0, 4.88, "Perfeito! Se não é o maior NOX possível, não tem prefixo!"]
+  "dialogo2BR": [
+    [0.0, 4.36, "Perfeito! NOX +3, algarismo III!"]
   ],
-  "dialogo2BW_v2": [
-    [0, 6.32, "Não, olha direito: o NOX do fósforo é mais 5, e o maior é mais 7."],
-    [6.44, 8.32, "Então não tem o prefixo HIPER."]
+  "dialogo2BW": [
+    [0.0, 5.0, "Não, olha direito: o algarismo romano é o próprio NOX do metal,"],
+    [5.0, 7.88, "e o NOX do ferro aqui é +3."],
+    [7.88, 9.56, "Então é III."]
   ],
-  "dialogo2C_v2": [
-    [0, 3.84, "Então pronto! Pela tabela, descobrimos que não tem prefixo,"],
-    [3.92, 7.2, "nem HIPO nem HIPER, e a terminação é ICO."],
-    [7.98, 15.52, "Agora, o nome… ééééé… ácido… fósforo… ico… fosfórico!"],
-    [15.84, 17.04, "Ácido fosfórico!"],
-    [17.52, 20.48, "É isso! Tá aí mais um nome de oxiácido."]
+  "dialogo2C": [
+    [0.0, 6.48, "Então pronto! Pela tabela, descobrimos que a terminação é ICO, e o algarismo é III."],
+    [6.48, 9.76, "Agora, o nome… ééééé…"],
+    [9.76, 13.76, "hidróxido… ferro… ico…"],
+    [13.76, 16.16, "férrico! Hidróxido férrico!"],
+    [16.16, 19.92, "Ou, no jeito oficial, hidróxido de ferro III!"],
+    [19.92, 23.08, "É isso! Tá aí mais um nome de base."]
   ],
-  "dialogo2R_v2": [
-    [0, 4.8, "Exatamente! Você calculou o NOX do fósforo: mais 5!"]
+  "dialogo2R": [
+    [0.0, 5.16, "Exatamente! Você calculou o NOX do ferro: mais 3!"]
   ],
-  "dialogo2W_v2": [
-    [0, 4.32, "Tá, deixa eu te dar um atalho pra você não errar mais. É assim:"],
-    [4.4, 8.08, "Pega o número de oxigênios na molécula e multiplica por 2."],
-    [8.24, 15.32, "Ou seja, 4… vezes 2… dá… 8! Depois, subtrai o número de hidrogênios."],
-    [15.52, 22.56, "8 menos 3 dá… 5! Pronto, tá aí o NOX do fósforo: mais 5! Legal, né?"]
+  "dialogo2W": [
+    [0.0, 3.28, "Tá, deixa eu te dar um atalho pra você não errar mais."],
+    [3.28, 6.96, "É assim: Como cada OH tem carga −1,"],
+    [6.96, 11.12, "o NOX do metal é sempre igual ao número de OH da fórmula!"],
+    [11.12, 15.08, "Aqui tem 3 OH… então o NOX do ferro é…"],
+    [15.08, 17.56, "mais 3! Legal, né?"]
   ],
-  "dialogo3_v3": [
-    [0.00, 4.00, "Ok, vamos pra mais um exemplo: o HIO₄."],
-    [4.72, 6.80, "Vamos começar pelo NOX do iodo."],
-    [7.42, 9.84, "Mas ó, deixa eu te dar um atalho pro NOX."],
-    [10.24, 15.68, "É útil e muito prático, mas só funciona pra oxiácidos com um único átomo central"],
-    [15.92, 18.00, "e é beeeeemmm fácil:"],
-    [18.07, 22.72, "É assim: pega o número de oxigênios na molécula e multiplica por 2…"],
-    [22.80, 27.44, "depois, subtrai o número de hidrogênios. Só isso! Bora testar?"]
+  "dialogo3": [
+    [0.0, 4.44, "Ok, vamos pra mais um exemplo: o CuOH."],
+    [4.56, 7.24, "Vamos começar pelo NOX do cobre."],
+    [7.26, 9.84, "Mas ó, deixa eu te dar um atalho pro NOX."],
+    [9.84, 14.64, "É útil e muito prático, e funciona pra todas as bases de um metal só."],
+    [14.64, 21.56, "E é beeeeemmm fácil: É assim: o NOX do metal é igual ao número de OH da fórmula."],
+    [21.56, 23.8, "Só isso! Bora testar?"]
   ],
-  "dialogo3N": [
-    [0, 5.92, "Aqui tem 4 oxigênios. 4… vezes 2… dá… 8!"],
-    [6.7, 10.32, "Agora, subtrai o número de hidrogênios: aqui só tem um."],
-    [10.8, 16.88, "8… menos 1… dá… 7! Pronto, tá aí o NOX do iodo: mais 7."],
-    [17.2, 18.32, "Rápido e prático!"],
-    [19.1, 23.12, "Agora, vamos pro nome, mas, desta vez, sem a tabela, tá bom?"]
+  "dialogo3N_v2": [
+    [0.0, 3.16, "Aqui tem só 1 OH. Então…"],
+    [3.16, 5.44, "o NOX do cobre é mais 1!"],
+    [5.44, 12.28, "Rápido e prático! Agora, vamos pro nome, mas, desta vez, sem a tabela, tá bom?"]
   ],
-  "dialogo3A_v2": [
-    [0, 5.04, "O NOX do iodo é mais 7. Esse NOX é alto ou baixo?"]
+  "dialogo3A": [
+    [0.0, 2.32, "O NOX do cobre é mais 1."],
+    [2.32, 9.4, "Lembrando que o cobre pode ser +1 ou +2, esse é o menor ou o maior NOX dele?"]
   ],
-  "dialogo3AR_v2": [
-    [0, 4.72, "Certo! Se é alto, lembre-se: a terminação é ICO."]
+  "dialogo3AR": [
+    [0.0, 6.28, "Certo! É o menor. Se é o menor, lembre-se: a terminação é OSO."]
   ],
-  "dialogo3AW_v4": [
-    [0, 5.68, "Calma, vamos lembrar: de mais 5 em diante, o NOX é considerado alto."],
-    [5.84, 9.52, "E, se o NOX é alto, a terminação é ICO, não é?"]
+  "dialogo3AW": [
+    [0.0, 5.08, "Calma, vamos lembrar: o cobre pode ser +1 ou +2."],
+    [5.08, 10.52, "O +1 é o menor. E, se é o menor, a terminação é OSO, não é?"]
   ],
-  "dialogo3B_v2": [
-    [0, 3.6, "E, além de alto, é o maior NOX possível?"]
+  "dialogo3B": [
+    [0.0, 4.28, "E o cobre usa o nome em português ou em latim?"]
   ],
-  "dialogo3BR_v2": [
-    [0, 5.12, "Perfeito! Se é o maior NOX possível, usamos o prefixo HIPER, né?"],
-    [5.71, 11.12, "Prooonto… Já temos tudo pra dar nome ao ácido: prefixo HIPER e terminação ICO!"],
-    [11.75, 18.32, "O nome dele é ácido… hiper… iodo… ico… Ácido hiperiódico! Tá aí!"],
-    [19.03, 23.6, "Só um detalhe: no lugar de HIPER, é muito mais comum usar PER."],
-    [23.68, 28.08, "Por isso, ele é mais conhecido como ácido periódico. Legal, né?"]
+  "dialogo3BR": [
+    [0.0, 3.32, "Perfeito! Em latim: cuprum."],
+    [3.55, 9.8, "Prooonto… Já temos tudo pra dar nome à base: o nome em latim e a terminação OSO!"],
+    [9.83, 12.2, "O nome dela é hidróxido…"],
+    [12.2, 15.44, "cupr… oso… Hidróxido cuproso!"],
+    [15.44, 19.84, "Tá aí! E, no jeito oficial, hidróxido de cobre I."],
+    [19.84, 24.0, "Repare que, no jeito oficial, o nome do metal fica em português."],
+    [24.0, 25.48, "Legal, né?"]
   ],
-  "dialogo3BW_v4": [
-    [0.24, 6.72, "Não, pensa bem: o NOX do iodo é mais 7, e esse é o maior NOX possível!"],
-    [6.84, 10.08, "Então tem o prefixo HIPER, né? Muito bem…"],
-    [10.12, 14.56, "Já temos tudo pra dar nome ao ácido: prefixo HIPER e terminação ICO!"],
-    [15.19, 21.44, "O nome dele é ácido… hiper… iodo… ico… Ácido hiperiódico! Tá aí!"],
-    [22.16, 26.64, "Só um detalhe: no lugar de HIPER, é muito mais comum usar PER."],
-    [26.72, 30.08, "Por isso, ele é mais conhecido como ácido periódico."]
+  "dialogo3BW": [
+    [0.0, 6.04, "Não, pensa bem: o cobre é um dos metais que usam o nome em latim, cuprum."],
+    [6.16, 12.71, "Muito bem… Já temos tudo pra dar nome à base: o nome em latim e a terminação OSO!"],
+    [12.71, 15.08, "O nome dela é hidróxido…"],
+    [15.08, 18.4, "cupr… oso… Hidróxido cuproso!"],
+    [18.4, 23.4, "Tá aí! E, no jeito oficial, hidróxido de cobre I."]
   ],
   "dialogo1.5D": [
     [0.0, 4.4, "Olha, sobre equações de dissociação, é basicamente isso."],
@@ -1066,61 +1082,65 @@ var LEGENDAS = {
     [16.15, 17.76, "Pode continuar testando aí."],
     [17.8, 20.95, "Ou, quando quiser, clique em OK pra continuar."]
   ],
-  "dialogo1.9GR_v3": [
-    [0.0, 4.64, "Exatamente! Pronto, você calculou o NOX do cloro: mais 1!"],
-    [4.96, 5.84, "Muito bem…"]
+  "dialogo1.9GR": [
+    [0.0, 5.04, "Exatamente! Pronto, você calculou o NOX do ferro: mais 2!"],
+    [5.04, 6.44, "Muito bem…"]
   ],
-  "dialogo1.9GW_v3": [
-    [0.0, 4.28, "Calma, vamos pensar: o oxigênio aqui é menos 2."],
-    [4.48, 6.88, "O hidrogênio aqui é mais 1."],
-    [6.91, 10.16, "Pra soma dar zero, aqui só pode ser mais 1."],
-    [10.24, 14.0, "Vamos conferir: mais 1 com mais 1 dá mais 2."],
-    [14.08, 16.32, "Com o menos 2 daqui, dá zero."],
-    [16.44, 19.6, "Então tá certo: o NOX do cloro é mais 1."]
+  "dialogo1.9GW": [
+    [0.0, 6.99, "Calma, vamos pensar: cada OH aqui é menos 1, e são dois, então dá menos 2."],
+    [6.99, 10.69, "Pra soma dar zero, o ferro só pode ser mais 2."],
+    [10.69, 14.4, "Vamos conferir: mais 2 com menos 2 dá zero."],
+    [14.4, 18.28, "Então tá certo: o NOX do ferro é mais 2."]
   ],
-  "dialogo1.9H_v4": [
-    [0, 4.88, "Com o NOX calculado, a gente vai precisar de uma tabela pra dar nome ao ácido,"],
-    [5.04, 7.6, "mas a gente vai montar essa tabela juntos, tá bom?!"],
-    [7.72, 10.48, "Você vai ver que é beeemmm simples. Vamos lá!"],
-    [11.43, 16.08, "O NOX do elemento central nos oxiácidos varia de mais 1 a mais 7!"],
-    [17.18, 21.28, "De mais 1 a mais 4, a gente diz que o NOX éééé… baixo!"],
-    [22.24, 26.88, "E, quando o NOX é baixo, a terminação do nome é OSO. Pegou?"],
-    [27.76, 32.16, "E, se além de baixo ele for um dos menores, mais 1 ou mais 2,"],
-    [32.2, 34.24, "a gente coloca o prefixo HIPO."],
-    [35.26, 40.72, "Agora, se o NOX for de mais 5 a mais 7, a gente diz que ele é alto!"],
-    [40.76, 44.6, "Quando o NOX é alto, a terminação do nome é ICO."],
-    [45.12, 48.32, "E, se além de alto ele for o maior, mais 7,"],
-    [48.36, 52.64, "a gente coloca o prefixo HIPER, ou PER, que é o mais usado."],
-    [52.71, 53.76, "Pronto. É isso!"],
-    [54.55, 57.84, "Agora, vamos usar a tabela aí pra dar nome pro ácido."],
-    [57.92, 59.68, "Toque na tela pra gente continuar."]
+  "dialogo1.9H": [
+    [0.0, 4.24, "Com o NOX calculado, tem dois jeitos de dar nome à base."],
+    [4.24, 6.12, "Os dois são aceitos, tá bom?!"],
+    [6.12, 8.48, "Você vai ver que é beeemmm simples."],
+    [8.48, 13.64, "Vamos lá! O primeiro jeito é o oficial: depois do nome do metal,"],
+    [13.64, 16.6, "a gente escreve o NOX em algarismo romano."],
+    [16.6, 19.12, "Assim: hidróxido de ferro…"],
+    [19.12, 23.48, "II. A gente lê “hidróxido de ferro dois”."],
+    [23.84, 29.08, "O segundo jeito é o tradicional, e ele usa terminações, como nos ácidos."],
+    [29.43, 32.64, "Cada um desses metais tem dois NOX possíveis."],
+    [32.64, 34.47, "Olha a tabela aqui."],
+    [34.47, 39.4, "Quando o metal tá com o menor dos dois NOX, a terminação é OSO."],
+    [39.6, 43.64, "E, quando ele tá com o maior, a terminação é ICO."],
+    [43.92, 49.52, "Ah, e alguns desses metais usam o nome em latim, como o enxofre nos ácidos, lembra?"],
+    [49.52, 53.44, "O cobre vira cuprum, o estanho vira stannum,"],
+    [53.44, 57.48, "o chumbo vira plumbum, e o ouro vira aurum."],
+    [57.74, 63.04, "Pronto. É isso! Agora, vamos usar a tabela aí pra dar nome pra base."],
+    [63.04, 65.48, "Toque na tela pra gente continuar."]
   ],
-  "dialogo1.9H1_v4": [
-    [0.0, 5.12, "Certo, vamo seguir com a nomenclatura. Antes, o NOX do cloro é +1."],
-    [5.52, 8.0, "Esse NOX é alto ou baixo?"]
+  "dialogo1.9H1": [
+    [0.0, 2.48, "Certo, vamo seguir com a nomenclatura."],
+    [2.48, 5.36, "O NOX do ferro aqui é +2."],
+    [5.36, 10.04, "Pela tabela, esse é o menor ou o maior NOX do ferro?"]
   ],
-  "dialogo1.9H1R_v3": [
-    [0, 3.52, "Certo! Se é baixo, a terminação é OSO."]
+  "dialogo1.9H1R": [
+    [0.0, 5.64, "Certo! É o menor. E, se é o menor, a terminação é OSO."]
   ],
-  "dialogo1.9H1W_v3": [
-    [0, 5.2, "Calma, olhe a tabela: até mais 4, o NOX é considerado baixo."],
-    [5.32, 8.24, "E, se é baixo, a terminação é OSO, né?"]
+  "dialogo1.9H1W": [
+    [0.0, 5.56, "Calma, olhe a tabela: os NOX do ferro são +2 e +3."],
+    [5.56, 10.92, "O +2 é o menor. E, se é o menor, a terminação é OSO, né?"]
   ],
-  "dialogo1.9H2_v4": [
-    [0, 5.68, "Tá… E, além de baixo, ele é um dos menores NOX possíveis?"]
+  "dialogo1.9H2": [
+    [0.0, 5.72, "Tá… E, no jeito oficial, qual algarismo romano a gente coloca?"]
   ],
-  "dialogo1.9H2R_v3": [
-    [0, 4.48, "Isso! Se é um dos menores, a gente coloca o prefixo HIPO."]
+  "dialogo1.9H2R": [
+    [0.0, 4.68, "Isso! O NOX é +2, então fica II."]
   ],
-  "dialogo1.9H2W_v3": [
-    [0, 6.36, "Pera aí… Olhe a tabela… Os menores NOX são mais 1 e mais 2."],
-    [6.56, 11.52, "O do cloro deu mais 1! Então, nesse caso, tem o prefixo HIPO. Né?"]
+  "dialogo1.9H2W": [
+    [0.0, 4.4, "Pera aí… O algarismo romano é o próprio NOX do metal."],
+    [4.4, 6.16, "O do ferro deu +2."],
+    [6.16, 8.6, "Então é II. Né?"]
   ],
-  "dialogo1.9H3_v3": [
-    [0, 3.92, "Então pronto! Agora, vamos dar nome à substância…"],
-    [3.96, 8.16, "O nome dela é… ácido… cloro…"],
-    [8.3, 13.6, "Tem o prefixo HIPO… e a terminação OSO… Ácido hipocloroso!"],
-    [14, 15.68, "É isso! Conseguimos!"]
+  "dialogo1.9H3": [
+    [0.0, 3.92, "Então pronto! Agora, vamos dar nome à substância…"],
+    [3.92, 6.72, "No jeito tradicional: hidróxido…"],
+    [6.72, 9.32, "ferro… com a terminação OSO…"],
+    [9.32, 11.27, "Hidróxido ferroso!"],
+    [11.27, 15.12, "E no jeito oficial: hidróxido de ferro II!"],
+    [15.12, 17.4, "É isso! Conseguimos!"]
   ],
   "dica1": [
     [0.0, 5.16, "Para saber qual frasco contém a base, basta olhar para os íons em solução."],
