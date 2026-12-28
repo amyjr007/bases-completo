@@ -385,7 +385,28 @@
   #veuTut.on { opacity: 1; }
   #veuTut.ja { transition: none; }   /* (v1.4.0) dialogo_0.1: a tela já entra escura, sem clarear entre a capa e o véu */
   /* (v1.4.0) dialogo_0.1: escolher entre ir direto às bases ou começar do zero */
-  #cover.sem-botoes .capa-botoes { visibility: hidden; }
+  #cover.sem-botoes > .capa-botoes { visibility: hidden; }
+  /* (v1.5.1) a capa do app de Ácidos, por cima da de Bases, em "do aplicativo sobre ácidos" */
+  #capaAc { --base: #a6e534; --base-2: #6dbf1d; --base-glow: rgba(166, 229, 52, .45);
+    position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 20px;
+    opacity: 0; visibility: hidden; pointer-events: none; }
+  #cover.sem-botoes > * { transition: opacity .35s ease; }
+  #cover.acidos { background: radial-gradient(circle at 50% 20%, rgba(166, 229, 52, .12), transparent 45%), rgba(4, 10, 5, .90); }
+  #cover.acidos > :not(#capaAc) { opacity: 0; }
+  #cover.acidos > #capaAc { opacity: 1; visibility: visible; }
+  #capaAc .ac-eq { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  #capaAc .eq { color: rgba(150, 214, 60, .22); text-shadow: 0 0 10px rgba(166, 229, 52, .12); }
+  #capaAc .molec { stroke: rgba(166, 229, 52, .20); }
+  #capaAc .frasco { width: clamp(74px, 20vw, 92px); filter: drop-shadow(0 0 8px rgba(166, 229, 52, .55)); }
+  #capaAc .titulo { color: #f2fbe4; }
+  #capaAc .subtema { text-shadow: 0 0 16px var(--base-glow), 0 0 40px var(--base-glow), 0 0 66px rgba(166, 229, 52, .4); animation: none; }
+  #capaAc .lema { color: #dceec0; }
+  #capaAc .credito { color: #cfe8a8; }
+  #capaAc .cred-foto { border-color: rgba(166, 229, 52, .55); box-shadow: 0 0 12px rgba(166, 229, 52, .3); }
+  #capaAc .ac-bt { box-sizing: border-box; padding: 16px 0; width: 230px; border-radius: 999px; font: 800 21px/1.2 system-ui, sans-serif; letter-spacing: 2.5px;
+    border: 2px solid var(--base); background: rgba(8, 20, 8, .55); color: var(--base); box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+  #capaAc .ac-bt.cheio { background: linear-gradient(145deg, #baf34f, var(--base-2)); border-color: transparent; background-origin: border-box; color: #0a1a06; box-shadow: 0 0 26px var(--base-glow), 0 8px 20px rgba(0, 0, 0, .4); }
+  @media (max-width: 520px) { #capaAc .ac-bt { width: min(78vw, 280px); } }
   #escolha { position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; gap: 44px 56px; flex-wrap: wrap; align-content: center;
     padding: 0 20px; pointer-events: none; visibility: hidden; font-family: system-ui, sans-serif; }
   #escolha > div { width: min(80vw, 300px); text-align: center; opacity: 0; }
@@ -2886,6 +2907,58 @@
     <button id="btnComecar" type="button">COMEÇAR</button>
   </div>
   <p class="credito"><img class="cred-foto" src="imagens/amauri_jr.jpg" alt="">Designed by Professor Amauri Junior</p>
+
+  <!-- (v1.5.1) dialogo_0.1: a capa do app de Ácidos, só de mostruário (cópia da capa de lá) -->
+  <div id="capaAc" aria-hidden="true">
+  
+    <!-- fundo: equações químicas animadas -->
+    <div class="ac-eq">
+      <span class="eq" style="top:24%; left:6%;">HCl &rarr; H<sup>+</sup> + Cl<sup>&minus;</sup></span>
+      <span class="eq" style="top:62%; left:10%; animation-delay:-3s;">H<sub>2</sub>SO<sub>4</sub> &rarr; 2H<sup>+</sup> + SO<sub>4</sub><sup>2&minus;</sup></span>
+      <span class="eq" style="top:71%; left:8%;  animation-delay:-5s;">HNO<sub>3</sub> &rarr; H<sup>+</sup> + NO<sub>3</sub><sup>&minus;</sup></span>
+      <span class="eq" style="top:34%; right:6%; animation-delay:-1.5s;">H<sub>3</sub>PO<sub>4</sub></span>
+      <span class="eq" style="top:80%; right:8%; animation-delay:-6s;">pH &lt; 7</span>
+  
+      <!-- moléculas hexagonais decorativas -->
+      <svg class="molec" style="top:16%; right:4%;  width:70px; height:70px;" viewBox="0 0 60 60"><polygon points="30,4 52,17 52,43 30,56 8,43 8,17"/><line x1="30" y1="4" x2="30" y2="-6"/><line x1="52" y1="17" x2="62" y2="11"/></svg>
+      <svg class="molec" style="bottom:5%; left:5%;  width:60px; height:60px;" viewBox="0 0 60 60"><polygon points="30,4 52,17 52,43 30,56 8,43 8,17"/></svg>
+      <svg class="molec" style="bottom:8%; right:6%; width:66px; height:66px;" viewBox="0 0 60 60"><polygon points="30,4 52,17 52,43 30,56 8,43 8,17"/><line x1="8" y1="43" x2="-2" y2="49"/></svg>
+    </div>
+  
+    <!-- topo: ondas de áudio + erlenmeyer animado -->
+    <div class="topo">
+      <div class="ondas">
+        <span style="animation-delay:0s"></span><span style="animation-delay:.15s"></span>
+        <span style="animation-delay:.30s"></span><span style="animation-delay:.45s"></span>
+        <span style="animation-delay:.55s"></span><span style="animation-delay:.35s"></span>
+        <span style="animation-delay:.20s"></span><span style="animation-delay:.05s"></span>
+        <span style="animation-delay:.25s"></span><span style="animation-delay:.45s"></span>
+        <span style="animation-delay:.60s"></span><span style="animation-delay:.40s"></span>
+        <span style="animation-delay:.20s"></span><span style="animation-delay:.10s"></span>
+      </div>
+      <svg class="frasco" viewBox="0 0 120 145" aria-hidden="true">
+        <path d="M42 78 L21 118 a10 10 0 0 0 9 15 h60 a10 10 0 0 0 9 -15 L78 78 Z"
+              fill="rgba(166,229,52,.5)" stroke="none"/>
+        <circle class="bolha"    cx="52" cy="118" r="4"   fill="#c8f57a"/>
+        <circle class="bolha b2" cx="66" cy="122" r="3"   fill="#c8f57a"/>
+        <circle class="bolha b3" cx="59" cy="115" r="2.4" fill="#c8f57a"/>
+        <path d="M46 12 h28 v6 l-5 5 v46 l30 55 a10 10 0 0 1 -9 15 H30 a10 10 0 0 1 -9 -15 l30 -55 V23 l-5 -5 Z"
+              fill="none" stroke="#a6e534" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="47" y1="86" x2="57" y2="86" stroke="#a6e534" stroke-width="2.5" opacity=".6"/>
+        <line x1="44" y1="98" x2="54" y2="98" stroke="#a6e534" stroke-width="2.5" opacity=".6"/>
+      </svg>
+    </div>
+  
+    <div class="titulo">FUN&Ccedil;&Otilde;ES INORG&Acirc;NICAS</div>
+    <div class="subtema">&Aacute;CIDOS</div>
+    <p class="lema">"Aula audiovisual interativa"</p>
+  
+    <div class="capa-botoes">
+      <span class="ac-bt">TUTORIAL</span>
+      <span class="ac-bt cheio">COMEÇAR</span>
+    </div>
+    <p class="credito"><img class="cred-foto" src="imagens/amauri_jr.jpg" alt="">Designed by Professor Amauri Junior</p>
+  </div>
 </div>
 
 <!-- (v1.4.0) dialogo_0.1: por onde começar -->
@@ -2895,7 +2968,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.5.0</div>
+<div id="versao">v1.5.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7088,6 +7161,7 @@ const EVENTOS = {
   'dialogo_0.1': () => {
     rodarStory([
       { t: 3.75, fn: () => escCapa(true) },                               // "esse aplicativo de bases": aparece a capa
+      { t: 6.5,  fn: () => { const c = $id('cover'); c.classList.remove('montando'); c.classList.add('acidos'); } },   // (v1.5.1) "do aplicativo sobre ácidos": troca pela capa verde
       { t: 8.5,  fn: () => escCapa(false) },                              // "Ou seja": a capa sai
       { t: 12.8, fn: () => stShow('center', 'Substâncias inorgânicas', 'st-titulo2') },   // "substâncias inorgânicas"
       { t: 14.4, fn: stSair },
@@ -9026,11 +9100,11 @@ function escCapa(on) {   // a capa aparece sem os botões e sai, sempre no escur
   if (on) { c.classList.add('sem-botoes', 'montando'); c.classList.remove('saindo'); veu.classList.remove('on'); }
   else { veu.classList.add('ja', 'on'); c.classList.add('saindo'); setTimeout(escLimpaCapa, 600); }
 }
-function escLimpaCapa() { if ($id('cover').classList.contains('saindo')) $id('cover').classList.remove('sem-botoes', 'montando'); }
+function escLimpaCapa() { if ($id('cover').classList.contains('saindo')) $id('cover').classList.remove('sem-botoes', 'montando', 'acidos'); }
 function escMostra(id) { $id(id).parentElement.classList.add('on'); }
 function escFora() {
   $id('escolha').classList.remove('pisca'); $id('escolha').querySelectorAll('.on').forEach(e => e.classList.remove('on'));
-  $id('veuTut').classList.remove('ja'); $id('cover').classList.remove('sem-botoes');
+  $id('veuTut').classList.remove('ja'); $id('cover').classList.remove('sem-botoes', 'acidos');
 }
 let escPre = null;     // as falas das duas escolhas, baixadas durante o dialogo_0.1
 function escolher(id) {
