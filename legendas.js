@@ -294,9 +294,9 @@ var LEGENDAS = {
     [0.0, 3.84, "Os três OH⁻ levaram três cargas negativas."],
     [3.84, 9.56, "Então, o metal que sobra, o ferro, fica com três cargas positivas."]
   ],
-  "dicaQ5a": [
-    [0.0, 4.44, "A hidroxila sai da base sempre como um ânion de carga −1."],
-    [4.44, 8.12, "E o LiOH só tem um OH."]
+  "dicaQ5a_v2": [
+    [0.0, 4.52, "O hidróxido sai da base sempre como um ânion de carga −1."],
+    [4.52, 7.8, "E o LiOH só tem um OH."]
   ],
   "dicaQ2": [
     [0.0, 3.92, "Pegue cada substância com a espátula e coloque na água."],
@@ -1436,7 +1436,7 @@ var LEGENDAS = {
     [31.92, 37.8, "Liberou OH⁻, então, pela definição de Arrhenius, a amônia também é uma base."],
     [37.8, 43.88, "E repare: aqui a água participa da reação, como na forma moderna dos ácidos."]
   ],
-  "dialogo1.5A2": [
+  "dialogo1.5A2_v2": [
     [0.0, 3.12, "Antes de continuar, dois detalhes importantes."],
     [3.12, 8.0, "O primeiro: lembra que, nos ácidos, a gente falava em ionização?"],
     [8.0, 13.8, "É que o ácido é uma molécula, e os íons só se formam quando ele reage com a água."],
@@ -1446,12 +1446,12 @@ var LEGENDAS = {
     [27.16, 30.36, "Por isso, a gente chama de dissociação iônica."],
     [30.36, 36.48, "A amônia é a exceção: ela é molecular, então, com ela, é ionização mesmo!"],
     [36.48, 39.72, "O segundo detalhe você já conhece: numa solução,"],
-    [39.72, 44.96, "a quantidade de cargas positivas é sempre igual à de cargas negativas, tá bom?!"],
-    [44.96, 47.92, "Como tem uma carga positiva aqui, no sódio,"],
-    [47.92, 50.68, "tem que ter uma negativa aqui, na hidroxila."],
-    [50.68, 53.4, "A solução é eletricamente neutra."],
-    [53.4, 57.24, "Ou seja, a soma das cargas sempre vai ser zero!"],
-    [57.24, 60.6, "Lembre-se disso, vai ser importante mais à frente."]
+    [39.72, 44.8, "a quantidade de cargas positivas é sempre igual à de cargas negativas, tá bom?!"],
+    [44.8, 48.08, "Como tem uma carga positiva aqui, no sódio,"],
+    [48.08, 51.0, "tem que ter uma negativa aqui, no hidróxido."],
+    [51.0, 53.72, "A solução é eletricamente neutra."],
+    [53.72, 57.56, "Ou seja, a soma das cargas sempre vai ser zero!"],
+    [57.56, 60.92, "Lembre-se disso, vai ser importante mais à frente."]
   ],
   "dialogo1.5A": [
     [0.0, 3.2, "Certo, deixa eu te mostrar como se monta essa equação."],
@@ -1464,7 +1464,7 @@ var LEGENDAS = {
     [22.08, 27.52, "Pronto! É isso! Essa é a equação de dissociação do NaOH."],
     [27.52, 29.08, "Facinho, né?"]
   ],
-  "dialogo1.5B": [
+  "dialogo1.5B_v2": [
     [0.0, 5.97, "Vejamos o próximo exemplo: o hidróxido de cálcio, Ca(OH)₂."],
     [5.97, 8.24, "Como fica a equação de dissociação dele?"],
     [8.24, 12.08, "Vamo ver… Ca(OH)₂…"],
@@ -1472,14 +1472,14 @@ var LEGENDAS = {
     [15.0, 19.12, "hum, pera aí. Repare nesse parêntese com o 2 do lado."],
     [19.12, 22.48, "Ele quer dizer que tem dois grupos OH na fórmula."],
     [22.48, 26.8, "Se os dois saírem, teremos dois OH⁻ liberados, concorda?"],
-    [26.8, 32.08, "É isso! Só toma cuidado pra não escrever (OH)₂⁻ no lugar."],
-    [32.08, 35.76, "Cada hidroxila sai sozinha, como um OH⁻."],
-    [35.76, 39.84, "Então: dois OH aqui, dois OH⁻ aqui."],
-    [39.84, 45.28, "Agora, o cátion… O cátion é o metal, que fica do lado esquerdo da fórmula."],
-    [45.28, 47.68, "Assim! Falta a carga."],
-    [47.68, 51.76, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
-    [51.76, 56.72, "Se tem dois OH⁻, a carga do cátion tem que ser dois mais, certo?"],
-    [56.72, 59.32, "Pronto, tá aí! Deu pra pegar?!"]
+    [26.8, 31.95, "É isso! Só toma cuidado pra não escrever (OH)₂⁻ no lugar."],
+    [31.95, 36.21, "Cada hidróxido sai sozinho, como um OH⁻."],
+    [36.21, 40.29, "Então: dois OH aqui, dois OH⁻ aqui."],
+    [40.29, 45.73, "Agora, o cátion… O cátion é o metal, que fica do lado esquerdo da fórmula."],
+    [45.73, 48.13, "Assim! Falta a carga."],
+    [48.13, 52.21, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
+    [52.21, 57.17, "Se tem dois OH⁻, a carga do cátion tem que ser dois mais, certo?"],
+    [57.17, 59.77, "Pronto, tá aí! Deu pra pegar?!"]
   ],
   "dialogo1.5Cn": [
     [0.0, 7.24, "Quase! Vamos pensar juntos: cada OH⁻ tem uma carga negativa, e aqui são três."],

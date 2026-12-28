@@ -2970,7 +2970,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.7.0</div>
+<div id="versao">v1.7.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6986,8 +6986,8 @@ const FAIXAS = [
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5.mp3',   titulo: 'Diálogo 1.5' },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1.mp3', titulo: 'Diálogo 1.5A1', toque: true },
-  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2.mp3', titulo: 'Diálogo 1.5A2' },
-  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B.mp3',  titulo: 'Diálogo 1.5B', toque: true },
+  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
+  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v2.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
@@ -7524,11 +7524,11 @@ const EVENTOS = {
     { t: 43.3, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "cargas negativas"
     { t: 44.4, fn: () => lousaTamanho('a-ohm', 1) },
     { t: 45.5, fn: () => lousaTamanho('a-nam', 1.35) },                           // "uma carga positiva aqui, no sódio"
-    { t: 48.6, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "uma negativa aqui, na hidroxila"
-    { t: 50.6, fn: () => lousaTamanho('a-ohm', 1) },
-    { t: 54.0, fn: () => lousaEscreve('s-c', 's-m', 's-a', 's-i', 's-0') },       // "a soma das cargas": (+1) + (−1) = 0
-    { t: 56.5, fn: () => lousaTamanho('s-0', 1.4) },                              // "zero!"
-    { t: 57.7, fn: () => lousaTamanho('s-0', 1) },
+    { t: 48.8, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "uma negativa aqui, no hidróxido"
+    { t: 50.9, fn: () => lousaTamanho('a-ohm', 1) },
+    { t: 54.3, fn: () => lousaEscreve('s-c', 's-m', 's-a', 's-i', 's-0') },       // "a soma das cargas": (+1) + (−1) = 0
+    { t: 56.8, fn: () => lousaTamanho('s-0', 1.4) },                              // "zero!"
+    { t: 58.0, fn: () => lousaTamanho('s-0', 1) },
   ]),
   'dialogo1.5B': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCalc(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
@@ -7544,19 +7544,19 @@ const EVENTOS = {
     { t: 29.7, fn: () => lousaEscreve('e-oh') },                                  // "não escrever ó agá dois menos": o jeito errado, em vermelho
     { t: 31.1, fn: () => lousaEscreve('e-risco') },                               // "no lugar": riscado
     { t: 32.9, fn: () => lousaSome('e-oh', 'e-risco') },
-    { t: 34.3, fn: () => lousaTamanho('c-ohm', 1.35) },                           // "como um ó agá menos"
-    { t: 35.7, fn: () => lousaTamanho('c-ohm', 1) },
-    { t: 36.6, fn: () => lousaTamanho('c-oh', 1.4) },                             // "dois ó agá aqui"
-    { t: 38.0, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "dois ó agá menos aqui"
-    { t: 39.8, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 42.5, fn: () => lousaTamanho('c-ca', 1.4) },                             // "é o metal, que fica do lado esquerdo"
-    { t: 45.4, fn: () => { lousaEscreve('c-cam', 'c-mais'); lousaTamanho('c-cam', 1.35); } },   // "Assim!": o Ca no produto
-    { t: 46.8, fn: () => lousaTamanho('c-cam', 1) },
-    { t: 51.9, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "Se tem dois ó agá menos"
-    { t: 53.4, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 55.0, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
-    { t: 56.5, fn: () => lousaTamanho('c-carga', 1) },
-    { t: 58.7, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
+    { t: 34.4, fn: () => lousaTamanho('c-ohm', 1.35) },                           // "como um ó agá menos"
+    { t: 36.1, fn: () => lousaTamanho('c-ohm', 1) },
+    { t: 37.1, fn: () => lousaTamanho('c-oh', 1.4) },                             // "dois ó agá aqui"
+    { t: 38.5, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "dois ó agá menos aqui"
+    { t: 40.3, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 43.0, fn: () => lousaTamanho('c-ca', 1.4) },                             // "é o metal, que fica do lado esquerdo"
+    { t: 45.9, fn: () => { lousaEscreve('c-cam', 'c-mais'); lousaTamanho('c-cam', 1.35); } },   // "Assim!": o Ca no produto
+    { t: 47.3, fn: () => lousaTamanho('c-cam', 1) },
+    { t: 52.4, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "Se tem dois ó agá menos"
+    { t: 53.9, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 55.5, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
+    { t: 57.0, fn: () => lousaTamanho('c-carga', 1) },
+    { t: 59.2, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
   ]),
   'dialogo1.5C': () => rodarStory([
     { t: 0.0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(); irParaCamera(CAM_2, true, 900); } },   // o Al(OH)₃ no quadro, embaixo das outras duas
@@ -9172,7 +9172,7 @@ const SUMARIO = [
   { titulo: 'Quiz', faixa: idxFaixa('dialogo1.5D') },
   { titulo: 'Classificação quanto à solubilidade em água', faixa: idxFaixa('dialogo1.6') },
   { titulo: 'Quiz 2', faixa: idxFaixa('dialogo1.6A') },
-  { titulo: 'Classificação quanto ao número de hidroxilas', faixa: idxFaixa('dialogo1.7') },
+  { titulo: 'Classificação quanto ao número de hidróxidos', faixa: idxFaixa('dialogo1.7') },
   { titulo: 'Atenção &#9888;&#65039;', faixa: idxFaixa('dialogo1.7A') },
   { titulo: 'Quiz 3', faixa: idxFaixa('dialogo1.7B') },
   { titulo: 'Classificação quanto à força', faixa: idxFaixa('dialogo1.8') },
@@ -10839,7 +10839,7 @@ const quiz3Audio = new Audio('audios/quiz3.mp3');       // enunciado da questão
 const dica1Audio = new Audio('audios/dica1.mp3');       // (v1.300) dica do erro da questão 1 (voz 2): toca sozinha no 1º erro
 const dica2Audio = new Audio('audios/dica2.mp3');       // (v1.301) dica do erro da questão 3 (tornassol), voz 2
 const dicaQ2Audio = new Audio('audios/dicaQ2.mp3');        // (v1.308) dica do erro da questão 2 (pipeta), voz 2
-const dicaQ5Audios = ['a', 'b', 'c', 'd', 'e'].map(l => new Audio('audios/dicaQ5' + l + '.mp3'));   // (v1.315) b regravada: "agá dois éssi"   // (v1.308) dicas do erro da questão 5, uma por reação
+const dicaQ5Audios = ['a_v2', 'b', 'c', 'd', 'e'].map(l => new Audio('audios/dicaQ5' + l + '.mp3'));   // (v1.315) b regravada: "agá dois éssi"   // (v1.308) dicas do erro da questão 5, uma por reação
 const dica3Audio = new Audio('audios/dica3.mp3');       // (v1.301) dica do erro da questão 4 (+ equação do HBr), voz 2
 const proximaAudio = new Audio('audios/próxima_v2.mp3');      // transição antes da próxima questão
 const maisumaAudio = new Audio('audios/maisuma_v2.mp3');      // transição antes da questão 3
@@ -14825,7 +14825,7 @@ function _ligDesenha(x, T, esq, dir, fundo) {   // esq, dir, fundo: as bordas da
   const N = soma([mix(mix(200, 124, chega), 106, longe), 240], treme(1)), O = soma([mix(mix(470, 292, chega), 306, longe), 240], treme(4));
   const hs = [118, 180, 242].map((g, i) => polar(N, mix(g, [110, 180, 250][i], forma), D));     // os três H da amônia
   const h2 = polar(O, 62, D), hSai = polar(O, 180, D), hFica = polar(N, 0, D), Hc = pt(hSai, hFica, cap);   // o H que muda de dono
-  // água / hidroxila
+  // água / hidróxido
   com(k(6.9, 7.5), () => {
     com(brilho, () => { x.shadowColor = VD; x.shadowBlur = 46; x.fillStyle = 'rgba(253,127,192,.55)'; x.beginPath(); x.arc(O[0], O[1], 46 + 3 * Math.sin(T * 5), 0, 7); x.fill(); });
     traco(O, h2); com(1 - k(8.3, 8.8), () => traco(O, Hc));
