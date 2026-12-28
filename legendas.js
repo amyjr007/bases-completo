@@ -1152,9 +1152,6 @@ var LEGENDAS = {
     [26.0, 30.8, "ideal pra quem não viu o aplicativo de ácidos ou quer rever os conceitos gerais."],
     [30.8, 32.28, "Como vai ser?"]
   ],
-  "dialogo_0.2": [
-    [0.0, 2.92, "Tá, vamo direto pra definição."]
-  ],
   "dialogo0": [
     [0.0, 3.6, "Olá… Seja bem-vindo a mais uma aula audiovisual"],
     [3.6, 7.0, "interativa desenvolvida pelo professor Amauri Junior!"],
@@ -1356,6 +1353,28 @@ var LEGENDAS = {
     [7.83, 11.76, "Ela é usada em desentupidores de pia e na fabricação de sabão."],
     [11.76, 17.52, "Mas cuidado: ela é extremamente corrosiva e pode causar queimaduras graves na pele!"],
     [17.52, 22.28, "Por isso, sempre se usa luva e óculos de proteção pra manusear."]
+  ],
+  "dialogo1.2_sem_introdução": [
+    [0.0, 4.96, "Pronto. Como você já tá familiarizado com as principais substâncias inorgânicas,"],
+    [4.96, 9.08, "vamos direto pro foco do aplicativo: as bases."],
+    [9.2, 12.75, "Antigamente, essas substâncias eram chamadas de álcalis,"],
+    [12.75, 16.87, "do árabe al-qali, que quer dizer “cinzas de plantas”."],
+    [16.87, 21.05, "Era das cinzas que se tirava uma substância usada pra fazer sabão."],
+    [21.31, 25.79, "E, no dia a dia, as bases ainda estão por toda parte: no sabão,"],
+    [25.79, 30.87, "nos produtos de limpeza, no desentupidor de pia e até no remédio pra azia!"],
+    [30.87, 34.19, "Sacou? O nome “base” veio depois,"],
+    [34.19, 38.75, "no século 18, com o químico francês Guillaume-François Rouelle."],
+    [38.75, 43.59, "Ele chamou de base a substância que, junto com um ácido, forma um sal."],
+    [43.59, 47.19, "Ou seja, a base era a “base” do sal!"],
+    [47.47, 49.31, "Mas, assim como os ácidos,"],
+    [49.31, 53.87, "as bases não podem ser identificadas provando ou pegando com a mão, né?"],
+    [53.87, 59.11, "Ainda mais porque algumas são extremamente corrosivas, como a soda cáustica!"],
+    [59.29, 60.99, "Por isso, também pra elas,"],
+    [60.99, 65.39, "os químicos precisavam de uma definição que não dependesse dos sentidos."],
+    [65.39, 67.95, "E uma das mais importantes também foi criada"],
+    [67.95, 72.51, "no fim do século 19 pelo químico sueco Svante Arrhenius."],
+    [72.51, 77.43, "Ela explica o que é uma base pelo que acontece quando ela é misturada à água."],
+    [77.55, 80.07, "Deixa eu te mostrar logo essa definição."]
   ],
   "dialogo1.3": [
     [0.0, 5.2, "Segundo Arrhenius, bases são substâncias que, quando dissolvidas em água,"],
