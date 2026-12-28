@@ -2,6 +2,15 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz4-1Ei": [
+    [0.0, 6.44, "Não, calma. As da família 2A são pouco solúveis, menos o berílio e o magnésio."],
+    [6.44, 8.84, "O resto é praticamente insolúvel."],
+    [8.84, 10.36, "Tenta de novo."]
+  ],
+  "quiz4-1Es": [
+    [0.0, 5.68, "Pera. Lembra que as bases da família 1A e o hidróxido de amônio são solúveis."],
+    [5.68, 7.24, "Tenta de novo."]
+  ],
   "dica1.7-nh": [
     [0.0, 6.96, "Opa! Lembra da amônia: ela não tem OH na fórmula, mas, na água, libera um OH⁻."],
     [6.96, 8.44, "Tenta de novo!"]
@@ -208,9 +217,10 @@ var LEGENDAS = {
   "quiz5-3E": [
     [0.00, 7.76, "Calma. Usa o atalho: número de oxigênios vezes 2, menos o número de hidrogênios. Tenta de novo."],
   ],
-  "quiz4-1_v5": [
-    [0.00, 1.12, "Vamo pra questão 1:"],
-    [2.08, 7.84, "Organize os ácidos das prateleiras abaixo de acordo com a presença ou não de oxigênio."]
+  "quiz4-1": [
+    [0.0, 4.08, "Vamo pra questão 1: Organize as bases das prateleiras"],
+    [4.08, 7.24, "abaixo de acordo com a solubilidade em água:"],
+    [7.24, 11.96, "solúveis, pouco solúveis e praticamente insolúveis."]
   ],
   "dialogo1.7B": [
     [0.0, 2.64, "Muito bem, vamos ver se você entendeu."],
@@ -247,26 +257,25 @@ var LEGENDAS = {
   "quiz5-1_v4": [
     [0, 3.68, "Questão 1: qual o nome dos hidrácidos a seguir?"]
   ],
-  "quiz4-5_v4": [
-    [0, 4.8, "Questão 5: o professor Amauri Júnior testou a condutibilidade elétrica"],
-    [4.88, 10.08, "de três ácidos diferentes, na mesma concentração, e montou a imagem a seguir."],
-    [10.72, 16.24, "Considerando seu conhecimento sobre força dos ácidos, qual deles é o ácido fraco?"]
+  "quiz4-5": [
+    [0.0, 3.44, "Questão 5: o professor Amauri Júnior testou"],
+    [3.44, 6.96, "a condutibilidade elétrica de três bases diferentes,"],
+    [6.96, 10.64, "na mesma concentração, e montou a imagem a seguir."],
+    [10.64, 16.6, "Considerando seu conhecimento sobre força das bases, qual delas é a base fraca?"]
   ],
-  "quiz4-4_v4": [
-    [0, 3.52, "Questão 4: analisando os béqueres a seguir,"],
-    [3.6, 6.96, "com três ácidos diferentes na mesma concentração,"],
-    [7.0, 11.12, "você vai tocar neles, organizando em ordem crescente de força."]
+  "quiz4-4": [
+    [0.0, 3.52, "Questão 4: analisando os béqueres a seguir,"],
+    [3.52, 6.8, "com três bases diferentes na mesma concentração,"],
+    [6.8, 11.48, "você vai tocar neles, organizando em ordem crescente de força."]
   ],
-  "quiz4-3_v4": [
-    [0, 4.88, "Questão 3: considerando o que você aprendeu sobre a força dos ácidos,"],
-    [5.0, 7.44, "essa grandeza está relacionada a…"]
+  "quiz4-3": [
+    [0.0, 5.08, "Questão 3: considerando o que você aprendeu sobre a força das bases,"],
+    [5.08, 8.12, "essa grandeza está relacionada a…"]
   ],
-  "quiz4-2_v4": [
-    [0, 3.44, "Questão 2: agora você vai organizar os ácidos"],
-    [3.52, 6.4, "quanto ao número de hidrogênios ionizáveis."],
-    [6.48, 7.92, "As categorias são essas."],
-    [8.94, 10.24, "Agora é sua vez."],
-    [10.36, 13.12, "Arraste um por um para o quadro corretamente."]
+  "quiz4-2": [
+    [0.0, 5.76, "Questão 2: agora você vai organizar as bases quanto ao número de hidróxidos."],
+    [5.76, 7.68, "As categorias são essas."],
+    [7.68, 13.0, "Agora é sua vez. Arraste uma por uma para o quadro corretamente."]
   ],
   "quiz3": [
     [0.0, 4.24, "Questão 4: observando a fórmula do hidróxido de potássio,"],
@@ -408,41 +417,37 @@ var LEGENDAS = {
     [0.0, 6.0, "Não, calma aí. Se não é da família 1A, nem da 2A, nem o amônio,"],
     [6.0, 8.92, "a base é praticamente insolúvel, não é?"]
   ],
-  "quiz4-3E": [
-    [0.0, 2.16, "Hmm, não é bem isso."],
-    [2.48, 7.28, "Lembra o que acontece com um ácido quando ele ioniza na água… Tenta de novo."]
+  "quiz4-3E_v2": [
+    [0.0, 2.24, "Hmm, não é bem isso."],
+    [2.24, 6.0, "Lembra o que acontece com uma base quando ela se dissolve na água…"],
+    [6.0, 7.56, "Tenta de novo."]
   ],
-  "quiz4-4E": [
-    [0.0, 5.92, "Quase! Lembra: quanto mais íons H⁺ na solução, mais forte é o ácido."],
-    [6.32, 8.96, "Começa pelo mais fraco e tenta de novo."]
+  "quiz4-4E_v2": [
+    [0.0, 6.52, "Quase! Lembra: quanto mais íons OH⁻ na solução, mais forte é a base."],
+    [6.52, 9.56, "Começa pela mais fraca e tenta de novo."]
   ],
-  "quiz4-5E": [
-    [0.0, 5.6, "Calma. Um ácido fraco produz poucos íons, e aí passa pouca corrente elétrica."],
-    [6.08, 8.8, "Olha o brilho das lâmpadas e tenta de novo."]
+  "quiz4-5E_v2": [
+    [0.0, 6.0, "Calma. Uma base fraca produz poucos íons, e aí passa pouca corrente elétrica."],
+    [6.0, 9.16, "Olha o brilho das lâmpadas e tenta de novo."]
   ],
-  "quiz4-6E": [
-    [0.0, 2.96, "Calma. Lembra da lista dos hidrácidos:"],
-    [3.0, 8.64, "quais eram os fortes, qual era o moderado e quais eram os fracos? Tenta de novo."]
+  "quiz4-6E_v2": [
+    [0.0, 2.76, "Calma. Lembra das bases fortes:"],
+    [2.76, 7.52, "família 1A e família 2A, menos o berílio e o magnésio."],
+    [7.52, 10.44, "O resto é fraco. Tenta de novo."]
   ],
-  "quiz4-7E": [
-    [0.0, 6.44, "Usa o macete dos oxiácidos: número de oxigênios menos número de hidrogênios ionizáveis."],
-    [6.64, 8.8, "Faz a conta e tenta de novo."]
+  "quiz4-7E_v2": [
+    [0.0, 3.84, "Olha o metal da base e procura a família dele na tabelinha."],
+    [3.84, 6.64, "Depois, vê se é uma das exceções."],
+    [6.64, 8.2, "Tenta de novo."]
   ],
-  "quiz4-8E": [
-    [0.0, 4.64, "Faz a conta de novo: oxigênios menos hidrogênios ionizáveis."],
-    [5.12, 9.76, "Depois, vê na tabela o que esse resultado quer dizer. Tenta de novo."]
+  "quiz4-2Ea_v2": [
+    [0.0, 3.96, "Quase! Conta quantos grupos OH tem na fórmula,"],
+    [3.96, 6.6, "sem esquecer o número fora do parêntese."],
+    [6.6, 8.12, "Tenta de novo."]
   ],
-  "quiz4-2Ea": [
-    [0.0, 5.84, "Quase! Conta quantos hidrogênios ionizáveis tem na fórmula. Tenta de novo."]
-  ],
-  "quiz4-2Eb": [
-    [0.0, 7.12, "Opa, cuidado: esse ácido é uma exceção! Nem todo hidrogênio dele é ionizável. Tenta de novo."]
-  ],
-  "quiz4-1Eh": [
-    [0.0, 5.28, "Pera. Lembra que hidrácido não tem oxigênio na fórmula. Tenta de novo."]
-  ],
-  "quiz4-1Eo_v2": [
-    [0.0, 5.44, "Não, calma. Oxiácidos têm oxigênio na fórmula, lembra? Tenta de novo."]
+  "quiz4-2Eb_v2": [
+    [0.0, 6.4, "Opa, cuidado: a amônia não tem OH na fórmula, mas libera um OH⁻ na água."],
+    [6.4, 7.88, "Tenta de novo."]
   ],
   "dica3": [
     [0.0, 4.16, "O ânion liberado pelas bases é sempre o OH⁻."],
@@ -499,99 +504,92 @@ var LEGENDAS = {
     [30.4, 32.92, "Vamos usar de novo aquele aparelho da lâmpada."],
     [32.92, 34.36, "Lembra dele?"]
   ],
-  "dialogo1.8I1": [
-    [0.0, 3.26, "É isso! Vamos para os oxiácidos agora!"]
+  "dialogo1.8K": [
+    [0.0, 6.16, "Certo, vamo treinar com um exemplo: o hidróxido de potássio, KOH, aqui."],
+    [6.16, 10.2, "Repare que o metal dele é o potássio, que é da família 1A."],
+    [10.2, 15.64, "Pronto! E, quando o metal é da família 1A, a base é…"]
   ],
-  "dialogo1.8K_v2": [
-    [0.0, 3.92, "Certo, vamo treinar com um exemplo: o ácido sulfúrico aqui."],
-    [4.88, 9.24, "Repare que ele tem 4 oxigênios e 2 hidrogênios ionizáveis."],
-    [9.36, 14.72, "Ou seja, 4... menos 2… é igual a... 2! Pronto!"],
-    [15.44, 19.76, "E, quando a diferença é 3 ou 2, o ácido é…"]
+  "dialogo1.8KR": [
+    [0.0, 1.84, "Forte, isso mesmo."],
+    [1.84, 3.4, "Parabéns!"]
   ],
-  "dialogo1.8KR_v2": [
-    [0.0, 2.8, "Forte, isso mesmo. Parabéns!"]
+  "dialogo1.8KW": [
+    [0.0, 4.86, "Opa, calma aí... Olha de novo pra nossa tabelinha ali em cima:"],
+    [4.86, 9.11, "o potássio é da família 1A, a dos metais alcalinos."],
+    [9.11, 12.56, "E as bases dos metais alcalinos são fortes, lembra?"],
+    [12.56, 14.04, "Tenta de novo!"]
   ],
-  "dialogo1.8KW_v3": [
-    [0.0, 2.16, "Opa, calma aí..."],
-    [2.3, 4.88, "Olha de novo pra nossa tabela ali em cima:"],
-    [4.96, 8.48, "a gente já fez a conta, e a diferença deu 2."],
-    [8.62, 12.16, "Agora é só procurar na tabela a linha em que a diferença é 2,"],
-    [12.2, 14.56, "e ver qual força tá do lado dela."],
-    [14.63, 15.52, "Tenta de novo!"]
+  "dialogo1.8L": [
+    [0.0, 6.88, "Agora, veja este outro exemplo: o hidróxido de ferro III, Fe(OH)₃."],
+    [6.88, 12.72, "O ferro não é da família 1A, nem da 2A: é um metal de transição."],
+    [12.72, 18.68, "E, quando o metal não é da 1A nem da 2A, a base é o quê, mesmo?"]
   ],
-  "dialogo1.8L_v2": [
-    [0.0, 3.92, "Agora, veja este outro exemplo: o ácido fosfórico."],
-    [4.0, 8.32, "Agora são 4 oxigênios e 3 hidrogênios ionizáveis."],
-    [8.36, 12.92, "Ou seja: 4… menos 3… dá… 1!"],
-    [13.57, 17.44, "E, quando a diferença dá 1, o ácido é o quê, mesmo?"]
+  "dialogo1.8LR": [
+    [0.0, 2.84, "É isso mesmo! Fraca!"]
   ],
-  "dialogo1.8LR_v2": [
-    [0.0, 1.12, "É isso mesmo!"]
+  "dialogo1.8LW": [
+    [0.0, 2.52, "Hmm, não é bem isso."],
+    [2.63, 6.8, "O ferro não é da família 1A nem da 2A, lembra?"],
+    [6.8, 11.36, "E, tirando essas duas famílias, todas as bases são fracas."],
+    [11.36, 12.92, "Tenta de novo!"]
   ],
-  "dialogo1.8LW_v2": [
-    [0.0, 2.16, "Hmm, não é bem isso."],
-    [2.56, 4.88, "Olha de novo pra nossa tabela ali em cima:"],
-    [5.27, 8.4, "a gente já fez a conta, e a diferença deu 1."],
-    [8.86, 12.48, "Agora é só procurar na tabela a linha em que a diferença é 1,"],
-    [12.56, 14.8, "e ver qual força tá do lado dela."],
-    [15.11, 16.0, "Tenta de novo!"]
+  "dialogo1.8M": [
+    [0.0, 6.48, "Agora, vamos pro último exemplo: o leite de magnésia, Mg(OH)₂, aqui."],
+    [6.48, 9.48, "Repare que o magnésio é da família 2A."],
+    [9.48, 11.67, "Então ele seria forte, certo?"],
+    [12.4, 14.48, "Mas lembra das exceções?"],
+    [14.48, 17.08, "Então, essa base é…"]
   ],
-  "dialogo1.8M_v2": [
-    [0.0, 4.32, "Agora, vamos pro último exemplo: o ácido hipocloroso aqui."],
-    [4.56, 8.96, "Repare que ele tem só 1 oxigênio e 1 hidrogênio ionizável."],
-    [9.0, 14.08, "Ou seja: 1… menos 1… dá… zero! Pronto…"],
-    [14.15, 16.96, "Quando a diferença é zero, o ácido é…"]
+  "dialogo1.8MR": [
+    [0.0, 5.36, "Perfeito: fraca! O magnésio é uma das exceções da família 2A."],
+    [5.36, 7.52, "Parabéns, você entendeu!"],
+    [7.52, 11.04, "Sobre classificação de bases, é basicamente isso…"],
+    [11.04, 14.56, "No próximo tópico, vamos aprender a dar nome a essas bases,"],
+    [14.56, 17.16, "que é a última parte deste aplicativo."],
+    [17.28, 22.92, "Mas, antes, toque no quiz ali pra gente ver o quanto você aprendeu neste tópico."]
   ],
-  "dialogo1.8MR_v2": [
-    [0.0, 3.76, "Perfeito: fraco! Parabéns, você entendeu!"],
-    [4.76, 8.6, "Sobre classificação de ácidos, é basicamente isso…"],
-    [8.68, 14.92, "No próximo tópico, vamos aprender a dar nome a esses ácidos, que é a última parte deste aplicativo."],
-    [15.48, 20.28, "Mas, antes, toque no quiz ali pra gente ver o quanto você aprendeu neste tópico."]
+  "dialogo1.8MW": [
+    [0.0, 4.64, "Hmm, quase! O magnésio é da família 2A,"],
+    [4.64, 8.36, "mas é uma das duas exceções, junto com o berílio."],
+    [8.38, 12.08, "Os livros classificam o hidróxido de magnésio como fraco,"],
+    [12.08, 17.91, "porque ele quase não se dissolve e, por isso, libera pouquíssimo OH⁻ na água."],
+    [17.91, 19.4, "Tenta de novo!"]
   ],
-  "dialogo1.8MW_v2": [
-    [0.0, 1.76, "Hmm, quase!"],
-    [2.22, 4.72, "Olha de novo pra nossa tabela ali em cima:"],
-    [4.8, 8.24, "a gente já fez a conta, e a diferença deu zero."],
-    [8.38, 11.76, "Agora procura na tabela a linha em que a diferença é zero,"],
-    [11.8, 14.16, "e vê qual força tá do lado dela."],
-    [14.23, 15.12, "Tenta de novo!"]
+  "dialogo1.9": [
+    [0.08, 3.64, "Uuufffaa… Chegamos à última parte!"],
+    [3.84, 6.8, "Falta só aprender as regras de nomenclatura das bases,"],
+    [6.8, 9.12, "usando a fórmula química como base."],
+    [9.12, 12.64, "E, claro, vou ser o mais direto possível pra não demorar."],
+    [12.64, 17.96, "E a notícia boa é que a nomenclatura das bases é bem mais simples que a dos ácidos!"],
+    [17.96, 25.44, "Pra maioria das bases, a regra é a seguinte: hidróxido + de + o nome do metal."],
+    [25.44, 30.05, "Pronto! Só isso! Vamos fazer um exemplo: o NaOH aqui."],
+    [30.05, 32.6, "Pela regra, fica: hidróxido…"],
+    [32.6, 35.4, "de… sódio… Hidróxido de sódio!"],
+    [35.4, 36.52, "Tá aí!"]
   ],
-  "dialogo1.9_v4": [
-    [0.14, 2.8, "Uuufffaa… Chegamos à última parte!"],
-    [3.51, 6.56, "Falta só aprender as regras de nomenclatura dos ácidos,"],
-    [6.64, 8.8, "usando a fórmula química como base."],
-    [8.88, 12.4, "E, claro, vou ser o mais direto possível pra não demorar."],
-    [12.48, 14.32, "Vamos começar pelos hidrácidos!"],
-    [14.71, 17.36, "Pra esses ácidos, a regra é a seguinte:"],
-    [17.52, 23.04, "ácido + o nome do elemento, ou do grupo, ligado ao H + ídrico."],
-    [23.12, 24.16, "Pronto! Só isso!"],
-    [24.64, 27.48, "Vamos fazer um exemplo: o HCl aqui."],
-    [27.68, 32.08, "Pela regra, fica: ácido… cloro… mais ídrico…"],
-    [32.16, 34.0, "Ácido clorídrico! Tá aí!"]
+  "dialogo1.9B": [
+    [0.0, 5.04, "Certo, vamo fazer outro exemplo: o Ca(OH)₂ aqui…"],
+    [5.04, 7.32, "Como fica o nome dele pela regra?"],
+    [7.35, 9.72, "Vamos lá: hidróxido…"],
+    [9.72, 13.12, "de… cálcio. Hidróxido de cálcio!"],
+    [13.12, 16.0, "Repare que o número de OH não entra no nome."],
+    [16.0, 17.24, "Pegou?!"]
   ],
-  "dialogo1.9B_v3": [
-    [0.0, 2.4, "Certo, vamo fazer outro exemplo:"],
-    [2.48, 4.96, "o HBr aqui…"],
-    [5.08, 6.72, "Como fica o nome dele pela regra?"],
-    [7.43, 11.52, "Vamos lá: ácido… bromo… mais ídrico…"],
-    [11.56, 14.88, "bromídrico. Ácido bromídrico! Pegou?!"]
+  "dialogo1.9C": [
+    [0.0, 4.68, "Vamos pra mais um exemplo: o NH₄OH agora…"],
+    [4.77, 10.28, "Aqui, o OH tá ligado a um grupo, o NH₄, que se chama amônio."],
+    [10.28, 12.48, "Então fica: hidróxido…"],
+    [12.48, 15.8, "de… amônio. Hidróxido de amônio!"],
+    [15.8, 17.16, "Legal, né?"]
   ],
-  "dialogo1.9C_v4": [
-    [0.0, 3.2, "Vamos pra mais um exemplo: o HCN agora…"],
-    [4.0, 9.0, "Aqui, o H tá ligado a um grupo, o CN, que se chama ciano."],
-    [9.12, 14.44, "Então fica: ácido… ciano… mais ídrico… cianídrico."],
-    [14.56, 16.88, "Ácido cianídrico! Legal, né?"]
-  ],
-  "dialogo1.9D_v3": [
-    [0.0, 1.36, "Por enquanto tá fácil, né?"],
-    [1.84, 5.2, "Vamos pro último exemplo: H₂S."],
-    [5.75, 8.04, "Pela regra… ácido…"],
-    [8.32, 13.68, "O S aqui é o enxofre, mas, na nomenclatura, a gente usa o nome dele em latim, tá?"],
-    [14.08, 15.44, "O nome é sulfur."],
-    [15.76, 19.12, "Então fica: ácido… sulf… ídrico."],
-    [19.6, 21.6, "Ácido sulfídrico! É isso!"],
-    [22.31, 25.04, "Tá, agora vamos ver a regra pros oxiácidos."],
-    [25.36, 27.2, "Toque na tela aí pra gente continuar."]
+  "dialogo1.9D": [
+    [0.0, 1.84, "Por enquanto tá fácil, né?"],
+    [1.84, 5.8, "Vamos pro último exemplo: Al(OH)₃."],
+    [5.91, 8.48, "Pela regra… hidróxido…"],
+    [8.48, 12.16, "de… alumínio. Hidróxido de alumínio!"],
+    [12.16, 18.06, "É isso! Ele também é usado em remédios antiácidos, assim como o leite de magnésia."],
+    [18.06, 22.0, "Tá, mas tem um tipo de base em que essa regra não basta."],
+    [22.0, 24.2, "Toque na tela aí pra gente ver."]
   ],
   "dialogo1.9E_v3": [
     [0.0, 4.56, "Muito bem… A regra pros oxiácidos é um pouco mais complicada,"],
@@ -1037,36 +1035,28 @@ var LEGENDAS = {
     [19.68, 21.64, "É isso que vou te mostrar agora."],
     [21.64, 23.96, "Toca na tela aí pra gente começar!"]
   ],
-  "dialogo1.8I_v3": [
-    [0.0, 4.16, "Certo, vamos ver como estimar a força do ácido pela fórmula."],
-    [4.4, 6.6, "Vamos começar pelos hidrácidos."],
-    [7.2, 9.6, "Os fortes primeiro. São três:"],
-    [9.68, 12.24, "ácido clorídrico, HCl;"],
-    [12.32, 14.88, "ácido bromídrico, HBr;"],
-    [14.92, 17.12, "e ácido iodídrico, HI."],
-    [17.52, 21.25, "Pronto! Esses são os hidrácidos fortes que conhecemos."],
-    [21.95, 24.4, "Agora, os moderados…"],
-    [24.44, 27.2, "Na verdade, tem só um hidrácido moderado:"],
-    [27.28, 30.72, "o ácido fluorídrico, HF. Só esse mesmo!"],
-    [31.59, 37.36, "E olha que curioso: mesmo sem ser forte, ele é tão perigoso que corrói até o vidro!"],
-    [37.48, 41.0, "Mais uma prova de que força não tem nada a ver com corrosão."],
-    [41.65, 44.48, "Por fim, os hidrácidos fracos:"],
-    [44.55, 47.6, "Tirando esses quatro, todos os outros são fracos."],
-    [47.68, 49.11, "Veja alguns exemplos aqui…"]
+  "dialogo1.8I": [
+    [0.0, 4.32, "Certo, vamos ver como estimar a força da base pela fórmula."],
+    [4.32, 6.56, "Basta olhar qual é o metal dela."],
+    [6.56, 8.82, "Vamos começar pelas fortes."],
+    [9.12, 13.44, "As bases fortes são as dos metais da família 1A, os alcalinos,"],
+    [13.44, 19.92, "como o NaOH e o KOH, e as da família 2A, os alcalinoterrosos,"],
+    [19.92, 23.64, "como o Ca(OH)₂ e o Ba(OH)₂."],
+    [23.64, 26.96, "Pronto! Essas são as bases fortes."],
+    [26.96, 32.2, "Mas, de novo, tem duas exceções na família 2A: o hidróxido de berílio,"],
+    [32.2, 37.2, "Be(OH)₂, e o hidróxido de magnésio, Mg(OH)₂."],
+    [37.2, 39.92, "Os livros classificam esses dois como fracos,"],
+    [39.92, 45.64, "porque quase não se dissolvem e, por isso, liberam pouquíssimo OH⁻ na água."]
   ],
-  "dialogo1.8J_v5": [
-    [0.0, 2.8, "Tá, vamos pros oxiácidos agora."],
-    [3.04, 7.72, "Nos livros didáticos tem um macete bem legal pra estimar a força desses ácidos."],
-    [7.92, 11.88, "Pra isso, a gente só precisa da fórmula química deles."],
-    [12.54, 16.0, "De forma geral, os oxiácidos têm essa fórmula aqui:"],
-    [16.8, 22.12, "onde “a” é o total de hidrogênios do ácido e “b” o total de oxigênios."],
-    [22.56, 26.72, "Aí basta subtrair “b – a” e analisar essa diferença."],
-    [27.12, 30.8, "Se essa diferença der 3 ou 2, o ácido é forte."],
-    [31.5, 33.68, "Se der 1, o ácido é moderado."],
-    [34.16, 36.48, "E, se der zero, o ácido é fraco!"],
-    [37.11, 41.12, "Só fica de olho numa exceção famosa: o ácido carbônico."],
-    [41.52, 45.76, "Pela conta, ele seria moderado, mas, na verdade, ele é fraco,"],
-    [45.88, 49.44, "conforme pode ser confirmado pelo seu grau de ionização aqui."]
+  "dialogo1.8J": [
+    [0.0, 2.08, "Tá, as fracas agora."],
+    [2.08, 8.55, "Essa é ainda mais fácil: tirando as fortes, todas as outras bases são fracas!"],
+    [8.55, 12.92, "Ou seja: as bases dos outros metais, como o ferro, o cobre,"],
+    [12.92, 17.36, "o zinco e o alumínio, as duas exceções da família 2A,"],
+    [17.36, 25.92, "o Be(OH)₂ e o Mg(OH)₂, e também a amônia, NH₃, ou NH₄OH,"],
+    [25.92, 30.3, "que, como você viu na lupa, libera pouquíssimos OH⁻."],
+    [30.3, 36.36, "Resumindo: família 1A e família 2A, menos berílio e magnésio, são fortes."],
+    [36.36, 38.52, "O resto é fraco!"]
   ],
   "dialogo1.8h2o_v5": [
     [0.0, 4.16, "Olha que interessante. Com a água pura, a lâmpada não acende!"],

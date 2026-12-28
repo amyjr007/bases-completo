@@ -1929,15 +1929,17 @@
   #cena19 .c19-ex.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
   #cena19 .c19-ex.sai { opacity: 0; }   /* ao trocar de exemplo, o anterior some em fade out (sem encolher) */
   #cena19 .c19-ex sub { font-size: .5em; }
-  #cena19 .c19-ex .c19el { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: center bottom; }
-  #cena19 .c19-ex .c19el.grande { transform: scale(1.28); }   /* (v1.445) era 1.4 */
+  #cena19 .c19-ex .c19el { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5), margin .45s ease; transform-origin: center bottom; }
+  #cena19 .c19-ex .c19el.grande { transform: scale(1.28); margin: 0 .24em; }   /* (v1.445) era 1.4 */
   #cena19 .c19-nome {
     position: absolute; top: 60%; left: 7%; font-family: system-ui, sans-serif; font-weight: 800;
     font-size: clamp(20px, 5.6vw, 32px); color: #ffffff; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); white-space: nowrap;
   }
   /* (v1.435) cores que ligam regra, fórmula e nome: elemento = amarelo, ídrico = azul */
-  #cena19 #c19fNome, #cena19 .c19-ex .c19el, #cena19 #c19w2 { color: #ffd21e; }
-  #cena19 #c19fIdrico, #cena19 #c19w3 { color: #6fd3ff; }
+  #cena19 #c19fIdrico, #cena19 .c19-ex .c19el, #cena19 #c19w3 { color: #ffd21e; }   /* o metal em amarelo */
+  #cena19 .c19-ex .c19el.oh { color: inherit; } #cena19 .c19-ex .c19el.oh.grande { color: #ff9fd0; }
+  #cena19 .c19-nome { transition: scale .4s cubic-bezier(.2, .9, .3, 1.4); transform-origin: left center; }
+  @media (orientation: landscape) { #cena19 .c19-ex, #cena19 .c19-nome { left: 16%; } }   /* dentro do quadro */ #cena19 .c19-nome.grande { scale: 1.14; }
   #cena19 #c19Nome.junto #c19sp { display: none; }
   #cena19 .c19-nome .caret { color: #ffffff; font-weight: 400; animation: caretBlink .8s steps(1) infinite; }
   /* estantes fixas na "parede" (posição absoluta) — o zoom é um scale a partir da coluna direita */
@@ -2026,105 +2028,28 @@
   #cena18 .c18e-nome { color: #ffd21e; }
   #cena18 .c18e-tab span { opacity: 0; transition: opacity .6s ease; }   /* remoção do .show sai em fade out */
   #cena18 .c18e-tab span.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
-  /* lista dos hidrácidos por força (1.8I) — embaixo do "c)" */
-  #cena18 .c18i-lista {
-    position: absolute; top: 21.5%; left: 0; right: 0; padding: 0 16px;
-    display: flex; flex-direction: column; align-items: center; gap: .1em;
-    font-family: system-ui, sans-serif; font-weight: 800; text-align: center;
-    font-size: clamp(15px, 4.2vw, 23px); color: #fbe4f0; text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
-  }
-  #cena18 .c18i-lin { display: flex; align-items: baseline; gap: .5em; white-space: nowrap; }
-  #cena18 .c18i-tit { color: #ffd21e; font-size: 1.12em; }               /* "Hidrácidos" em amarelo */
-  #cena18 .c18i-sub { margin-top: .22em; }                               /* Fortes: / Moderado: / Fracos */
-  #cena18 .c18i-lista .n { color: var(--base); }                         /* nomes no verde da capa */
-  #cena18 .c18i-lista .f { font-family: "Cambria Math", Georgia, serif; }
-  #cena18 .c18i-lista .f sub { font-size: .62em; }
-  /* 1.8I: lista maior + hierarquia (Hidrácidos / Fortes: / Moderado: / Fracos: maiores que os nomes) e mais respiro antes de Moderado/Fracos */
-  #cena18 #c18iLista { font-size: clamp(14px, min(5.4vw, 2.6vh), 30px); gap: .16em; }
-  #cena18 #c18iLista .c18i-tit,
-  #cena18 #c18iLista .c18i-sub { font-size: 1.3em; }
-  #cena18 #c18iLista #c18iMod,
-  #cena18 #c18iLista #c18iFracos { margin-top: .45em; }
-  /* (v1.409) frascos com etiqueta (fórmula + nome), fotografados do mesmo frasco 3D da estante */
-  #cena18 #c18iLista .c18i-frs { display: flex; justify-content: center; gap: .1em; margin-top: .1em; }
-  #cena18 #c18iLista .fr { display: block; }
-  #cena18 #c18iLista .fr img { display: block; height: clamp(60px, 11vh, 130px); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
-  @media (orientation: landscape) {   /* tela larga: os três grupos lado a lado */
-    #cena18 #c18iLista { display: grid; grid-template-columns: auto auto auto; justify-content: center; justify-items: center; column-gap: 2.2em; row-gap: .3em; font-size: clamp(13px, 3.7vh, 30px); }
-    #cena18 #c18iLista > #c18iTit { grid-column: 1 / -1; }
-    #cena18 #c18iLista #c18iMod, #cena18 #c18iLista #c18iFracos { margin-top: .22em; }
-    #cena18 #c18iLista > :nth-child(2), #cena18 #c18iLista > :nth-child(3) { grid-column: 1; }
-    #cena18 #c18iLista > :nth-child(4), #cena18 #c18iLista > :nth-child(5) { grid-column: 2; }
-    #cena18 #c18iLista > :nth-child(6), #cena18 #c18iLista > :nth-child(7) { grid-column: 3; }
-    #cena18 #c18iLista > :nth-child(2n) { grid-row: 2; } #cena18 #c18iLista > :nth-child(2n+3) { grid-row: 3; }
-    #cena18 #c18iLista .fr img { height: clamp(64px, min(18vh, 11vw), 170px); }
-  }
-  body:has(#c18iFracos.show) #toqueTela span { bottom: calc(62px + env(safe-area-inset-bottom)); }   /* a lista cheia desce até perto do convite */
-  /* 1.8J (oxiácidos): mesma escala do 1.8I */
-  #cena18 #c18jLista { font-size: clamp(19px, 5.4vw, 30px); gap: .16em; }
-  #cena18 #c18jLista .c18i-tit { font-size: 1.3em; }
-  /* (v1.412) a fórmula geral HₐXO_b, centralizada e em amarelo */
-  #cena18 #c18jLista .c18j-geral { color: #fbe4f0; font-family: "Cambria Math", Georgia, serif; font-size: 1.6em; text-align: center; margin: .15em 0 .1em; opacity: 0; transition: opacity .6s ease; }
-  #cena18 #c18jLista .c18j-geral.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
-  #cena18 #c18jLista .c18j-geral sub { font-size: .56em; display: inline-block; transition: transform .35s ease; transform-origin: 50% 30%; }
-  #cena18 #c18jLista .c18j-geral sub.grande { transform: scale(1.9); }   /* (v1.413) o "a" ou o "b" em destaque (um de cada vez) */
-  /* (v1.413) a exceção do H₂CO₃: a fórmula e o α ao lado */
-  #cena18 #c18jLista .c18j-carb { display: flex; align-items: baseline; justify-content: center; gap: .6em; margin-top: .45em; }
-  #cena18 #c18jLista .c18j-carb sub { font-size: .6em; }
-  #cena18 #c18jLista .c18j-carbcol { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }   /* (v1.417) "fraco" embaixo do H₂CO₃ */
-  #cena18 #c18jLista #c18jCarbFx { font-size: .85em; }
-  #cena18 #c18jLista .c18j-alfa { color: #ffd21e; white-space: nowrap; }
-  /* 1.8J: Forte/Moderado/Fraco em 2 colunas — palavras alinhadas à esquerda e os "= …" na mesma coluna */
-  #cena18 #c18jLista .c18j-forcas { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: baseline; column-gap: .5em; row-gap: .16em; text-align: left; }
-  #cena18 #c18jLista .c18j-forcas span { white-space: nowrap; }
-  #cena18 .c18i-lista .c18i-tit, #cena18 .c18i-lista .c18i-sub, #cena18 .c18i-lista span { opacity: 0; transition: opacity .6s ease; }
-  #cena18 .c18i-lista .show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
-  #cena18 .c18i-lista .v { color: #ffd21e; }   /* valores da regra dos oxiácidos (1.8J): "= 2 ou 3" etc. */
-  /* frame de destaque da fórmula dos oxiácidos (1.8J) — tudo numa linha, "ionizáveis" como índice */
-  #cena18 .c18j-frame {
-    display: flex; align-items: baseline; gap: .35em; white-space: nowrap;
-    margin: .25em 0 .2em; padding: .4em .85em;
-    font-family: "Cambria Math", Georgia, serif; font-size: 1.06em;
-    background: rgba(255, 93, 177, .1); border: 1.5px solid rgba(255, 93, 177, .55); border-radius: 12px;
-    box-shadow: 0 0 16px rgba(255, 93, 177, .22), 0 2px 10px rgba(0, 0, 0, .35);
-    opacity: 0; transition: opacity .6s ease;
-  }
-  #cena18 .c18j-frame.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
-  #cena18 .c18j-frame span { opacity: 0; transition: opacity .6s ease; }   /* termos/números do frame (funciona dentro ou fora da lista) */
-  #cena18 .c18j-frame span.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
-  /* frame-cópia (1.8K/L/M): a que é modificada — embaixo do exemplo, sobre os quadrados de fundo */
-  #cena18 #c18jFrameb { position: absolute; left: 0; right: 0; top: 60%; margin-block: 0; margin-inline: auto; width: fit-content; color: #fbe4f0; font-size: clamp(20px, 5.6vw, 32px); display: none; }   /* centralizada, fonte branca */
-  #cena18 #c18jFrameb.show { display: flex; }
-  /* cada termo tem seu número por cima (mesma posição): a largura do slot é a do termo, então o número não empurra nada */
-  #cena18 #c18jFrameb .c18j-slot { position: relative; display: inline-flex; align-items: baseline; opacity: 1; }   /* (v1.419) o slot em si fica visível (antes herdava o opacity 0 dos spans do frame e escondia o 4 e o − 2) */
-  #cena18 #c18jFrameb .c18j-slot .num { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
-  #cena18 #c18jFrameb .c18j-slot .num.fixo { position: static; }   /* (v1.424) o termo saiu: o número ocupa o lugar e o retângulo encolhe */
-  #cena18 #c18jFrameb { overflow: hidden; }
-  #cena18 #c18jFrameb.fora { opacity: 0 !important; animation: none; transition: opacity .5s ease; }   /* (v1.426) sai em fade quando ele acerta */
-  #cena18 .c18j-frame sub { font-size: .56em; }
-  #cena18 .c18j-frame .off { display: none; }              /* termo substituído sai do layout */
-  #cena18 .c18j-frame .num { color: #ffd21e; }             /* números da conta (4 − 2 = 2) */
-  #cena18 .c18i-lista .v { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: left center; }
-  #cena18 .c18i-lista .v.maior { transform: scale(1.32); }   /* destaque do "= 2 ou 3" no 1.8K */
-  /* exemplos do 1.8K/1.8L: "Ex: H2SO4" grande, embaixo à esquerda */
-  #cena18 .c18k-ex {
-    position: absolute; top: 48%; left: 7%; display: flex; align-items: baseline; gap: .4em;
-    font-family: "Cambria Math", Georgia, serif; font-weight: 800; white-space: nowrap;
-    font-size: clamp(30px, 8.5vw, 50px); color: #fbe4f0; text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
-  }
-  #cena18 .c18k-ex .rot { font-family: system-ui, sans-serif; font-size: .52em; font-weight: 800; color: #cdeaff; }
-  #cena18 .c18k-ex sub { font-size: .58em; }
-  #cena18 .c18k-ex .p { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: center bottom; }
-  #cena18 .c18k-ex .p.grande { transform: scale(1.35); }
-  /* (v1.419) com índice, aumenta só o número (O₄ → o 4); sem índice (HClO), o símbolo */
-  #cena18 .c18k-ex .p sub { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); transform-origin: left 35%; }
-  #cena18 .c18k-ex .p.grande:has(sub) { transform: none; }
-  #cena18 .c18k-ex .p.grande sub { transform: scale(1.9); }
-  /* (v1.419) a lista dos oxiácidos cresceu (fórmula geral): o exemplo e a conta descem */
-  #cena18 #c18jFrameb { top: 66%; }
-  @media (orientation: portrait) { #cena18 .c18k-ex { top: 57%; } #cena18 #c18jFrameb { top: 67%; } }
-  #cena18 .c18k-ex .rot, #cena18 .c18k-ex .f { opacity: 0; transition: opacity .6s ease; }
-  #cena18 .c18k-ex .rot.show, #cena18 .c18k-ex .f.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
+  /* 1.8I a 1.8M: tabelinha periódica embaixo do "c)" */
+  #cena18 #c18tp { --c: min(5.1vw, 3.7vh); position: absolute; top: 20.5%; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; font-family: system-ui, sans-serif; font-weight: 800; color: #fbe4f0; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
+  #c18tp .tp-tit { height: 1.5em; font-size: clamp(19px, min(5.6vw, 3.6vh), 32px); color: #ffd21e; opacity: 0; transition: opacity .5s ease; }
+  #c18tp .tp-grade { display: grid; grid-template-columns: repeat(18, var(--c)); grid-auto-rows: var(--c); opacity: 0; transition: opacity .7s ease; }
+  #c18tp .tp-tit.show, #c18tp .tp-grade.show { opacity: 1; }
+  #c18tp .tp-grade i { font-style: normal; margin: .5px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: calc(var(--c) * .46); line-height: 1; color: rgba(255, 255, 255, .62); background: rgba(255, 255, 255, .13); text-shadow: none; transition: background .45s ease, color .45s ease, transform .45s cubic-bezier(.2, .9, .3, 1.4), opacity .45s ease, box-shadow .45s ease; }
+  #c18tp .tp-grade i.fam { background: none; color: #ffd21e; opacity: 0; }
+  #c18tp .tp-grade i.fam.show { opacity: 1; }
+  #c18tp .tp-grade i.f { background: #ff5db1; color: #2a0418; }
+  #c18tp .tp-grade i.w { background: #ffc24a; color: #2b1a00; }
+  #c18tp .tp-grade i.off { background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .5); }
+  #c18tp .tp-grade i.aro { box-shadow: inset 0 0 0 2px #ffd21e; color: #fff; }
+  #c18tp .tp-grade i.um { transform: scale(1.75); z-index: 2; box-shadow: 0 0 0 1.5px #fff, 0 3px 12px rgba(0, 0, 0, .6); }
+  #c18tp .tp-grade i.um:not(.f):not(.w) { background: #40343c; color: #fff; }
+  #c18tp .tp-lins { margin-top: 1em; display: flex; flex-direction: column; align-items: center; gap: .42em; font-size: clamp(17px, min(4.9vw, 3.3vh), 28px); text-align: center; padding: 0 14px; }
+  #c18tp .tp-lin { opacity: 0; transition: opacity .5s ease; }
+  #c18tp .tp-lin.show { opacity: 1; }
+  #c18tp .tp-lin b { color: #ff85c4; } #c18tp .tp-lin.fr b { color: #ffc24a; }
+  #c18tp .tp-lin span { display: inline-block; margin-left: .55em; opacity: 0; transition: opacity .45s ease; }
+  #c18tp .tp-lin span.show { opacity: 1; }
+  #c18tp .tp-lin sub { font-size: .62em; line-height: 0; }
+  #c18tp .tp-ex { font-size: 1.9em; margin-top: .25em; } #c18tp .tp-ex b { font-size: .55em; color: #cdeaff !important; margin-right: .2em; vertical-align: .12em; }
   /* opções de resposta do 1.8K */
   #c18kOpcoes {
     position: fixed; left: 50%; bottom: 13%; transform: translateX(-50%); z-index: 60;
@@ -2991,7 +2916,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.10.0</div>
+<div id="versao">v1.11.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3053,7 +2978,7 @@
   </div>
 </div>
 
-<!-- Questão 4: arrastar os frascos pras prateleiras (hidrácidos x oxiácidos) -->
+<!-- Quiz 4: arrastar os frascos pras prateleiras da solubilidade -->
 <div id="quizF">
   <div id="qfTitulo"></div>
   <svg id="qfSvg" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -3068,38 +2993,36 @@
   <!-- Questão 3: múltipla escolha (a força está relacionada a...) -->
   <div id="qf3">
     <div class="qf3card">
-      <div class="qf3tit">Considerando o que você aprendeu sobre a força dos ácidos, essa grandeza está relacionada a:</div>
+      <div class="qf3tit">Considerando o que você aprendeu sobre a força das bases, essa grandeza está relacionada a:</div>
       <div class="qf3opts">
         <button class="qf3opt" data-c="a">Poder de corrosão.</button>
-        <button class="qf3opt" data-c="b">Ponto de fusão e ebulição.</button>
-        <button class="qf3opt" data-c="c">Capacidade de liberar H<sup>+</sup> em solução.</button>
+        <button class="qf3opt" data-c="b">Ponto de fusão e de ebulição.</button>
+        <button class="qf3opt" data-c="c">Capacidade de liberar OH<sup>−</sup> em solução.</button>
       </div>
     </div>
   </div>
   <!-- Questão 4: ordenar 3 béqueres por força (crescente) -->
   <div id="qf4">
     <div class="qf4wrap">
-      <div class="qf4tit">Analisando os béqueres a seguir com 3 ácidos diferentes, toque neles organizando em ordem crescente de força.</div>
+      <div class="qf4tit">Analisando os béqueres a seguir, com 3 bases diferentes na mesma concentração, toque neles, organizando em ordem crescente de força.</div>
       <div class="qf4beakers" id="qf4beakers"></div>
     </div>
   </div>
   <!-- Questão 5: condutibilidade elétrica (teste da lâmpada) -->
   <div id="qf5">
     <div class="qf5wrap">
-      <div class="qf5tit">O professor Amauri Jr testou a condutibilidade elétrica de 3 ácidos diferentes e montou a imagem a seguir. Considerando seu conhecimento sobre força dos ácidos, qual deles é o ácido fraco?</div>
+      <div class="qf5tit">O professor Amauri Jr testou a condutibilidade elétrica de 3 bases diferentes, na mesma concentração, e montou a imagem a seguir. Considerando seu conhecimento sobre força das bases, qual delas é a base fraca?</div>
       <div class="qf5tests" id="qf5tests"></div>
     </div>
   </div>
-  <!-- Questões 6, 7 e 8: força (Forte / Moderado / Fraco) -->
+  <!-- Questões 6 e 7: força (Forte / Fraca) -->
   <div id="qff">
     <div class="qffwrap">
-      <div class="qfftipo" id="qfftipo"></div>
-      <div class="qffprompt">Qual é a força desse ácido?</div>
+      <div class="qffprompt">Qual é a força dessa base?</div>
       <div class="qffformula" id="qffformula"></div>
       <div class="qffopts">
         <button class="qffopt" data-c="forte">Forte</button>
-        <button class="qffopt" data-c="moderado">Moderado</button>
-        <button class="qffopt" data-c="fraco">Fraco</button>
+        <button class="qffopt" data-c="fraco">Fraca</button>
       </div>
     </div>
   </div>
@@ -3235,14 +3158,14 @@
 
 <!-- Cena do dialogo1.9: nomenclatura dos ácidos (na parede, câmera na posição 2) -->
 <div id="cena19" aria-hidden="true">
-  <div class="c19-titulo" id="c19Tit">Nomenclatura dos ácidos</div>
-  <div class="c19-sub" id="c19Sub">a) Regra para os Hidrácidos</div>
+  <div class="c19-titulo" id="c19Tit">Nomenclatura das bases</div>
+  <div class="c19-sub" id="c19Sub">a) Bases de NOX fixo</div>
   <div class="c19-regra" id="c19Regra">Regra</div>
-  <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Ácido</span><span id="c19fNome">+ nome do elemento ligado ao H</span><span id="c19fIdrico">+ ÍDRICO</span></div>
-  <div class="c19-ex" id="c19Ex">Ex<sub>01</sub>: <span class="c19-f">H<span class="c19el" id="c19ExCl">Cl</span></span></div>
-  <div class="c19-ex" id="c19Ex2">Ex<sub>02</sub>: <span class="c19-f">H<span class="c19el" id="c19ExBr">Br</span></span></div>
-  <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f">H<span class="c19el" id="c19ExCN">CN</span></span></div>
-  <div class="c19-ex" id="c19Ex4">Ex<sub>04</sub>: <span class="c19-f">H<sub>2</sub><span class="c19el" id="c19ExS">S</span></span></div>
+  <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Hidróxido</span><span id="c19fNome">+ de</span><span id="c19fIdrico">+ nome do metal</span></div>
+  <div class="c19-ex" id="c19Ex">Ex<sub>01</sub>: <span class="c19-f"><span class="c19el" id="c19ExCl">Na</span>OH</span></div>
+  <div class="c19-ex" id="c19Ex2">Ex<sub>02</sub>: <span class="c19-f"><span class="c19el" id="c19ExBr">Ca</span><span class="c19el oh" id="c19ExOH">(OH)<sub>2</sub></span></span></div>
+  <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f"><span class="c19el" id="c19ExCN">NH<sub>4</sub></span>OH</span></div>
+  <div class="c19-ex" id="c19Ex4">Ex<sub>04</sub>: <span class="c19-f"><span class="c19el" id="c19ExS">Al</span>(OH)<sub>3</sub></span></div>
   <div class="c19-nome" id="c19Nome"><span id="c19w1"></span> <span id="c19w2"></span><span id="c19sp"> </span><span id="c19w3"></span></div>
 </div>
 <!-- "b) Regra para os Oxiácidos" (posição 1, dialogo1.9E) — mesmo estilo/posição do "a)"; fora do #cena19 pra não ser arrastado na transição -->
@@ -3364,50 +3287,18 @@
     <div class="c18e-lin"><span id="c18eN1" class="c18e-nome">Fortes</span><span id="c18eC1" class="c18e-cond">&#945; perto de 100%</span></div>
     <div class="c18e-lin"><span id="c18eN2" class="c18e-nome">Fracas</span><span id="c18eC2" class="c18e-cond">&#945; menor que 5%</span></div>
   </div>
-  <!-- 1.8I: lista dos hidrácidos por força (montada em etapas, embaixo do "c)") -->
-  <div class="c18i-lista" id="c18iLista">
-    <div class="c18i-tit" id="c18iTit">Hidrácidos</div>
-    <div class="c18i-sub" id="c18iFortes">Fortes:</div>
-    <div class="c18i-frs"><span class="fr" id="c18iN1" data-f="HCl" data-n="ác. clorídrico"></span><span class="fr" id="c18iN2" data-f="HBr" data-n="ác. bromídrico"></span><span class="fr" id="c18iN3" data-f="HI" data-n="ác. iodídrico"></span></div>
-    <div class="c18i-sub" id="c18iMod">Moderado:</div>
-    <div class="c18i-frs"><span class="fr" id="c18iN4" data-f="HF" data-n="ác. fluorídrico"></span></div>
-    <div class="c18i-sub" id="c18iFracos">Fracos:</div>
-    <div class="c18i-frs"><span class="fr" id="c18iN5" data-f="H2S" data-n="ác. sulfídrico"></span><span class="fr" id="c18iN6" data-f="HCN" data-n="ác. cianídrico"></span><span class="fr" id="c18iN7" data-f="H2Se" data-n="ác. selenídrico"></span><span class="fr" id="c18iN8" data-f="H2Te" data-n="ác. telurídrico"></span></div>
+  <!-- 1.8I a 1.8M: a força pela fórmula, com a tabelinha periódica (as células são montadas por JS) -->
+  <div id="c18tp">
+    <div class="tp-tit" id="tpTit"></div>
+    <div class="tp-grade" id="tpGrade"></div>
+    <div class="tp-lins" id="tpLins"></div>
   </div>
-  <!-- 1.8J: regra dos oxiácidos (entra no lugar dos hidrácidos) -->
-  <div class="c18i-lista" id="c18jLista">
-    <div class="c18i-tit" id="c18jTit">Oxiácidos</div>
-    <div class="c18j-geral" id="c18jGeral">H<sub id="c18jGa"><i>a</i></sub>XO<sub id="c18jGb"><i>b</i></sub></div>   <!-- (v1.412) a fórmula geral (v1.420: branca); (v1.413) o a e o b aumentam -->
-    <div class="c18j-frame" id="c18jFrame"><span id="c18jOx"><i>b</i></span><span id="c18jH">&minus; <i>a</i></span></div>
-    <div class="c18j-forcas">
-      <span id="c18jForte">Forte</span><span class="v" id="c18jV1">= 2 ou 3</span>
-      <span id="c18jMod">Moderado</span><span class="v" id="c18jV2">= 1</span>
-      <span id="c18jFraco">Fraco</span><span class="v" id="c18jV3">= 0</span>
-    </div>
-    <div class="c18j-carb"><div class="c18j-carbcol"><span id="c18jCarbF">H<sub>2</sub>CO<sub>3</sub></span><span id="c18jCarbFx">fraco</span></div><span class="c18j-alfa" id="c18jCarbA">&#945; = 0,18%</span></div>   <!-- (v1.413) a exceção do ácido carbônico -->
-  </div>
-  <!-- 1.8K/1.8L: exemplos aplicando a regra dos oxiácidos (embaixo, lado esquerdo) -->
-  <div class="c18k-ex">
-    <span class="rot" id="c18kRot1">Ex:</span>
-    <span class="f" id="c18kForm1"><span class="p" id="c18kH2">H<sub>2</sub></span><span class="p">S</span><span class="p" id="c18kO4">O<sub>4</sub></span></span>
-  </div>
-  <div class="c18k-ex">
-    <span class="rot" id="c18kRot2">Ex<sub>2</sub>:</span>
-    <span class="f" id="c18kForm2"><span class="p" id="c18kH3">H<sub>3</sub></span><span class="p">P</span><span class="p" id="c18kO4b">O<sub>4</sub></span></span>
-  </div>
-  <div class="c18k-ex">
-    <span class="rot" id="c18kRot3">Ex<sub>3</sub>:</span>
-    <span class="f" id="c18kForm3"><span class="p" id="c18kHm">H</span><span class="p">Cl</span><span class="p" id="c18kOm">O</span></span>
-  </div>
-  <!-- 1.8K/L/M: cópia da regra (a que é modificada) — embaixo do exemplo, sobre os quadrados de fundo -->
-  <div class="c18j-frame" id="c18jFrameb"><span class="c18j-slot"><span id="c18jOxb">N&ordm; de Oxigênio</span><span class="num" id="c18jOxNb">4</span></span><span class="c18j-slot"><span id="c18jHb">&minus; N&ordm; H<sub>ionizáveis</sub></span><span class="num" id="c18jHNb">&minus; 2</span></span><span class="num off" id="c18jIgb">=</span><span class="num off" id="c18jResb">2</span></div>
 </div>
 
 <!-- 1.8K: opções de resposta do exemplo -->
 <div id="c18kOpcoes">
   <button data-op="forte">1. Forte</button>
-  <button data-op="fraco">2. Fraco</button>
-  <button data-op="moderado">3. Moderado</button>
+  <button data-op="fraco">2. Fraca</button>
 </div>
 
 <!-- Quiz rápido entre 1.6 e 1.7: solubilidade das bases -->
@@ -7040,22 +6931,21 @@ const FAIXAS = [
   { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco_v2.mp3', titulo: 'Diálogo 1.8G3 (base fraca)', toque: true },   // 1º ácido aceso fraco
   { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo.mp3', titulo: 'Diálogo 1.8G3', ok: true, prox: true },   // fala fixa, depois de qualquer um dos dois
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H.mp3',  titulo: 'Diálogo 1.8H', toque: true },
-  { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I_v3.mp3',  titulo: 'Diálogo 1.8I', toque: true },
-  { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
-  { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v5.mp3',  titulo: 'Diálogo 1.8J', toque: true },
-  { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K_v2.mp3',  titulo: 'Diálogo 1.8K' },
-  { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR_v2.mp3', titulo: 'Diálogo 1.8K (acerto)' },
-  { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW_v3.mp3', titulo: 'Diálogo 1.8K (erro)' },
-  { id: 'dialogo1.8L',  arquivo: 'audios/dialogo1.8L_v2.mp3',  titulo: 'Diálogo 1.8L' },
-  { id: 'dialogo1.8LR', arquivo: 'audios/dialogo1.8LR_v2.mp3', titulo: 'Diálogo 1.8L (acerto)' },
-  { id: 'dialogo1.8LW', arquivo: 'audios/dialogo1.8LW_v2.mp3', titulo: 'Diálogo 1.8L (erro)' },
-  { id: 'dialogo1.8M',  arquivo: 'audios/dialogo1.8M_v2.mp3',  titulo: 'Diálogo 1.8M' },
-  { id: 'dialogo1.8MR', arquivo: 'audios/dialogo1.8MR_v2.mp3', titulo: 'Diálogo 1.8M (acerto)' },
-  { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW_v2.mp3', titulo: 'Diálogo 1.8M (erro)' },
-  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v4.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
-  { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B_v3.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (HBr)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
-  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v4.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (HCN)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
-  { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D_v3.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (H2S)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
+  { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I.mp3',  titulo: 'Diálogo 1.8I', toque: true },
+  { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J.mp3',  titulo: 'Diálogo 1.8J', toque: true },
+  { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K' },
+  { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR.mp3', titulo: 'Diálogo 1.8K (acerto)' },
+  { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW.mp3', titulo: 'Diálogo 1.8K (erro)' },
+  { id: 'dialogo1.8L',  arquivo: 'audios/dialogo1.8L.mp3',  titulo: 'Diálogo 1.8L' },
+  { id: 'dialogo1.8LR', arquivo: 'audios/dialogo1.8LR.mp3', titulo: 'Diálogo 1.8L (acerto)' },
+  { id: 'dialogo1.8LW', arquivo: 'audios/dialogo1.8LW.mp3', titulo: 'Diálogo 1.8L (erro)' },
+  { id: 'dialogo1.8M',  arquivo: 'audios/dialogo1.8M.mp3',  titulo: 'Diálogo 1.8M' },
+  { id: 'dialogo1.8MR', arquivo: 'audios/dialogo1.8MR.mp3', titulo: 'Diálogo 1.8M (acerto)' },
+  { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW.mp3', titulo: 'Diálogo 1.8M (erro)' },
+  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
+  { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (Ca(OH)₂)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
+  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (NH₄OH)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
+  { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (Al(OH)₃)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
   { id: 'dialogo1.9E',  arquivo: 'audios/dialogo1.9E_v3.mp3',  titulo: 'Diálogo 1.9E — Oxiácidos', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9F
   { id: 'dialogo1.9F',  arquivo: 'audios/dialogo1.9F_v6.mp3',  titulo: 'Diálogo 1.9F — Oxiácidos (Nox)', toque: true },   // (v1.442) no fim: "Toque na tela" -> 1.9G
   { id: 'dialogo1.9G',  arquivo: 'audios/dialogo1.9G_v7.mp3',  titulo: 'Diálogo 1.9G — Carga total (HClO)' },
@@ -7878,122 +7768,90 @@ const EVENTOS = {
     { t: 0.0,  fn: () => { maoTutParar(); c18gTravado = true; c18gRotTxt(null); c18gEsconderEscolha(); } },   // a experiência acabou: a lista e o aparelho não respondem mais
     { t: 14.6, fn: c18hCameraESai },                                   // "só olhando pra fórmula da base": a câmera vira pro quadro; ao terminar, o aparelho some
   ]),
-  'dialogo1.8I':  () => rodarStory([   // (v1.403) regravado
-    { t: 0.0,   fn: () => { c18iPreparar(); c18iFotos(); } },   // (v1.409) + fotos dos frascos                      // pulo direto pelo sumário (item 19): monta a cena como no fim do 1.8H
-    { t: 5.36,  fn: () => c18eTabShow('c18iTit') },      // "hidrácidos": título amarelo embaixo do "c)"
-    { t: 7.36,  fn: () => c18eTabShow('c18iFortes') },   // "Os fortes primeiro"
-    { t: 9.68,  fn: () => c18eTabShow('c18iN1') },       // "ácido clorídrico"
-    { t: 12.32, fn: () => c18eTabShow('c18iN2') },       // "ácido bromídrico"
-    { t: 15.04, fn: () => c18eTabShow('c18iN3') },       // "ácido iodídrico"
-    { t: 21.3,  fn: () => toqueNoMeio(21.85) },          // silêncio depois de "que conhecemos": espera o toque na tela
-    { t: 22.96, fn: () => c18eTabShow('c18iMod') },      // "moderados"
-    { t: 27.44, fn: () => c18eTabShow('c18iN4') },       // "ácido fluorídrico"
-    { t: 41.05, fn: () => toqueNoMeio(41.55) },          // silêncio depois de "corrosão": espera o toque na tela
-    { t: 43.12, fn: () => c18eTabShow('c18iFracos') },   // "fracos"
-    { t: 47.68, fn: () => ['c18iN5', 'c18iN6', 'c18iN7', 'c18iN8'].forEach(c18eTabShow) },   // "Veja alguns exemplos aqui": H2S, HCN, H2Se, H2Te
+  // 1.8I a 1.8M: a força pela fórmula, na tabelinha periódica
+  'dialogo1.8I':  () => rodarStory([
+    { t: 0.0,   fn: () => { c18iPreparar(); tpLimpar(); } },   // pulo direto pelo sumário: monta a cena como no fim do 1.8H
+    { t: 4.3,   fn: tpEntra },                            // "Basta olhar qual é o metal": a tabelinha
+    { t: 7.3,   fn: () => tpTitulo('Bases fortes') },      // "as fortes"
+    { t: 11.28, fn: () => { tpFam(1, 'f'); tpLinha('1A', '<b>Família 1A:</b>'); } },   // "família um á"
+    { t: 14.0,  fn: () => tpMais('1A', 'NaOH') },
+    { t: 15.28, fn: () => tpMais('1A', 'KOH') },
+    { t: 17.04, fn: () => { tpFam(2, 'f'); tpLinha('2A', '<b>Família 2A:</b>'); } },   // "família dois á"
+    { t: 20.48, fn: () => tpMais('2A', 'Ca(OH)2') },
+    { t: 22.08, fn: () => tpMais('2A', 'Ba(OH)2') },
+    { t: 28.2,  fn: () => tpLinha('ex', '<b>Exceções (fracas):</b>', 'fr') },          // "duas exceções"
+    { t: 30.76, fn: () => { tpCor('Be', 'off'); tpMais('ex', 'Be(OH)2'); } },          // "berílio": apaga na tabelinha
+    { t: 33.76, fn: () => { tpCor('Mg', 'off'); tpMais('ex', 'Mg(OH)2'); } },          // "magnésio"
+    { t: 39.92, fn: () => tpLinha('pq', 'Quase não se dissolvem na água', 'fr') },     // "porque quase não se dissolvem"
   ]),
-  'dialogo1.8J':  () => rodarStory([   // (v1.413) regravado (v5): HₐXO_b com o a e o b em destaque, a regra "b − a" e a exceção do H₂CO₃; termina com "Toque na tela"
-    { t: 0.0,   fn: () => { c18jPreparar(); c18jTitParede(true); } },   // pulo direto pelo sumário (item 20): monta a cena "c)" limpa; (v1.418) "Oxiácidos" já fica chapado na parede escura
-    { t: 1.32,  fn: () => { c18iSome(); irParaCamera(CAM_8J, true, 1800); } },   // "ókissiácidos": a lista dos hidrácidos sai, "Oxiácidos" já está na parede e a câmera vira pra ela
-    { t: 15.68, fn: () => c18eTabShow('c18jGeral') },                   // "essa fórmula aqui": HₐXO_b em amarelo
-    { t: 17.2,  fn: () => c18jGrande('c18jGa') },                       // "a": aumenta o a
-    { t: 19.92, fn: () => c18jGrande('c18jGb') },                       // "bê": o a volta e o b aumenta…
-    { t: 20.92, fn: () => c18jGrande(null) },                           // …por 1 s
-    { t: 23.92, fn: () => { c18jGrande('c18jGb'); c18eTabShow('c18jFrame'); c18eTabShow('c18jOx'); } },   // "subtrair bê": aumenta o b da fórmula + frame "b"
-    { t: 24.56, fn: () => { c18jGrande('c18jGa'); c18eTabShow('c18jH'); } },   // "menos á": o b volta, o a aumenta + "− a"…
-    { t: 25.56, fn: () => c18jGrande(null) },                           // …por 1 s
-    { t: 28.32, fn: () => c18eTabShow('c18jV1') },                      // "três ou dois": = 2 ou 3
-    { t: 30.32, fn: () => c18eTabShow('c18jForte') },                   // "forte"
-    { t: 31.92, fn: () => c18eTabShow('c18jV2') },                      // "um": = 1
-    { t: 33.04, fn: () => c18eTabShow('c18jMod') },                     // "moderado"
-    { t: 34.96, fn: () => c18eTabShow('c18jV3') },                      // "zero": = 0
-    { t: 36.0,  fn: () => c18eTabShow('c18jFraco') },                   // "fraco"
-    { t: 40.32, fn: () => c18eTabShow('c18jCarbF') },                   // "carbônico": H₂CO₃
-    { t: 45.12, fn: () => c18eTabShow('c18jCarbFx') },                  // "ele é fraco": "fraco" embaixo do H₂CO₃
-    { t: 48.16, fn: () => c18eTabShow('c18jCarbA') },                   // "grau de ionização aqui": α = 0,18% (no fim: "Toque na tela" → 1.8K)
+  'dialogo1.8J':  () => rodarStory([
+    { t: 0.0,   fn: () => { tpPronta(); tpFam(1, 'f'); tpFam(2, 'f'); tpCor('Be', 'off'); tpCor('Mg', 'off'); } },   // as fortes seguem acesas
+    { t: 0.72,  fn: () => tpTitulo('Bases fracas') },      // "as fracas agora"
+    { t: 9.6,   fn: () => { TP_METAIS.forEach((e, i) => setTimeout(() => tpCor(e, 'w'), i * 12)); tpLinha('met', '<b>Outros metais</b>', 'fr'); } },   // "as bases dos outros metais"
+    { t: 11.6,  fn: () => tpUm('Fe') }, { t: 12.32, fn: () => tpUm('Cu') }, { t: 13.04, fn: () => tpUm('Zn') }, { t: 13.68, fn: () => tpUm('Al') },
+    { t: 15.12, fn: () => { tpUm(null); tpLinha('ex', '<b>Exceções da 2A:</b>', 'fr'); } },   // "as duas exceções"
+    { t: 17.52, fn: () => { tpCor('Be', 'w'); tpMais('ex', 'Be(OH)2'); } },
+    { t: 19.28, fn: () => { tpCor('Mg', 'w'); tpMais('ex', 'Mg(OH)2'); } },
+    { t: 22.04, fn: () => { tpLinha('nh', '<b>Amônia:</b>', 'fr'); tpMais('nh', 'NH3'); } },
+    { t: 24.24, fn: () => tpMais('nh', 'ou NH4OH') },
+    { t: 30.3,  fn: () => { tpLinhas(); tpTitulo('Resumindo'); } },                    // "Resumindo"
+    { t: 31.16, fn: () => { tpLinha('r1', '<b>Fortes:</b>'); tpMais('r1', 'família 1A'); } },
+    { t: 32.32, fn: () => tpMais('r1', 'e família 2A') },
+    { t: 33.6,  fn: () => tpLinha('r2', '(menos Be e Mg)') },
+    { t: 36.48, fn: () => { tpLinha('r3', '<b>Fracas:</b>', 'fr'); tpMais('r3', 'o resto'); } },
   ]),
-  'dialogo1.8K':  () => rodarStory([   // (v1.414) regravado (v2)
-    { t: 0.0,   fn: () => ['c18jCarbF', 'c18jCarbFx', 'c18jCarbA'].forEach(c18jFade) },   // (v1.413) a exceção do H₂CO₃ do 1.8J sai
-    { t: 1.52,  fn: () => c18eTabShow('c18kRot1') },     // "exemplo": "Ex:" embaixo, à esquerda
-    { t: 2.96,  fn: () => { c18eTabShow('c18kForm1'); ['c18jFrameb', 'c18jOxb', 'c18jHb'].forEach(c18eTabShow); } },   // "sulfúrico": H2SO4 (fórmula grande) + cópia da regra embaixo (a original fica intacta)
-    { t: 5.96,  fn: () => $id('c18kO4').classList.add('grande') },   // "quatro oxigênios": cresce o O4
-    { t: 7.36,  fn: () => { $id('c18kO4').classList.remove('grande'); $id('c18kH2').classList.add('grande'); } },   // "dois hidrogênios": o O4 volta e cresce o H2 (um de cada vez)
-    { t: 8.86,  fn: () => ['c18kO4', 'c18kH2'].forEach(id => $id(id).classList.remove('grande')) },   // (v1.427) o H2 volta ao normal 1,5 s depois
-    { t: 10.32, fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '4'); } },   // "quatro...": na cópia, "Nº de Oxigênio" sai e entra o 4
-    { t: 11.28, fn: () => { c18jTroca('c18jHb', 'c18jHNb', '&minus; 2'); } },   // "menos dois": entra o "− 2"
-    { t: 12.48, fn: () => c18jNum('c18jIgb', '=') },     // "igual": =
-    { t: 13.68, fn: () => c18jNum('c18jResb', '2') },    // "dois!": 2
-    { t: 17.0,  fn: () => $id('c18jV1').classList.add('maior') },    // "três ou dois": destaca o "= 2 ou 3"
+  'dialogo1.8K':  () => rodarStory([
+    { t: 0.0,   fn: tpNeutra },                            // a tabelinha fica sem as cores
+    { t: 2.48,  fn: () => tpExemplo('KOH') },              // "o hidróxido de potássio"
+    { t: 7.92,  fn: () => tpUm('K') },                     // "potássio"
+    { t: 8.88,  fn: () => tpFam(1, 'aro') },               // "família um á"
   ]),
-  'dialogo1.8L':  () => rodarStory([   // (v1.415) regravado (v2); o "Forte, isso mesmo. Parabéns!" foi pro 1.8KR (só no acerto)
-    { t: 0.4,   fn: () => c18ExReset('c18kRot1', 'c18kForm1', ['c18kH2', 'c18kO4']) },   // "Agora": Ex1 some; frame volta ao original
-    { t: 2.8,   fn: () => { c18eTabShow('c18kRot2'); c18eTabShow('c18kForm2'); c18eTabShow('c18jFrameb'); } },   // (v1.426) o retângulo da conta volta com o exemplo   // "fosfórico": Ex2: H3PO4
-    { t: 4.8,   fn: () => $id('c18kO4b').classList.add('grande') },   // "quatro oxigênios": cresce o O4
-    { t: 6.32,  fn: () => { $id('c18kO4b').classList.remove('grande'); $id('c18kH3').classList.add('grande'); } },   // "três hidrogênios": o O4 volta e cresce o H3
-    { t: 7.82,  fn: () => $id('c18kH3').classList.remove('grande') },   // (v1.427) o H3 volta ao normal 1,5 s depois
-    { t: 9.32,  fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '4'); } },   // "quatro…": na cópia, Nº de Oxigênio -> 4
-    { t: 10.28, fn: () => { c18jTroca('c18jHb', 'c18jHNb', '&minus; 3'); } },   // "menos três": − 3
-    { t: 11.52, fn: () => c18jNum('c18jIgb', '=') },     // "dá…": =
-    { t: 12.36, fn: () => c18jNum('c18jResb', '1') },    // "um!": 1
-    { t: 14.72, fn: () => $id('c18jV2').classList.add('maior') },      // "dá um": destaca o "= 1"
+  'dialogo1.8KW': () => rodarStory([ { t: 5.04, fn: () => { tpUm('K'); tpFam(1, 'aro'); } } ]),
+  'dialogo1.8L':  () => rodarStory([
+    { t: 0.0,   fn: tpNeutra },
+    { t: 2.6,   fn: () => tpExemplo('Fe(OH)3') },          // "hidróxido de ferro três"
+    { t: 7.04,  fn: () => tpUm('Fe') },                    // "O ferro"
+    { t: 8.0,   fn: () => tpFam(1, 'aro') },               // "não é da família um á"
+    { t: 9.44,  fn: () => tpFam(2, 'aro') },               // "nem da dois á"
+    { t: 10.64, fn: () => tpSemAro() },                    // "é um metal de transição"
   ]),
-  'dialogo1.8M':  () => rodarStory([   // (v1.415) regravado (v2); o "É isso mesmo!" foi pro 1.8LR (só no acerto)
-    { t: 0.4,   fn: () => c18ExReset('c18kRot2', 'c18kForm2', ['c18kH3', 'c18kO4b']) },   // "Agora": some tudo da fórmula pra baixo (Ex2 + números; frame volta ao original)
-    { t: 2.96,  fn: () => { c18eTabShow('c18kRot3'); c18eTabShow('c18kForm3'); c18eTabShow('c18jFrameb'); } },   // (v1.426) o retângulo da conta volta com o exemplo   // "hipocloroso": Ex3: HClO
-    { t: 5.92,  fn: () => $id('c18kOm').classList.add('grande') },   // "um oxigênio": cresce o O
-    { t: 7.2,   fn: () => { $id('c18kOm').classList.remove('grande'); $id('c18kHm').classList.add('grande'); } },   // "um hidrogênio": o O volta e cresce o H
-    { t: 8.7,   fn: () => $id('c18kHm').classList.remove('grande') },   // (v1.427) o H volta ao normal 1,5 s depois
-    { t: 10.08, fn: () => { c18jTroca('c18jOxb', 'c18jOxNb', '1'); } },   // "um…": na cópia, Nº de Oxigênio -> 1
-    { t: 10.76, fn: () => { c18jTroca('c18jHb', 'c18jHNb', '&minus; 1'); } },   // "menos um": − 1
-    { t: 11.68, fn: () => c18jNum('c18jIgb', '=') },     // "dá…": =
-    { t: 12.56, fn: () => c18jNum('c18jResb', '0') },    // "zero!": 0
-    { t: 15.24, fn: () => $id('c18jV3').classList.add('maior') },      // "é zero": destaca o "= 0"
+  'dialogo1.8LW': () => rodarStory([ { t: 2.72, fn: () => tpUm('Fe') }, { t: 3.36, fn: () => tpFam(1, 'aro') }, { t: 4.84, fn: () => tpFam(2, 'aro') } ]),
+  'dialogo1.8M':  () => rodarStory([
+    { t: 0.0,   fn: tpNeutra },
+    { t: 2.56,  fn: () => tpExemplo('Mg(OH)2') },          // "o leite de magnésia"
+    { t: 7.0,   fn: () => tpUm('Mg') },                    // "o magnésio"
+    { t: 8.0,   fn: () => tpFam(2, 'aro') },               // "família dois á"
   ]),
-  'dialogo1.9':   () => rodarStory([   // (v1.435) dialogo1.9_v4
-    { t: 0.0,  fn: () => { esconderCena19(); mostrarCena19(); c19TitQuadro(true); irParaCamera(CAM_2, true, 2000); } },   // câmera pra posição 2 (quadro); todo texto some; (v1.432) "Nomenclatura dos ácidos" já está chapado no quadro
-    { t: 12.48, fn: () => c18eTabShow('c19Sub') },      // "Vamos começar pelos hidrácidos" -> a) Regra para os Hidrácidos
-    { t: 14.5, fn: () => pausarAudio(1000) },          // (v1.437) silêncio depois de "hidrácidos!": pausa de 1 s
-    { t: 15.84, fn: () => c18eTabShow('c19Regra') },    // "regra" -> "Regra" grande
-    { t: 17.52, fn: () => c18eTabShow('c19fAcido') },   // "ácido"
-    { t: 18.16, fn: () => c18eTabShow('c19fNome') },    // "mais o nome do elemento" -> + nome do elemento ligado ao H (amarelo)
-    { t: 21.76, fn: () => c18eTabShow('c19fIdrico') },  // "mais ídrico" -> + ÍDRICO (azul)
-    { t: 24.4, fn: () => toqueNoMeio(24.64) },        // (v1.436) pausa entre "Só isso!" e "Vamos fazer um exemplo": "Toque na tela"; o toque continua a fala
-    { t: 25.96, fn: () => c18eTabShow('c19Ex') },       // "o HCl aqui" -> Ex01: HCl (Cl amarelo)
-    { t: 29.12, fn: () => c19Digitar('c19w1', 'Ácido', 29.12, 29.92) },   // "ácido…" -> digita "Ácido"
-    { t: 30.0, fn: () => { $id('c19ExCl').classList.add('grande'); c19Digitar('c19w2', 'cloro', 30.0, 30.72); } },   // "cloro…" -> aumenta o Cl da fórmula + digita "cloro"
-    { t: 31.2, fn: () => c19Digitar('c19w3', 'ídrico', 31.2, 32.08) },    // "ídrico…" -> digita "ídrico"
-    { t: 32.16, fn: () => { const cl = $id('c19ExCl'); if (cl) cl.classList.remove('grande'); c19Final('Clor', 32.16, 33.36); } },   // "Ácido clorídrico!" -> Cl volta ao normal, "Clor" (amarelo) + "ídrico" (azul) juntos
+  'dialogo1.8MW': () => rodarStory([ { t: 2.4, fn: () => { tpUm('Mg'); tpFam(2, 'aro'); } }, { t: 5.6, fn: () => { tpSemAro(); tpCor('Be', 'aro'); tpCor('Mg', 'aro'); } } ]),   // "uma das duas exceções"
+  'dialogo1.9':   () => rodarStory([
+    { t: 0.0,   fn: () => { esconderCena19(); mostrarCena19(); c19TitQuadro(true); irParaCamera(CAM_2, true, 2000); } },   // a câmera vai pro quadro, com "Nomenclatura das bases" já escrito nele
+    { t: 17.96, fn: () => c18eTabShow('c19Sub') },       // "Pra maioria das bases": a) Bases de NOX fixo
+    { t: 19.36, fn: () => c18eTabShow('c19Regra') },     // "a regra"
+    { t: 20.92, fn: () => c18eTabShow('c19fAcido') },    // "hidróxido…"
+    { t: 22.04, fn: () => c18eTabShow('c19fNome') },     // "mais… de…"
+    { t: 23.64, fn: () => c18eTabShow('c19fIdrico') },   // "mais… o nome do metal"
+    { t: 26.75, fn: () => toqueNoMeio(26.95) },          // depois de "Só isso!": espera o toque
+    { t: 28.36, fn: () => c18eTabShow('c19Ex') },        // "o NaOH aqui"
+    ...c19Nomear('c19ExCl', 'sódio', [31.48, 32.6, 33.16, 33.96, 35.36]),
   ]),
   'dialogo1.9B':  () => rodarStory([
-    { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); const e1 = $id('c19Ex'); if (e1) { e1.classList.remove('show'); e1.classList.add('sai'); } const cl = $id('c19ExCl'); if (cl) cl.classList.remove('grande'); } },   // mantém título/regra; o Ex01 some diminuindo + limpa o nome antigo (o resto fica)
-    { t: 2.48, fn: () => c18eTabShow('c19Ex2') },       // (v1.438 dialogo1.9B_v3) "o agá bê érri aqui" -> Ex02: HBr (Br amarelo)
-    { t: 8.32, fn: () => c19Digitar('c19w1', 'Ácido', 8.32, 9.36) },    // "ácido…" -> digita "Ácido"
-    { t: 9.4,  fn: () => { $id('c19ExBr').classList.add('grande'); c19Digitar('c19w2', 'Bromo', 9.4, 10.24); } },   // "bromo…" -> aumenta o Br da fórmula + digita "Bromo"
-    { t: 10.72, fn: () => c19Digitar('c19w3', 'ídrico', 10.72, 11.52) },  // "ídrico…" -> digita "ídrico"
-    { t: 11.56, fn: () => { const br = $id('c19ExBr'); if (br) br.classList.remove('grande'); c19Final('Brom', 11.56, 12.72); } },   // "bromídrico." -> Br volta ao normal, "Brom" (amarelo) + "ídrico" (azul) juntos
+    { t: 0.0,   fn: () => c19Troca('c19Ex') },           // o exemplo anterior sai; título e regra ficam
+    { t: 2.56,  fn: () => c18eTabShow('c19Ex2') },       // "o Ca(OH)₂ aqui"
+    ...c19Nomear('c19ExBr', 'cálcio', [8.32, 9.72, 10.32, 11.12, 12.72]),
+    { t: 13.64, fn: () => $id('c19ExOH').classList.add('grande') },      // "o número de OH não entra no nome"
+    { t: 15.8,  fn: () => $id('c19ExOH').classList.remove('grande') },
   ]),
   'dialogo1.9C':  () => rodarStory([
-    { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); const e2 = $id('c19Ex2'); if (e2) { e2.classList.remove('show'); e2.classList.add('sai'); } cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande')); } },   // mantém título/regra; o Ex02 some diminuindo + limpa o nome
-    { t: 1.76, fn: () => c18eTabShow('c19Ex3') },       // (v1.439 dialogo1.9C_v4) "o agá cê éne agora" -> Ex03: HCN (CN amarelo)
-    { t: 6.4,  fn: () => $id('c19ExCN').classList.add('grande') },      // "um grupo, o cê éne" -> aumenta o CN da fórmula
-    { t: 10.32, fn: () => c19Digitar('c19w1', 'Ácido', 10.32, 10.96) }, // "ácido…" -> digita "Ácido"
-    { t: 11.04, fn: () => c19Digitar('c19w2', 'Ciano', 11.04, 11.92) }, // "ciano…" -> digita "Ciano"
-    { t: 12.48, fn: () => c19Digitar('c19w3', 'ídrico', 12.48, 13.24) },  // "ídrico…" -> digita "ídrico"
-    { t: 13.28, fn: () => { const el = $id('c19ExCN'); if (el) el.classList.remove('grande'); c19Final('Cian', 13.28, 14.44); } },   // "cianídrico." -> CN volta ao normal, "Cian" (amarelo) + "ídrico" (azul) juntos
+    { t: 0.0,   fn: () => c19Troca('c19Ex2') },
+    { t: 1.76,  fn: () => c18eTabShow('c19Ex3') },       // "o NH₄OH agora"
+    { t: 6.6,   fn: () => $id('c19ExCN').classList.add('grande') },      // "um grupo, o NH₄, que se chama amônio"
+    { t: 10.16, fn: () => $id('c19ExCN').classList.remove('grande') },
+    ...c19Nomear('c19ExCN', 'amônio', [11.32, 12.48, 13.0, 13.88, 15.6]),
   ]),
   'dialogo1.9D':  () => rodarStory([
-    { t: 0.0,  fn: () => { irParaCamera(CAM_2, false); ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande')); } },   // mantém título/regra; limpa o nome antigo
-    { t: 1.0,  fn: () => { const e3 = $id('c19Ex3'); if (e3) { e3.classList.remove('show'); e3.classList.add('sai'); } } },   // Ex03 some diminuindo
-    { t: 3.44, fn: () => c18eTabShow('c19Ex4') },       // (v1.438 dialogo1.9D_v3) "agá dois éssi" -> Ex04: H2S (S amarelo)
-    { t: 7.12, fn: () => c19Digitar('c19w1', 'Ácido', 7.12, 8.04) },    // "ácido…" -> digita "Ácido"
-    { t: 8.32, fn: () => $id('c19ExS').classList.add('grande') },       // "O éssi aqui" -> aumenta o S da fórmula
-    { t: 9.48, fn: () => c19Digitar('c19w2', 'enxofre', 9.48, 10.24) }, // "enxofre" -> digita "enxofre"
-    { t: 13.04, fn: () => c19Limpar('c19w2') },          // "latim" -> apaga "enxofre"
-    { t: 14.88, fn: () => c19Digitar('c19w2', 'sulfur', 14.88, 15.44) },  // "sulfur" -> escreve "sulfur"
-    { t: 17.8, fn: () => { c19Limpar('c19w2'); $id('c19Nome').classList.add('junto'); c19Digitar('c19w2', 'sulf', 17.8, 18.4); } },   // "sulf…" -> fica só a raiz (amarelo)
-    { t: 18.64, fn: () => c19Digitar('c19w3', 'ídrico', 18.64, 19.12) },  // "ídrico." -> junto, em azul
-    { t: 19.6, fn: () => { const el = $id('c19ExS'); if (el) el.classList.remove('grande'); c19Final('Sulf', 19.6, 20.88); } },   // "Ácido sulfídrico!" -> S volta ao normal, "Sulf" + "ídrico"
-    { t: 21.9, fn: () => toqueNoMeio(22.31) },         // (v1.441) silêncio entre "É isso!" e "Tá, agora vamos ver a regra pros oxiácidos": "Toque na tela"; o toque continua a fala
+    { t: 0.0,   fn: () => c19Troca('c19Ex3') },
+    { t: 3.6,   fn: () => c18eTabShow('c19Ex4') },       // "Al(OH)₃"
+    ...c19Nomear('c19ExS', 'alumínio', [7.12, 8.48, 9.2, 10.32, 12.04]),
   ]),
   'dialogo1.9E':  () => rodarStory([
     { t: 0.0,  fn: () => { nomen19Transicao(); irParaCamera(CAM_8J, true, 2600); } },   // (v1.443) a câmera vai pra parede escura (antes: posição 1)   // o overlay dos hidrácidos gruda na parede e desliza pra fora; "b) Regra para os Oxiácidos" entra na posição 1
@@ -8419,13 +8277,6 @@ function fotoFrasco(f, nome, cor = 0xf4e6b0) {
   g.putImageData(im, 0, 0);
   return (_fotoFr[f] = cv.toDataURL('image/png'));
 }
-function c18iFotos() {
-  $id('c18iLista').querySelectorAll('.fr').forEach(el => {
-    if (el.firstChild) return;
-    const img = new Image(); img.alt = el.dataset.f; img.src = fotoFrasco(el.dataset.f, el.dataset.n, el.dataset.f === 'HBr' ? 0xf3e3b5 : 0xf4e6b0); el.appendChild(img);
-  });
-}
-function c18iSome() { const li = $id('c18iLista'); if (li) li.querySelectorAll('.show').forEach(s => s.classList.remove('show')); }   // lista dos hidrácidos sai em fade
 // Pulo direto pro 1.8I pelo sumário (item 19): reconstrói a cena como no fim do 1.8H — título + "c)" na tela,
 // nenhum resíduo 3D (aparelho, béqueres, H+, aparato), iluminação e câmera na posição 1 (vista padrão do lab).
 function c18iPreparar() {
@@ -8454,39 +8305,36 @@ function c18iPreparar() {
   c18LimparTextos();
   irParaCamera(CAM_2, false);   // (v1.402) o quadro, instantânea — igual ao fim do 1.8H
 }
-// Pulo direto pro 1.8J pelo sumário (item 20): se a lista dos hidrácidos NÃO está na tela, é pulo direto —
-// reconstrói a cena "c)" limpa (igual ao 1.8I). No fluxo normal (vindo do 1.8I1, com a lista visível) não faz
-// nada, pra deixar o cue de 0.3s (c18iSome) fazer a lista sair em fade.
-function c18jPreparar() {
-  const li = $id('c18iLista');
-  const hidVisivel = li && li.querySelector('.show');
-  if (!hidVisivel) c18iPreparar();
+// ---- 1.8I a 1.8M: a tabelinha periódica (sem os lantanídeos e actinídeos) ----
+const TP_TAB = ['H,,,,,,,,,,,,,,,,,He', 'Li,Be,,,,,,,,,,,B,C,N,O,F,Ne', 'Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar', 'K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr', 'Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe', 'Cs,Ba,,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn', 'Fr,Ra,,Rf,Db,Sg,Bh,Hs,Mt,Ds,Rg,Cn,Nh,Fl,Mc,Lv,Ts,Og'].map(l => l.split(','));
+const TP_FAMS = { 1: ['Li', 'Na', 'K', 'Rb', 'Cs', 'Fr'], 2: ['Be', 'Mg', 'Ca', 'Sr', 'Ba', 'Ra'] };   // o H não entra na 1A
+const TP_METAIS = [...'Sc Ti V Cr Mn Fe Co Ni Cu Zn Y Zr Nb Mo Tc Ru Rh Pd Ag Cd Hf Ta W Re Os Ir Pt Au Hg'.split(' '), ...'Al Ga In Sn Tl Pb Bi'.split(' ')];
+const tpEl = {};
+function tpMontar() {
+  const g = $id('tpGrade'); if (g.firstChild) return;
+  const cel = (txt, l, c, cls) => { const e = document.createElement('i'); e.textContent = txt; e.style.gridArea = l + ' / ' + c; if (cls) e.className = cls; g.appendChild(e); return e; };
+  tpEl.fam1 = cel('1A', 1, 1, 'fam'); tpEl.fam2 = cel('2A', 2, 2, 'fam');
+  TP_TAB.forEach((l, i) => l.forEach((e, j) => { if (e) tpEl[e] = cel(e, i + 2, j + 1); }));
 }
-// ---- 1.8K: substituições no frame da regra + quiz do exemplo ----
-function c18jSome(id) { const e = $id(id); if (!e) return; e.classList.remove('show'); setTimeout(() => e.classList.add('off'), 620); }   // termo sai em fade e colapsa
-function c18jNum(id, txt) { const e = $id(id); if (!e) return; c18jFrameW(() => { if (txt != null) e.innerHTML = txt; e.classList.remove('off'); e.classList.add('show'); }); }   // número entra no lugar
-// (v1.424) o retângulo da conta (1.8K/L/M) acompanha o tamanho da conta: mede antes e depois da mudança e anima a largura
-function c18jFrameW(fn) {
-  const f = $id('c18jFrameb');
-  if (!f || !f.classList.contains('show')) { fn(); return; }
-  clearTimeout(f._wT); f.style.transition = 'none'; f.style.width = '';
-  const w0 = f.getBoundingClientRect().width; fn(); const w1 = f.getBoundingClientRect().width;
-  if (Math.abs(w1 - w0) < 1) return;
-  f.style.width = w0 + 'px'; void f.offsetWidth;
-  f.style.transition = 'width .45s ease'; f.style.width = w1 + 'px';
-  f._wT = setTimeout(() => { f.style.transition = ''; f.style.width = ''; }, 500);
+const tpF = f => f.replace(/([A-Za-z)])(\d)/g, '$1<sub>$2</sub>');
+function tpCor(e, cls) { tpMontar(); const c = tpEl[e]; if (!c) return; c.classList.remove('f', 'w', 'off', 'aro'); if (cls) c.classList.add(cls); }
+function tpFam(n, cls) { tpMontar(); tpEl['fam' + n].classList.add('show'); TP_FAMS[n].forEach(e => tpCor(e, cls)); }
+function tpSemAro() { Object.values(tpEl).forEach(c => c.classList.remove('aro')); }
+function tpUm(e) { tpMontar(); Object.values(tpEl).forEach(c => c.classList.toggle('um', c === tpEl[e])); }   // um só elemento aumentado por vez
+function tpTitulo(t) { const e = $id('tpTit'); if (t) e.textContent = t; e.classList.toggle('show', !!t); }
+function tpLinhas() { $id('tpLins').innerHTML = ''; }
+function tpLinha(id, html, cls) {
+  let e = $id('tpLins').querySelector('[data-l="' + id + '"]');
+  if (!e) { e = document.createElement('div'); e.dataset.l = id; $id('tpLins').appendChild(e); }
+  e.className = 'tp-lin ' + (cls || ''); e.innerHTML = html; void e.offsetWidth; e.classList.add('show'); return e;
 }
-// (v1.424) o termo sai em fade com o número entrando por cima; depois o termo colapsa e o número fica no lugar dele (o retângulo encolhe)
-function c18jTroca(termId, numId, txt) {
-  c18jFade(termId); c18jNum(numId, txt);
-  setTimeout(() => {
-    const t = $id(termId), n = $id(numId);
-    if (!t || !n || t.classList.contains('show') || !n.classList.contains('show')) return;   // já voltou (reset): não mexe
-    c18jFrameW(() => { t.classList.add('off'); n.classList.add('fixo'); });
-  }, 620);
-}
-// (v1.418) "Oxiácidos" chapado na parede escura: um plano 3D no mesmo lugar e tamanho do título da tela vistos da
-// câmera do 1.8J (CAM_8J). Ele já está lá quando a câmera vira; o título da tela (#c18jTit) não aparece.
+function tpMais(id, f) { const l = $id('tpLins').querySelector('[data-l="' + id + '"]'); if (!l) return; const e = document.createElement('span'); e.innerHTML = tpF(f); l.appendChild(e); void e.offsetWidth; e.classList.add('show'); }
+function tpExemplo(f) { tpLinha('exemplo', '<b>Ex.:</b>' + tpF(f), 'tp-ex'); }
+function tpEntra() { tpMontar(); $id('tpGrade').classList.add('show'); }
+function tpLimpar() { tpMontar(); tpUm(null); Object.values(tpEl).forEach(c => c.classList.remove('f', 'w', 'off', 'aro', 'show')); tpLinhas(); tpTitulo(null); }
+function tpPronta() { if (!$id('tpGrade').classList.contains('show')) c18iPreparar(); tpLimpar(); tpEntra(); }   // pulo direto: monta a cena do quadro
+function tpNeutra() { tpPronta(); tpEl.fam1.classList.add('show'); tpEl.fam2.classList.add('show'); }
+function tpSome() { $id('tpGrade').classList.remove('show'); tpLimpar(); }
 // (v1.432) título "chapado" numa superfície 3D (parede/quadro): o texto do elemento elId, medido como se a câmera estivesse em P,
 // vira um plano 3D no ponto da cena atrás dele -> já está lá quando a câmera chega. chave = um plano por título.
 const TIT3D = {};
@@ -8536,37 +8384,18 @@ function titChapado(chave, elId, P, on) {
   T.m.lookAt(hit.point.clone().add(nrm));
   T.m.visible = true;
 }
-function c18jTitParede(on) { titChapado('8J', 'c18jTit', CAM_8J, on); }   // (v1.418) "Oxiácidos" na parede escura
 function c19TitQuadro(on) { titChapado('19', 'c19Tit', CAM_2, on); }    // (v1.432) "Nomenclatura dos ácidos" no quadro
-function c18jGrande(id) { ['c18jGa', 'c18jGb'].forEach(k => { const e = $id(k); if (e) e.classList.toggle('grande', k === id); }); }   // (v1.413) só uma letra da fórmula geral aumentada por vez (null = nenhuma)
-function c18jFade(id) { const e = $id(id); if (e) e.classList.remove('show'); }   // termo do slot só some em fade (mantém a largura; o número entra por cima, na mesma posição)
-// reset entre exemplos: a fórmula do exemplo (rot/form) some, destaques desfeitos e o frame VOLTA à fórmula original
-function c18ExReset(rotId, formId, growIds) {
-  [rotId, formId].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });
-  growIds.forEach(id => { const e = $id(id); if (e) e.classList.remove('grande'); });
-  ['c18jV1', 'c18jV2', 'c18jV3'].forEach(id => { const v = $id(id); if (v) v.classList.remove('maior'); });   // (v1.415) qualquer valor em destaque volta
-  ['c18jOxNb', 'c18jHNb', 'c18jIgb', 'c18jResb'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });   // números da cópia somem em fade...
-  setTimeout(() => c18jFrameW(() => {
-    ['c18jOxNb', 'c18jHNb', 'c18jIgb', 'c18jResb'].forEach(id => { const e = $id(id); if (e) { e.classList.add('off'); e.classList.remove('fixo'); } });
-    ['c18jOxb', 'c18jHb'].forEach(id => { const e = $id(id); if (e) { e.classList.remove('off'); e.classList.add('show'); } });   // ...e os termos da cópia voltam (a regra original nunca muda)
-  }), 650);
-}
 // quiz dos exemplos (K/L/M): resposta certa por exercício e qual faixa toca depois
 const C18EX = {
-  K: { certa: 'forte',    R: 'dialogo1.8KR', W: 'dialogo1.8KW' },   // H2SO4: 4−2=2 -> forte
-  L: { certa: 'moderado', R: 'dialogo1.8LR', W: 'dialogo1.8LW' },   // H3PO4: 4−3=1 -> moderado
-  M: { certa: 'fraco',    R: 'dialogo1.8MR', W: 'dialogo1.8MW' },   // HClO:  1−1=0 -> fraco
+  K: { certa: 'forte', el: 'K',  R: 'dialogo1.8KR', W: 'dialogo1.8KW' },   // KOH
+  L: { certa: 'fraco', el: 'Fe', R: 'dialogo1.8LR', W: 'dialogo1.8LW' },   // Fe(OH)3
+  M: { certa: 'fraco', el: 'Mg', R: 'dialogo1.8MR', W: 'dialogo1.8MW' },   // Mg(OH)2: exceção
 };
 let c18ExAtual = 'K';
 // (v1.425) errou: a opção errada fica marcada e desativada e as outras seguem na tela (ele marca de novo).
 // No 1º erro toca a dica (ensina, sem dar a resposta); no 2º, só o som de erro. Só passa pro próximo exemplo no acerto.
 const c18ExErros = {};
 let c18ExDicaT = 0;
-function c18jFramebSai() {
-  const f = $id('c18jFrameb'); if (!f || !f.classList.contains('show')) return;
-  f.classList.add('fora');
-  setTimeout(() => { f.classList.remove('show', 'fora'); f.style.width = ''; }, 520);
-}
 function c18ExOpcoesReset() { $id('c18kOpcoes').querySelectorAll('button').forEach(b => { b.disabled = false; b.classList.remove('errado'); }); }
 function c18ExResponder(op) {
   cortarAudiosQuiz(); clearTimeout(c18ExDicaT);
@@ -8581,7 +8410,7 @@ function c18ExResponder(op) {
     return;
   }
   $id('c18kOpcoes').classList.remove('show');
-  c18jFramebSai();   // (v1.426) acertou: o retângulo da conta sai junto (volta com o exemplo seguinte)
+  tpSemAro(); tpUm(cfg.el); tpCor(cfg.el, cfg.certa === 'forte' ? 'f' : 'w');   // acertou: o metal acende na cor da resposta
   if (op === cfg.certa) {         // acertou: applause + confetes + funfare -> faixa de acerto
     festaConfete();
     tocar18(qmApplause);
@@ -8806,9 +8635,9 @@ function tocarFaixa(i) {
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
   if (f.id !== 'dialogo1.8') { const al = $id('c18Alerta'); if (al) al.classList.remove('show'); const fc = $id('c18Forcas'); if (fc) fc.innerHTML = ''; }   // (v1.395) pulando pelo Sumário no meio do 1.8: o alerta e as palavras de força não ficam na tela
-  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
-  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
-  if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8I1', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
+  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
+  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
+  if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
   if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo1.9T0', 'dialogo1.9T1', 'dialogo1.9T1W', 'dialogo1.9T2', 'dialogo1.9T2W', 'dialogo1.9T3', 'dialogo1.9T3W', 'dialogo1.9T3R', 'dialogo1.9T3RW', 'dialogo1.9T4', 'dialogo1.9T4W', 'dialogo1.9T4R', 'dialogo1.9T4RW', 'dialogo1.9T5', 'dialogo1.9T5W', 'dialogo1.9T5R', 'dialogo1.9T5RW', 'dialogo1.9T6', 'dialogo1.9T6W', 'dialogo1.9T7', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3N', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW', 'dialogo3C', 'dialogo3D', 'dialogo3DR', 'dialogo3DW', 'dialogo3E', 'dialogo3ER', 'dialogo3EW', 'dialogo3F', 'dialogo3G', 'dialogo3GR', 'dialogo3GW', 'dialogo3H', 'dialogo3HR', 'dialogo3HW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
   if (f.id !== 'dialogo1.6A' && typeof esconderQuizMini === 'function') esconderQuizMini();   // quiz rápido só no 1.6A
@@ -8985,7 +8814,6 @@ $id('toqueTela').addEventListener('click', () => {
   toqueEsconder();
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.2') { tocarFaixa(idxFaixa('dialogo1.3')); return; }   // (v1.6.1) pula o 1.2 sem introdução
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G3forte') { tocarFaixa(idxFaixa('dialogo1.8G3')); return; }   // pula a versão "fraco"
-  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8I') { tocarFaixa(idxFaixa('dialogo1.8J')); return; }   // (v1.410) o 1.8J já começa com "vamos pros oxiácidos": pula o 1.8I1
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.9GR') { tocarFaixa(idxFaixa('dialogo1.9H')); return; }   // (v1.451) o acerto pula o 1.9GW
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo2R') { tocarFaixa(idxFaixa('dialogo2A')); return; }   // (v1.461) o acerto pula o 2W
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
@@ -9066,7 +8894,7 @@ player.addEventListener('ended', () => {
   if (FAIXAS[faixaAtual] && (FAIXAS[faixaAtual].id === 'dialogo1.6A' || FAIXAS[faixaAtual].id === 'dialogo1.7B')) { $id('playBtn').style.display = 'none'; return; }
   // fim do 1.8F: garante o aparelho na cena; o play APARECE (é ele que leva ao 1.8G, onde a interação é guiada)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8F' && (!aparelho18e || !aparelho18e.visible)) montarAparelho18e();
-  // fim do 1.8K/1.8L/1.8M: entram as 3 opções (Forte/Fraco/Moderado) pro usuário responder (sem play)
+  // fim do 1.8K/1.8L/1.8M: entram as 2 opções (Forte/Fraca) pro usuário responder (sem play)
   const _exFim = { 'dialogo1.8K': 'K', 'dialogo1.8L': 'L', 'dialogo1.8M': 'M' };
   if (FAIXAS[faixaAtual] && _exFim[FAIXAS[faixaAtual].id]) {
     c18ExAtual = _exFim[FAIXAS[faixaAtual].id]; c18ExErros[c18ExAtual] = 0; c18ExOpcoesReset();   // (v1.425) opções novas a cada exemplo
@@ -11474,24 +11302,24 @@ $id('qfContinuar').addEventListener('click', () => {
 // pras 2 prateleiras (Hidrácidos em cima, Oxiácidos embaixo). Mesma pegada do
 // minigame do 1.1E (arraste + sons de acerto/erro), mas SEM card de nota.
 // =================================================================================
-const quizF41  = new Audio('audios/quiz4-1_v5.mp3');    // (v1.431) enunciado único: "Vamo pra questão 1: Organize os ácidos das prateleiras..."
-const quizF41Eh = new Audio('audios/quiz4-1Eh.mp3');   // (v1.420) errou um hidrácido: "Pera. Lembra que hidrácido não tem oxigênio…"
-const quizF41Eo = new Audio('audios/quiz4-1Eo_v2.mp3');   // (v1.429) errou um oxiácido: "Não, calma. Oxiácidos têm oxigênio na fórmula, lembra?…"
+const quizF41  = new Audio('audios/quiz4-1.mp3');    // (v1.431) enunciado único: "Vamo pra questão 1: Organize os ácidos das prateleiras..."
+const quizF41Es = new Audio('audios/quiz4-1Es.mp3');   // solúvel na prateleira errada
+const quizF41Ei = new Audio('audios/quiz4-1Ei.mp3');   // pouco solúvel ou insolúvel na prateleira errada
 let qfDicaTimer = 0;
-const quizF42Ea = new Audio('audios/quiz4-2Ea.mp3');   // (v1.421) Questão 2, errou um ácido comum: "Quase! Conta quantos hidrogênios ionizáveis…"
-const quizF42Eb = new Audio('audios/quiz4-2Eb.mp3');   // (v1.421) Questão 2, errou uma exceção (H3PO2, H3PO3, H3BO3): "Opa, cuidado: esse ácido é uma exceção!…"
+const quizF42Ea = new Audio('audios/quiz4-2Ea_v2.mp3');   // (v1.421) Questão 2, errou um ácido comum: "Quase! Conta quantos hidrogênios ionizáveis…"
+const quizF42Eb = new Audio('audios/quiz4-2Eb_v2.mp3');   // (v1.421) Questão 2, errou uma exceção (H3PO2, H3PO3, H3BO3): "Opa, cuidado: esse ácido é uma exceção!…"
 // (v1.423) dica de erro das questões 3 a 8 (uma por questão); o erro não passa pra próxima: ele tenta de novo
-const quizFDica = { 3: new Audio('audios/quiz4-3E.mp3'), 4: new Audio('audios/quiz4-4E.mp3'), 5: new Audio('audios/quiz4-5E.mp3'),
-                    6: new Audio('audios/quiz4-6E.mp3'), 7: new Audio('audios/quiz4-7E.mp3'), 8: new Audio('audios/quiz4-8E.mp3') };
-const qfPararDicas = () => { clearTimeout(qfDicaTimer); [quizF41Eh, quizF41Eo, quizF42Ea, quizF42Eb, ...Object.values(quizFDica)].forEach(pararAudioQuiz); };
+const quizFDica = { 3: new Audio('audios/quiz4-3E_v2.mp3'), 4: new Audio('audios/quiz4-4E_v2.mp3'), 5: new Audio('audios/quiz4-5E_v2.mp3'),
+                    6: new Audio('audios/quiz4-6E_v2.mp3'), 7: new Audio('audios/quiz4-7E_v2.mp3') };
+const qfPararDicas = () => { clearTimeout(qfDicaTimer); [quizF41Es, quizF41Ei, quizF42Ea, quizF42Eb, ...Object.values(quizFDica)].forEach(pararAudioQuiz); };
 function qfDica(a) { qfPararDicas(); const q = qfState.questao; qfDicaTimer = setTimeout(() => { if (qfState.questao === q) tocarAudioQuiz(a); }, 350); }
 // a nota vale a 1ª tentativa de cada questão (as novas tentativas não contam)
 let qfRespondidas = {};
 function qfContar(certo) { const q = qfState.questao; if (qfRespondidas[q]) return; qfRespondidas[q] = true; qfTotal++; if (certo) qfAcertos++; }   // pede pra classificar (traz as prateleiras)
-const quizF42 = new Audio('audios/quiz4-2_v4.mp3');     // enunciado da questão 2
-const quizF43 = new Audio('audios/quiz4-3_v4.mp3');     // enunciado da questão 3
-const quizF44 = new Audio('audios/quiz4-4_v4.mp3');     // enunciado da questão 4
-const quizF45 = new Audio('audios/quiz4-5_v4.mp3');   // (v1.302) quiz4-1…5 regravados com a voz 2     // enunciado da questão 5
+const quizF42 = new Audio('audios/quiz4-2.mp3');     // enunciado da questão 2
+const quizF43 = new Audio('audios/quiz4-3.mp3');     // enunciado da questão 3
+const quizF44 = new Audio('audios/quiz4-4.mp3');     // enunciado da questão 4
+const quizF45 = new Audio('audios/quiz4-5.mp3');   // (v1.302) quiz4-1…5 regravados com a voz 2     // enunciado da questão 5
 const essaagoraAudio = new Audio('audios/essaagora_v2.mp3');   // transição (revezada com "próxima")
 const qfApplause = new Audio('audios/applause.mp3'); // aplausos no fim das questões
 
@@ -11500,53 +11328,39 @@ function qfSetTitulo(txt) { $id('qfTitulo').innerHTML = txt; }
 
 // ---- Questão 2: classificação pelo nº de H ionizáveis; arrastar cada fórmula pra caixa correta ----
 // (fácil de editar: rótulos das caixas, posições e a lista de fórmulas com sua categoria)
-const QF2_CATS = { mono: 'Monoácidos', di: 'Diácidos', tri: 'Triácidos', tetra: 'Tetrácidos' };
+const QF2_CATS = { mono: 'Monobases', di: 'Dibases', tri: 'Tribases', tetra: 'Tetrabases' };
 // posição -> categoria (2 em cima: esq/dir; 2 embaixo: esq/dir)
 const QF2_BOXES = { top: 'mono', right: 'di', left: 'tri', bot: 'tetra' };
 const QF2_ITENS = [
-  { f: 'HCl',    cat: 'mono' },
-  { f: 'H3PO2',  cat: 'mono' },   // exceção: hipofosforoso -> só 1 H ionizável
-  { f: 'H3BO3',  cat: 'mono' },   // exceção: bórico -> monoácido
-  { f: 'H2SO4',  cat: 'di' },
-  { f: 'H2CO3',  cat: 'di' },
-  { f: 'H3PO3',  cat: 'di' },     // exceção: fosforoso -> 2 H ionizáveis
-  { f: 'H3PO4',  cat: 'tri' },
-  { f: 'H3AsO4', cat: 'tri' },
-  { f: 'H4P2O7', cat: 'tetra' },
-  { f: 'H4SiO4', cat: 'tetra' },
+  { f: 'NaOH',    cat: 'mono' },
+  { f: 'KOH',     cat: 'mono' },
+  { f: 'NH3',     cat: 'mono' },   // cuidado: não tem OH na fórmula, mas libera um OH⁻
+  { f: 'Ca(OH)2', cat: 'di' },
+  { f: 'Mg(OH)2', cat: 'di' },
+  { f: 'Ba(OH)2', cat: 'di' },
+  { f: 'Al(OH)3', cat: 'tri' },
+  { f: 'Fe(OH)3', cat: 'tri' },
+  { f: 'Pb(OH)4', cat: 'tetra' },
+  { f: 'Sn(OH)4', cat: 'tetra' },
 ];
 let qf2Drag = null, qf2Atual = null, qf2Sel = false;   // (v1.434) qf2Sel: frasco selecionado por toque (toca na caixa em seguida)
 function qf2Selecionar(on) { qf2Sel = on; $id('qf2chip').classList.toggle('selecionado', on); $id('quizF').classList.toggle('q2-sel', on); }
 const qf2State = { interativo: false, fila: [], total: 0, feitos: 0 };
-// 8 ácidos: cat 0 = hidrácido (sem O), cat 1 = oxiácido (com O). Vidro âmbar (estilo dos ácidos).
-const QF_ACIDS = [
-  { cat: 0, cfg: { g: 'rgba(196,132,52,0.40)', c: '#e0a24e', s: '#8a5a25', t: 'liq', l: 0.85, f: 'HCl' } },
-  { cat: 0, cfg: { g: 'rgba(150,92,34,0.46)',  c: '#b9772e', s: '#6f4519', t: 'liq', l: 0.82, f: 'H2S' } },
-  { cat: 0, cfg: { g: 'rgba(170,96,36,0.44)',  c: '#b5621f', s: '#7a4718', t: 'liq', l: 0.86, f: 'HF' } },
-  { cat: 0, cfg: { g: 'rgba(196,140,58,0.40)', c: '#d99f45', s: '#8a5a25', t: 'liq', l: 0.84, f: 'HBr' } },
-  { cat: 1, cfg: { g: 'rgba(150,92,34,0.46)',  c: '#b9772e', s: '#6f4519', t: 'liq', l: 0.84, f: 'H2SO4' } },
-  { cat: 1, cfg: { g: 'rgba(96,52,22,0.55)',   c: '#5e3210', s: '#4a2c12', t: 'liq', l: 0.87, f: 'HNO3' } },
-  { cat: 1, cfg: { g: 'rgba(196,140,58,0.40)', c: '#d99f45', s: '#8a5a25', t: 'liq', l: 0.85, f: 'H3PO4' } },
-  { cat: 1, cfg: { g: 'rgba(170,96,36,0.44)',  c: '#b5621f', s: '#7a4718', t: 'liq', l: 0.82, f: 'H2CO3' } },
-];
-const QF_COLS = [96, 232, 368, 504];   // 4 slots por prateleira
-const QF_ROW_HID = 250;                // prateleira Hidrácidos (topo)
-const QF_ROW_OXI = 950;                // prateleira Oxiácidos (base)
-const QF_POOL_ROWS = [470, 650];       // monte central: 4 frascos em cima, 4 embaixo
-const QF_HID_CUT = (QF_ROW_HID + QF_POOL_ROWS[0]) / 2;   // acima disso -> conta como Hidrácidos
-const QF_OXI_CUT = (QF_POOL_ROWS[1] + QF_ROW_OXI) / 2;   // abaixo disso -> conta como Oxiácidos
-// (v1.430) tela deitada (PC): Hidrácidos à esquerda, os frascos no meio e Oxiácidos à direita (3 blocos de 600 de largura)
+// Questão 1: 9 bases. cat 0 = solúvel, 1 = pouco solúvel, 2 = praticamente insolúvel
+const QF_ACIDS = ['NaOH', 'KOH', 'NH4OH', 'Ca(OH)2', 'Sr(OH)2', 'Ba(OH)2', 'Mg(OH)2', 'Al(OH)3', 'Fe(OH)3'].map((f, i) => ({ cat: Math.floor(i / 3),
+  cfg: { g: 'rgba(206,226,236,0.30)', c: ['#cfe6ef', '#d8e4ea', '#e3e3df', '#d5e2e6', '#e6e6e2', '#dde9ee', '#eceae4', '#d9e6ec', '#d08a4e'][i], s: '#7d8a92', t: 'liq', l: 0.84, f } }));
+const QF_COLS = [150, 300, 450];   // 3 lugares por prateleira
 let QFL = null;
-function qfLayout() {
-  if (innerWidth <= innerHeight) return { vb: '0 0 600 1000', dx: [0, 0], poolDx: 0, row: [QF_ROW_HID, QF_ROW_OXI], poolRows: QF_POOL_ROWS,
-    zona: (x, y) => y < QF_HID_CUT ? 0 : (y > QF_OXI_CUT ? 1 : -1) };
-  return { vb: '0 230 1800 430', dx: [0, 1200], poolDx: 600, row: [620, 620], poolRows: [440, 620],
-    zona: (x, y) => x < 600 ? 0 : (x > 1200 ? 1 : -1) };
+function qfLayout() {   // celular: 3 prateleiras empilhadas e os frascos embaixo; tela deitada: prateleiras lado a lado e os frascos embaixo
+  if (innerWidth <= innerHeight) return { vb: '0 0 600 1150', dx: [0, 0, 0], row: [240, 490, 740], pool: i => i < 5 ? [72 + 114 * i, 945] : [129 + 114 * (i - 5), 1130],
+    zona: (x, y) => y < 340 ? 0 : y < 590 ? 1 : y < 810 ? 2 : -1 };
+  return { vb: '0 0 1800 560', dx: [0, 600, 1200], row: [250, 250, 250], pool: i => [180 + 180 * i, 530],
+    zona: (x, y) => y > 380 ? -1 : x < 600 ? 0 : x < 1200 ? 1 : 2 };
 }
 
 let qfUid = 0, qfToken = 0, qfBottles = [];
 let qfPoolG = null, qfPlacedG = null;
-const qfState = { placed: [0, 0], interativo: false, drag: null, questao: 1 };
+const qfState = { placed: [0, 0, 0], interativo: false, drag: null, questao: 1 };
 let qfAcertos = 0, qfTotal = 0;   // pontuação das questões respondíveis (Q3..Q8)
 
 function qfToSvg(cx, cy) { const p = qfSvg.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(qfSvg.getScreenCTM().inverse()); }
@@ -11554,12 +11368,12 @@ function qfToScreen(x, y) { const p = qfSvg.createSVGPoint(); p.x = x; p.y = y; 
 
 // frasco com base-centro na origem (0,0), fórmula maior e SEM nome (igual ao minigame)
 function qfBottleMarkup(cfg, defsArr) {
-  const rc = Object.assign({}, cfg, { hs: 0.62, ff: 18, n: '' });
+  const rc = Object.assign({}, cfg, cfg.f.length > 5 ? { hs: 0.62, ff: 15, lw: 78, n: '' } : { hs: 0.62, ff: 18, n: '' });
   return fnFrasco(0, 0, rc, 'qf' + (qfUid++), defsArr);
 }
 // placa da prateleira (mais larga que a etiqueta padrão pra caber "HIDRÁCIDOS"/"OXIÁCIDOS")
 function qfShelfLabel(base, texto) {
-  const bw = 236, bh = 48, bx = 300 - bw / 2, by = base - 232, cx = 300, cy = by + bh / 2;
+  const bw = Math.max(236, texto.length * 19 + 40), bh = 48, bx = 300 - bw / 2, by = base - 232, cx = 300, cy = by + bh / 2;
   return '<g>' +
     '<rect x="' + bx + '" y="' + (by + 4) + '" width="' + bw + '" height="' + bh + '" rx="9" fill="rgba(0,0,0,.35)"/>' +
     '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="9" fill="url(#gTag)" stroke="#34332c" stroke-width="3"/>' +
@@ -11575,13 +11389,12 @@ function qfMontarQ1() {
   QFL = qfLayout(); qfSvg.setAttribute('viewBox', QFL.vb);
   let pool = '';
   order.forEach((a, i) => {
-    const x = QF_COLS[i % 4] + QFL.poolDx, y = QFL.poolRows[Math.floor(i / 4)];
+    const [x, y] = QFL.pool(i);
     pool += '<g class="qf-bottle" data-i="' + i + '" transform="translate(' + x + ',' + y + ')">' + qfBottleMarkup(a.cfg, defs) + '</g>';
     qfBottles.push({ cat: a.cat, cfg: a.cfg, hx: x, hy: y, placed: false, el: null });
   });
   const shelves = '<g id="qfShelves">' +
-    '<g transform="translate(' + QFL.dx[0] + ',0)">' + boardSVG(QFL.row[0]) + qfShelfLabel(QFL.row[0], 'HIDRÁCIDOS') + '</g>' +
-    '<g transform="translate(' + QFL.dx[1] + ',0)">' + boardSVG(QFL.row[1]) + qfShelfLabel(QFL.row[1], 'OXIÁCIDOS') + '</g></g>';
+    ['SOLÚVEIS', 'POUCO SOLÚVEIS', 'PRATICAMENTE INSOLÚVEIS'].map((t, k) => '<g transform="translate(' + QFL.dx[k] + ',0)">' + boardSVG(QFL.row[k]) + qfShelfLabel(QFL.row[k], t) + '</g>').join('') + '</g>';
   qfSvg.innerHTML =
     '<defs>' + SHELF_GRADS + defs.join('') + '</defs>' +
     shelves + '<g id="qfPlaced"></g><g id="qfPool">' + pool + '</g>';
@@ -11591,7 +11404,7 @@ function qfMontarQ1() {
     b.el = g; g._x = b.hx; g._y = b.hy;
     g.addEventListener('pointerdown', e => qfDown(e, i));
   });
-  qfState.placed = [0, 0];
+  qfState.placed = [0, 0, 0];
 }
 function qfSetPos(i, x, y) { const g = qfBottles[i].el; g.setAttribute('transform', 'translate(' + x + ',' + y + ')'); g._x = x; g._y = y; }
 function qfTween(i, x, y, ms, done) {
@@ -11639,14 +11452,14 @@ function qfAvaliar(i) {
   if (!$id('quizF').classList.contains('shelves-on')) { qfVoltar(i); return; }   // prateleiras ainda não entraram: só volta
   const zona = (QFL || qfLayout()).zona(b.el._x, y);   // (v1.430) em cima/embaixo no celular; esquerda/direita no PC
   if (zona === -1) { qfVoltar(i); return; }                 // soltou no meio: volta sem punir
-  if (zona === b.cat && qfState.placed[zona] < 4) qfAcerto(i, zona);
+  if (zona === b.cat && qfState.placed[zona] < 3) qfAcerto(i, zona);
   else qfErro(i);
 }
 function qfVoltar(i) { qfTween(i, qfBottles[i].hx, qfBottles[i].hy, 340); }
 function qfAcerto(i, cat) {
   pararAudioQuiz(quizF41); qfPararDicas();   // encaixou um frasco -> corta a narração
   playSfx('right');
-  const slot = Math.min(qfState.placed[cat], 3);
+  const slot = Math.min(qfState.placed[cat], 2);
   const L = QFL || qfLayout(), tx = QF_COLS[slot] + L.dx[cat], ty = L.row[cat];
   qfBottles[i].placed = true;
   const g = qfBottles[i].el; g.classList.remove('snap'); void g.getBoundingClientRect(); g.classList.add('snap');
@@ -11660,7 +11473,7 @@ function qfAcerto(i, cat) {
 function qfErro(i) {
   playSfx('error');
   pararAudioQuiz(quizF41); qfPararDicas();   // (v1.420) a dica do erro corta a narração (e a dica anterior)
-  const dica = qfBottles[i].cat === 0 ? quizF41Eh : quizF41Eo;         // hidrácido na prateleira errada / oxiácido na prateleira errada
+  const dica = qfBottles[i].cat === 0 ? quizF41Es : quizF41Ei;
   qfDicaTimer = setTimeout(() => { if (qfState.questao === 1) tocarAudioQuiz(dica); }, 350);
   const qf = $id('quizF'); qf.classList.remove('shake'); void qf.getBoundingClientRect(); qf.classList.add('shake');
   qfVoltar(i);
@@ -11725,7 +11538,7 @@ function qf2SetFormula(item) {
   const chip = $id('qf2chip');
   const k = QF2_ITENS.findIndex(x => x.f === item.f);
   const base = (QF_ACIDS.find(a => a.cfg.f === item.f) || QF_ACIDS[(k < 0 ? 0 : k) % QF_ACIDS.length]).cfg;
-  const cfg = Object.assign({}, base, { f: item.f, hs: 0.62, ff: item.f.length > 5 ? 16 : 18, lw: 74, n: '' }), defs = [];
+  const cfg = Object.assign({}, base, { f: item.f, hs: 0.62, ff: item.f.length > 5 ? 15 : 18, lw: 78, n: '' }), defs = [];
   const frasco = fnFrasco(0, 0, cfg, 'q2f' + (qfUid++), defs);   // (v1.431) frasco com a fórmula, no lugar da etiqueta solta
   chip.innerHTML = '<svg viewBox="-46 -136 92 140" xmlns="http://www.w3.org/2000/svg"><defs>' + SHELF_GRADS + defs.join('') + '</defs>' + frasco + '</svg>';
   chip.dataset.cat = item.cat;
@@ -11810,7 +11623,7 @@ function qf2Acerto(box) {
 function qf2Erro() {
   playSfx('error');
   pararAudioQuiz(quizF42); qfPararDicas();   // (v1.421) dica curta do erro (corta o enunciado e a dica anterior)
-  const exc = qf2Atual && ['H3PO2', 'H3PO3', 'H3BO3'].includes(qf2Atual.f);
+  const exc = qf2Atual && qf2Atual.f === 'NH3';
   const dica = exc ? quizF42Eb : quizF42Ea;
   qfDicaTimer = setTimeout(() => { if (qfState.questao === 2) tocarAudioQuiz(dica); }, 350);
   const qf = $id('quizF'); qf.classList.remove('shake'); void qf.getBoundingClientRect(); qf.classList.add('shake');
@@ -11840,8 +11653,8 @@ function qfQuestao2() {
     qf.classList.remove('trocando');
     qf.classList.add('q2');
     tocarAudioQuiz(quizF42);                                   // enunciado da Q2
-    setTimeout(() => { if (tok === qfToken) qf.classList.add('q2-boxes'); }, 6480);   // "As categorias" -> 4 caixas (v1.316: quiz4-2_v4)
-    setTimeout(() => { if (tok === qfToken) { qf.classList.add('q2-chip'); qf2State.interativo = true; } }, 9520);   // "(sua) vez" -> fórmula + libera arraste (v1.316)
+    setTimeout(() => { if (tok === qfToken) qf.classList.add('q2-boxes'); }, 5920);   // "As categorias" -> 4 caixas (v1.316: quiz4-2_v4)
+    setTimeout(() => { if (tok === qfToken) { qf.classList.add('q2-chip'); qf2State.interativo = true; } }, 8480);   // "(sua) vez" -> fórmula + libera arraste (v1.316)
   }, 520);
 }
 
@@ -11908,7 +11721,7 @@ function qf3Responder(letra, btn) {
 $id('qf3').querySelectorAll('.qf3opt').forEach(b => b.addEventListener('click', () => qf3Responder(b.dataset.c, b)));
 
 // ---------- Questão 4: ordenar 3 béqueres por força (crescente) ----------
-const QF4_H = [3, 7, 20];   // nº de H+ em cada béquer (mais H+ = ácido mais forte)
+const QF4_H = [3, 7, 16];   // nº de OH⁻ em cada béquer (mais OH⁻ = base mais forte)
 let qf4Ordem = [], qf4Resp = false;
 function qfQuestao4() {
   const tok = ++qfToken;
@@ -11934,7 +11747,7 @@ function qf4Montar() {
     const liq = document.createElement('div'); liq.className = 'qf4liq';
     const ord = document.createElement('span'); ord.className = 'qf4ord';
     b.appendChild(liq); b.appendChild(ord);
-    montarBequer(liq, [{ t: 'H', c: '+', n }]);   // n íons H+ flutuando (sem identificação)
+    montarBequer(liq, [{ t: 'OH', c: '−', n }]);   // n íons OH⁻ flutuando (sem identificação)
     b.addEventListener('click', () => qf4Clique(b));
     cont.appendChild(b);
   });
@@ -11951,7 +11764,7 @@ function qf4Avaliar() {
   cortarAudiosQuiz();   // escolheu a resposta (ordem completa) antes do quiz4-4 acabar -> corta o áudio e segue
   qf4Resp = true;
   const hs = qf4Ordem.map(b => +b.dataset.h);
-  const certo = hs[0] < hs[1] && hs[1] < hs[2];   // crescente de força: menos H+ -> mais H+
+  const certo = hs[0] < hs[1] && hs[1] < hs[2];   // crescente de força: menos OH⁻ -> mais OH⁻
   qfContar(certo); qfPararDicas();
   if (certo) {
     qf4Ordem.forEach(b => b.classList.add('certo'));
@@ -12039,19 +11852,16 @@ function qf5Responder(b) {
   playSfx('right'); playSfx('funfare'); qfFesta(); tocarAudioQuiz(qfApplause); qfAgendarProxima(sfx.funfare, qfQuestao6, proximaAudio);
 }
 
-// ---------- Questões 6, 7 e 8: força (1 hidrácido + 2 oxiácidos) ----------
-// Hidrácidos: HCl/HBr/HI fortes, HF moderado, resto fracos.
-// Oxiácidos (nº O − nº H ionizáveis): 3 ou 2 = forte, 1 = moderado, 0 = fraco.
+// ---------- Questões 6 e 7: força pela fórmula ----------
+// 1A e 2A são fortes, menos Be e Mg; o resto é fraco
 const QF_FORCA = [
-  { f: 'HF',   certa: 'moderado', tipo: 'Hidrácido' },   // Q6
-  { f: 'HNO3', certa: 'forte',    tipo: 'Oxiácido' },    // Q7: 3 − 1 = 2 -> forte
-  { f: 'HClO', certa: 'fraco',    tipo: 'Oxiácido' },    // Q8: 1 − 1 = 0 -> fraco
+  { f: 'Ba(OH)2', certa: 'forte' },   // Q6
+  { f: 'Be(OH)2', certa: 'fraco' },   // Q7: exceção da 2A
 ];
 let qffIdx = 0, qffResp = false;
 function qffMostrar(idx) {
   qffIdx = idx; qffResp = false;
   const it = QF_FORCA[idx];
-  $id('qfftipo').textContent = it.tipo;
   $id('qffformula').innerHTML = fmtFormula(it.f);
   $id('qff').querySelectorAll('.qffopt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado'); });
 }
@@ -12073,7 +11883,6 @@ function qffEntrar(idx, titulo, saindo) {
 }
 function qfQuestao6() { qffEntrar(0, 'Questão 6', 'q5'); }
 function qfQuestao7() { qffEntrar(1, 'Questão 7', null); }
-function qfQuestao8() { qffEntrar(2, 'Questão 8', null); }
 function qffResponder(op, btn) {
   cortarAudiosQuiz();
   if (qffResp) return; qffResp = true;
@@ -12084,8 +11893,7 @@ function qffResponder(op, btn) {
   if (!certo) { btn.classList.add('errado'); btn.disabled = true; playSfx('error'); qfFlashRed(); qfDica(quizFDica[qffIdx + 6]); qffResp = false; return; }   // (v1.423) dica e tenta de novo
   qff.querySelectorAll('.qffopt').forEach(b => b.disabled = true);
   btn.classList.add('certo');
-  const prox = qffIdx === 0 ? qfQuestao7 : (qffIdx === 1 ? qfQuestao8 : qfFim);
-  const trans = qffIdx === 0 ? essaagoraAudio : (qffIdx === 1 ? proximaAudio : null);   // Q6->Q7 essaagora, Q7->Q8 próxima, Q8->fim
+  const prox = qffIdx === 0 ? qfQuestao7 : qfFim, trans = qffIdx === 0 ? essaagoraAudio : null;
   playSfx('right'); playSfx('funfare'); qfFesta(); tocarAudioQuiz(qfApplause); qfAgendarProxima(sfx.funfare, prox, trans);
 }
 $id('qff').querySelectorAll('.qffopt').forEach(b => b.addEventListener('click', () => qffResponder(b.dataset.c, b)));
@@ -12134,7 +11942,7 @@ function abrirQuizF() {
   qf.classList.add('show');
   qfState.pulou41 = false;
   tocarAudioQuiz(quizF41);                                        // já toca o quiz4-1_v5
-  setTimeout(() => { if (tok === qfToken) { qf.classList.add('bottles-on'); qfState.interativo = true; } }, 2080);   // "Organize" -> 8 frascos + já libera arrastar
+  setTimeout(() => { if (tok === qfToken) { qf.classList.add('bottles-on'); qfState.interativo = true; } }, 2270);   // "Organize" -> 8 frascos + já libera arrastar
   setTimeout(() => { if (tok === qfToken) qf.classList.add('shelves-on'); }, 3440);                                // "prateleiras" -> prateleiras
   const onEnd41 = () => {
     quizF41.removeEventListener('ended', onEnd41);
@@ -12196,6 +12004,24 @@ function c19Digitar(id, alvo, t0, t1) {
   tick();
 }
 // (v1.435) nome final em 2 cores: raiz do elemento (amarelo, c19w2) + "ídrico" (azul, c19w3), sem espaço entre eles
+// 1.9 a 1.9D: "hidróxido… de… metal" digitado junto com a fala (t = início de cada palavra, do nome completo e o fim dele)
+function c19Nomear(elId, metal, t) {
+  const el = g => $id(elId).classList.toggle('grande', g), nome = g => $id('c19Nome').classList.toggle('grande', g);
+  return [
+    { t: t[0], fn: () => c19Digitar('c19w1', 'Hidróxido', t[0], t[0] + 0.85) },
+    { t: t[1], fn: () => c19Digitar('c19w2', 'de', t[1], t[1] + 0.3) },
+    { t: t[2], fn: () => { el(true); c19Digitar('c19w3', metal, t[2], t[2] + 0.65); } },   // o metal cresce na fórmula
+    { t: t[3], fn: () => { el(false); nome(true); } },                                     // "Hidróxido de …!": o nome inteiro cresce
+    { t: t[4], fn: () => nome(false) },
+  ];
+}
+function c19Troca(id) {   // troca de exemplo: título e regra ficam (no pulo direto, monta tudo)
+  irParaCamera(CAM_2, false);
+  if (cena19El.getAttribute('aria-hidden') === 'true' || !$id('c19Regra').classList.contains('show')) { mostrarCena19(); c19TitQuadro(true); ['c19Sub', 'c19Regra', 'c19fAcido', 'c19fNome', 'c19fIdrico'].forEach(c18eTabShow); }
+  ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); $id('c19Nome').classList.remove('grande');
+  cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande'));
+  cena19El.querySelectorAll('.c19-ex').forEach(e => { e.classList.toggle('sai', e.id === id); e.classList.remove('show'); });
+}
 function c19Final(raiz, t0, t1) {
   c19Limpar('c19w2'); c19Limpar('c19w3'); $id('c19Nome').classList.add('junto');
   const tm = t0 + (t1 - t0) * raiz.length / (raiz.length + 6);
@@ -12252,10 +12078,9 @@ function montarNomenHidraFim() {
   ['c19Sub', 'c19Regra', 'c19fAcido', 'c19fNome', 'c19fIdrico', 'c19Ex4'].forEach(c18eTabShow);
   c19TitQuadro(true);   // (v1.432) o título fica chapado no quadro (3D), não no overlay
   const w1 = $id('c19w1'), w2 = $id('c19w2'), w3 = $id('c19w3');
-  if (w1) { if (w1._raf) cancelAnimationFrame(w1._raf); w1.textContent = 'Ácido'; }
-  if (w2) { if (w2._raf) cancelAnimationFrame(w2._raf); w2.textContent = 'Sulf'; }
-  if (w3) { if (w3._raf) cancelAnimationFrame(w3._raf); w3.textContent = 'ídrico'; }
-  $id('c19Nome').classList.add('junto');   // (v1.435) Sulf (amarelo) + ídrico (azul)
+  if (w1) { if (w1._raf) cancelAnimationFrame(w1._raf); w1.textContent = 'Hidróxido'; }
+  if (w2) { if (w2._raf) cancelAnimationFrame(w2._raf); w2.textContent = 'de'; }
+  if (w3) { if (w3._raf) cancelAnimationFrame(w3._raf); w3.textContent = 'alumínio'; }
 }
 // destaca (aumenta) o Cl do exemplo idx; os demais voltam ao normal
 function c19clGrande(idx) {
@@ -13629,22 +13454,12 @@ function c18Pronto() {
 }
 // esconde alerta / palavras de força / nomes dos ácidos (overlays de texto do 1.8)
 function c18LimparTextos() {
-  if (typeof c18jTitParede === 'function') c18jTitParede(false);   // (v1.418) o "Oxiácidos" da parede sai
   if (typeof c18dRotulos === 'function') { c18dRotulos(false); c18dLupasPar(false); }
   const al = $id('c18Alerta'); if (al) al.classList.remove('show');
   const fc = $id('c18Forcas'); if (fc) fc.innerHTML = '';
   ['nomeB1', 'nomeB2', 'c18bAlfa', 'c18bForca', 'c18bCorr', 'c18dAlfa', 'c18dForca', 'c18dCorr', 'c18dA1', 'c18dA2'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });
   const tab = $id('c18eTab'); if (tab) tab.querySelectorAll('span').forEach(s => s.classList.remove('show'));   // tabela do grau de ionização (1.8E)
-  ['c18iLista', 'c18jLista'].forEach(id => { const li = $id(id); if (li) li.querySelectorAll('.show').forEach(s => s.classList.remove('show')); });   // listas dos hidrácidos (1.8I) e oxiácidos (1.8J)
-  const fb = $id('c18jFrameb'); if (fb) { fb.classList.remove('show'); fb.querySelectorAll('.show').forEach(s => s.classList.remove('show')); }   // frame-cópia (1.8K/L/M) — fora da lista, limpa aqui
-  ['c18jIgb', 'c18jResb'].forEach(id => { const e = $id(id); if (e) e.classList.add('off'); });   // "=" e resultado voltam a colapsar
-  ['c18jOxNb', 'c18jHNb'].forEach(id => { const e = $id(id); if (e) e.classList.remove('fixo'); });   // (v1.424)
-  if (fb) { fb.style.width = ''; fb.style.transition = ''; }
-  ['c18jOxb', 'c18jHb'].forEach(id => { const e = $id(id); if (e) e.classList.remove('off'); });   // termos da cópia voltam pro layout
-  ['c18kRot1', 'c18kForm1', 'c18kRot2', 'c18kForm2', 'c18kRot3', 'c18kForm3'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });   // exemplos (1.8K/L/M)
-  ['c18kH2', 'c18kO4', 'c18kH3', 'c18kO4b', 'c18kHm', 'c18kOm'].forEach(id => { const e = $id(id); if (e) e.classList.remove('grande'); });
-  ['c18jV1', 'c18jV2', 'c18jV3'].forEach(id => { const vv = $id(id); if (vv) vv.classList.remove('maior'); });
-  if (typeof c18jGrande === 'function') c18jGrande(null);
+  if (typeof tpSome === 'function') tpSome();   // a tabelinha do 1.8I–M
   const ko = $id('c18kOpcoes'); if (ko) ko.classList.remove('show');
   if (typeof tutorHand !== 'undefined' && tutorHand) tutorHand.classList.remove('show', 'tap', 'tapLoop');   // some o dedinho do 1.8C
 }
