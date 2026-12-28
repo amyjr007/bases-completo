@@ -2775,7 +2775,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.13.0</div>
+<div id="versao">v1.13.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5837,11 +5837,34 @@ function restaurarOpacidade(obj) {
   });
 }
 // no 1.4 (t18): somem em fade os 3 béqueres de ácido, com etiquetas e nomes (a água FICA — virou ácida com os H+)
+// os copos e a SOMBRA deles somem juntos, devagar (no fade3D a sombra fica inteira até o fim e some de uma vez).
+// A sombra clareia aos poucos: o mapa de sombra perde pontos numa trama regular, que o borrão da sombra mistura
+const _sombraU = { value: 1 };
+function sombraQueSome(mesh) {
+  if (mesh.customDepthMaterial) return;
+  const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uSombra = _sombraU;
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', `uniform float uSombra;
+float tr2(vec2 a) { a = floor(a); return fract(a.x / 2.0 + a.y * a.y * 0.75); }
+void main() {
+  if (tr2(0.5 * gl_FragCoord.xy) * 0.25 + tr2(gl_FragCoord.xy) + 0.03 > uSombra) discard;`);
+  };
+  mesh.customDepthMaterial = m;
+}
+function sumirSuave(objs, ms) {
+  const faixa = faixaAtual, t0 = animNow(), mats = new Set();
+  objs = objs.filter(o => o && o.visible);
+  objs.forEach(b => b.traverse(o => { if (!o.material) return; if (o.castShadow) sombraQueSome(o); [].concat(o.material).forEach(m => { if (m.userData._baseOp == null) m.userData._baseOp = m.opacity; m.transparent = true; mats.add(m); }); }));
+  (function passo() {
+    if (faixaAtual !== faixa) { _sombraU.value = 1; return; }   // foi para outra fala: ela monta os próprios copos
+    const k = Math.min(1, (animNow() - t0) / ms), v = 1 - k * k * (3 - 2 * k);
+    mats.forEach(m => { m.opacity = m.userData._baseOp * v; }); _sombraU.value = v;
+    if (k < 1) requestAnimationFrame(passo); else { objs.forEach(o => { o.visible = false; }); _sombraU.value = 1; }
+  })();
+}
 function esconderCoposAcidosFade() {
-  reagents.forEach(r => {
-    if (r.label && r.label.visible) fade3D(r.label, 0, 700);
-    if (r.beaker) fade3D(r.beaker, 0, 700);
-  });
+  sumirSuave(reagents.map(r => r.beaker), 2000);
   esconderNomesFade();
 }
 function esconderNomesFade() {   // os nomes acima dos copos somem em fade
@@ -7149,8 +7172,8 @@ const EVENTOS = {
     { t: 6.6,  fn: () => { const pc = innerWidth >= innerHeight; lupaEl.classList.add(pc ? 'longe' : 'mini'); irParaCamera(camExp(CAM_8), true, 1500); } },   // "Ou seja, essa substância": volta pra bancada
     { t: 9.0,  fn: () => mostrarRotuloAcido(AC_X[2]) },             // "também é uma base"
     { t: 13.9, fn: () => mostrarEtiqueta(2) },                      // "Olha aí:": etiqueta Ca(OH)₂
-    { t: 15.6, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[2], 'Hidróxido de Cálcio', 3.55, AC_X[2] - 0.4); } },   // "é o hidróxido de cálcio" (persistente)
-    { t: 20.65, fn: () => { lupaSair(); toqueNoMeio(21.1); } },     // silêncio depois de "Ficou mais claro pra você?": a lupa some em fade e espera o toque
+    { t: 15.6, fn: () => { limparRotuloAcido(); mostrarNomeAcido(AC_X[2], 'Hidróxido de Cálcio', 3.55, AC_X[2] - 0.4); } },   // "é o hidróxido de cálcio" (até o "toque na tela")
+    { t: 20.65, fn: () => { lupaSair(); esconderNomesFade(); toqueNoMeio(21.1, true); } },     // silêncio depois de "Ficou mais claro pra você?": a lupa e o nome em cima do copo somem em fade (o nome não volta mais) e espera o toque
     { t: 24.4, fn: () => curio('p-cal') },                          // "é usada nas obras": escurece
     { t: 24.8, fn: () => curio('t1') },                             // a parede de tijolos
     { t: 27.2, fn: () => curio('t2') },                             // "na pintura das paredes com cal": a parede é caiada
@@ -7161,7 +7184,8 @@ const EVENTOS = {
     { t: 0.0,  fn: iniciarCena14 },                                          // bases escuras voltam ao normal (fade) + espátula some
     { t: 11.9, fn: () => { irParaCamera(CAM_7, true, 1200); lupaEntrar(); } },   // "Isso aqui…": aproxima da água e a lupa volta
     { t: 13.0, fn: () => lupaIons(CA_HTML, LUPA_H2, LUPA_CA) },
-    { t: 17.5, fn: () => { lupaSair(); irParaCamera(camExp(CAM_8), true, 1500); esconderHmaisFade(); esconderCoposAcidosFade(); } },  // "Então, pra saber": a lupa some, volta pra bancada e as 3 bases somem; a solução fica
+    { t: 17.5, fn: () => { lupaSair(); irParaCamera(camExp(CAM_8), true, 1500); esconderHmaisFade(); } },  // "Então, pra saber": a lupa some e volta pra bancada
+    { t: 18.5, fn: esconderCoposAcidosFade },    // com a câmera chegando, as 3 bases e as sombras delas somem em fade, devagar (2 s); a solução fica
     { t: 27.3, fn: () => focoExperimento(true, 1000) },                      // "são os famosos": a tela escurece (fica assim até o fim do 1.4B)
     { t: 28.2, fn: () => mostrarIndicador('"Indicadores<br>ácido-base"') },  // "indicadores ácido-base": 2 linhas
   ]),
@@ -13504,7 +13528,6 @@ function montarCena14() {
   restaurarOpacidade(waterBeaker);       // béquer de água de volta (some no t18)
   pipette.visible = false;
   pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;
-  mostrarNomeAcido(AC_X[2], 'Hidróxido de Cálcio', 3.55, AC_X[2] - 0.4);
   irParaCamera(camExp(CAM_8), false);    // vista da bancada
 }
 // navegação rápida "Os indicadores ácido-base": monta a cena e toca o 1.4
