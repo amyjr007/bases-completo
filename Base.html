@@ -423,6 +423,7 @@
      com o convite respirando embaixo; o play some enquanto isso (regra 7) */
   #toqueTela { position: fixed; inset: 0; z-index: 57; cursor: pointer; display: none;
     -webkit-tap-highlight-color: transparent; }
+  body:has(#toqueTela.on) #playBtn { display: none !important; }   /* (v1.6.2) com o "Toque na tela" aberto, o play nunca aparece (nem ao recarregar a página) */
   #toqueTela.on { display: block; touch-action: none; }   /* (v1.332) a lupa se arrasta também por baixo dele */
   body.cam-livre #toqueTela { pointer-events: none; }   /* (v1.328) no modo câmera o arraste passa para a cena */
   #toqueTela span { position: absolute; left: 50%; bottom: calc(118px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -2968,7 +2969,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.6.1</div>
+<div id="versao">v1.6.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
