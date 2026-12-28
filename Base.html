@@ -2790,7 +2790,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.17.1</div>
+<div id="versao">v1.17.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6758,7 +6758,7 @@ const FAIXAS = [
   { id: 'dialogo1.3B4', arquivo: 'audios/dialogo1.3B4.mp3', titulo: 'Diálogo 1.3B4' },
   { id: 'dialogo1.3B5', arquivo: 'audios/dialogo1.3B5.mp3', titulo: 'Diálogo 1.3B5', toque: true },
   { id: 'dialogo1.3B6', arquivo: 'audios/dialogo1.3B6.mp3', titulo: 'Diálogo 1.3B6', toque: true },
-  { id: 'dialogo1.3B7', arquivo: 'audios/dialogo1.3B7.mp3', titulo: 'Diálogo 1.3B7', toque: true },
+  { id: 'dialogo1.3B7', arquivo: 'audios/dialogo1.3B7_v2.mp3', titulo: 'Diálogo 1.3B7', toque: true },
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v2.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
@@ -7252,11 +7252,11 @@ const EVENTOS = {
   ]),
   'dialogo1.3B7': () => rodarStory([
     { t: 0.0,  fn: () => { amoniaMontar(); pipette.visible = false; irParaCamera(camExp(CAM_13A), true, 900); } },
-    { t: 3.4,  fn: () => curio('p-amon') },                          // "é o famoso": escurece
-    { t: 4.2,  fn: () => curio('t1') },                              // "amoníaco": o frasco do produto de limpeza
-    { t: 8.6,  fn: () => curio('t2') },                              // "aquele cheiro forte!"
-    { t: 12.6, fn: () => curio('t3') },                              // "usada pra fabricar fertilizantes": a plantação
-    { t: 14.8, fn: () => curio('t4') },                              // "ajudam as plantas a crescer". Fica até o toque
+    { t: 3.1,  fn: () => curio('p-amon') },                          // "é o famoso": escurece
+    { t: 3.9,  fn: () => curio('t1') },                              // "amoníaco": o frasco do produto de limpeza
+    { t: 8.4,  fn: () => curio('t2') },                              // "aquele cheiro forte!"
+    { t: 12.3, fn: () => curio('t3') },                              // "usada pra fabricar fertilizantes": a plantação
+    { t: 14.5, fn: () => curio('t4') },                              // "ajudam as plantas a crescer". Fica até o toque
   ]),
   'dialogo1.4': () => rodarStory([
     { t: 0.0,  fn: iniciarCena14 },                                          // bases escuras voltam ao normal (fade) + espátula some

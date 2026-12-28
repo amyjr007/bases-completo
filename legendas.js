@@ -2,13 +2,13 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
-  "dialogo1.3B7": [
-    [0.0, 5.44, "Só pra você saber: essa solução de amônia em água é o famoso amoníaco,"],
-    [5.44, 7.84, "usado em vários produtos de limpeza."],
-    [7.84, 11.03, "Por isso eles têm aquele cheiro forte!"],
-    [11.03, 14.76, "E a amônia também é muito usada pra fabricar fertilizantes,"],
-    [14.76, 16.92, "que ajudam as plantas a crescer."],
-    [16.92, 18.28, "Legal, né?!"]
+  "dialogo1.3B7_v2": [
+    [0.0, 5.12, "Só pra fechar sobre a amônia, essa solução em água é o famoso amoníaco,"],
+    [5.12, 7.6, "usado em vários produtos de limpeza."],
+    [7.6, 10.44, "Por isso eles têm aquele cheiro forte!"],
+    [10.63, 14.44, "E a amônia também é muito usada pra fabricar fertilizantes,"],
+    [14.44, 16.6, "que ajudam as plantas a crescer."],
+    [16.6, 17.88, "Legal, né?!"]
   ],
   "dialogo1.3B6": [
     [0.0, 4.46, "E a explicação química de como isso acontece é bem interessante."],
