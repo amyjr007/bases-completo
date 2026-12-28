@@ -1415,14 +1415,15 @@ var LEGENDAS = {
     [23.92, 27.16, "Se precisar de outro papel, é só puxar do bloquinho."],
     [27.16, 30.84, "Se não, quando quiser, aperta o play pra continuar."]
   ],
-  "dialogo1.4": [
+  "dialogo1.4_v2": [
     [0.0, 4.84, "Perfeito! Agora você já sabe o que Arrhenius dizia sobre as bases."],
     [5.37, 10.92, "Mas, assim como nos ácidos, é claro que não dá pra ver os íons OH⁻ numa solução."],
     [10.92, 12.72, "Eles são pequenos demais!"],
     [12.72, 17.0, "Isso aqui é só um recurso didático, pra facilitar o entendimento."],
-    [17.31, 20.48, "Então, pra saber se uma solução tem OH⁻,"],
-    [20.48, 23.96, "a gente usa de novo aquelas substâncias que mudam de cor."],
-    [23.96, 28.44, "São os nossos velhos conhecidos indicadores ácido-base."]
+    [17.25, 20.65, "Então, pra saber se uma solução tem OH⁻,"],
+    [20.65, 23.69, "a gente usa aquelas substâncias que mudam de cor."],
+    [23.69, 26.09, "Se você já estudou pelo aplicativo de ácidos,"],
+    [26.09, 30.97, "vai lembrar deles: são os famosos indicadores ácido-base."]
   ],
   "dialogo1.5A1": [
     [0.0, 2.32, "E a amônia, que eu prometi explicar?"],
