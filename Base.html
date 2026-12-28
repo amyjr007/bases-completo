@@ -2775,7 +2775,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.12.0</div>
+<div id="versao">v1.12.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5731,6 +5731,23 @@ function mostrarH2CO3() {
   if (r.label) r.label.visible = false;    // aparece SEM etiqueta (a fórmula entra no fim do 1.3A)
   fade3D(r.beaker, 1, 800);                // copo aparece em fade in
 }
+// a espátula mexe a solução: desce na água, dá três voltas e sobe. Se alguém mover a espátula no meio (trocou de fala), para na hora
+const MEXE_MS = 2900;
+function espatulaMexe(cx) {
+  const p = pipette.position, x0 = p.x, y0 = p.y, t0 = animNow(), suave = k => k * k * (3 - 2 * k); let ux = p.x, uy = p.y;
+  const ordem = n => espGira.traverse(o => { o.renderOrder = n; });   // desenhada antes da água: a concha aparece através dela o tempo todo
+  const fim = () => { p.z = PLANE_Z; ordem(0); };
+  ordem(-1);
+  (function passo() {
+    if (!pipette.visible || p.x !== ux || p.y !== uy) { fim(); return; }
+    const t = Math.min(MEXE_MS, animNow() - t0), desce = suave(Math.min(1, t / 550)), sobe = suave(Math.max(0, (t - 2350) / 550));
+    const g = Math.min(1, Math.max(0, (t - 400) / 2000)), raio = Math.sin(Math.PI * Math.min(1, Math.max(0, g))) ** 0.5, ang = g * Math.PI * 6;
+    ux = p.x = x0 + (cx - 0.2 - x0) * desce + 0.2 * sobe + Math.cos(ang) * 0.55 * raio;
+    uy = p.y = y0 + (1.0 - y0) * desce + 2.5 * sobe;
+    p.z = PLANE_Z + Math.sin(ang) * 0.6 * raio;
+    if (t < MEXE_MS) requestAnimationFrame(passo); else fim();
+  })();
+}
 function pipetaSome() { if (pipette.visible) fade3D(pipette, 0, 700); }
 function pipetaVoltaH2CO3() { ferramenta('pipeta'); pipette.position.set(AC_X[1], 3.4, PLANE_Z); fade3D(pipette, 1, 700); }
 function pipetaVaiMergulhaH2CO3() {
@@ -6448,8 +6465,9 @@ function animate() {
       demoInterativo.expelindo = false;
       if (Math.abs(pipette.position.x - pipAguaX) < 1.6) {
         if (!c18Pingou && c18Encheu) {   // só dispara o 1.8B se caiu TODO o ácido (pipeta estava cheia) na água; delay de 2s
-          c18Pingou = true; pipDragBloqueada = true;
-          setTimeout(c18Dialogo18B, 2000);
+          c18Pingou = true; pipDragBloqueada = true; pipDrag = null;
+          setTimeout(espatulaMexe, 500, pipAguaX);      // caiu tudo: a espátula mexe a solução e só depois vem a lupa
+          setTimeout(c18Dialogo18B, 500 + MEXE_MS + 200);
         }
       } else if (!c18Pingou && typeof avisoForaDaAgua === 'function') {   // (v1.366) despejou fora da água: "Não, calma…" e a pipeta fica livre pra encher de novo
         if (!LEGENDA.liga) showMsg('Tente de novo. A base precisa ir pro béquer com água.');
@@ -7066,6 +7084,7 @@ const EVENTOS = {
     { t: 45.24, fn: pipetaMergulha },                               // "a gente pega uma porção": a espátula mergulha nas bolinhas
     { t: 46.64, fn: pipetaEnche },                                  // "com a espátula, assim…": enche (depois sobe e vai pra cima da água)
     { t: 50.39, fn: pipetaExpele },                                // "bem assim": vira e solta na água
+    { t: 51.35, fn: () => { espatulaMexe(WATER_X); falaEspera(MEXE_MS + 100); } },   // silêncio depois de "bem assim": a fala espera a espátula mexer a solução
     { t: 52.24, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar a nossa lupa": câmera aproxima da água
     { t: 53.14, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
     { t: 53.94, fn: pipetaSome },                                   // com a lupa no lugar, a espátula sai
