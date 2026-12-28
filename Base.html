@@ -2970,7 +2970,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.6.3</div>
+<div id="versao">v1.7.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6974,7 +6974,7 @@ const FAIXAS = [
   { id: 'dialogo1.1E',  arquivo: 'audios/dialogo1.1E_v3.mp3',  titulo: 'Diálogo 1.1E' },
   { id: 'dialogo1.2',   arquivo: 'audios/dialogo1.2.mp3',   titulo: 'Diálogo 1.2', toque: true },
   { id: 'dialogo1.2_sem_introdução', arquivo: 'audios/dialogo1.2_sem_introdução.mp3', titulo: 'Diálogo 1.2 (sem introdução)', toque: true },   // (v1.6.0) botão "Bases" do dialogo_0.1; na sequência normal, o 1.2 vai direto ao 1.3
-  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3.mp3',   titulo: 'Diálogo 1.3' },
+  { id: 'dialogo1.3',   arquivo: 'audios/dialogo1.3_v2.mp3',   titulo: 'Diálogo 1.3' },
   { id: 'dialogo1.3R',  arquivo: 'audios/dialogo1.3R.mp3',  titulo: 'Diálogo 1.3R', auto: true, toque: true },
   { id: 'dialogo1.3A',  arquivo: 'audios/dialogo1.3A.mp3',  titulo: 'Diálogo 1.3A', toque: true },
   { id: 'dialogo1.3B',  arquivo: 'audios/dialogo1.3B.mp3',  titulo: 'Diálogo 1.3B' },
@@ -7367,28 +7367,28 @@ const EVENTOS = {
   ]),
   'dialogo1.3': () => rodarStory([
     { t: 0.0,  fn: iniciarCena13 },                                 // "Definição de Arrhenius" continua no topo
-    { t: 1.4,  fn: () => digitarDefQuadro(1.4, 9.6) },             // "bases são… a hidroxila": escreve a definição na lousa
-    { t: 9.8,  fn: () => toqueNoMeio(10.2) },                      // silêncio depois de "a hidroxila": espera o toque na tela
-    { t: 15.3, fn: () => { esconderAcidosBancada(); irParaCamera(camExp(CAM_3), true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
-    { t: 16.4, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
-    { t: 22.0, fn: () => irParaCamera(cam13Zoom(-2.95), true, 1500) },    // "bem aqui no béquer": a câmera aproxima
-    { t: 27.3, fn: mostrarHClPipeta },                              // "Essa aqui…": o NaOH em bolinhas (sem etiqueta) + a espátula, em fade in
-    { t: 27.4, fn: () => irParaCamera(cam13Dois(), true, 1500) },     // em pé, os dois béqueres na tela; fica até a lupa
-    { t: 35.8, fn: pipetaMergulha },                               // "a gente pega uma porção": a espátula mergulha nas bolinhas
-    { t: 37.2, fn: pipetaEnche },                                  // "com a espátula, assim…": enche (depois sobe e vai pra cima da água)
-    { t: 40.95, fn: pipetaExpele },                                // "bem assim": vira e solta na água
-    { t: 42.8, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar a nossa lupa": câmera aproxima da água
-    { t: 43.7, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
-    { t: 44.5, fn: pipetaSome },                                   // com a lupa no lugar, a espátula sai
-    { t: 46.9, fn: () => lupaIons() },                             // "nessa solução… Tá aí…": os OH⁻ e, escuros ao fundo, os Na⁺
-    { t: 53.4, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.add('longe'); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1200); } } },   // "a substância": em pé, a câmera recua pra caber o béquer sem rótulo
-    { t: 54.8, fn: () => { limparRotuloAcido(); mostrarRotuloAcido(AC_X[0]); } },   // "é uma base de Arrhenius": "Base" em cima do béquer sem rótulo
-    { t: 56.2, fn: () => playSfx('funfare') },                     // "Bem simples, né?": efeito sonoro
-    { t: 57.4, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.remove('longe'); irParaCamera(CAM_4, true, 1200); } } },   // "Repare…": volta pra perto da lupa
-    { t: 59.0, fn: () => lupaFundo(true) },                        // "uns cátions sódio ali no fundo": eles clareiam
-    { t: 63.6, fn: () => lupaFundo(false) },                       // depois de "o cátion é indiferente"
-    { t: 64.9, fn: () => lupaBrilho(true) },                       // "que apareça o ó agá menos": os OH⁻ brilham
-    { t: 67.6, fn: () => lupaBrilho(false) },                      // a lupa continua até o 1.3R
+    { t: 1.6,  fn: () => digitarDefQuadro(1.6, 10.2) },            // "bases são… chamado de hidróxido": escreve a definição na lousa
+    { t: 19.3, fn: () => toqueNoMeio(19.7) },                      // (v1.7.0) silêncio depois de "pra esse ânion": espera o toque na tela
+    { t: 24.74, fn: () => { esconderAcidosBancada(); irParaCamera(camExp(CAM_3), true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
+    { t: 25.84, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
+    { t: 31.44, fn: () => irParaCamera(cam13Zoom(-2.95), true, 1500) },    // "bem aqui no béquer": a câmera aproxima
+    { t: 36.74, fn: mostrarHClPipeta },                              // "Essa aqui…": o NaOH em bolinhas (sem etiqueta) + a espátula, em fade in
+    { t: 36.84, fn: () => irParaCamera(cam13Dois(), true, 1500) },     // em pé, os dois béqueres na tela; fica até a lupa
+    { t: 45.24, fn: pipetaMergulha },                               // "a gente pega uma porção": a espátula mergulha nas bolinhas
+    { t: 46.64, fn: pipetaEnche },                                  // "com a espátula, assim…": enche (depois sobe e vai pra cima da água)
+    { t: 50.39, fn: pipetaExpele },                                // "bem assim": vira e solta na água
+    { t: 52.24, fn: () => irParaCamera(CAM_4, true, 1500) },        // "usar a nossa lupa": câmera aproxima da água
+    { t: 53.14, fn: lupaEntrar },                                   // "lupa mágica": a lupa chega em cima da solução
+    { t: 53.94, fn: pipetaSome },                                   // com a lupa no lugar, a espátula sai
+    { t: 56.34, fn: () => lupaIons() },                             // "nessa solução… Tá aí…": os OH⁻ e, escuros ao fundo, os Na⁺
+    { t: 62.84, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.add('longe'); irParaCamera({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }, true, 1200); } } },   // "a substância": em pé, a câmera recua pra caber o béquer sem rótulo
+    { t: 64.24, fn: () => { limparRotuloAcido(); mostrarRotuloAcido(AC_X[0]); } },   // "é uma base de Arrhenius": "Base" em cima do béquer sem rótulo
+    { t: 65.64, fn: () => playSfx('funfare') },                     // "Bem simples, né?": efeito sonoro
+    { t: 66.84, fn: () => { if (innerWidth < innerHeight) { lupaEl.classList.remove('longe'); irParaCamera(CAM_4, true, 1200); } } },   // "Repare…": volta pra perto da lupa
+    { t: 68.44, fn: () => lupaFundo(true) },                        // "uns cátions sódio ali no fundo": eles clareiam
+    { t: 73.04, fn: () => lupaFundo(false) },                       // depois de "o cátion é indiferente"
+    { t: 74.34, fn: () => lupaBrilho(true) },                       // "que apareça o ó agá menos": os OH⁻ brilham
+    { t: 77.04, fn: () => lupaBrilho(false) },                      // a lupa continua até o 1.3R
   ]),
   'dialogo1.3R': () => rodarStory([
     { t: 0.3, fn: () => { lupaSair(); irParaCamera(camExp({ theta: 0.024, phi: 1.438, dist: 25.13, target: [-1.18, 2.56, -3.54] }), true, 1500); } },   // "Só pra você saber": a lupa sai e a câmera enquadra o copo da base
@@ -10633,7 +10633,7 @@ let typeRAF = null;
 
 const DEF_ARRHENIUS =
   'Bases são substâncias que, quando dissolvidas em água, ' +
-  'liberam como único ânion o íon OH⁻, a hidroxila.';
+  'liberam como único ânion o íon OH⁻, chamado de hidróxido.';
 // versão pro quadro 3D (H+ como sobrescrito unicode)
 const DEF_QUADRO = DEF_ARRHENIUS.replace(/H\+/g, 'H⁺');
 // "digita" a definição direto no quadro 3D (fica fixa na posição 2 quando a câmera move)
