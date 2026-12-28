@@ -456,49 +456,48 @@ var LEGENDAS = {
   "Ex. lávaia1a": [
     [0.0, 1.54, "Lá vai a primeira."]
   ],
-  "dialogo1.8C_v3": [
-    [0, 3.08, "Muito bem, agora vamos pro ácido clorídrico."],
-    [3.28, 7.84, "Repare que, puro, ele é um gás, ou seja, não dá pra usar a pipeta."],
-    [8.24, 12.36, "Vamos precisar de um aparelho mais sofisticado, tipo este aqui."],
-    [13.26, 17.52, "Pronto, basta apertar aquele botão ali pra abrir a tubulação e borbulhar"],
-    [17.68, 20.96, "exatamente 100 moléculas de HCl na água."],
-    [21.2, 23.2, "Vamos ver quantas se ionizam."]
+  "dialogo1.8C": [
+    [0.0, 2.8, "Muito bem, agora vamos pra amônia."],
+    [2.8, 7.76, "Repare que, pura, ela é um gás, ou seja, não dá pra usar a espátula."],
+    [7.76, 12.8, "Vamos precisar daquele aparelho mais sofisticado, tipo este aqui."],
+    [13.02, 16.48, "Pronto, basta apertar aquele botão ali pra abrir a tubulação"],
+    [16.48, 21.04, "e borbulhar exatamente 100 moléculas de NH₃ na água."],
+    [21.04, 24.28, "Vamos ver quantas formam OH⁻."]
   ],
-  "dialogo1.8D_v4": [
-    [0, 4.24, "Olha que legal a quantidade de H⁺ que esse ácido libera na água,"],
-    [4.32, 6.96, "com a mesma quantidade de moléculas misturadas!"],
-    [7.92, 11.76, "Vamos aos números: das 100 moléculas borbulhadas na água,"],
-    [11.84, 13.92, "92 se ionizaram."],
-    [14.08, 19.36, "Ou seja, o grau de ionização desse ácido é de 92%!"],
-    [19.44, 21.36, "Por isso, ele é um ácido forte!"],
-    [22.23, 26.32, "E aí, deu pra sacar por que esse ácido é mais forte que o outro?"],
-    [26.44, 32.32, "Ambos ionizam, mas, pra mesma quantidade de moléculas, o HCl ioniza mais."],
-    [32.4, 33.92, "Por isso, é mais forte."]
+  "dialogo1.8D": [
+    [0.0, 4.48, "Olha só a diferença na quantidade de OH⁻ que essa base libera na água,"],
+    [4.48, 7.76, "com a mesma quantidade de partículas!"],
+    [7.76, 14.96, "Vamos aos números: das 100 moléculas borbulhadas na água, só 1 reagiu e formou OH⁻."],
+    [14.96, 20.0, "Ou seja, o grau de ionização dessa base é de apenas 1%!"],
+    [20.0, 22.8, "Por isso, ela é uma base fraca!"],
+    [22.8, 28.16, "Agora, olha que curioso: apesar de fraca, a amônia tem um cheiro fortíssimo,"],
+    [28.16, 33.2, "irrita os olhos e as vias respiratórias e é perigosa em grande quantidade."],
+    [33.2, 37.75, "Mais uma prova de que força não tem nada a ver com periculosidade!"],
+    [38.19, 43.04, "E aí, deu pra sacar por que o NaOH é mais forte que a amônia?"],
+    [43.04, 49.68, "As duas liberam OH⁻, mas, pra mesma quantidade, o NaOH libera muito mais."],
+    [49.68, 51.88, "Por isso, é mais forte."]
   ],
-  "dialogo1.8E_v3": [
-    [0, 4.64, "Tá, agora, deixa eu te mostrar a convenção que os químicos usam pra classificar"],
-    [4.68, 7.63, "a força dos ácidos pelo grau de ionização."],
-    [8.96, 13.28, "Como você já deve ter reparado, ele é representado pela letra grega α."],
-    [14.38, 18.0, "Se o α for menor que 5%, o ácido é fraco."],
-    [18.8, 23.04, "Se ficar entre 5% e 50%, ele é moderado."],
-    [23.68, 28.4, "E, se o α for maior que 50%, o ácido é forte."],
-    [28.8, 29.52, "É isso!"]
+  "dialogo1.8E": [
+    [0.0, 2.56, "Tá, agora, deixa eu te mostrar a convenção"],
+    [2.56, 6.55, "que os químicos usam pra classificar a força das bases."],
+    [7.4, 10.24, "Nos ácidos, eram três categorias, lembra?"],
+    [10.24, 12.84, "Fraco, moderado e forte."],
+    [13.12, 16.32, "Nas bases, os livros costumam usar só duas:"],
+    [16.32, 19.2, "as fortes, que se dissociam quase totalmente,"],
+    [19.2, 22.68, "com o α perto de 100%, e as fracas,"],
+    [22.68, 28.72, "que liberam pouquíssimos OH⁻, com o α bem baixo, menor que 5%."],
+    [28.72, 30.04, "É isso!"]
   ],
-  "dialogo1.8F_v3": [
-    [0, 5.32, "Muito bem! Matematicamente, usamos o α pra determinar a força dos ácidos."],
-    [5.52, 9.28, "E a lupa aqui é uma forma lúdica de estimar a força deles,"],
-    [9.4, 14.04, "mas não esqueça que mostrar os íons na solução é só um recurso didático."],
-    [14.24, 16.64, "Na prática, eles são invisíveis!"],
-    [17.73, 23.6, "Então, como os químicos sabem se um ácido liberou mais ou menos íons pra classificar a força dele?"],
-    [24.61, 27.32, "Será que um indicador ácido-base resolve?"],
-    [27.84, 30.64, "Até dá pra ter uma ideia usando indicadores,"],
-    [30.72, 35.2, "mas tem um jeito bem mais direto e visual de comparar a força dos ácidos:"],
-    [35.32, 39.2, "é só medir a condutibilidade elétrica deles em solução!"],
-    [39.27, 40.88, "E sabe o que é mais legal?"],
-    [40.96, 44.64, "Foi justamente estudando a condutibilidade elétrica das soluções"],
-    [44.72, 48.0, "que o próprio Arrhenius chegou à ideia dos íons!"],
-    [48.14, 50.48, "Tá, mas como a gente faz isso?"],
-    [50.56, 54.4, "É bem simples: a gente vai precisar de um aparelho como este aqui."]
+  "dialogo1.8F": [
+    [0.0, 5.36, "Muito bem! Matematicamente, usamos o α pra determinar a força das bases."],
+    [5.36, 9.32, "E a lupa aqui é uma forma lúdica de estimar a força delas,"],
+    [9.32, 14.0, "mas não esqueça que mostrar os íons na solução é só um recurso didático."],
+    [14.0, 17.24, "Na prática, eles são invisíveis!"],
+    [17.73, 23.12, "Então, como os químicos sabem se uma base liberou mais ou menos íons?"],
+    [23.12, 24.88, "Você já sabe a resposta, né?"],
+    [24.88, 30.4, "A mesma dos ácidos: medindo a condutibilidade elétrica da solução!"],
+    [30.4, 32.92, "Vamos usar de novo aquele aparelho da lâmpada."],
+    [32.92, 34.36, "Lembra dele?"]
   ],
   "dialogo1.8I1": [
     [0.0, 3.26, "É isso! Vamos para os oxiácidos agora!"]
@@ -923,28 +922,26 @@ var LEGENDAS = {
   "excelente!": [
     [0, 1.18, "Excelente!"]
   ],
-  "dialogo1.8_v3": [
-    [0, 3.7, "Muito bem, vamos ver outra forma de classificar os ácidos."],
-    [3.73, 7.3, "Por exemplo, podemos classificá-los pela força deles."],
-    [7.33, 12.0, "Ou seja, saber se um ácido é fraco, forte ou moderado."],
-    [12.5, 15.45, "Mas antes, vamos tirar logo uma coisa do caminho:"],
-    [15.48, 20.93, "a força de um ácido NÃO tem nada a ver com o nível de periculosidade dele."],
-    [20.96, 26.6, "Um ácido ser forte ou fraco não quer dizer que ele seja mais ou menos perigoso."],
-    [27.1, 29.87, "A força de um ácido tem a ver com a facilidade"],
-    [29.9, 33.1, "com que ele se ioniza na água, liberando H⁺."],
-    [33.8, 36.8, "Entenda assim: “Pra mesma quantidade de ácido,"],
-    [36.84, 41.35, "quanto mais H⁺ ele libera, mais forte será esse ácido.”"],
-    [41.4, 41.92, "Sacou?!"]
+  "dialogo1.8": [
+    [0.0, 3.76, "Muito bem, vamos ver outra forma de classificar as bases."],
+    [3.76, 7.28, "Por exemplo, podemos classificá-las pela força delas."],
+    [7.28, 11.56, "Ou seja, saber se uma base é forte ou fraca."],
+    [11.65, 16.04, "Mas antes, vamos tirar logo uma coisa do caminho, como fizemos nos ácidos:"],
+    [16.04, 21.0, "a força de uma base NÃO tem nada a ver com o nível de periculosidade dela."],
+    [21.0, 26.63, "Uma base ser forte ou fraca não quer dizer que ela seja mais ou menos perigosa."],
+    [27.0, 32.88, "A força de uma base tem a ver com a facilidade com que ela libera íons OH⁻ na água."],
+    [32.88, 36.52, "Entenda assim: “Pra mesma quantidade de base dissolvida,"],
+    [36.52, 41.0, "quanto mais OH⁻ ela libera, mais forte será essa base.”"],
+    [41.0, 42.12, "Sacou?!"]
   ],
-  "dialogo1.81_v3": [
-    [0, 2.95, "Certo, deixa eu te mostrar isso na prática."],
-    [3.45, 7.47, "Olhe estes dois ácidos aqui na nossa bancada: o ácido clorídrico"],
-    [7.5, 12.4, "e o ácido isociânico, os dois puros, cada um no seu recipiente."],
-    [12.9, 17.3, "Agora vem a ideia-chave: quando colocamos um ácido desses na água,"],
-    [17.33, 19.6, "nem todas as moléculas se ionizam!"],
-    [19.65, 20.4, "Quer ver?!"],
-    [20.9, 23.5, "Vamos começar pelo ácido isociânico."],
-    [23.53, 25.84, "Pegue a pipeta aí e encha com o ácido!"]
+  "dialogo1.81": [
+    [0.0, 3.48, "Certo, deixa eu te mostrar isso na prática."],
+    [3.5, 7.56, "Olhe estas duas bases aqui na nossa bancada: o hidróxido de sódio,"],
+    [7.56, 13.58, "em pastilhas, e a amônia, que, pura, é um gás, cada um no seu recipiente."],
+    [13.58, 17.92, "Agora vem a ideia-chave: quando colocamos uma base dessas na água,"],
+    [17.92, 20.72, "nem sempre ela libera OH⁻ por inteiro!"],
+    [20.72, 24.48, "Quer ver?! Vamos começar pelo hidróxido de sódio."],
+    [24.48, 27.96, "Pegue a espátula aí e pegue um pouco das pastilhas!"]
   ],
   "dica1.7-a_v2": [
     [0.0, 3.72, "Quase! Olha o número do lado de fora do parêntese:"],
@@ -969,78 +966,76 @@ var LEGENDAS = {
     [7.0, 9.35, "E aí, sobram quantos H⁺?"],
     [9.4, 10.5, "Tenta de novo!"]
   ],
-  "dialogo1.8A_v4": [
-    [0, 2.8, "Pronto! Agora, só um detalhe:"],
-    [2.83, 7.9, "considere que cada sugada da pipeta pega só 100 moléculas do ácido puro."],
-    [7.95, 12.65, "Na vida real, uma gotinha tem bilhões de trilhões de moléculas,"],
-    [12.7, 17.55, "mas, como isso é uma simulação, a gente pode fazer essa consideração, certo?!"],
-    [17.58, 21.04, "Enfim… Vai lá! Coloca essas 100 moléculas na água!"]
+  "dialogo1.8A": [
+    [0.0, 2.76, "Pronto! Agora, só um detalhe:"],
+    [2.76, 7.84, "considere que cada porção da espátula tem só 100 unidades de NaOH."],
+    [7.84, 12.28, "Na vida real, uma pastilhinha tem bilhões de trilhões delas,"],
+    [12.28, 17.26, "mas, como isso é uma simulação, a gente pode fazer essa consideração, certo?!"],
+    [17.26, 21.4, "Enfim… Vai lá! Coloca essas 100 unidades na água!"]
   ],
-  "dialogo1.8B_v8": [
-    [0, 3.96, "Tá, deixa eu colocar a lupa mágica aqui eeee…"],
-    [4.45, 6.08, "Olha só que legal…"],
-    [6.2, 9.76, "Das 100 moléculas de ácido isociânico que você colocou ali,"],
-    [9.84, 12.72, "só 3 se ionizaram e liberaram H⁺!"],
-    [13.27, 18.48, "Ou seja, o grau de ionização desse ácido, representado pela letra grega “alfa” aqui,"],
-    [18.8, 20.24, "é de 3 em 100."],
-    [20.56, 23.12, "Ou seja, é de apenas 3%."],
-    [23.28, 24.48, "Isso é pouquíssimo!"],
-    [25.0, 31.32, "Pelo critério químico, um ácido com grau de ionização de 3% é classificado como fraco, tá bom?!"],
-    [31.74, 34.8, "Agora, olha que curioso: apesar de fraco,"],
-    [34.84, 39.52, "o ácido isociânico é tóxico e muito perigoso pra saúde humana."],
-    [39.6, 41.92, "Isso reforça o que eu falei lá no início:"],
-    [41.96, 46.64, "a força de um ácido tem a ver com a capacidade de liberar H⁺ na água,"],
-    [46.76, 49.36, "e não com o grau de periculosidade dele!"],
-    [49.4, 50.4, "Lembre-se disso."]
+  "dialogo1.8B": [
+    [0.0, 4.48, "Tá, deixa eu colocar a lupa mágica aqui eeee…"],
+    [4.48, 6.52, "Olha só que legal…"],
+    [6.52, 9.68, "Das 100 unidades de NaOH que você colocou ali,"],
+    [9.68, 13.91, "praticamente todas se dissociaram e liberaram OH⁻!"],
+    [13.91, 17.2, "Ou seja, o grau de dissociação dessa base,"],
+    [17.2, 22.32, "representado pela mesma letra grega “alfa” aqui, fica perto de 100%."],
+    [22.32, 25.12, "Isso é muito! Pelo critério químico,"],
+    [25.12, 29.68, "uma base que se dissocia quase toda é classificada como forte, tá bom?!"],
+    [29.68, 34.68, "E, pra reforçar o que eu falei lá no início: o hidróxido de sódio é forte,"],
+    [34.68, 37.84, "e também é muito perigoso, porque é corrosivo."],
+    [37.84, 39.4, "Mas isso é uma coisa à parte."],
+    [39.4, 43.88, "Daqui a pouco você vai ver uma base fraca que também é perigosa!"]
   ],
-  "dialogo1.8G_v3": [
-    [0.0, 5.07, "O aparelho é simples: bem aqui tem uma lâmpada que tá ligada numa fonte de energia."],
-    [5.87, 10.4, "E aqui estão os dois eletrodos que a gente vai usar pra atrair os íons em solução."],
-    [11.12, 13.76, "Antes de prosseguir, vamos ligar o aparelho."],
-    [13.84, 15.76, "Clique aqui pra ativar o circuito."]
+  "dialogo1.8G": [
+    [0.0, 5.51, "Relembrando: bem aqui tem uma lâmpada que tá ligada numa fonte de energia."],
+    [5.51, 10.63, "E aqui estão os dois eletrodos que a gente vai usar pra atrair os íons em solução."],
+    [10.8, 13.49, "Antes de prosseguir, vamos ligar o aparelho."],
+    [13.49, 15.96, "Clique aqui pra ativar o circuito."]
   ],
-  "dialogo1.8G1_v3": [
-    [0.0, 4.8, "Certo! Agora, toque aqui pra escolher um dos ácidos da lista pra testar."]
+  "dialogo1.8G1": [
+    [0.0, 5.64, "Certo! Agora, toque aqui pra escolher uma das bases da lista pra testar."]
   ],
   "dialogo1.8G2_v3": [
     [0.0, 4.88, "Pronto! Agora, toque aqui no suporte pra descer os eletrodos até o líquido."]
   ],
-  "dialogo1.8G3forte": [
-    [0.0, 3.96, "Muito bem! A lâmpada acendeu de forma bem intensa, né?!"],
-    [4.54, 7.92, "Isso quer dizer que o ácido escolhido é bem forte!"],
-    [8.0, 16.08, "Lembre-se: quanto mais íons na solução um ácido produz, mais corrente elétrica passa e mais forte é o brilho da lâmpada."],
-    [16.2, 20.16, "Então, o brilho dá uma ideia visual da força do ácido."],
-    [20.24, 22.11, "Olha esse outro ácido em comparação."],
-    [22.92, 25.2, "Tá vendo a lâmpada bem fraquinha?"],
-    [25.28, 27.84, "É porque esse ácido ioniza pouco."],
-    [28.0, 29.44, "Logo, é um ácido fraco!"]
+  "dialogo1.8G3forte_v2": [
+    [0.0, 4.68, "Muito bem! A lâmpada acendeu de forma bem intensa, né?!"],
+    [4.7, 8.08, "Isso quer dizer que a base escolhida é bem forte!"],
+    [8.08, 12.0, "Lembre-se: quanto mais íons na solução uma base produz,"],
+    [12.0, 16.16, "mais corrente elétrica passa e mais forte é o brilho da lâmpada."],
+    [16.16, 20.72, "Então, o brilho dá uma ideia visual da força da base."],
+    [20.72, 23.42, "Olha essa outra base em comparação."],
+    [23.42, 25.92, "Tá vendo a lâmpada bem fraquinha?"],
+    [25.92, 28.64, "É porque essa base libera poucos íons."],
+    [28.64, 30.92, "Logo, é uma base fraca!"]
   ],
-  "dialogo1.8G3fraco": [
-    [0.0, 3.36, "Olha que legal. A lâmpada acendeu bem fraquinha, né?!"],
-    [4.06, 6.8, "Isso significa que o ácido escolhido é fraco!"],
-    [7.28, 11.6, "Lembre-se: um ácido fraco vai liberar poucos íons na solução,"],
-    [11.68, 14.32, "por isso a condução elétrica é tímida aí."],
-    [14.44, 18.32, "Então, o brilho dá uma ideia visual da força do ácido."],
-    [18.4, 20.56, "Olha esse outro ácido em comparação."],
-    [20.94, 22.88, "Tá vendo a lâmpada bem intensa?"],
-    [23.26, 25.76, "É porque esse ácido ioniza muito."],
-    [25.92, 27.76, "Logo, é um ácido forte!"]
+  "dialogo1.8G3fraco_v2": [
+    [0.0, 4.3, "Olha que legal. A lâmpada acendeu bem fraquinha, né?!"],
+    [4.3, 7.36, "Isso significa que a base escolhida é fraca!"],
+    [7.36, 11.84, "Lembre-se: uma base fraca vai liberar poucos íons na solução,"],
+    [11.84, 14.68, "por isso a condução elétrica é tímida aí."],
+    [14.68, 18.8, "Então, o brilho dá uma ideia visual da força da base."],
+    [18.8, 21.42, "Olha essa outra base em comparação."],
+    [21.42, 23.76, "Tá vendo a lâmpada bem intensa?"],
+    [23.76, 26.48, "É porque essa base libera muitos íons."],
+    [26.48, 28.84, "Logo, é uma base forte!"]
   ],
-  "dialogo1.8G3fixo_v2": [
-    [0.0, 6.2, "Só um detalhe: pra comparação ser justa, todas as soluções aí têm a mesma concentração, tá bom?"],
-    [6.48, 10.4, "Teste outras substâncias aí pra você ter uma ideia da força delas"],
-    [10.48, 12.64, "a partir da condutibilidade elétrica!"],
-    [13.04, 18.48, "Você vai ver que, pra mesma concentração, cada ácido produz mais ou menos íons,"],
-    [18.56, 20.8, "como pode ser visto no brilho da lâmpada."],
-    [21.04, 23.82, "Testa a água também pra ver uma coisa interessante."]
+  "dialogo1.8G3fixo": [
+    [0.0, 2.92, "Só um detalhe: pra comparação ser justa,"],
+    [2.92, 6.56, "todas as soluções aí têm a mesma concentração, tá bom?"],
+    [6.56, 9.12, "Teste outras bases aí pra você ter uma ideia"],
+    [9.12, 12.84, "da força delas a partir da condutibilidade elétrica!"],
+    [12.84, 16.36, "Testa a água também, pra relembrar o que acontece com ela."]
   ],
-  "dialogo1.8H_v3": [
-    [0.0, 4.4, "Muito bem. Falta só mais uma coisa sobre a força dos ácidos…"],
-    [5.01, 9.44, "Você sabia que dá pra estimar a força deles sem precisar do grau de ionização"],
-    [9.6, 11.6, "nem do teste de condutibilidade?!"],
-    [12.08, 15.8, "Sim! Dá pra estimar só olhando pra fórmula do ácido!"],
-    [16.0, 18.0, "É isso que vou te mostrar agora."],
-    [18.08, 19.75, "Toca na tela aí pra gente começar!"]
+  "dialogo1.8H": [
+    [0.0, 4.68, "Muito bem. Falta só mais uma coisa sobre a força das bases…"],
+    [4.93, 9.04, "Você sabia que, assim como nos ácidos, dá pra estimar a força delas"],
+    [9.04, 13.56, "sem precisar do grau de dissociação nem do teste de condutibilidade?!"],
+    [13.6, 17.28, "Sim! Dá pra estimar só olhando pra fórmula da base,"],
+    [17.28, 19.68, "e com a ajuda da tabela periódica!"],
+    [19.68, 21.64, "É isso que vou te mostrar agora."],
+    [21.64, 23.96, "Toca na tela aí pra gente começar!"]
   ],
   "dialogo1.8I_v3": [
     [0.0, 4.16, "Certo, vamos ver como estimar a força do ácido pela fórmula."],
@@ -1286,39 +1281,39 @@ var LEGENDAS = {
   "dialogo1.3B1": [
     [0.0, 6.28, "Pronto… Agora, arraste a espátula até a água e solte o pó no béquer."]
   ],
-  "quizf-0": [
-    [0.0, 2.24, "Certo, vamos ver se você entendeu."],
-    [3.31, 5.92, "Questão 1: esse ácido aqui é?"]
+  "quizf-0_v2": [
+    [0.0, 2.76, "Certo, vamos ver se você entendeu."],
+    [3.01, 6.28, "Questão 1: essa base aqui é?"]
   ],
-  "quizf-2": [
-    [0.0, 3.36, "Questão 2: qual é o ácido mais forte?"]
+  "quizf-2_v2": [
+    [0.0, 3.96, "Questão 2: qual é a base mais forte?"]
   ],
-  "quizf-3": [
-    [0.0, 4.56, "Questão 3: toque nos frascos em ordem crescente de força."]
+  "quizf-3_v2": [
+    [0.0, 5.24, "Questão 3: toque nos frascos em ordem crescente de força."]
   ],
-  "dicaf-1": [
-    [0.0, 3.76, "Hum, não é bem isso. Lembra da convenção:"],
-    [3.84, 7.84, "se o α for menor que 5%, o ácido é fraco;"],
-    [7.92, 11.12, "entre 5% e 50%, é moderado;"],
-    [11.2, 14.08, "e maior que 50%, é forte."],
-    [14.16, 15.44, "Olha o α de novo!"]
+  "dicaf-1_v2": [
+    [0.0, 2.24, "Hum, não é bem isso."],
+    [2.24, 7.68, "Lembra da convenção: se o α for perto de 100%, a base é forte;"],
+    [7.68, 11.68, "se for bem baixo, menor que 5%, é fraca."],
+    [11.68, 13.48, "Olha o α de novo!"]
   ],
-  "dicaf-2a": [
-    [0.0, 6.32, "Quase! Compara os alfas: quanto maior o grau de ionização, mais forte é o ácido."]
+  "dicaf-2a_v2": [
+    [0.0, 7.08, "Quase! Compara os alfas: quanto maior o grau de dissociação, mais forte é a base."]
   ],
-  "dicaf-2b": [
-    [0.0, 6.4, "Quase! Repara nas lupas: o ácido mais forte é o que libera mais H⁺ na água."]
+  "dicaf-2b_v2": [
+    [0.0, 7.24, "Quase! Repara nas lupas: a base mais forte é a que libera mais OH⁻ na água."]
   ],
-  "dicaf-3": [
-    [0.0, 3.76, "Opa, a ordem não tá certa. Começa pelo mais fraco,"],
-    [3.8, 7.28, "o que tem o menor α ou menos H⁺ na lupa,"],
-    [7.32, 8.88, "e termina no mais forte."]
+  "dicaf-3_v2": [
+    [0.0, 2.16, "Opa, a ordem não tá certa."],
+    [2.16, 7.44, "Começa pela mais fraca, a que tem o menor α ou menos OH⁻ na lupa,"],
+    [7.44, 9.64, "e termina na mais forte."]
   ],
-  "dicaf-certa": [
-    [0.0, 2.88, "Olha, a resposta certa é essa aqui."]
+  "dicaf-certa_v2": [
+    [0.0, 3.64, "Olha, a resposta certa é essa aqui."]
   ],
-  "dialogo1.8n": [
-    [0.0, 3.84, "Não, calma. Tem que despejar na água. Tenta de novo."]
+  "dialogo1.8n_v2": [
+    [0.0, 2.8, "Não, calma. Tem que colocar na água."],
+    [2.8, 4.36, "Tenta de novo."]
   ],
   "dialogo1.3Bn": [
     [0.0, 2.96, "Não, pera. Tem que jogar na água, lembra?"]

@@ -2020,7 +2020,9 @@
     font-size: clamp(18px, 5.2vw, 30px); color: #fbe4f0; text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
   }
   #cena18 .c18e-lin { display: flex; align-items: baseline; gap: .55em; white-space: nowrap; }
-  #cena18 .c18e-titulo { color: #cdeaff; }
+  #cena18 .c18e-titulo { color: #ff8cc7; margin-top: .5em; }
+  #cena18 .c18e-ac { font-size: .8em; color: #cdeaff; } #cena18 .c18e-ac span:first-child { color: #9ad9a4; }
+  #cena18 #c18eAcM { position: relative; } #cena18 #c18eAcM::after { content: ''; position: absolute; left: -4%; right: -4%; top: 54%; height: .14em; border-radius: .07em; background: #ff5a5a; transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s ease-out; } #cena18 #c18eAcM.riscado::after { transform: scaleX(1); }
   #cena18 .c18e-nome { color: #ffd21e; }
   #cena18 .c18e-tab span { opacity: 0; transition: opacity .6s ease; }   /* remoção do .show sai em fade out */
   #cena18 .c18e-tab span.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
@@ -2186,7 +2188,7 @@
   .lupaPar .lab3d.cl { color: #0b3350; text-shadow: none; filter: brightness(.45) opacity(.3); }
   .lupaPar .lab3d.nco { color: #fff; text-shadow: 0 0 .15em rgba(0, 40, 70, .7); filter: brightness(.45) opacity(.3); }
   .lupaPar .lab3d.hp { color: #ffe0f0; scale: 1.22; text-shadow: 0 0 .18em #ffb8dd, 0 0 .45em #ff7ec1, 0 0 .9em #ff5db1; }
-  #c18dA3, #c18dA92 { font-size: clamp(18px, 4.6vw, 26px); }   /* (v1.374) os dois α lado a lado, sem se encostar no PC */
+  #c18dA1, #c18dA2 { font-size: clamp(18px, 4.6vw, 26px); }   /* (v1.374) os dois α lado a lado, sem se encostar no PC */
   .proj18.sol   { font-size: clamp(14px, 3.8vw, 22px); color: #cdeaff; text-shadow: 0 2px 8px rgba(0, 0, 0, .85); }   /* rótulo "solução de ..." */
   /* 1.8G1: botão "Béquer" + lista vertical de líquidos (sobe/encolhe) */
   #c18gEscolher {
@@ -2989,7 +2991,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.9.0</div>
+<div id="versao">v1.10.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3350,17 +3352,17 @@
   <div class="c17-exc-eqs" id="c17ExcEqs"></div>
 </div>
 
-<!-- Cena do dialogo1.8: classificação quanto à força dos ácidos -->
+<!-- Cena do dialogo1.8: classificação quanto à força das bases -->
 <div id="cena18" aria-hidden="true">
-  <div class="c18-sub">c) Quanto à força dos ácidos</div>
+  <div class="c18-sub">c) Quanto à força das bases</div>
   <div class="c18-forcas" id="c18Forcas"></div>
-  <div class="c18-alerta" id="c18Alerta"><span class="c18-alerta-ico">&#9888;&#65039;</span><span>A força de um ácido não tem a ver com periculosidade!</span></div>
-  <!-- 1.8E: grau de ionização (tabela montada em etapas, embaixo do "c)") -->
+  <div class="c18-alerta" id="c18Alerta"><span class="c18-alerta-ico">&#9888;&#65039;</span><span>A força de uma base não tem a ver com periculosidade!</span></div>
+  <!-- 1.8E: as categorias (montadas em etapas, embaixo do "c)") -->
   <div class="c18e-tab" id="c18eTab">
-    <div class="c18e-lin c18e-titulo"><span id="c18eGrau">Grau de ionização</span><span id="c18eAlfaEq">&nbsp;= &#945;</span></div>
-    <div class="c18e-lin"><span id="c18eC1" class="c18e-cond">&#945; &le; 5%</span><span id="c18eN1" class="c18e-nome">Fraco</span></div>
-    <div class="c18e-lin"><span id="c18eC2" class="c18e-cond">5% &lt; &#945; &lt; 50%</span><span id="c18eN2" class="c18e-nome">Moderado</span></div>
-    <div class="c18e-lin"><span id="c18eC3" class="c18e-cond">&#945; &ge; 50%</span><span id="c18eN3" class="c18e-nome">Forte</span></div>
+    <div class="c18e-lin c18e-ac"><span id="c18eAc">Nos ácidos:</span><span id="c18eAcF">fraco</span><span id="c18eAcM">moderado</span><span id="c18eAcP">forte</span></div>
+    <div class="c18e-lin c18e-titulo"><span id="c18eBas">Nas bases, só duas:</span></div>
+    <div class="c18e-lin"><span id="c18eN1" class="c18e-nome">Fortes</span><span id="c18eC1" class="c18e-cond">&#945; perto de 100%</span></div>
+    <div class="c18e-lin"><span id="c18eN2" class="c18e-nome">Fracas</span><span id="c18eC2" class="c18e-cond">&#945; menor que 5%</span></div>
   </div>
   <!-- 1.8I: lista dos hidrácidos por força (montada em etapas, embaixo do "c)") -->
   <div class="c18i-lista" id="c18iLista">
@@ -3457,12 +3459,11 @@
 <!-- (v1.380) Quiz da força (depois do 1.8E): Q1 classificar pelo α, Q2 o mais forte, Q3 ordem crescente -->
 <div id="quizForca" aria-hidden="true">
   <div class="qf-num" id="qzNum">Questão 01</div>
-  <div class="qf-enun" id="qzEnun">Esse ácido aqui é?</div>
+  <div class="qf-enun" id="qzEnun">Essa base aqui é?</div>
   <div class="qf-palco" id="qzPalco"></div>
   <div class="qf-opts" id="qzOpts">
-    <button class="qf-opt" data-v="1">Fraco</button>
-    <button class="qf-opt" data-v="2">Moderado</button>
     <button class="qf-opt" data-v="3">Forte</button>
+    <button class="qf-opt" data-v="1">Fraca</button>
   </div>
   <button id="qzConfirmar" class="qf-conf">Confirmar</button>
 </div>
@@ -3578,23 +3579,22 @@
 </svg></div></div>
 <div id="okHand">&#128077;</div>
 
-<!-- Nomes dos ácidos (1.8) projetados em cima dos frascos -->
-<div id="nomeHCl" class="nomeAc">Ácido clorídrico</div>
-<div id="nomeHNCO" class="nomeAc">Ácido isociânico</div>
+<!-- Nomes das bases (1.8) projetados em cima dos frascos -->
+<div id="nomeB1" class="nomeAc">Hidróxido de sódio</div>
+<div id="nomeB2" class="nomeAc">Amônia</div>
 
 <!-- Rótulos do dialogo1.8B projetados na cena -->
-<div id="c18bAlfa" class="proj18 alfa">&#945; = 3%</div>
-<div id="c18bFraco" class="proj18 fraco">Fraco</div>
-<div id="c18bCorr" class="proj18 corr"><span class="ic">&#9888;&#65039;</span><span>Tóxico e<br>perigoso</span></div>
+<div id="c18bAlfa" class="proj18 alfa">&#945;</div>
+<div id="c18bForca" class="proj18 forte">Forte!</div>
+<div id="c18bCorr" class="proj18 corr"><span class="ic">&#9888;&#65039;</span><span>Corrosivo e<br>perigoso</span></div>
 
 <!-- Rótulos do dialogo1.8D projetados na cena -->
-<div id="c18dAlfa" class="proj18 alfa">&#945; = 92%</div>
-<div id="c18dForte" class="proj18 forte">Forte!</div>
+<div id="c18dAlfa" class="proj18 alfa">&#945; = 1%</div>
+<div id="c18dForca" class="proj18 fraco">Fraca!</div>
+<div id="c18dCorr" class="proj18 corr"><span class="ic">&#9888;&#65039;</span><span>Irritante e<br>perigosa</span></div>
 <div id="c18gRot" class="proj18"></div>
-<div id="c18dLabHNCO" class="proj18 sol">solução de HNCO</div>
-<div id="c18dLabHCl" class="proj18 sol">Solução de HCl</div>
-<div id="c18dA3" class="proj18 alfa">&#945; = 3%</div>
-<div id="c18dA92" class="proj18 alfa">&#945; = 92%</div>
+<div id="c18dA1" class="proj18 alfa">&#945; &#8776; 100%</div>
+<div id="c18dA2" class="proj18 alfa">&#945; = 1%</div>
 
 <!-- 1.8G1: escolha do líquido do teste (botão "Béquer" + lista vertical de líquidos que sobe/encolhe) -->
 <button id="c18gEscolher">Béquer</button>
@@ -4823,8 +4823,8 @@ desenharSlide('', 0, false);
 
 // (v1.353) as duas frases da força, em giz, uma embaixo da outra (1.8). Cada uma se escreve entre [t0, t1] da fala; null = já escrita.
 // Ficam no quadro durante toda a família 1.8.
-const FORCA_FRASES = [['A força de um ácido tem a ver com a facilidade com que ele se ioniza na água, liberando H⁺.', '#f9f4f7'],
-  ['Pra mesma quantidade de ácido, quanto mais H⁺ ele libera, mais forte será esse ácido.', '#ffd94a']];
+const FORCA_FRASES = [['A força de uma base tem a ver com a facilidade com que ela libera íons OH⁻ na água.', '#f9f4f7'],
+  ['Pra mesma quantidade de base dissolvida, quanto mais OH⁻ ela libera, mais forte será essa base.', '#ffd94a']];
 let forcaRAF = 0, forcaKs = null;
 function _forcaDesenha(ks) {   // justificadas, com as mesmas margens; na tela deitada, letra maior e linhas largas
   forcaKs = ks;
@@ -4845,7 +4845,7 @@ function _forcaDesenha(ks) {   // justificadas, com as mesmas margens; na tela d
       let px = esq;
       for (const w of pal) {
         if (resta <= 0) break;
-        x.fillStyle = w.startsWith('H⁺') ? GIZ.cation : cor; x.fillText(w.slice(0, resta), px, y);
+        x.fillStyle = w.startsWith('OH⁻') ? '#ff9fd0' : cor; x.fillText(w.slice(0, resta), px, y);
         px += compr(w) + vao; resta -= w.length + 1;
       }
       y += lh;
@@ -5340,7 +5340,7 @@ bancadaCom('bases');
 // Frascos dedicados do dialogo1.8 (cena "igual ao 1.3B", mas só água + 2 ácidos): balão de HCl(g) no meio, água à direita.
 // Ficam escondidos e só entram em 31s. São separados dos reagents pra não herdar nomes/escurecimento de cenas anteriores.
 const bench18 = [
-  { parts: [{ t: 'HCl(g)' }], nome: 'ác. clorídrico', x: AC_X[0], flask: true },   // esquerda: balão gerador de HCl gasoso
+  { parts: [{ t: 'NH' }, { t: '3', sub: true }, { t: '(g)' }], nome: 'amônia', x: AC_X[0], flask: true },   // esquerda: balão com amônia, que pura é um gás
   { x: AC_X[1], water: true },                             // direita: béquer com água pura (recebe o gás)
 ];
 bench18.forEach(item => {
@@ -5389,14 +5389,15 @@ quizAcidoAgua.traverse(o => { if (o.isMesh) o.castShadow = true; });
 quizAcidoAgua.visible = false;
 scene.add(quizAcidoAgua);
 
-// Ácidos do 1.8 (força/ionização com a pipeta): HNCO líquido na esquerda; HCl no meio (só p/ travar a pipeta na posição do balão).
+// Bases do 1.8 (força, com a espátula): NaOH em pastilhas na esquerda; NH₃ no meio (só pra travar a posição do balão).
 // pos/locked/name compatíveis com tipContainer (pipReagentes = acidos18 durante o 1.8).
 const acidos18 = [
-  { name: 'HNCO', nome: 'ác. isociânico', parts: [{ t: 'HNCO' }], pos: [-1.8, 0.3, 1.5], locked: false },
-  { name: 'HCl',  parts: [{ t: 'HCl' }],  pos: [1.0, 0.3, 1.5],  locked: false },
+  { name: 'NaOH', nome: 'hidróxido de sódio', parts: [{ t: 'NaOH' }], pos: [-1.8, 0.3, 1.5], locked: false, solido: 'bolinhas' },
+  { name: 'NH3',  parts: [{ t: 'NH' }, { t: '3', sub: true }],  pos: [1.0, 0.3, 1.5],  locked: false },
 ];
 acidos18.forEach(a => {
-  const b = makeBeaker(1.1, 2.6, 0xe6f2fa, 0.5, 0.14);
+  const b = a.solido ? makeBeaker(1.1, 2.6, null, 0) : makeBeaker(1.1, 2.6, 0xe6f2fa, 0.5, 0.14);
+  if (a.solido) b.add(makeSolido(a.solido, 1.1));
   a.label = addLabel(b, a.parts, 1.1, 2.6, a.nome);
   b.position.set(a.pos[0], a.pos[1], a.pos[2]);
   b.traverse(o => { if (o.isMesh) o.castShadow = true; });
@@ -6779,7 +6780,7 @@ function animate() {
           setTimeout(c18Dialogo18B, 2000);
         }
       } else if (!c18Pingou && typeof avisoForaDaAgua === 'function') {   // (v1.366) despejou fora da água: "Não, calma…" e a pipeta fica livre pra encher de novo
-        if (!LEGENDA.liga) showMsg('Tente de novo. O ácido precisa ser despejado no béquer com água.');
+        if (!LEGENDA.liga) showMsg('Tente de novo. A base precisa ir pro béquer com água.');
         avisoForaDaAgua(avisoAgua18Audio);
       }
     }
@@ -6816,22 +6817,21 @@ function animate() {
   if (maoTutAlvo) posMaoTut();
   if (setaTutAlvo) posSetaTut();
 
-  // nomes dos ácidos (1.8) acompanhando os frascos: HNCO (x=-1.8) e HCl/balão (x=1.0)
-  projNomeAc(document.getElementById('nomeHNCO'), -1.8);
-  projNomeAc(document.getElementById('nomeHCl'), 1.0, 4.9);
-  // rótulos do 1.8B: α e "Fraco" em cima da água (x=3.8); "Tóxico e perigoso" em cima do HNCO (x=-1.8)
+  // nomes das bases (1.8) acompanhando os frascos: NaOH (x=-1.8) e balão de NH₃ (x=1.0)
+  projNomeAc(document.getElementById('nomeB1'), -1.8);
+  projNomeAc(document.getElementById('nomeB2'), 1.0, 4.9);
+  // 1.8B: α e "Forte!" em cima da água (x=3.8); aviso em cima do NaOH (x=-1.8)
   projNomeAc(document.getElementById('c18bAlfa'), 3.8, 5.1);
-  projNomeAc(document.getElementById('c18bFraco'), 3.8, 4.0);
+  projNomeAc(document.getElementById('c18bForca'), 3.8, 4.0);
   projNomeAc(document.getElementById('c18bCorr'), -1.8, 3.85);
-  // rótulos do 1.8D: α=92% e "Extremamente forte!" em cima da água (HCl, x=3.8); "Solução de HCl" (x=3.8) e "solução de HNCO" (becker novo, x=1.0)
-  projNomeAc(document.getElementById('c18dAlfa'), 5.2, 4.8);     // α = 92% à direita do cano
-  projNomeAc(document.getElementById('c18dForte'), 3.8, 4.0);
+  // 1.8D: α = 1% à direita do cano; "Fraca!" em cima da água; aviso do NH₃ à esquerda do cano
+  projNomeAc(document.getElementById('c18dAlfa'), 5.4, 5.2);
+  projNomeAc(document.getElementById('c18dForca'), 3.8, 3.85);
+  projNomeAc(document.getElementById('c18dCorr'), -0.9, 4.9);
   { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { (innerWidth >= innerHeight ? _nomeVec.set(1.67, 1.53, 5.93) : _nomeVec.set(1.67, 7.5, 0.6)).project(camera); const pe = innerWidth < innerHeight, y = (-_nomeVec.y * 0.5 + 0.5) * innerHeight;   // (v1.404) celular: ao lado do béquer (posição do professor), sem descer até o "Toque na tela"
     r.style.left = ((_nomeVec.x * 0.5 + 0.5 + (pe ? 0.01 : 0)) * innerWidth) + 'px'; r.style.top = (pe ? Math.min(y + 0.31 * innerHeight, innerHeight - 178) : y) + 'px'; } }   // (v1.396) Forte!/Fraco!
-  projNomeAc(document.getElementById('c18dLabHCl'), 3.8, 3.9);
-  projNomeAc(document.getElementById('c18dLabHNCO'), -0.5, 3.9);   // becker de HNCO afastado à esquerda
-  projNomeAc(document.getElementById('c18dA3'), -0.5, 4.7);        // α = 3% em cima do becker de HNCO
-  projNomeAc(document.getElementById('c18dA92'), 3.8, 4.7);        // α = 92% em cima do becker de HCl
+  projNomeAc(document.getElementById('c18dA1'), -0.5, 4.7);        // α do NaOH e do NH₃, em cima de cada béquer
+  projNomeAc(document.getElementById('c18dA2'), 3.8, 4.7);
   if (typeof _c18dLupas !== 'undefined' && _c18dLupas.length) c18dLupasPos();
 
   // borbulhas do gás (1.8C) subindo na água
@@ -7024,22 +7024,22 @@ const FAIXAS = [
   { id: 'dialogo1.7A3', arquivo: 'audios/dialogo1.7A3.mp3', titulo: 'Diálogo 1.7A3', toque: true },   // (v1.345) H₃BO₃: a pegadinha do boro, com a estrutura
   { id: 'dialogo1.7A4', arquivo: 'audios/dialogo1.7A4_v2.mp3', titulo: 'Diálogo 1.7A4', ok: true, quiz: true },   // (v1.347) H₂BO₃⁻ é a forma simplificada; termina no botão "Quiz"
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
-  { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8_v3.mp3', titulo: 'Diálogo 1.8', toque: true },   // (v1.353) regravado e desmembrado: 1.8 (o que é a força) e 1.81 (a bancada)
-  { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81_v3.mp3',  titulo: 'Diálogo 1.81' },   // (v1.355) regravado
-  { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A_v4.mp3',  titulo: 'Diálogo 1.8A' },
-  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B_v8.mp3',  titulo: 'Diálogo 1.8B', toque: true },
-  { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C_v3.mp3',  titulo: 'Diálogo 1.8C' },
-  { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D_v4.mp3',  titulo: 'Diálogo 1.8D', toque: true },
-  { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E_v3.mp3',  titulo: 'Diálogo 1.8E', toque: true },
-  { id: 'quizForca', arquivo: 'audios/quizf-0.mp3', titulo: 'Quiz da força dos ácidos', semPlay: true },   // (v1.380) Q1 classificar pelo α; Q2 o mais forte; Q3 ordem crescente
-  { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F_v3.mp3',  titulo: 'Diálogo 1.8F' },
-  { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G_v3.mp3',  titulo: 'Diálogo 1.8G' },
-  { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1_v3.mp3', titulo: 'Diálogo 1.8G1' },
+  { id: 'dialogo1.8',   arquivo: 'audios/dialogo1.8.mp3', titulo: 'Diálogo 1.8', toque: true },   // (v1.353) regravado e desmembrado: 1.8 (o que é a força) e 1.81 (a bancada)
+  { id: 'dialogo1.81',  arquivo: 'audios/dialogo1.81.mp3',  titulo: 'Diálogo 1.81' },   // (v1.355) regravado
+  { id: 'dialogo1.8A',  arquivo: 'audios/dialogo1.8A.mp3',  titulo: 'Diálogo 1.8A' },
+  { id: 'dialogo1.8B',  arquivo: 'audios/dialogo1.8B.mp3',  titulo: 'Diálogo 1.8B', toque: true },
+  { id: 'dialogo1.8C',  arquivo: 'audios/dialogo1.8C.mp3',  titulo: 'Diálogo 1.8C' },
+  { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D.mp3',  titulo: 'Diálogo 1.8D', toque: true },
+  { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E', toque: true },
+  { id: 'quizForca', arquivo: 'audios/quizf-0_v2.mp3', titulo: 'Quiz da força das bases', semPlay: true },   // (v1.380) Q1 classificar pelo α; Q2 o mais forte; Q3 ordem crescente
+  { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F.mp3',  titulo: 'Diálogo 1.8F' },
+  { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G.mp3',  titulo: 'Diálogo 1.8G' },
+  { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1.mp3', titulo: 'Diálogo 1.8G1' },
   { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2_v3.mp3', titulo: 'Diálogo 1.8G2' },
-  { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte.mp3', titulo: 'Diálogo 1.8G3 (ácido forte)', toque: true },   // 1º ácido aceso forte; o toque leva ao 1.8G3 (fala fixa)
-  { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco.mp3', titulo: 'Diálogo 1.8G3 (ácido fraco)', toque: true },   // 1º ácido aceso fraco
-  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo_v2.mp3', titulo: 'Diálogo 1.8G3', ok: true, prox: true },   // fala fixa, depois de qualquer um dos dois
-  { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H_v3.mp3',  titulo: 'Diálogo 1.8H', toque: true },
+  { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte_v2.mp3', titulo: 'Diálogo 1.8G3 (base forte)', toque: true },   // 1º ácido aceso forte; o toque leva ao 1.8G3 (fala fixa)
+  { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco_v2.mp3', titulo: 'Diálogo 1.8G3 (base fraca)', toque: true },   // 1º ácido aceso fraco
+  { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo.mp3', titulo: 'Diálogo 1.8G3', ok: true, prox: true },   // fala fixa, depois de qualquer um dos dois
+  { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H.mp3',  titulo: 'Diálogo 1.8H', toque: true },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I_v3.mp3',  titulo: 'Diálogo 1.8I', toque: true },
   { id: 'dialogo1.8I1', arquivo: 'audios/dialogo1.8I1.mp3', titulo: 'Diálogo 1.8I1', auto: true, autoDelay: 2000 },
   { id: 'dialogo1.8J',  arquivo: 'audios/dialogo1.8J_v5.mp3',  titulo: 'Diálogo 1.8J', toque: true },
@@ -7740,147 +7740,143 @@ const EVENTOS = {
   'dialogo1.8':   () => rodarStory([
     { t: 0.0,  fn: c18Iniciar },                                   // prepara a cena (título do 1.6 + "b)" do 1.7)
     { t: 0.0,  fn: c18BancadaInicio },                             // béquer com água (direita) entra no início
-    { t: 6.2,  fn: c18Deslizar },                                  // "pela força": "b)" sai; "c)" entra pela esquerda
-    { t: 9.4,  fn: () => c18Forca('“Fraco”') },                    // "fraco", "forte", "moderado": abaixo do subtítulo
-    { t: 10.1, fn: () => c18Forca('“Forte”') },
-    { t: 10.9, fn: () => c18Forca('“Moderado”') },
-    { t: 12.5, fn: c18ForcasSomem },                               // "Mas antes": somem as 3 palavras
-    { t: 15.5, fn: () => $id('c18Alerta').classList.add('show') },    // "a força de um ácido não tem nada a ver com…": alerta
-    { t: 26.6, fn: () => $id('c18Alerta').classList.remove('show') },
-    { t: 27.1, fn: () => quadroForca([27.1, 32.9], [34.9, 41.2]) },   // em giz no quadro: "A força de um ácido tem a ver com…" e, depois de "Entenda assim", "Pra mesma quantidade…"; não somem mais
+    { t: 5.7,  fn: c18Deslizar },                                  // "pela força": "b)" sai; "c)" entra pela esquerda
+    { t: 9.36, fn: () => c18Forca('“Forte”') },                    // "forte ou fraca": abaixo do subtítulo
+    { t: 10.08, fn: () => c18Forca('“Fraca”') },
+    { t: 11.7, fn: c18ForcasSomem },                               // "Mas antes": somem as palavras
+    { t: 16.1, fn: () => $id('c18Alerta').classList.add('show') },    // "a força de uma base não tem nada a ver com…": alerta
+    { t: 26.2, fn: () => $id('c18Alerta').classList.remove('show') },
+    { t: 27.0, fn: () => quadroForca([27.0, 32.6], [34.04, 40.7]) },   // em giz no quadro: "A força de uma base tem a ver com…" e, depois de "Entenda assim", "Pra mesma quantidade…"
   ]),
-  'dialogo1.81':  () => rodarStory([   // (v1.357) regravado
+  'dialogo1.81':  () => rodarStory([
     { t: 0.0,  fn: c18Pronto },
     { t: 0.3,  fn: () => irParaCamera({ theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1800) },   // câmera vai pra bancada (só a água)
     { t: 2.2,  fn: () => focoExperimento(true, 1200) },            // chegando na bancada, o fundo escurece e só o experimento fica iluminado (até a câmera virar no 1.8F)
-    { t: 3.4,  fn: c18Acidos },                                    // "Olhe estes dois ácidos": HCl (balão) + HNCO (líquido, esq)
-    { t: 6.3,  fn: () => $id('nomeHCl').classList.add('show') },      // "ácido clorídrico" em cima do HCl
-    { t: 7.7,  fn: () => $id('nomeHNCO').classList.add('show') },     // "ácido isociânico" em cima do HNCO
-    { t: 12.9, fn: () => { $id('nomeHCl').classList.remove('show'); $id('nomeHNCO').classList.remove('show'); } },   // "Agora vem a ideia-chave"
-    { t: 17.3, fn: () => stShow('center', '“Nem todas as moléculas de um ácido se ionizam”', 'st-menor3 st-sobe1') },   // "nem todas as moléculas se ionizam"
-    { t: 20.7, fn: stSair },                                          // depois do "Quer ver?!"
-    { t: 20.9, fn: () => { if (innerWidth >= innerHeight) irParaCamera(CAM_18PC, true, 1500); } },   // "Vamos começar": em tela larga, a câmera chega perto dos frascos
-    { t: 21.9, fn: c18EscurecerHCl },                              // "ácido isociânico": escurece o balão de HCl em fade (e trava)
-    { t: 23.5, fn: c18PipetaInterativa },                         // "Pegue a pipeta aí": entra em fade in e já fica interativa (encher no HNCO)
+    { t: 3.5,  fn: c18Acidos },                                    // "Olhe estas duas bases": NaOH em pastilhas (esq.) + balão de NH₃
+    { t: 6.3,  fn: () => $id('nomeB1').classList.add('show') },       // "hidróxido de sódio"
+    { t: 8.8,  fn: () => $id('nomeB2').classList.add('show') },       // "amônia"
+    { t: 13.4, fn: () => { $id('nomeB1').classList.remove('show'); $id('nomeB2').classList.remove('show'); } },   // "Agora vem a ideia-chave"
+    { t: 17.9, fn: () => stShow('center', '“Nem sempre a base libera OH⁻ por inteiro”', 'st-menor3 st-sobe1') },
+    { t: 21.3, fn: stSair },                                          // depois do "Quer ver?!"
+    { t: 21.7, fn: () => { if (innerWidth >= innerHeight) irParaCamera(CAM_18PC, true, 1500); } },   // "Vamos começar": em tela larga, a câmera chega perto dos frascos
+    { t: 22.9, fn: c18EscurecerGas },                              // "pelo hidróxido de sódio": escurece o balão de NH₃ em fade (e trava)
+    { t: 24.5, fn: c18PipetaInterativa },                         // "Pegue a espátula aí": entra em fade in e já fica interativa (pegar o NaOH)
   ]),
   'dialogo1.8A':  () => rodarStory([
-    { t: 0.0,  fn: () => c18Retomar('A') },                        // (v1.368) recarregou a página aqui: remonta a bancada (pipeta cheia de HNCO)
-    { t: 5.1,  fn: () => stShow('center', 'Pega só<br>100 moléculas', 'st-menor3 st-sobe1 st-fade') },   // "pega só 100 moléculas": fica até a pipeta ser liberada, no fim da fala
+    { t: 0.0,  fn: () => c18Retomar('A') },                        // recarregou a página aqui: remonta a bancada (espátula cheia de NaOH)
+    { t: 4.9,  fn: () => stShow('center', 'Só 100 unidades<br>de NaOH', 'st-menor3 st-sobe1 st-fade') },   // fica até a espátula ser liberada, no fim da fala
   ]),
-  'dialogo1.8B':  () => rodarStory([   // (v1.371) regravado (dialogo1.8B_v8); a lupa entra em fade e, 1 s depois, aparecem as moléculas e os íons
-    { t: 0.0,  fn: () => { c18Retomar('B'); c18Alfa('&#945;', true); } },   // (v1.368) recarregou a página aqui: remonta a bancada
-    { t: 0.2,  fn: () => { if (pipette.visible) fade3D(pipette, 0, 300); } },                    // a pipeta some rápido (0,3s)
+  'dialogo1.8B':  () => rodarStory([   // a lupa entra em fade e, 1 s depois, aparecem os íons
+    { t: 0.0,  fn: () => { c18Retomar('B'); c18Alfa('&#945;', true); } },
+    { t: 0.2,  fn: () => { if (pipette.visible) fade3D(pipette, 0, 300); } },                    // a espátula some rápido
     { t: 0.3,  fn: () => { const pc = innerWidth >= innerHeight; irParaCamera({ theta: -0.002, phi: 1.534, dist: pc ? 13 : 15, target: pc ? [3.6, 3.95, 0.85] : [3.6, 4.4, 0.85] }, true, 1500); } },   // zoom na água
-    { t: 2.08, fn: c18LupaEntrar },                                    // "a lupa mágica aqui": a lupa entra em fade, vazia
-    { t: 3.08, fn: c18LupaIons },                                      // 1 s depois (no "eeee…"): as moléculas e os íons, todos de uma vez
-    { t: 6.2, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },
-    { t: 9.84, fn: () => { lupaBrilho(true); stShow('center', 'só 3 se ionizaram', 'st-menor2 st-sobe1'); } },   // "só 3 se ionizaram": os 3 H⁺ brilham; as moléculas e os NCO⁻ escurecem
-    { t: 13.27, fn: () => lupaBrilho(false) },                         // "Ou seja"
-    { t: 15.52, fn: () => { stSair(); lupaSair(); } },                  // "desse ácido": os dois textos e a lupa saem pouco antes do α
-    { t: 17.68, fn: () => $id('c18bAlfa').classList.add('show') },     // "alfa": a letra α, grande, em cima da água
-    { t: 19.28, fn: () => c18Alfa(c18Fracao(false)) },                 // "três": α = 3
-    { t: 20.0, fn: () => c18Alfa(c18Fracao(true)) },                  // "cem": o 100 entra embaixo do 3
-    { t: 22.08, fn: () => c18Alfa(c18Fracao(true) + ' = 3%') },        // "apenas três por cento"
-    { t: 30.32, fn: () => $id('c18bFraco').classList.add('show') },    // "classificado como fraco"
-    { t: 31.74, fn: () => { c18Alfa('&#945; = 3%'); irParaCamera(innerWidth >= innerHeight ? CAM_18PC : { theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500); } },   // "Agora, olha que curioso": câmera volta pra bancada
-    { t: 36.48, fn: () => $id('c18bCorr').classList.add('show') },     // "tóxico e muito perigoso": aviso em cima do ácido isociânico (HNCO)
-    { t: 41.96, fn: () => { $id('c18bAlfa').classList.remove('show'); $id('c18bFraco').classList.remove('show'); $id('c18bCorr').classList.remove('show'); } },   // depois de "lá no início": tudo some em fade out
+    { t: 1.5,  fn: () => c18LupaEntrar('NaOH') },                      // "a lupa mágica aqui": a lupa entra em fade, vazia
+    { t: 2.9,  fn: c18LupaIons },                                      // "eeee…": os íons, todos de uma vez
+    { t: 6.6,  fn: () => stShow('center', 'Das 100 unidades', 'st-menor2 st-sobe1') },
+    { t: 9.68, fn: () => { lupaBrilho(true); stShow('center', 'praticamente todas se dissociaram', 'st-menor2 st-sobe1'); } },   // os OH⁻ brilham; os Na⁺ escurecem
+    { t: 13.8, fn: () => lupaBrilho(false) },                          // "Ou seja"
+    { t: 16.2, fn: () => { stSair(); lupaSair(); } },                  // "dessa base": os dois textos e a lupa saem pouco antes do α
+    { t: 18.9, fn: () => $id('c18bAlfa').classList.add('show') },     // "alfa": a letra α, grande, em cima da água
+    { t: 20.5, fn: () => c18Alfa('&#945; &#8776; 100%') },            // "perto de 100%"
+    { t: 28.3, fn: () => $id('c18bForca').classList.add('show') },    // "classificada como forte"
+    { t: 29.9, fn: () => irParaCamera(innerWidth >= innerHeight ? CAM_18PC : { theta: -0.002, phi: 1.534, dist: 26.0, target: [0.6, 5.0, 0.77] }, true, 1500) },   // "E, pra reforçar": câmera volta pra bancada
+    { t: 35.3, fn: () => $id('c18bCorr').classList.add('show') },     // "muito perigoso, porque é corrosivo": aviso em cima do NaOH
+    { t: 41.6, fn: () => ['c18bAlfa', 'c18bForca', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },
   ]),
-  'dialogo1.8C':  () => rodarStory([   // (v1.376) regravado (dialogo1.8C_v3)
-    { t: 0.0,  fn: () => ['c18bAlfa', 'c18bFraco', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },   // se pulou o fim do 1.8B
-    { t: 0.0,  fn: () => { c18Retomar('C'); c18cCena(); } },   // (v1.373) recarregou a página aqui: remonta a bancada                                    // câmera + escurece o vidro de HNCO em fade
-    { t: 1.0,  fn: c18cPiscaAgua },                               // a água pisca (fade out/in) e reaparece sem os 3 H+
-    { t: 11.2, fn: montarAparato },                               // (v1.376) "tipo este aqui": aparato (HCl -> água) em fade in
-    { t: 14.88, fn: () => { c18cArmado = true; $id('playBtn').style.display = 'none'; c18cDica(); } },   // "aquele botão": a válvula já pode ser apertada (corta o áudio) + dedinho
+  'dialogo1.8C':  () => rodarStory([
+    { t: 0.0,  fn: () => ['c18bAlfa', 'c18bForca', 'c18bCorr'].forEach(id => $id(id).classList.remove('show')) },   // se pulou o fim do 1.8B
+    { t: 0.0,  fn: () => { c18Retomar('C'); c18cCena(); } },      // câmera + escurece o NaOH em fade
+    { t: 1.0,  fn: c18cPiscaAgua },                               // troca da água: some e volta limpa
+    { t: 10.7, fn: montarAparato },                               // "tipo este aqui": aparato (NH₃ -> água) em fade in
+    { t: 14.32, fn: () => { c18cArmado = true; $id('playBtn').style.display = 'none'; c18cDica(); } },   // "aquele botão": a válvula já pode ser apertada (corta o áudio) + dedinho
   ]),
-  'dialogo1.8D':  () => rodarStory([   // (v1.377) regravado (dialogo1.8D_v4): os H⁺ não aparecem mais na água; agora é pela lupa, como no 1.8B
-    { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForte', 'c18dA3', 'c18dA92', 'c18dLabHNCO', 'c18dLabHCl'].forEach(id => $id(id).classList.remove('show')); c18dLupasPar(false); c18Retomar('D'); c18LupaEntrar('HCl'); } },   // (v1.373) recarregou a página aqui: remonta a bancada   // a lupa entra em fade, vazia
+  'dialogo1.8D':  () => rodarStory([
+    { t: 0.0,  fn: () => { ['c18dAlfa', 'c18dForca', 'c18dA1', 'c18dA2', 'c18dCorr'].forEach(id => $id(id).classList.remove('show')); c18dLupasPar(false); c18Retomar('D'); c18LupaEntrar('NH3'); } },   // a lupa entra em fade, vazia
     { t: 1.0,  fn: c18LupaIons },                                      // 1 s depois: as moléculas e os íons, todos de uma vez
-    { t: 1.76, fn: () => lupaBrilho(true) },                           // "a quantidade de H⁺": os H⁺ brilham e os outros escurecem
-    { t: 7.92, fn: () => lupaBrilho(false) },                          // "Vamos aos números"
-    { t: 9.28, fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },   // "das cem moléculas"
-    { t: 11.84, fn: () => stShow('center', '92 se ionizaram', 'st-menor2 st-sobe1') },     // "noventa e duas se ionizaram": embaixo do anterior
-    { t: 14.08, fn: () => { stSair(); lupaSair(); irParaCamera({ theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500); } },   // "Ou seja": somem os textos e a lupa; a câmera afasta
-    { t: 17.2, fn: () => $id('c18dAlfa').classList.add('show') },     // "noventa e dois por cento": α = 92%
-    { t: 20.88, fn: () => $id('c18dForte').classList.add('show') },    // "ácido forte": "Forte!"
-    { t: 22.23, fn: () => { $id('c18dAlfa').classList.remove('show'); $id('c18dForte').classList.remove('show'); c18dSomemAcidos();
-                           $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show'); if (innerWidth >= innerHeight) irParaCamera(CAM_18DFIM, true, 1500); } },   // "E aí": somem os textos/vidrarias; entram os α em cima de cada béquer
-    { t: 23.23, fn: c18dBeakerHNCO },                                  // béquer da solução de HNCO + rótulos das duas soluções
-    { t: 30.04, fn: () => c18dLupasPar(true) },                        // "o HCl ioniza mais": uma lupa em cada béquer, com os H⁺ em destaque
+    { t: 2.0,  fn: () => lupaBrilho(true) },                           // "a quantidade de OH⁻": o OH⁻ brilha e os outros escurecem
+    { t: 7.7,  fn: () => lupaBrilho(false) },                          // "Vamos aos números"
+    { t: 9.3,  fn: () => stShow('center', 'Das 100 moléculas', 'st-menor2 st-sobe1') },
+    { t: 11.92, fn: () => stShow('center', 'só 1 formou OH⁻', 'st-menor2 st-sobe1') },
+    { t: 15.0, fn: () => { stSair(); lupaSair(); irParaCamera({ theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500); } },   // "Ou seja": somem os textos e a lupa; a câmera afasta
+    { t: 18.6, fn: () => $id('c18dAlfa').classList.add('show') },     // "apenas um por cento": α = 1%
+    { t: 21.3, fn: () => $id('c18dForca').classList.add('show') },     // "base fraca": "Fraca!"
+    { t: 26.8, fn: () => $id('c18dCorr').classList.add('show') },      // "um cheiro fortíssimo": aviso em cima do balão de NH₃
+    { t: 38.0, fn: () => { ['c18dAlfa', 'c18dForca', 'c18dCorr'].forEach(id => $id(id).classList.remove('show')); c18dSomemAcidos();
+                           $id('c18dA1').classList.add('show'); $id('c18dA2').classList.add('show'); if (innerWidth >= innerHeight) irParaCamera(CAM_18DFIM, true, 1500); } },   // "E aí": somem os textos/vidrarias; entram os α em cima de cada béquer
+    { t: 39.0, fn: c18dBeakerNaOH },                                   // béquer da solução de NaOH + rótulos das duas soluções
+    { t: 43.0, fn: () => c18dLupasPar(true) },                         // "As duas liberam OH⁻": uma lupa em cada béquer, com os OH⁻ em destaque
   ]),
-  // (o teste de condutividade — c18eIniciar/montarAparelho18e — está GUARDADO pra um diálogo futuro)
-  'dialogo1.8E':  () => rodarStory([   // (v1.379) regravado (dialogo1.8E_v3); termina em "Toque na tela"
-    { t: 0.0,  fn: () => c18dLupasPar(false) },          // (v1.377) as duas lupas do fim do 1.8D saem
+  'dialogo1.8E':  () => rodarStory([   // nos ácidos, três categorias; nas bases, só duas
+    { t: 0.0,  fn: () => { c18dLupasPar(false); c18eMedio(false); } },          // as duas lupas do fim do 1.8D saem
     { t: 2.0,  fn: () => { if (innerWidth >= innerHeight) irParaCamera({ theta: -0.002, phi: 1.539, dist: 20.4, target: [1.5, 7.54, 0.68] }, true, 1500); } },   // "a convenção": câmera nova (PC)
-    { t: 6.24, fn: () => c18eTabShow('c18eGrau') },     // "grau de ionização": "Grau de ionização" embaixo do "c)"
-    { t: 12.8, fn: () => c18eTabShow('c18eAlfaEq') },   // "alfa": "= α" do lado
-    { t: 14.38, fn: () => c18eTabShow('c18eC1') },      // "Se o alfa for menor que 5%"
-    { t: 17.56, fn: () => c18eTabShow('c18eN1') },      // "fraco"
-    { t: 18.8, fn: () => c18eTabShow('c18eC2') },       // "Se ficar entre 5% e 50%"
-    { t: 22.4, fn: () => c18eTabShow('c18eN2') },       // "moderado"
-    { t: 23.68, fn: () => c18eTabShow('c18eC3') },      // "E, se o alfa for maior que 50%"
-    { t: 27.76, fn: () => c18eTabShow('c18eN3') },      // "forte"
+    { t: 7.4,  fn: () => c18eTabShow('c18eAc') },       // "Nos ácidos"
+    { t: 10.24, fn: () => c18eTabShow('c18eAcF') },     // "Fraco"
+    { t: 10.88, fn: () => c18eTabShow('c18eAcM') },     // "moderado"
+    { t: 11.76, fn: () => c18eTabShow('c18eAcP') },     // "forte"
+    { t: 13.12, fn: () => c18eTabShow('c18eBas') },     // "Nas bases"
+    { t: 15.3, fn: () => c18eMedio(true) },             // "só duas": o "moderado" é riscado
+    { t: 16.48, fn: () => c18eTabShow('c18eN1') },      // "as fortes"
+    { t: 19.4, fn: () => c18eTabShow('c18eC1') },       // "alfa perto de 100%"
+    { t: 22.0, fn: () => c18eTabShow('c18eN2') },       // "as fracas"
+    { t: 25.2, fn: () => c18eTabShow('c18eC2') },       // "alfa… menor que 5%"
   ]),
   'quizForca':  () => rodarStory([   // (v1.380) "Certo, vamos ver se você entendeu. Questão um: esse ácido aqui é?"
     { t: 0.0,  fn: iniciarQuizForca },
     { t: 1.64, fn: () => { veuQuiz(true); irParaCamera(CAM_QZ, true, 1500); } },   // "entendeu": câmera pra parede escura + fundo escurece
     { t: 3.31, fn: () => qzMostrar(0) },                                             // "Questão um": entra o item a)
   ]),
-  'dialogo1.8F':  () => rodarStory([   // (v1.383) regravado (dialogo1.8F_v3)
+  'dialogo1.8F':  () => rodarStory([
     { t: 0.0,  fn: c18fPreparar },                                     // pulo direto pelo sumário: monta o estado pós-1.8D (no fluxo normal não faz nada)
-    { t: 1.0,  fn: c18fSomeTabela },                                   // a tabela do grau de ionização sai em fade out
-    { t: 2.64, fn: () => irParaCamera(innerWidth >= innerHeight ? { theta: -0.002, phi: 1.539, dist: 20.4, target: [1.5, 7.54, 0.68] } : { theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500) },   // "o alfa": a câmera volta pra onde estava antes do quiz
-    { t: 5.76, fn: () => c18dLupasPar(true) },                         // "a lupa aqui": uma lupa em cada béquer
-    { t: 15.6, fn: () => c18dLupasPar(false) },                        // "invisíveis": as lupas saem
-    { t: 17.73, fn: () => stShow('center', 'Como os químicos sabem se um ácido liberou mais ou menos íons?', 'st-menor3 st-sobe3') },
-    { t: 24.61, fn: () => stShow('center', 'Um indicador ácido-base resolve?', 'st-menor2 st-amarelo') },   // embaixo, em amarelo
-    { t: 27.84, fn: stSair },                                          // "Até dá pra ter uma ideia": os dois textos saem
-    { t: 30.72, fn: () => { focoExperimento(false, 1500); irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 5000); c18fSomeBancada(); } },   // "mas tem um jeito": a câmera vira; os béqueres saem
-    { t: 35.68, fn: () => stShow('center', 'Medir a condutibilidade elétrica da solução', 'st-menor3 st-sobe25') },   // "é só medir a condutibilidade elétrica"
-    { t: 39.27, fn: stSair },                                          // "E sabe o que é mais legal?"
-    { t: 52.8, fn: montarAparelho18e },                                // "um aparelho como este aqui": o aparelho em fade in
+    { t: 1.0,  fn: c18fSomeTabela },                                   // a tabela da força sai em fade out
+    { t: 2.1,  fn: () => irParaCamera(innerWidth >= innerHeight ? { theta: -0.002, phi: 1.539, dist: 20.4, target: [1.5, 7.54, 0.68] } : { theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500) },   // "o alfa": a câmera volta pra onde estava antes do quiz
+    { t: 5.36, fn: () => c18dLupasPar(true) },                         // "a lupa aqui": uma lupa em cada béquer
+    { t: 15.5, fn: () => c18dLupasPar(false) },                        // "invisíveis": as lupas saem
+    { t: 18.1, fn: () => stShow('center', 'Como os químicos sabem se uma base liberou mais ou menos íons?', 'st-menor3 st-sobe3') },
+    { t: 26.0, fn: stSair },
+    { t: 26.7, fn: () => stShow('center', 'Medindo a condutibilidade elétrica da solução', 'st-menor3 st-sobe25') },
+    { t: 29.9, fn: () => { stSair(); focoExperimento(false, 1200); irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 2600); c18fSomeBancada(); } },   // "Vamos usar de novo": a câmera vira; os béqueres saem
+    { t: 31.5, fn: montarAparelho18e },                                // "aquele aparelho da lâmpada": o aparelho em fade in
   ]),
   'dialogo1.8G':  () => rodarStory([
     { t: 0.0,  fn: c18gIniciar },                                      // câmera nova + estado inicial (fonte OFF, eletrodos em cima); só o interruptor clicável
-    { t: 1.84, fn: () => setaTutApontar(1.67, 6.43, 0.31) },           // "aqui" (bem aqui tem uma lâmpada): seta -> lâmpada (fade in)
-    { t: 5.2,  fn: setaTutSair },                                      // fim de "energia": seta some
-    { t: 5.92, fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "aqui" (E aqui estão os dois eletrodos): seta -> eletrodos
-    { t: 10.5, fn: setaTutSair },                                      // fim de "solução": seta some
-    { t: 13.84, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // mão -> interruptor (3s, repete de 10 em 10s até ligar)
+    { t: 1.36, fn: () => setaTutApontar(1.67, 6.43, 0.31) },           // "bem aqui tem uma lâmpada": seta -> lâmpada
+    { t: 5.0,  fn: setaTutSair },
+    { t: 5.6,  fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "E aqui estão os dois eletrodos": seta -> eletrodos
+    { t: 10.1, fn: setaTutSair },
+    { t: 13.6, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // "Clique aqui": mão -> interruptor (repete até ligar)
   ]),
   'dialogo1.8G1': () => rodarStory([
-    { t: 1.68, fn: () => { $id('c18gEscolher').classList.add('show'); maoTutIniciar(() => maoApontarEl($id('c18gEscolher')), () => c18gEscolherUsado); } },   // botão "Escolha o líquido" + mão apontando
+    { t: 1.8, fn: () => { $id('c18gEscolher').classList.add('show'); maoTutIniciar(() => maoApontarEl($id('c18gEscolher')), () => c18gEscolherUsado); } },   // "toque aqui": o botão da lista + mão apontando
   ]),
   'dialogo1.8G2': () => rodarStory([
     { t: 1.68, fn: () => { ele18Bloqueado = false; c18g3Armado = true; maoTutIniciar(() => mao18Apontar(1.67, 4.0, 4.8), () => eleUsado); } },   // "aqui": a mãozinha aparece e o suporte já pode ser tocado   // mão -> botão que sobe/baixa os eletrodos
   ]),
   'dialogo1.8G3forte': () => rodarStory([
     { t: 0.0,   fn: () => { c18gTravado = true; maoTutParar(); c18gFecharLista(); c18gRotTxt(null); } },   // trava tudo até o toque
-    { t: 7.2,   fn: () => c18gRotTxt('Forte!') },              // "é bem forte!"
-    { t: 20.24, fn: () => c18gDemoAbrir(3) },                  // "Olha esse outro": a mãozinha abre a lista e aponta o HNCO (fraco)
-    { t: 21.04, fn: () => c18gDemoEscolher(3) },               // "ácido": escolhe; o "Forte!" sai
-    { t: 22.11, fn: c18gDemoEspera },                          // fim de "em comparação": espera a lâmpada + 0,5 s
-    { t: 28.84, fn: () => c18gRotTxt('Fraco!') },             // "ácido fraco!"
+    { t: 7.12,  fn: () => c18gRotTxt('Forte!') },              // "é bem forte!"
+    { t: 20.72, fn: () => c18gDemoAbrir(2) },                  // "Olha essa outra base": a mãozinha abre a lista e aponta o NH₄OH (fraca)
+    { t: 21.7,  fn: () => c18gDemoEscolher(2) },               // escolhe; o "Forte!" sai
+    { t: 23.1,  fn: c18gDemoEspera },                          // fim de "em comparação": espera a lâmpada + 0,5 s
+    { t: 29.76, fn: () => c18gRotTxt('Fraca!') },             // "uma base fraca!"
   ]),
   'dialogo1.8G3fraco': () => rodarStory([
     { t: 0.0,   fn: () => { c18gTravado = true; maoTutParar(); c18gFecharLista(); c18gRotTxt(null); } },
-    { t: 6.32,  fn: () => c18gRotTxt('Fraco!') },              // "é fraco!"
-    { t: 18.4,  fn: () => c18gDemoAbrir(0) },                  // "Olha esse outro": aponta o HCl (forte)
-    { t: 19.2,  fn: () => c18gDemoEscolher(0) },               // "ácido": escolhe; o "Fraco!" sai
-    { t: 20.56, fn: c18gDemoEspera },                          // fim de "em comparação"
-    { t: 27.12, fn: () => c18gRotTxt('Forte!') },             // "ácido forte!"
+    { t: 6.4,   fn: () => c18gRotTxt('Fraca!') },              // "é fraca!"
+    { t: 18.8,  fn: () => c18gDemoAbrir(0) },                  // "Olha essa outra base": aponta o NaOH (forte)
+    { t: 19.7,  fn: () => c18gDemoEscolher(0) },               // escolhe; o "Fraca!" sai
+    { t: 20.95, fn: c18gDemoEspera },                          // fim de "em comparação"
+    { t: 27.76, fn: () => c18gRotTxt('Forte!') },             // "uma base forte!"
   ]),
   'dialogo1.8G3': () => rodarStory([
     { t: 0.0,   fn: () => { c18gRotTxt(null); c18gTravado = false; c18gEscolherUsado = false; } },   // fala fixa: o aluno volta a mexer
-    { t: 5.7,   fn: () => { if (!c18gEscolherUsado) maoApontarEl($id('c18gEscolher')); } },   // (v1.400) antes do "Teste": a mãozinha vai ao botão "Béquer"
-    { t: 6.88,  fn: () => { if (!c18gEscolherUsado) c18gAbrirLista(); } },   // "outras": clica e as substâncias abrem
-    { t: 7.9,   fn: () => { if (!c18gEscolherUsado) maoTutParar(); } },      // fim de "substâncias": a mãozinha sai
-    { t: 23.7,  fn: () => { if (!c18gEscolherUsado) c18gFecharLista(); } },  // fim da fala: a lista se esconde (se o aluno não a abriu ele mesmo)
-    { t: 20.8,  fn: () => { hfLiberado = true; c18gRender(); } },          // "brilho da lâmpada" (fim): o HF (moderado) é liberado na lista
+    { t: 5.6,   fn: () => { if (!c18gEscolherUsado) maoApontarEl($id('c18gEscolher')); } },   // antes do "Teste": a mãozinha vai ao botão da lista
+    { t: 6.9,   fn: () => { if (!c18gEscolherUsado) c18gAbrirLista(); } },   // "outras bases": clica e a lista abre
+    { t: 8.0,   fn: () => { if (!c18gEscolherUsado) maoTutParar(); } },
+    { t: 15.6,  fn: () => { if (!c18gEscolherUsado) c18gFecharLista(); } },  // fim da fala: a lista se esconde (se o aluno não a abriu ele mesmo)
   ]),
   'dialogo1.8H':  () => rodarStory([
-    { t: 0.0,  fn: () => { maoTutParar(); c18gTravado = true; c18gRotTxt(null); c18gEsconderEscolha(); } },   // (v1.402) a experiência acabou: a lista e o aparelho não respondem mais
-    { t: 15.76, fn: c18hCameraESai },                                  // fim de "fórmula do ácido!": a câmera vira pro quadro; ao terminar, o aparelho some
+    { t: 0.0,  fn: () => { maoTutParar(); c18gTravado = true; c18gRotTxt(null); c18gEsconderEscolha(); } },   // a experiência acabou: a lista e o aparelho não respondem mais
+    { t: 14.6, fn: c18hCameraESai },                                   // "só olhando pra fórmula da base": a câmera vira pro quadro; ao terminar, o aparelho some
   ]),
   'dialogo1.8I':  () => rodarStory([   // (v1.403) regravado
     { t: 0.0,   fn: () => { c18iPreparar(); c18iFotos(); } },   // (v1.409) + fotos dos frascos                      // pulo direto pelo sumário (item 19): monta a cena como no fim do 1.8H
@@ -8609,6 +8605,7 @@ function c18hCameraESai() {
     c18gRotTxt(null);
   }, 1850);
 }
+function c18eMedio(sim) { $id('c18eAcM').classList.toggle('riscado', sim); }   // nas bases não há "moderada"
 function c18eTabShow(id) { const el = $id(id); if (el) el.classList.add('show'); }
 function c18fSomeTabela() { const tab = $id('c18eTab'); if (tab) tab.querySelectorAll('span').forEach(s => s.classList.remove('show')); }
 // Ponteiros-tutorial (mãozinha + seta) que ACOMPANHAM o alvo 3D quadro a quadro (a câmera pode estar animando)
@@ -8678,13 +8675,11 @@ function c18gEsconderEscolha() {
   if (b) b.classList.remove('show', 'aberto');
   if (c) c.classList.remove('show');
 }
-// carrossel de líquidos do 1.8G1 — f = fator de brilho: fortes 100%, moderados 40%, fracos 1%
+// lista de líquidos do 1.8G1 — f = fator de brilho: fortes 100%, fraca 1%. Só bases solúveis: as outras acenderiam pouco por outro motivo (dissolvem pouco)
 const C18G_ACIDOS = [
-  { html: 'HCl', parts: [{ t: 'HCl' }], f: 1, nome: 'ác. clorídrico' },                                                                                    // forte
-  { html: 'H<sub>2</sub>SO<sub>4</sub>', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'SO' }, { t: '4', sub: true }], f: 1, nome: 'ác. sulfúrico' },    // forte
-  { html: 'HF', parts: [{ t: 'HF' }], f: 0.4, nome: 'ác. fluorídrico' },                                                                                    // moderado
-  { html: 'HNCO', parts: [{ t: 'HNCO' }], f: 0.01, nome: 'ác. isociânico' },                                                                               // fraco
-  { html: 'H<sub>2</sub>S', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'S' }], f: 0.01, nome: 'ác. sulfídrico' },                                     // fraco
+  { html: 'NaOH', parts: [{ t: 'NaOH' }], f: 1, nome: 'hidróxido de sódio' },                                                          // forte
+  { html: 'KOH', parts: [{ t: 'KOH' }], f: 1, nome: 'hidróxido de potássio' },                                                         // forte
+  { html: 'NH<sub>4</sub>OH', parts: [{ t: 'NH' }, { t: '4', sub: true }, { t: 'OH' }], f: 0.01, nome: 'hidróxido de amônio' },          // fraca
   { html: 'H<sub>2</sub>O', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'O' }], f: 0, agua: true, nome: 'água' },   // H2O: só libera após a 1ª acesa; não conduz (f=0)
 ];
 // (o wiring dos cliques do carrossel fica mais abaixo, depois da definição do $id)
@@ -8693,7 +8688,7 @@ function c18fSomeBancada() {
   const ag = bench18.find(it => it.water);
   if (ag && ag.beaker.visible) fade3D(ag.beaker, 0, 700);
   if (beaker18d && beaker18d.visible) fade3D(beaker18d, 0, 700);
-  ['c18dLabHNCO', 'c18dLabHCl', 'c18dA3', 'c18dA92'].forEach(id => { const el = $id(id); if (el) el.classList.remove('show'); });
+  ['c18dA1', 'c18dA2'].forEach(id => { const el = $id(id); if (el) el.classList.remove('show'); });
 }
 // Pulo direto pro 1.8F pelo sumário: recria TODO o estado do fim do 1.8E — câmera, título, "c)",
 // as duas soluções com H+ e α, e a tabela do grau de ionização. Só considera "fluxo normal" (e não
@@ -8712,8 +8707,8 @@ function c18fPreparar() {
   c18EsconderBancada(); c18LimparTextos();                                     // zera balão/HNCO/aparato/aparelho/timers/overlays do 1.8
   if (typeof limparHmais === 'function') limparHmais();                        // H+ de qualquer cena anterior fora
   if (ag) fade3D(ag.beaker, 1, 400);         // solução de HCl (direita)
-  c18dBeakerHNCO();                          // becker da solução de HNCO (3 H+) + rótulos das duas soluções
-  $id('c18dA3').classList.add('show'); $id('c18dA92').classList.add('show');   // e os α em cima de cada becker
+  c18dBeakerNaOH();                          // becker da solução de HNCO (3 H+) + rótulos das duas soluções
+  $id('c18dA1').classList.add('show'); $id('c18dA2').classList.add('show');   // e os α em cima de cada becker
   $id('c18eTab').querySelectorAll('span').forEach(s => s.classList.add('show'));   // tabela do grau de ionização (como no fim do 1.8E; sai em fade no 1s)
   irParaCamera(innerWidth >= innerHeight ? CAM_18DFIM : { theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, false);   // câmera do fim do 1.8D, instantânea
 }
@@ -10765,7 +10760,7 @@ function iniciarCena13B() {
 function onEncheuPipeta() { const i = idxFaixa('dialogo1.3B1'); if (i >= 0) tocarFaixa(i); }
 // (v1.329) soltou o ácido fora da água: "Não, péra. Tem que jogar na água, lembra?" — a pipeta fica livre pra encher e tentar de novo
 const avisoAguaAudio = new Audio('audios/dialogo1.3Bn.mp3');
-const avisoAgua18Audio = new Audio('audios/dialogo1.8n.mp3');   // (v1.366) no 1.8: "Não, calma. Tem que despejar na água. Tenta de novo."
+const avisoAgua18Audio = new Audio('audios/dialogo1.8n_v2.mp3');   // (v1.366) no 1.8: "Não, calma. Tem que despejar na água. Tenta de novo."
 function calarAvisoAgua() { avisoAguaAudio.pause(); avisoAgua18Audio.pause(); }
 function avisoForaDaAgua(au = avisoAguaAudio) {
   if (!player.paused) { cenaSegue = true; player.pause(); }   // corta a narração sem congelar a cena (a pipeta precisa continuar enchendo)
@@ -13638,7 +13633,7 @@ function c18LimparTextos() {
   if (typeof c18dRotulos === 'function') { c18dRotulos(false); c18dLupasPar(false); }
   const al = $id('c18Alerta'); if (al) al.classList.remove('show');
   const fc = $id('c18Forcas'); if (fc) fc.innerHTML = '';
-  ['nomeHCl', 'nomeHNCO', 'c18bAlfa', 'c18bFraco', 'c18bCorr', 'c18dAlfa', 'c18dForte', 'c18dLabHNCO', 'c18dLabHCl', 'c18dA3', 'c18dA92'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });
+  ['nomeB1', 'nomeB2', 'c18bAlfa', 'c18bForca', 'c18bCorr', 'c18dAlfa', 'c18dForca', 'c18dCorr', 'c18dA1', 'c18dA2'].forEach(id => { const e = $id(id); if (e) e.classList.remove('show'); });
   const tab = $id('c18eTab'); if (tab) tab.querySelectorAll('span').forEach(s => s.classList.remove('show'));   // tabela do grau de ionização (1.8E)
   ['c18iLista', 'c18jLista'].forEach(id => { const li = $id(id); if (li) li.querySelectorAll('.show').forEach(s => s.classList.remove('show')); });   // listas dos hidrácidos (1.8I) e oxiácidos (1.8J)
   const fb = $id('c18jFrameb'); if (fb) { fb.classList.remove('show'); fb.querySelectorAll('.show').forEach(s => s.classList.remove('show')); }   // frame-cópia (1.8K/L/M) — fora da lista, limpa aqui
@@ -13666,8 +13661,8 @@ function c18CabDesenha() {
   const m = cab18.userData, c = m.cv.getContext('2d'), W = m.cv.width, H = m.cv.height, P = Q16_CPX, topo = Q16_CY + Q16_CH / 2;
   c.clearRect(0, 0, W, H); c.textBaseline = 'middle'; c.textAlign = 'center';
   const linha = (txt, peso, alt, cor, y) => { c.font = peso + ' ' + (alt * P) + 'px system-ui, Segoe UI, sans-serif'; c.fillStyle = cor; c.fillText(txt, W / 2, (topo - y) * P); };
-  linha('Classificação dos ácidos', '900', f1 / ppu, '#ff5db1', tY);
-  linha('c) Quanto à força dos ácidos', '800', f2 / ppu, '#ffffff', sY);
+  linha('Classificação das bases', '900', f1 / ppu, '#ff5db1', tY);
+  linha('c) Quanto à força das bases', '800', f2 / ppu, '#ffffff', sY);
   c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(GRAO_GIZ, 'repeat'); c.fillRect(0, 0, W, H);   // o grão do giz
   c.globalCompositeOperation = 'source-over'; m.tex.needsUpdate = true;
 }
@@ -13738,33 +13733,26 @@ function c18ForcasSomem() {
   c.querySelectorAll('.fw').forEach(d => { d.style.animation = 'c18FwOut .4s ease-in both'; d.addEventListener('animationend', () => d.remove(), { once: true }); });
 }
 function c18Acidos() {   // 37s: HNCO líquido (esq) + HCl como balão de gás (meio) — HCl puro é gasoso, sem aparato
-  const hnco = acidos18.find(a => a.name === 'HNCO');
-  if (hnco) { if (hnco.label) hnco.label.visible = true; fade3D(hnco.beaker, 1, 800); }
+  const naoh = acidos18.find(a => a.name === 'NaOH');
+  if (naoh) { if (naoh.label) naoh.label.visible = true; fade3D(naoh.beaker, 1, 800); }
   const fl = bench18.find(it => it.flask);   // balão de HCl(g) no lugar do béquer líquido; o aparato só entra num diálogo futuro
   if (fl) { if (fl.label) fl.label.visible = true; fade3D(fl.beaker, 1, 800); }
 }
-function c18EscurecerHCl() {   // 58s: escurece o balão de HCl em fade e trava (a pipeta só vai pegar o HNCO)
+function c18EscurecerGas() {   // 58s: escurece o balão de HCl em fade e trava (a pipeta só vai pegar o HNCO)
   const fl = bench18.find(it => it.flask);
   if (fl) escurecerBeakerFade(fl.beaker, true, 700, 0.1);   // 90 %
-  const hcl = acidos18.find(a => a.name === 'HCl');   // trava a posição do balão (x=1.0) pra pipeta não encher ali
+  const hcl = acidos18.find(a => a.name === 'NH3');   // trava a posição do balão (x=1.0) pra pipeta não encher ali
   if (hcl) hcl.locked = true;
-}
-function c18Pipeta() {   // 58s: pipeta aparece (travada) em cima da água
-  cena18Pipeta = true; pipDragBloqueada = true;
-  const wx = bench18.find(it => it.water).beaker.position.x;
-  pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;
-  pipette.position.set(wx, 4.2, PLANE_Z);
-  fade3D(pipette, 1, 700);
 }
 function c18PipetaInterativa() {   // 1min: pipeta fade in + interativa; igual ao 1.3B (só o HNCO)
   const wx = bench18.find(it => it.water).beaker.position.x;
   pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001;
+  ferramenta('espatula', 'bolinhas');
   pipette.position.set(wx, 4.2, PLANE_Z);
   if (!pipette.visible) fade3D(pipette, 1, 500);
   pipAguaX = wx; pipReagentes = acidos18; pip18Ativo = true; pipDragBloqueada = false;
   demoInterativo = { ativo: false, encheu: false, derramou: false, expelindo: false };
   c18Encheu = false; c18Pingou = false;
-  $id('ajudaBtn').style.display = '';
 }
 // toca uma faixa POR CIMA da cena, sem passar por tocarFaixa (que desmontaria a cena18/pipeta). Roda o EVENTOS da faixa, se houver.
 function tocarFaixaSuave(id) {
@@ -13784,12 +13772,12 @@ const CAM_18PC = { theta: -0.002, phi: 1.534, dist: 16.82, target: [0.64, 5.97, 
 // (v1.368) o 1.8A e o 1.8B tocam por cima da bancada montada no 1.81. Recarregando a página (Ctrl+Shift+R) a aula volta
 // direto neles e a bancada não existe: monta o quadro, o HNCO, o balão de HCl(g) escurecido, a água e a pipeta no ponto certo.
 function c18Retomar(etapa) {
-  const hnco = acidos18.find(a => a.name === 'HNCO');
-  if (hnco && hnco.beaker.visible) return;   // caminho normal: a bancada já está ali
+  const naoh = acidos18.find(a => a.name === 'NaOH');
+  if (naoh && naoh.beaker.visible) return;   // caminho normal: a bancada já está ali
   c18Pronto(); c18Acidos(); focoExperimento(true, 0);
-  if (etapa === 'A' || etapa === 'B') c18EscurecerHCl();
+  if (etapa === 'A' || etapa === 'B') c18EscurecerGas();
   else {   // (v1.373) 1.8C/1.8D: o HNCO escurecido e o HCl é o analisado
-    escurecerBeakerFade(hnco.beaker, true, 0, 0.1);
+    escurecerBeakerFade(naoh.beaker, true, 0, 0.1);
     if (etapa === 'D') { if (!aparato18) { aparato18 = makeAparato(); scene.add(aparato18); } aparato18.visible = true; c18cArmado = false; limparHmais(); c18ZoomAguaJa(); }
   }
   if (etapa === 'A') { c18PipetaInterativa(); pipFill = pipTargetFill = 1; escurecerBeakerFade(pipette, true, 0); $id('playBtn').style.display = ''; }   // cheia; o fim do 1.8A libera
@@ -13799,7 +13787,7 @@ function c18Retomar(etapa) {
   }
   $id('ajudaBtn').style.display = 'none'; c18Encheu = true; pipDragBloqueada = true;
 }
-function c18Dialogo18A() { pipDragBloqueada = true; escurecerBeakerFade(pipette, true, 400); tocarFaixaSuave('dialogo1.8A'); $id('playBtn').style.display = ''; }   // pipeta cheia -> 1.8A (trava + escurece a pipeta; normaliza no fim do áudio)
+function c18Dialogo18A() { pipDragBloqueada = true; pipDrag = null; escurecerBeakerFade(pipette, true, 400); tocarFaixaSuave('dialogo1.8A'); $id('playBtn').style.display = ''; }   // pipeta cheia -> 1.8A (trava + escurece a pipeta; normaliza no fim do áudio)
 function c18Dialogo18B() { pipDragBloqueada = true; tocarFaixaSuave('dialogo1.8B'); }   // pingou os 3 H+ -> 1.8B (zoom na água em 1s)
 
 // ---- Aparato de transferência do gás: tubo de vidro + funil invertido + válvula (abre/fecha) ----
@@ -13856,8 +13844,8 @@ function desmontarAparato() { if (aparato18) fade3D(aparato18, 0, 500); }
 // (c18cArmado e beaker18d são declarados junto das outras flags da cena18, acima)
 function c18cCena() {   // t0 do 1.8C: câmera + escurece o vidro de HNCO em fade (e clareia o HCl, que vira o foco)
   irParaCamera({ theta: -0.002, phi: 1.534, dist: 18.31, target: [2.85, 4.66, 0.84] }, true, 1500);
-  const hnco = acidos18.find(a => a.name === 'HNCO');
-  if (hnco) escurecerBeakerFade(hnco.beaker, true, 700, 0.1);   // 90 %
+  const naoh = acidos18.find(a => a.name === 'NaOH');
+  if (naoh) escurecerBeakerFade(naoh.beaker, true, 700, 0.1);   // 90 %
   const fl = bench18.find(it => it.flask);
   if (fl) escurecerBeakerFade(fl.beaker, false, 700);   // HCl deixa de estar escurecido (agora é o analisado)
 }
@@ -13926,11 +13914,11 @@ function c18Dialogo18D() { tocarFaixaSuave('dialogo1.8D'); }
 // 1.8D t22: somem as vidrarias dos ácidos (balão de HCl + béquer de HNCO) e o aparato
 function c18dSomemAcidos() {
   const fl = bench18.find(it => it.flask); if (fl) fade3D(fl.beaker, 0, 600);
-  const hnco = acidos18.find(a => a.name === 'HNCO'); if (hnco) fade3D(hnco.beaker, 0, 600);
+  const naoh = acidos18.find(a => a.name === 'NaOH'); if (naoh) fade3D(naoh.beaker, 0, 600);
   desmontarAparato();
 }
 // 1.8D t23: entra o becker da solução de HNCO (idêntico à água, com só 3 H+) à esquerda da água (HCl)
-function c18dBeakerHNCO() {
+function c18dBeakerNaOH() {
   if (!beaker18d) {
     beaker18d = makeBeaker(1.6, 3.4, 0x4aa8e8, 0.62);
     beaker18d.traverse(o => { if (o.isMesh) o.castShadow = true; });
@@ -13946,12 +13934,12 @@ function c18dLupasPar(sim) {
   _c18dLupas.forEach(o => { o.el.classList.remove('show'); setTimeout(() => o.el.remove(), 600); }); _c18dLupas = [];
   if (!sim) return;
   const svg = lupaEl.querySelector('svg');
-  [[-0.5, C18_HNCO, C18_IONS, 'HNCO', 'NCO<sup>−</sup>'], [3.8, C18D_HCL, C18D_IONS, 'HCl', 'Cl<sup>−</sup>']].forEach(([x, mol, ions, nm, an]) => {
+  [[-0.5, C18_LUPAS.NaOH], [3.8, C18_LUPAS.NH3]].forEach(([x, B]) => {
     const el = document.createElement('div'); el.className = 'lupaPar';
     let h = '<div class="vidro">';
     const peca = (txt, cls, px, py, k) => { if (Math.hypot(px, py) < 1.02) h += '<div class="lab3d ion ' + cls + '" style="--k:' + k + ';left:' + (50 + 50 * px) + '%;top:' + (50 + 50 * py) + '%">' + txt + '</div>'; };
-    mol.forEach(([px, py]) => peca(nm, 'cl', px, py, .07));
-    ions.forEach(([px, py, x2, y2]) => { peca(an, 'nco', x2, y2, .075); peca('H<sup>+</sup>', 'hp', px, py, .15); });
+    B.mols.forEach(([px, py]) => peca(B.mol, 'cl', px, py, B.kM));
+    B.ions.forEach(([px, py, x2, y2]) => { peca(B.cat, 'nco', x2, y2, B.kC); peca(OH_HTML, 'hp', px, py, B.kO * .92); });
     el.innerHTML = h + '</div>'; el.appendChild(svg.cloneNode(true)); document.body.appendChild(el);
     _c18dLupas.push({ el, x });
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
@@ -13972,7 +13960,7 @@ function c18dRotulos(sim) {
   if (!sim) { _c18dRot.forEach(r => r.parent && r.parent.remove(r)); _c18dRot = []; return; }
   if (_c18dRot.length) return;
   const ag = bench18.find(it => it.water);
-  [[beaker18d, [{ t: 'HNCO' }], 'ác. isociânico'], [ag && ag.beaker, [{ t: 'HCl' }], 'ác. clorídrico']].forEach(([b, parts, nome]) => {
+  [[beaker18d, [{ t: 'NaOH' }], 'hidróxido de sódio'], [ag && ag.beaker, [{ t: 'NH' }, { t: '3', sub: true }], 'amônia']].forEach(([b, parts, nome]) => {
     if (!b) return;
     const r = addLabel(b, parts, 1.6, 3.4, nome); r.material.opacity = 0; _c18dRot.push(r);
     const t0 = performance.now();
@@ -13981,7 +13969,6 @@ function c18dRotulos(sim) {
 }
 // ---- dialogo1.8E (play após o 1.8D): somem os béqueres/H+ em fade; câmera lateral; entra o teste de condutividade ----
 function c18eIniciar() {
-  ['c18dLabHNCO', 'c18dLabHCl'].forEach(id => { const el = $id(id); if (el) el.classList.remove('show'); });
   setTimeout(() => c18dRotulos(false), 750); c18dLupasPar(false);   // (v1.374) os rótulos saem junto com os béqueres
   hmaisSprites.forEach(s => s.userData.fadeOut = true);            // H+ somem em fade
   const ag = bench18.find(it => it.water);
@@ -14236,51 +14223,50 @@ quizMini2El.querySelectorAll('.qm2-opt').forEach(b => { const h = () => qm2Respo
 $id('qm2Refazer').addEventListener('click', () => { const i = idxFaixa('dialogo1.7B'); if (i >= 0) tocarFaixa(i); });   // refaz o quiz 2
 
 // ---- (v1.380) Quiz da força (depois do 1.8E) ----
-// Q1 a)-c): um frasco com o α -> Fraco / Moderado / Forte. Q2 a)-c): dois frascos -> toca o mais forte (a) pelo α; b) e c) pelos H⁺ nas lupas).
+// Q1 a)-c): um frasco com o α -> Forte / Fraca. Q2 a)-c): dois frascos -> toca o mais forte (a) pelo α; b) e c) pelos OH⁻ nas lupas).
 // Q3 a)-c): três frascos (α e lupas misturados) -> toca do mais fraco pro mais forte e confirma.
 // Erro: 1ª vez = dica (voz 2) e tenta de novo; 2ª vez = mostra a certa. Ponto só no acerto de primeira.
 const CAM_QZ = { theta: 3.1, phi: 1.5, dist: 10, target: [0, 7, 8] };
 const CAM_8J = { theta: 3.13, phi: 1.551, dist: 10, target: [0, 7, 8] };   // (v1.412) 1.8J: os oxiácidos na parede escura   // parede escura (o quadro)
-const QZ_AC = {   // α a 18 °C (valores dos livros didáticos); c: 1 fraco, 2 moderado, 3 forte; an: o ânion da 1ª ionização
-  HClO4: { v: 97, a: '97%', c: 3, an: 'ClO<sub>4</sub><sup>−</sup>' }, HI: { v: 95, a: '95%', c: 3, an: 'I<sup>−</sup>' },
-  HBr: { v: 93.5, a: '93,5%', c: 3, an: 'Br<sup>−</sup>' }, HCl: { v: 92, a: '92%', c: 3, an: 'Cl<sup>−</sup>' },
-  HNO3: { v: 92, a: '92%', c: 3, an: 'NO<sub>3</sub><sup>−</sup>' }, H2SO4: { v: 61, a: '61%', c: 3, an: 'HSO<sub>4</sub><sup>−</sup>' },
-  H2SO3: { v: 30, a: '30%', c: 2, an: 'HSO<sub>3</sub><sup>−</sup>' }, H3PO4: { v: 27, a: '27%', c: 2, an: 'H<sub>2</sub>PO<sub>4</sub><sup>−</sup>' },
-  HF: { v: 8.5, a: '8,5%', c: 2, an: 'F<sup>−</sup>' },
-  H2CO3: { v: 0.18, a: '0,18%', c: 1, an: 'HCO<sub>3</sub><sup>−</sup>' }, H2S: { v: 0.08, a: '0,08%', c: 1, an: 'HS<sup>−</sup>' },
-  H3BO3: { v: 0.075, a: '0,075%', c: 1, an: 'H<sub>2</sub>BO<sub>3</sub><sup>−</sup>' }, HCN: { v: 0.008, a: '0,008%', c: 1, an: 'CN<sup>−</sup>' },
+const QZ_AC = {   // as bases do quiz; c: 1 fraca (menor α), 2 fraca (α um pouco maior), 3 forte. cat: o cátion; mol: a base sem dissociar
+  NaOH: { v: 100, a: '≈ 100%', c: 3, f: 'NaOH', cat: 'Na<sup>+</sup>', mol: 'NaOH' },
+  KOH: { v: 100, a: '≈ 100%', c: 3, f: 'KOH', cat: 'K<sup>+</sup>', mol: 'KOH' },
+  NH4OH: { v: 1, a: '1%', c: 1, f: 'NH4OH', cat: 'NH<sub>4</sub><sup>+</sup>', mol: 'NH<sub>3</sub>' },
 };
+// bases sem fórmula (Base A, B, C): só o α ou a lupa contam
+const qzBase = (L, v, c) => { const k = 'x' + L + v; QZ_AC[k] = { v, a: String(v).replace('.', ',') + '%', c, f: 'Base ' + L, cat: L + '<sup>+</sup>', mol: L + 'OH' }; return k; };
 const qzHtml = f => f.replace(/(\d+)/g, '<sub>$1</sub>');
-const qzAudio = { q2: new Audio('audios/quizf-2.mp3'), q3: new Audio('audios/quizf-3.mp3'), d1: new Audio('audios/dicaf-1.mp3'),
-  d2a: new Audio('audios/dicaf-2a.mp3'), d2b: new Audio('audios/dicaf-2b.mp3'), d3: new Audio('audios/dicaf-3.mp3'), certa: new Audio('audios/dicaf-certa.mp3') };
+const qzAudio = { q2: new Audio('audios/quizf-2_v2.mp3'), q3: new Audio('audios/quizf-3_v2.mp3'), d1: new Audio('audios/dicaf-1_v2.mp3'),
+  d2a: new Audio('audios/dicaf-2a_v2.mp3'), d2b: new Audio('audios/dicaf-2b_v2.mp3'), d3: new Audio('audios/dicaf-3_v2.mp3'), certa: new Audio('audios/dicaf-certa_v2.mp3') };
 const quizForcaEl = $id('quizForca');
 let qzItens = [], qzIdx = 0, qzErros = 0, qzAcertos = 0, qzTrava = false, qzOrdem = [], qzToken = 0;
 const qzEmb = arr => arr.slice().sort(() => Math.random() - 0.5);
 function qzSortear() {
-  const por = c => qzEmb(Object.keys(QZ_AC).filter(k => QZ_AC[k].c === c));
-  const um = c => por(c)[0];
-  const itens = [];
-  qzEmb([1, 2, 3]).forEach(c => itens.push({ q: 1, ac: [um(c)], modo: ['a'] }));   // Q1: um de cada classe
-  const par = () => { const [c1, c2] = qzEmb([1, 2, 3]).slice(0, 2); return qzEmb([um(c1), um(c2)]); };
-  itens.push({ q: 2, ac: par(), modo: ['a', 'a'] }, { q: 2, ac: par(), modo: ['l', 'l'] }, { q: 2, ac: par(), modo: ['l', 'l'] });
-  const misto = () => { const m = qzEmb(['a', 'l', Math.random() < .5 ? 'a' : 'l']); return m; };
-  for (let i = 0; i < 3; i++) itens.push({ q: 3, ac: qzEmb([um(1), um(2), um(3)]), modo: misto() });
+  const itens = [], forte = qzEmb(['NaOH', 'KOH']);
+  qzEmb([forte[0], 'NH4OH', Math.random() < .5 ? qzBase('A', 96, 3) : qzBase('A', 2, 1)]).forEach(k => itens.push({ q: 1, ac: [k], modo: ['a'] }));   // Q1: uma forte, uma fraca e a Base A
+  itens.push({ q: 2, ac: qzEmb([forte[1], 'NH4OH']), modo: ['a', 'a'] },
+    { q: 2, ac: qzEmb([forte[0], 'NH4OH']), modo: ['l', 'l'] },
+    { q: 2, ac: Math.random() < .5 ? [qzBase('A', 98, 3), qzBase('B', 0.5, 1)] : [qzBase('A', 0.5, 1), qzBase('B', 98, 3)], modo: ['l', 'l'] });
+  for (let i = 0; i < 3; i++) {   // Q3: Base A, B e C, com 0,5%, 3% e 98% embaralhados
+    const v = qzEmb([[0.5, 1], [3, 2], [98, 3]]);
+    itens.push({ q: 3, ac: ['A', 'B', 'C'].map((L, j) => qzBase(L, v[j][0], v[j][1])), modo: qzEmb(['a', 'l', Math.random() < .5 ? 'a' : 'l']) });
+  }
   return itens;
 }
-// lupa parada com os H⁺ em destaque: fraco 1 H⁺, moderado 3, forte 8 (o resto são moléculas inteiras)
+// lupa parada com os OH⁻ em destaque: 1, 3 ou 8 (o resto são moléculas inteiras)
 const QZ_SLOTS = [[-0.3, -0.62], [0.3, -0.62], [-0.55, -0.31], [0, -0.31], [0.55, -0.31], [-0.6, 0], [0, 0], [0.6, 0], [-0.55, 0.31], [0, 0.31], [0.55, 0.31], [-0.3, 0.62], [0.3, 0.62]];   // (v1.381) mais pro centro: nada cortado na borda
 function qzLupa(k, w) {
-  const d = QZ_AC[k], nH = [0, 1, 3, 8][d.c], nMol = [0, 9, 6, 1][d.c];
+  const d = QZ_AC[k], nH = [0, 1, 3, 8][d.c], nMol = [0, 9, 6, 0][d.c];
   const sl = qzEmb(QZ_SLOTS); let h = '<div class="vidro">';
   const peca = (txt, cls, x, y, kk) => { h += '<div class="lab3d ion ' + cls + '" style="--k:' + kk + ';left:' + (50 + 50 * x) + '%;top:' + (50 + 50 * y) + '%">' + txt + '</div>'; };
-  for (let i = 0; i < nH; i++) { const [x, y] = sl[i], dir = x > 0.2 ? -1 : 1; peca('H<sup>+</sup>', 'hp', x - 0.06 * dir, y, .14); peca(d.an, 'nco', x + 0.3 * dir, y + 0.03, .065); }   // o ânion fica do lado de dentro do par
-  for (let i = 0; i < nMol; i++) { const [x, y] = sl[nH + i]; peca(qzHtml(k), 'cl', x, y, .062); }
+  for (let i = 0; i < nH; i++) { const [x, y] = sl[i], dir = x > 0.2 ? -1 : 1; peca('OH<sup>−</sup>', 'hp', Math.max(-0.46, Math.min(0.46, x)) - 0.04 * dir, y, .105); peca(d.cat, 'nco', x + 0.3 * dir, y + 0.03, .065); }   // o ânion fica do lado de dentro do par
+  for (let i = 0; i < nMol; i++) { const [x, y] = sl[nH + i]; peca(d.mol, 'cl', x, y, .062); }
   return '<div class="lupaPar qf-lupa" style="--w:' + w + 'px">' + h + '</div>' + lupaEl.querySelector('svg').outerHTML + '</div>';
 }
 let qzFrId = 3100;
 function qzFrasco(k) {
   const defs = [];
-  const cfg = { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.82, c: 'rgba(150,200,225,0.5)', f: k, n: '', hs: 1.15, w2: 52, lw: 152, lh: 52, ff: 36, fn: 8, lyoff: 26, adesivo: 80 };
+  const cfg = { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.82, c: 'rgba(150,200,225,0.5)', f: QZ_AC[k].f, n: '', hs: 1.15, w2: 52, lw: 152, lh: 52, ff: 36, fn: 8, lyoff: 26, adesivo: 80 };
   const b = fnFrasco(160, 270, cfg, qzFrId++, defs);
   return '<svg class="fr" viewBox="0 0 320 300" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + b + '</svg>';
 }
@@ -14290,7 +14276,7 @@ function iniciarQuizForca() {
   const tab = $id('c18eTab'); if (tab) tab.querySelectorAll('span').forEach(e => e.classList.remove('show'));   // a tabela do 1.8E sai
   c18CabGiz(true);   // o título e o "c)" ficam no quadro (a câmera vira pra parede escura e eles não aparecem no quiz)
 }
-const QZ_ENUN = { 1: 'Esse ácido aqui é?', 2: 'Qual é o ácido mais forte?', 3: 'Toque nos frascos em ordem crescente de força' };
+const QZ_ENUN = { 1: 'Essa base aqui é?', 2: 'Qual é a base mais forte?', 3: 'Toque nos frascos em ordem crescente de força' };
 function qzMostrar(i) {
   if (!qzItens.length) iniciarQuizForca();
   qzIdx = i; qzErros = 0; qzTrava = false; qzOrdem = []; $id('playBtn').style.display = 'none';
@@ -14302,7 +14288,7 @@ function qzMostrar(i) {
   it.ac.forEach((k, j) => {
     const el = document.createElement('div'); el.className = 'qf-item entra' + (n === 1 ? ' so' : ' toca') + (it.modo[j] === 'a' && innerWidth > innerHeight ? ' lado' : ''); el.dataset.j = j;
     el.style.setProperty('--iw', iw + 'px'); el.style.animationDelay = (j * 0.12) + 's';
-    el.innerHTML = (it.modo[j] === 'l' ? qzLupa(k, Math.round(iw * 0.92)) : '') + qzFrasco(k) + (it.modo[j] === 'a' ? '<div class="qf-alfa">&#945; = ' + QZ_AC[k].a + '</div>' : '');
+    el.innerHTML = (it.modo[j] === 'l' ? qzLupa(k, Math.round(iw * 0.92)) : '') + qzFrasco(k) + (it.modo[j] === 'a' ? '<div class="qf-alfa">&#945; ' + (QZ_AC[k].a[0] === '≈' ? '' : '= ') + QZ_AC[k].a + '</div>' : '');
     if (n > 1) { const h = e => { e.preventDefault(); qzTocarItem(j); }; el.addEventListener('pointerup', h); }
     palco.appendChild(el);
   });
@@ -14313,7 +14299,7 @@ function qzMostrar(i) {
 }
 function qzCerta(it) {   // Q1: a classe; Q2: o índice do mais forte; Q3: os índices do mais fraco pro mais forte
   const v = it.ac.map(k => QZ_AC[k].v);
-  if (it.q === 1) return QZ_AC[it.ac[0]].c;
+  if (it.q === 1) return QZ_AC[it.ac[0]].c === 3 ? 3 : 1;
   if (it.q === 2) return v.indexOf(Math.max(...v));
   return v.map((x, j) => j).sort((a, b) => v[a] - v[b]);
 }
@@ -14848,41 +14834,42 @@ function lupaFora() { LUPA.ancora = LUPA.copo = null; LUPA.dx = LUPA.dy = LUPA.c
 // (v1.358) a lupa no 1.8B, em cima da água da bancada: entra já com tudo dentro, moléculas de HNCO inteiras e só três H⁺ e três NCO⁻.
 // O campo se repete quando a lupa anda; por isso, não há íons "de fora": são sempre três.
 const CAM_18DFIM = { theta: -0.002, phi: 1.534, dist: 21.41, target: [1.05, 4.57, 0.79] };   // (v1.375) PC: fim do 1.8D, os dois béqueres (posição do professor)
-const C18_HNCO = [[0, -0.8], [0.56, -0.53], [0.66, -0.23], [-0.76, -0.06], [-0.26, 0.06], [-0.76, 0.23], [0.58, 0.36], [0.5, 0.68], [0, 0.84],
+// NaOH: tudo dissociado (α perto de 100 %), só Na⁺ e OH⁻. NH₃: moléculas inteiras e um único par NH₄⁺/OH⁻ (α = 1 %).
+// ions: [x, y] do OH⁻ e [x, y] do cátion
+const C18_NH3 = [[0, -0.8], [0.56, -0.53], [0.66, -0.23], [-0.76, -0.06], [-0.26, 0.06], [-0.76, 0.23], [0.58, 0.36], [0.5, 0.68], [0, 0.84], [0.24, 0.08], [-0.42, 0.5], [0.1, 0.4],
   [1.25, -0.9], [-1.2, -0.95], [1.3, -0.2], [1.25, 0.5], [-1.15, 0.95], [0.6, 1.25], [-0.5, 1.25]];
-const C18_IONS = [[-0.46, -0.42, 0.03, -0.38], [0.28, 0.02, 0.74, 0.06], [-0.42, 0.5, 0.06, 0.54]];   // onde ficam o H⁺ e o NCO⁻ de cada uma
-// (v1.372) a lupa do 1.8D (HCl, 92 %): quase tudo ionizado, só uma molécula de HCl inteira
-const C18D_HCL = [[0.5, -0.02]];   // (v1.377) 13 H⁺ para 1 molécula inteira (≈ 92 %)
-const C18D_IONS = [[-0.5, -0.78], [0.12, -0.78], [-0.85, -0.4], [-0.22, -0.4], [0.4, -0.4], [-0.92, -0.02], [-0.3, -0.02], [-0.85, 0.36], [-0.22, 0.36], [0.4, 0.36], [-0.5, 0.74], [0.12, 0.74], [0.62, 0.74]].map(([x, y]) => [x, y, x + 0.36, y + 0.04]);
-let c18LupaTipo = 'HNCO';
-function c18LupaEntrar(tipo = 'HNCO') {
+const C18_LUPAS = {
+  NaOH: { mol: '', mols: [], kM: .07, cat: 'Na<sup>+</sup>', kC: .07, kO: .115, alt: 1.5,
+          ions: [[-0.24, -0.76], [-0.6, -0.47], [0.16, -0.47], [-0.76, -0.16], [0.02, -0.16], [-0.6, 0.15], [0.2, 0.15], [-0.74, 0.46], [0.04, 0.46], [-0.24, 0.76]].map(([x, y]) => [x, y, x + 0.4, y + 0.02]) },
+  NH3:  { mol: 'NH<sub>3</sub>', mols: C18_NH3, kM: .075, cat: 'NH<sub>4</sub><sup>+</sup>', kC: .08, kO: .14, alt: 1.0, ions: [[-0.5, -0.4, 0.06, -0.36]] },
+};
+let c18LupaTipo = 'NaOH';
+function c18LupaEntrar(tipo) {
   c18LupaTipo = tipo;
   const ag = bench18.find(it => it.water).beaker;
   lupaEl.style.transition = 'none'; lupaEl.classList.add('c18');   // (v1.367) já no tamanho final: sem encolher enquanto aparece
-  lupaEntrar(); LUPA.ancora = [ag.position.x, tipo === 'HCl' ? 1.0 : 1.5, PLANE_Z]; LUPA.copo = ag;   // no 1.8D um pouco mais baixa: os dois textos cabem em cima
+  lupaEntrar(); LUPA.ancora = [ag.position.x, C18_LUPAS[tipo].alt, PLANE_Z]; LUPA.copo = ag;   // no 1.8D um pouco mais baixa: os dois textos cabem em cima
   c18LupaPecas();   // (v1.371) os íons já nascem aqui, invisíveis: no 1 s depois só acendem (sem criar 22 elementos na hora)
   void lupaEl.offsetWidth; requestAnimationFrame(() => { lupaEl.style.transition = ''; });
 }
 // (v1.365) 1 s depois de a lupa entrar, aparecem todos de uma vez
 function c18LupaPecas() {
   if (LUPA.ions.length) return;
-  const hcl = c18LupaTipo === 'HCl';
-  (hcl ? C18D_HCL : C18_HNCO).forEach(([x, y]) => _c18Peca(hcl ? 'HCl' : 'HNCO', 'cl', x, y, .07, 0.75, Infinity));
-  (hcl ? C18D_IONS : C18_IONS).forEach(([x, y, x2, y2]) => { _c18Peca(hcl ? 'Cl<sup>−</sup>' : 'NCO<sup>−</sup>', 'na nco', x2, y2, .075, 1, Infinity); _c18Peca('H<sup>+</sup>', '', x, y, .15, 1, Infinity); });
+  const B = C18_LUPAS[c18LupaTipo];
+  B.mols.forEach(([x, y]) => _c18Peca(B.mol, 'cl', x, y, B.kM, 0.75, Infinity));
+  B.ions.forEach(([x, y, x2, y2]) => { _c18Peca(B.cat, 'na nco', x2, y2, B.kC, 1, Infinity); _c18Peca(OH_HTML, '', x, y, B.kO, 1, Infinity); });
   LUPA.ions.forEach(o => { o.dur = 800; });
 }
 function c18LupaIons() {
   if (!LUPA.on) return;
   c18LupaPecas();
-  const t = player.paused || player.currentTime > (c18LupaTipo === 'HCl' ? 1.6 : 3.7) ? -1e9 : animNow();   // todos juntos, num fade suave; retomando depois disso, já prontos
+  const t = player.paused || player.currentTime > (c18LupaTipo === 'NH3' ? 1.6 : 3.7) ? -1e9 : animNow();   // todos juntos, num fade suave; retomando depois disso, já prontos
   LUPA.ions.forEach(o => { if (o.nasce === Infinity) o.nasce = t; });
 }
 function _c18Peca(html, cls, x, y, k, op, nasce = -1e9) {
   const el = document.createElement('div'); el.className = 'lab3d ion ' + cls; el.innerHTML = html; el.style.setProperty('--k', k); lupaIonsEl.appendChild(el);
   el.style.opacity = 0; LUPA.ions.push({ el, x, y, op, f: x * 7 + y * 3, nasce });   // nasce -1e9 = já nascido, sem fade
 }
-// (v1.365) α = 3/100 com a fração empilhada (o 100 embaixo do 3)
-const c18Fracao = com100 => '&#945; = <span class="fr' + (com100 ? ' com' : '') + '"><span>3</span><span class="den">100</span></span>';
 function c18Alfa(html, so = false) { const e = $id('c18bAlfa'); e.innerHTML = html; e.classList.toggle('so', so); }
 
 function resetCena13() {
