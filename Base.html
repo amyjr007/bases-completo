@@ -2785,7 +2785,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.15.0</div>
+<div id="versao">v1.16.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4750,11 +4750,12 @@ function lousaEqAlum(ids = []) {   // 1.5C e o quiz da carga: as duas primeiras 
   lousaPronto(...NAOH_IDS, ...CALC_IDS, ...ids);
 }
 // a equação do NaOH (1.5A e 1.5A2) e a da amônia com a água (1.5A1)
-const ARRH_IDS = ['rot1', 'a-na', 'a-oh', 'a-seta', 'a-agua', 'a-nam', 'a-mais', 'a-ohm'];
+const TRES_IDS = ['b-1', 'b-2', 'b-3'];   // as três bases dos exemplos, embaixo do título
+const ARRH_IDS = [...TRES_IDS, 'a-na', 'a-oh', 'a-seta', 'a-agua', 'a-nam', 'a-mais', 'a-ohm'];
 function lousaEqNaOH() {
   const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, N = GIZ.nota;
   lousaEqAbrir(TIT_DISS, [
-    { y: 240, px: 19, apaga: 'arr', fica: [], pecas: [['rot1', 'Como Arrhenius escrevia', N]] },
+    { y: 240, px: 19, apaga: 'arr', fica: [], pecas: [['b-1', 'NaOH', N], ['b-2', 'Mg(OH)_2', N, 20], ['b-3', 'Al(OH)_3', N, 20]] },
     { y: 298, px: 24, festa: 1, apaga: 'arr', fica: [], pecas: [['a-na', 'Na', B], ['a-oh', 'OH', B, 0, 0, 's'], ['a-seta', '→', B, 6, 50], ['a-nam', 'Na^+', C, 7, 0, 'aq'], ['a-mais', '+', B, 6], ['a-ohm', 'OH^−', A, 6, 0, 'aq']] },
     { y: 277, px: 17, festa: 3, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
     { y: 244, px: 19, pecas: [['rot2', 'A amônia com a água', N]] },
@@ -6702,6 +6703,8 @@ function irParaCamera(pos, suave = true, dur = 1100, real = false, passeio = fal
 // ============================================================
 
 // Faixas na ordem de reprodução. Edite os títulos do sumário aqui.
+// GUARDADA (v1.16.0): a amônia com a água saiu da aula, e o professor vai usar depois. O áudio, a legenda, a cena (EVENTOS['dialogo1.5A1']) e a animação (ligEntrar) continuam prontos: pra voltar, é só pôr esta linha no FAIXAS.
+// { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v2.mp3', titulo: 'Diálogo 1.5A1', toque: true },
 const FAIXAS = [
   { id: 'dialogo0',     arquivo: 'audios/dialogo0.mp3',  titulo: 'Diálogo 0' },   // v3: apresentação + tutorial juntos (o antigo dialogo0.1 saiu da sequência)
   { id: 'dialogo_0.1',  arquivo: 'audios/dialogo_0.1.mp3', titulo: 'Diálogo 0.1', semPlay: true },   // (v1.4.0) COMEÇAR: ir direto às bases ou começar do zero
@@ -6730,7 +6733,6 @@ const FAIXAS = [
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A.mp3',  titulo: 'Diálogo 1.5A', toque: true },
-  { id: 'dialogo1.5A1', arquivo: 'audios/dialogo1.5A1_v2.mp3', titulo: 'Diálogo 1.5A1', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v3.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
@@ -7225,7 +7227,7 @@ const EVENTOS = {
   ]),
   'dialogo1.5A': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); irParaCamera(CAM_2, true, 900); } },   // a câmera fica no quadro e tudo se escreve em giz
-    { t: 5.6,  fn: () => lousaEscreve('rot1') },                                  // "vai usar as mesmas bases": o rótulo da forma de Arrhenius
+    { t: 5.6,  fn: () => lousaEscreve(...TRES_IDS) },                             // "as mesmas bases": NaOH, Mg(OH)₂ e Al(OH)₃, lado a lado embaixo do título
     { t: 9.4,  fn: () => lousaEscreve('a-na', 'a-oh') },                          // "Vamos começar pelo ene á ó agá"
     { t: 12.2, fn: () => lousaTamanho('a-na', 1.35) },                            // "ene á…"
     { t: 13.1, fn: () => lousaTamanho('a-oh', 1.35) },                            // "ó agá…"
@@ -7255,7 +7257,7 @@ const EVENTOS = {
   ]),
   'dialogo1.5A2': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // de volta à equação do NaOH
-    { t: 1.4,  fn: () => lousaSome('rot1') },                                     // "dois detalhes": o texto de cima some (a soma das cargas vai entrar ali)
+    { t: 1.4,  fn: () => lousaSome(...TRES_IDS) },                                     // "dois detalhes": o texto de cima some (a soma das cargas vai entrar ali)
     { t: 14.8, fn: () => lousaTamanho(['a-na', 'a-oh'], 1.3) },                   // "Já o ene á ó agá é um composto iônico"
     { t: 17.6, fn: () => lousaTamanho(['a-na', 'a-oh'], 1) },
     { t: 19.4, fn: () => lousaTamanho('a-nam', 1.35) },                           // "o ene á mais"
