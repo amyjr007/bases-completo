@@ -1,6 +1,6 @@
 // Service Worker — Audiobook Bases
 // Bump CACHE a cada nova versão para forçar atualização no celular.
-const CACHE = 'bases-v1.7.5';
+const CACHE = 'bases-v1.7.6';
 
 // Arquivos essenciais (app shell) — pré-carregados na instalação.
 const CORE = [
