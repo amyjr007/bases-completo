@@ -2970,7 +2970,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.7.1</div>
+<div id="versao">v1.7.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4747,6 +4747,7 @@ function _slideWrap(x, text, maxW) {
 }
 let quadroForcaOn = false;   // as frases da força (1.8) estão no quadro?
 let lousaEqOn = false;   // a cena das equações em giz está no quadro?
+const defNomes = { hidroxila: 0, hidroxido: 0 };   // (v1.7.2) na definição: opacidade do "hidroxila" embaixo dela; quanto o "hidróxido" cresceu (0 a 1)
 let slideAtual = null;   // a definição que está no quadro (para refazer se a tela mudar de formato)
 function _folhaLimpa(daEq) {   // apaga a folha e deixa o desenho em px da lousa
   const x = slideCtx;
@@ -4789,11 +4790,19 @@ function desenharSlide(txt, k, caret) {
       for (const w of pal) {
         if (resta <= 0) break;
         const parte = w.slice(0, resta);
-        x.fillText(parte, px, y); fim = px + compr(parte);
+        if (defNomes.hidroxido && w === 'hidróxido.') {   // cresce a partir da ponta esquerda, em rosa
+          const e = 1 + .25 * defNomes.hidroxido;
+          x.save(); x.translate(px, y); x.scale(e, e); x.fillStyle = '#ff8cc8'; x.fillText(w, 0, 0); x.restore();
+        } else x.fillText(parte, px, y);
+        fim = px + compr(parte);
         resta -= w.length + 1; px += compr(w) + vao;
       }
       if (caret && resta <= 0) { x.fillStyle = '#ff5db1'; x.fillRect(fim + 3, y - letra * .54, 3, letra * 1.04); x.fillStyle = '#f9f4f7'; }
     });
+    if (defNomes.hidroxila) {   // o outro nome dos livros, em âmbar, embaixo da definição
+      x.save(); x.globalAlpha = defNomes.hidroxila; x.fillStyle = '#ffc94d'; x.textAlign = 'center'; x.font = `700 ${letra * 1.25}px system-ui, Segoe UI, sans-serif`;
+      x.fillText('hidroxila', 512, y0 + lines.length * lh + letra * .5); x.restore();
+    }
     _folhaGiz(x); if (larga) largaTex.needsUpdate = true;
   }
   slideTex.needsUpdate = true;
@@ -7368,6 +7377,7 @@ const EVENTOS = {
   'dialogo1.3': () => rodarStory([
     { t: 0.0,  fn: iniciarCena13 },                                 // "Definição de Arrhenius" continua no topo
     { t: 1.6,  fn: () => digitarDefQuadro(1.6, 10.2) },            // "bases são… chamado de hidróxido": escreve a definição na lousa
+    { t: 13.3, fn: () => nomesDefQuadro(13.3, 17.4) },            // "o nome hidroxila": aparece em âmbar; "o nome hidróxido": ele cresce na definição e o outro some
     { t: 19.3, fn: () => toqueNoMeio(19.7) },                      // (v1.7.0) silêncio depois de "pra esse ânion": espera o toque na tela
     { t: 24.74, fn: () => { esconderAcidosBancada(); irParaCamera(camExp(CAM_3), true, 2900); } },  // "Vamo pro nosso experimento": câmera vai para a bancada
     { t: 25.84, fn: () => focoExperimento(true, 1600) },            // chegando, o fundo escurece e só o experimento fica iluminado (até o fim do 1.3B2)
@@ -10637,8 +10647,20 @@ const DEF_ARRHENIUS =
 // versão pro quadro 3D (H+ como sobrescrito unicode)
 const DEF_QUADRO = DEF_ARRHENIUS.replace(/H\+/g, 'H⁺');
 // "digita" a definição direto no quadro 3D (fica fixa na posição 2 quando a câmera move)
+// (v1.7.2) "o nome hidroxila": entra em fade embaixo da definição (tIn). "vamos usar o nome hidróxido" (tTroca): ela some e o "hidróxido" da definição cresce por 1 s
+function nomesDefQuadro(tIn, tTroca) {
+  if (typeRAF) cancelAnimationFrame(typeRAF);
+  const r = (t, a, b) => { const p = Math.max(0, Math.min(1, (t - a) / (b - a))); return p * p * (3 - 2 * p); };
+  const tick = () => {
+    const t = player.currentTime, a = r(t, tIn, tIn + .6) * (1 - r(t, tTroca, tTroca + .7)), g = r(t, tTroca, tTroca + .25) * (1 - r(t, tTroca + 1.25, tTroca + 1.5));
+    if (a !== defNomes.hidroxila || g !== defNomes.hidroxido) { defNomes.hidroxila = a; defNomes.hidroxido = g; desenharSlide(DEF_QUADRO); }
+    typeRAF = t < tTroca + 1.5 ? requestAnimationFrame(tick) : null;
+  };
+  tick();
+}
 function digitarDefQuadro(t0, t1) {
   if (typeRAF) cancelAnimationFrame(typeRAF);
+  defNomes.hidroxila = defNomes.hidroxido = 0;
   const n = DEF_QUADRO.length, conta = contaTeclas();
   const tick = () => {
     const p = Math.max(0, Math.min(1, (player.currentTime - t0) / (t1 - t0)));
