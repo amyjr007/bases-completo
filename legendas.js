@@ -11,13 +11,13 @@ var LEGENDAS = {
     [22.62, 27.62, "a amônia é uma base: o OH⁻ não vem dela, vem da água!"],
     [27.62, 28.78, "Sacou?"]
   ],
-  "dialogo1.3B7_v2": [
-    [0.0, 5.12, "Só pra fechar sobre a amônia, essa solução em água é o famoso amoníaco,"],
-    [5.12, 7.6, "usado em vários produtos de limpeza."],
-    [7.6, 10.44, "Por isso eles têm aquele cheiro forte!"],
-    [10.63, 14.44, "E a amônia também é muito usada pra fabricar fertilizantes,"],
-    [14.44, 16.6, "que ajudam as plantas a crescer."],
-    [16.6, 17.88, "Legal, né?!"]
+  "dialogo1.3B7_v3": [
+    [0.0, 3.12, "Tudo bem. Só pra fechar sobre a amônia,"],
+    [3.12, 8.92, "essa solução em água é o famoso amoníaco, usado em vários produtos de limpeza."],
+    [8.92, 11.52, "Por isso eles têm aquele cheiro forte!"],
+    [11.52, 15.16, "E a amônia também é muito usada pra fabricar fertilizantes,"],
+    [15.16, 17.24, "que ajudam as plantas a crescer."],
+    [17.24, 18.52, "Legal, né?!"]
   ],
   "dialogo1.3B6_v2": [
     [0.0, 2.96, "Bom, mas agora você pode se perguntar:"],
