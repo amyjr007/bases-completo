@@ -1080,12 +1080,14 @@ var LEGENDAS = {
     [23.76, 26.48, "É porque essa base libera muitos íons."],
     [26.48, 28.84, "Logo, é uma base forte!"]
   ],
-  "dialogo1.8G3fixo": [
-    [0.0, 2.92, "Só um detalhe: pra comparação ser justa,"],
-    [2.92, 6.56, "todas as soluções aí têm a mesma concentração, tá bom?"],
-    [6.56, 9.12, "Teste outras bases aí pra você ter uma ideia"],
-    [9.12, 12.84, "da força delas a partir da condutibilidade elétrica!"],
-    [12.84, 16.36, "Testa a água também, pra relembrar o que acontece com ela."]
+  "dialogo1.8G3fixo_v2": [
+    [0.0, 2.52, "Só um detalhe: em todos os béqueres,"],
+    [2.52, 5.88, "a gente colocou a mesma quantidade de base, tá bom?"],
+    [6.23, 11.36, "Só que o Mg(OH)₂ e o Al(OH)₃ quase não se dissolvem"],
+    [11.36, 14.93, "e, por isso, liberam pouquíssimo OH⁻."],
+    [14.93, 17.49, "Teste outras bases aí pra você ter uma ideia"],
+    [17.49, 21.21, "da força delas a partir da condutibilidade elétrica!"],
+    [21.21, 24.73, "Testa a água também, pra relembrar o que acontece com ela."]
   ],
   "dialogo1.8H": [
     [0.0, 4.68, "Muito bem. Falta só mais uma coisa sobre a força das bases…"],
