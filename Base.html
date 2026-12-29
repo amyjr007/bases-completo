@@ -2011,6 +2011,15 @@
   }
   #c18gLista.show { opacity: 1; pointer-events: auto; transform: scaleY(1); }   /* sobe (cresce pra cima) */
   @media (orientation: landscape) { #c18gEscolher { left: calc(12px + 72vw); bottom: 50px; } #c18gLista { left: calc(12px + 72vw); bottom: 96px; } }   /* PC: à direita, perto do aparelho */
+  /* (v1.37.2) fim da comparação forte/fraca: o convite em cima do botão "Béquer"; com a lista aberta, sai da frente */
+  #c18gConvite {
+    position: fixed; left: 12px; bottom: 102px; z-index: 59; pointer-events: none; max-width: 215px;
+    font-family: system-ui, sans-serif; font-size: clamp(15px, 4.1vw, 19px); font-weight: 800; line-height: 1.25; color: #ff8fc9; text-shadow: 0 2px 8px rgba(0, 0, 0, .95);
+    opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease;
+  }
+  #c18gConvite.show { opacity: 1; transform: none; }
+  #c18gLista.show ~ #c18gConvite { opacity: 0; }
+  @media (orientation: landscape) { #c18gConvite { left: calc(12px + 72vw); bottom: 106px; } }
   .c18g-item {
     font-family: "Cambria Math", Georgia, serif; font-weight: 800; font-size: clamp(16px, 4.6vw, 21px);
     color: #fbe4f0; background: rgba(15, 9, 12, .92); border: 1px solid rgba(255, 93, 177, .35);
@@ -2790,7 +2799,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.37.1</div>
+<div id="versao">v1.37.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3287,6 +3296,7 @@
 <!-- 1.8G1: escolha do líquido do teste (botão "Béquer" + lista vertical de líquidos que sobe/encolhe) -->
 <button id="c18gEscolher">Béquer</button>
 <div id="c18gLista"></div>
+<div id="c18gConvite">Escolha outras bases pra testar a força</div>
 
 <!-- Botão de ajuda (demonstração interativa 1.3B) -->
 <button id="ajudaBtn" aria-label="Ajuda">Ajuda</button>
@@ -6858,8 +6868,8 @@ const FAIXAS = [
   { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G_v2.mp3',  titulo: 'Diálogo 1.8G' },
   { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1.mp3', titulo: 'Diálogo 1.8G1' },
   { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2_v3.mp3', titulo: 'Diálogo 1.8G2' },
-  { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte_v2.mp3', titulo: 'Diálogo 1.8G3 (base forte)', toque: true },   // 1º ácido aceso forte; o toque leva ao 1.8G3 (fala fixa)
-  { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco_v2.mp3', titulo: 'Diálogo 1.8G3 (base fraca)', toque: true },   // 1º ácido aceso fraco
+  { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte_v2.mp3', titulo: 'Diálogo 1.8G3 (base forte)' },   // 1ª base acesa forte; no fim o aluno testa outras, e o play leva ao 1.8G3 (fala fixa)
+  { id: 'dialogo1.8G3fraco', arquivo: 'audios/dialogo1.8G3fraco_v2.mp3', titulo: 'Diálogo 1.8G3 (base fraca)' },   // 1º ácido aceso fraco
   { id: 'dialogo1.8G3', arquivo: 'audios/dialogo1.8G3fixo.mp3', titulo: 'Diálogo 1.8G3', ok: true, prox: true },   // fala fixa, depois de qualquer um dos dois
   { id: 'dialogo1.8H',  arquivo: 'audios/dialogo1.8H.mp3',  titulo: 'Diálogo 1.8H', toque: true },
   { id: 'dialogo1.8I',  arquivo: 'audios/dialogo1.8I.mp3',  titulo: 'Diálogo 1.8I', toque: true },
@@ -7745,7 +7755,7 @@ const EVENTOS = {
     { t: 27.76, fn: () => c18gRotTxt('Forte!') },             // "uma base forte!"
   ]),
   'dialogo1.8G3': () => rodarStory([
-    { t: 0.0,   fn: () => { c18gRotTxt(null); c18gTravado = false; c18gEscolherUsado = false; } },   // fala fixa: o aluno volta a mexer
+    { t: 0.0,   fn: () => { c18gRotTxt(null); c18gTravado = false; c18gEscolherUsado = false; c18gRender(); } },   // fala fixa: o aluno volta a mexer
     { t: 5.6,   fn: () => { if (!c18gEscolherUsado) maoApontarEl($id('c18gEscolher')); } },   // antes do "Teste": a mãozinha vai ao botão da lista
     { t: 6.9,   fn: () => { if (!c18gEscolherUsado) c18gAbrirLista(); } },   // "outras bases": clica e a lista abre
     { t: 8.0,   fn: () => { if (!c18gEscolherUsado) maoTutParar(); } },
@@ -8475,7 +8485,7 @@ function tocarFaixa(i) {
   if (i < 0 || i >= FAIXAS.length) return;
   if (FAIXAS[i].id !== 'dialogo1' && $id('veuD1')) $id('veuD1').classList.remove('on');   // (v1.505)
   faixaAtual = i;
-  faixaTerminou = false;
+  faixaTerminou = false; $id('c18gConvite').classList.remove('show');
   jogarPronto = false; playVira(null);
   const pb = $id('playBtn'); pb.style.display = '';
   if (typeof resetJogo === 'function') resetJogo();
@@ -8569,6 +8579,7 @@ $id('playBtn').addEventListener('click', () => {
     // fim do 1.5C (acerto): o play pula o 1.5Cn (narração do erro) e vai direto pro 1.5C2, a amônia
     const _cur = FAIXAS[faixaAtual];
     if (_cur && _cur.id === 'dialogo1.5Cy') { const d = idxFaixa('dialogo1.5C2'); if (d >= 0) { tocarFaixa(d); return; } }
+    if (naComparacao()) { tocarFaixa(idxFaixa('dialogo1.8G3')); return; }   // da forte, pula a versão "fraca"
     if (_cur && nvIrApos(_cur.id)) return;   // Parte 5: o acerto pula a fala do erro
     if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
     return;
@@ -8626,16 +8637,10 @@ player.addEventListener('loadedmetadata', () => marcarAnel(0));   // zera ao tro
 function pedirToque() {
   $id('playBtn').style.display = 'none';
   $id('toqueTela').classList.add('on');
-  toqueEscurecerBequer();
 }
-// (v1.400) fim da comparação forte/fraco (1.8G3): o béquer escurece enquanto o convite "Toque na tela" está na tela
-let bequerEscuro = null;
-function toqueEscurecerBequer() {
-  if (!FAIXAS[faixaAtual] || !/^dialogo1\.8G3(forte|fraco)$/.test(FAIXAS[faixaAtual].id)) return;
-  bequerEscuro = (beq18sel && beq18sel.visible) ? beq18sel : beq18e;
-  escurecerBeakerFade(bequerEscuro, true, 600, 0.3);
-}
-function toqueClarearBequer() { if (bequerEscuro) { escurecerBeakerFade(bequerEscuro, false, 600); bequerEscuro = null; } }
+// (v1.37.2) fim da comparação forte/fraca (1.8G3): sem "Toque na tela"; o convite aparece, a lista destrava e o play segue a aula
+const naComparacao = () => !!FAIXAS[faixaAtual] && /^dialogo1\.8G3(forte|fraco)$/.test(FAIXAS[faixaAtual].id);
+function c18gFimComparacao() { c18gTravado = false; c18gRender(); $id('c18gEscolher').classList.add('show'); $id('c18gConvite').classList.add('show'); }
 // toque no MEIO da faixa (ex.: 1.1A): a fala para, espera o dedo e continua de onde estava.
 // 'ate' = onde a fala recomeça: quem já passou dali (recarregou a página mais adiante) não para.
 let toqueMeio = false;
@@ -8646,7 +8651,7 @@ function toqueNoMeio(ate, cenaAnda = false) {
   cenaSegue = cenaAnda;
   player.pause(); toqueMeio = true; pedirToque();
 }
-function toqueEsconder() { toqueMeio = cenaSegue = false; $id('toqueTela').classList.remove('on'); toqueClarearBequer(); }
+function toqueEsconder() { toqueMeio = cenaSegue = false; $id('toqueTela').classList.remove('on'); }
 // botão OK no fim da faixa (FAIXAS com ok: true): entra no lugar do play e leva à próxima (regra 7)
 // (com quiz: true, quem entra é o botão redondo "Quiz")
 function okMostrar() { $id('playBtn').style.display = 'none'; if (FAIXAS[faixaAtual].prox) $id('proxTopico').classList.add('show'); else if (FAIXAS[faixaAtual].quiz) $id('quiz3Btn').classList.add('show'); else $id('okBtn').classList.add('on'); }
@@ -8691,7 +8696,6 @@ $id('toqueTela').addEventListener('click', () => {
   if (FAIXAS[faixaAtual] && nvIrApos(FAIXAS[faixaAtual].id)) return;   // Parte 5: o acerto pula a fala do erro
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.2') { tocarFaixa(idxFaixa('dialogo1.3')); return; }   // (v1.6.1) pula o 1.2 sem introdução
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cy') { tocarFaixa(idxFaixa('dialogo1.5C2')); return; }   // o acerto da carga pula a fala do erro
-  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G3forte') { tocarFaixa(idxFaixa('dialogo1.8G3')); return; }   // pula a versão "fraco"
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
 });
 player.addEventListener('ended', () => {
@@ -8703,6 +8707,7 @@ player.addEventListener('ended', () => {
   // faixa que termina pedindo "toque na tela": o play some e o toque leva à faixa seguinte (regra 7)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].toque) { pedirToque(); return; }
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].ok) { okMostrar(); return; }
+  if (naComparacao()) { c18gFimComparacao(); return; }
   if (FAIXAS[faixaAtual] && /^dialogo1\.1Q/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; if (!qgGrade.children.length && quizGEl.classList.contains('on')) qgRodada(0); return; }   // quiz dos grupos: quem segue é o Confirmar (v1.325.2: se a fala acabou antes do cue, os frascos entram aqui)
   // fim do 1.3B/1.3B1: a aula espera a pipeta do aluno (regra 7), sem play
   if (demoInterativo.ativo && FAIXAS[faixaAtual] && /^dialogo1\.3B[14]?$/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }
@@ -8963,16 +8968,16 @@ function c18gRender() {   // (re)constrói a lista 1x e atualiza o estado da ág
       c18gLista.appendChild(b);
     });
   }
-  [...c18gLista.children].forEach((b, i) => b.classList.toggle('agua', (!!C18G_ACIDOS[i].agua && !aguaLiberada) || (c18gModerado(i) && !hfLiberado)));
+  [...c18gLista.children].forEach((b, i) => b.classList.toggle('agua', (!!C18G_ACIDOS[i].agua && (!aguaLiberada || naComparacao())) || (c18gModerado(i) && !hfLiberado)));
 }
 function c18gAbrirLista() { c18gRender(); c18gLista.classList.add('show'); $id('c18gEscolher').classList.add('aberto'); }
 function c18gFecharLista() { c18gLista.classList.remove('show'); $id('c18gEscolher').classList.remove('aberto'); }
 function c18gSelecionar(i) {
   if (c18gTravado) return;
   const ac = C18G_ACIDOS[i];
-  if (ac.agua && !aguaLiberada) return;             // água só selecionável depois da 1ª acesa
+  if (ac.agua && (!aguaLiberada || naComparacao())) return;             // água só selecionável depois da 1ª acesa
   if (c18gModerado(i) && !hfLiberado) return;       // (v1.396) HF só depois do 1.8G3
-  c18gAguaCorta();
+  c18gAguaCorta(); if (naComparacao()) c18gRotTxt(null);   // o "Forte!"/"Fraca!" era da base anterior
   vib18(30);
   const b = c18gLista.children[i]; if (b) b.classList.add('sel');   // fica verde...
   setTimeout(() => { c18gFecharLista(); if (b) b.classList.remove('sel'); }, 320);   // ...e a lista encolhe
@@ -8986,7 +8991,7 @@ $id('c18gEscolher').addEventListener('click', () => {
   c18gAguaCorta();
   c18gEscolherUsado = true; maoTutParar();   // já usou o "Béquer" -> some a mãozinha
   vib18(15);
-  if (c18gLista.classList.contains('show')) c18gFecharLista(); else c18gAbrirLista();
+  if (c18gLista.classList.contains('show')) c18gFecharLista(); else { if (naComparacao()) c18gRotTxt(null); c18gAbrirLista(); }   // a lista ficaria por cima do "Fraca!"
 });
 
 // opções do exemplo do 1.8K (precisa rodar depois da definição do $id)
@@ -13113,7 +13118,7 @@ function c18PipetaInterativa() {   // 1min: pipeta fade in + interativa; igual a
 function tocarFaixaSuave(id) {
   const i = idxFaixa(id);
   if (i < 0) return;
-  faixaAtual = i; faixaTerminou = false;
+  faixaAtual = i; faixaTerminou = false; $id('c18gConvite').classList.remove('show');
   limparStory();
   const pb = $id('playBtn'); pb.classList.remove('jogar'); pb.style.display = 'none';   // cena interativa: sem play durante 1.8A/1.8B
   player.src = FAIXAS[i].arquivo;
@@ -14427,7 +14432,7 @@ const REPETE = {
     this.calaVoz();
     if (a === player) {
       if (faixaAtual < 0) return;
-      if (FAIXAS[faixaAtual].id === 'dialogo1.8G3' && c18gG3Var) { player.pause(); c18gRefazerComparacao(); return; }   // (v1.399) refaz a cena da comparação
+      if ((FAIXAS[faixaAtual].id === 'dialogo1.8G3' || (naComparacao() && faixaTerminou)) && c18gG3Var) { player.pause(); c18gRefazerComparacao(); return; }   // (v1.399) refaz a cena da comparação
       if (this.suave) tocarFaixaSuave(FAIXAS[faixaAtual].id); else tocarFaixa(faixaAtual);
       return;
     }
