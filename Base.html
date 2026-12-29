@@ -952,7 +952,7 @@
   @keyframes piscaOuvir { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   body:has(#dicaErro.show) #repete { display: none !important; }   /* o ↺ da narração sai enquanto a dica está à vista */
   /* o frasco errado balança; no 2º erro, o certo pulsa em âmbar */
-  #quiz1 .q1opt.treme, #quiz2 .q2opt.treme, #quiz3 .q3opt.treme, #quizAcido .q2opt.treme, #quiz4 .q4chip.treme, #quiz4 .q4slot.treme, #quizMini2 .qm2-opt.treme { animation: q1Treme .42s ease; }
+  #quiz1 .q1opt.treme, #quiz2 .q2opt.treme, #quiz3 .q3opt.treme, #quizAcido .q2opt.treme, #quiz4 .q4chip.treme, #quiz4 .q4slot.treme, #quizMini2 .qm2-opt.treme, #quizMini .qm-opt.treme { animation: q1Treme .42s ease; }
   @keyframes q1Treme { 0%, 100% { translate: 0; } 20% { translate: -9px; } 40% { translate: 8px; } 60% { translate: -6px; } 80% { translate: 4px; } }
   #quiz1 .q1opt.pista, #quiz2 .q2opt.pista, #quiz3 .q3opt.pista, #quizAcido .q2opt.pista, #quiz4 .q4chip.pista, #quizMini2 .qm2-opt.pista { animation: q1Pista 1.1s ease-in-out infinite; }
   @keyframes q1Pista { 0%, 100% { box-shadow: 0 0 0 rgba(245, 179, 1, 0); border-color: rgba(245, 179, 1, .5); } 50% { box-shadow: 0 0 26px rgba(245, 179, 1, .85); border-color: #f5b301; } }
@@ -2806,7 +2806,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.32.0</div>
+<div id="versao">v1.33.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -13429,7 +13429,7 @@ const QM_POOL = [
   { f: 'Ca(OH)2', t: 'pou' }, { f: 'Sr(OH)2', t: 'pou' }, { f: 'Ba(OH)2', t: 'pou' },
   { f: 'Fe(OH)3', t: 'ins' }, { f: 'Cu(OH)2', t: 'ins' }, { f: 'Al(OH)3', t: 'ins' }, { f: 'Zn(OH)2', t: 'ins' }, { f: 'Mg(OH)2', t: 'ins', exc: true }, { f: 'Be(OH)2', t: 'ins', exc: true },
 ];
-let qmQuestoes = [], qmIdx = 0, qmResp = false, qmAcertos = 0, qmToken = 0, qmUltimaCerta = true;
+let qmQuestoes = [], qmIdx = 0, qmResp = false, qmAcertos = 0, qmToken = 0, qmErrou = false, qmVez = 0;
 // (v1.32.0) a família do metal, embaixo do frasco ("Ba = 2A"); o amônio não é metal e não tem família
 const QM_FAM = { Na: '1A', K: '1A', Li: '1A', Rb: '1A', Cs: '1A', Be: '2A', Mg: '2A', Ca: '2A', Sr: '2A', Ba: '2A', Fe: '8B', Cu: '1B', Zn: '2B', Al: '3A' };
 // frasco grande com a fórmula em destaque (sem nome)
@@ -13463,9 +13463,9 @@ function iniciarQuizMini() {
   $id('qmFim').classList.remove('show');
 }
 function qmMostrar(i) {
-  qmIdx = i; qmResp = false;
+  qmIdx = i; qmResp = false; qmErrou = false;
   $id('qmNum').textContent = 'Questão ' + (i + 1);
-  quizMiniEl.querySelectorAll('.qm-opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado'); });
+  quizMiniEl.querySelectorAll('.qm-opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado', 'treme'); });
   qmRenderFrasco(qmQuestoes[i].f);
   const fr = $id('qmFrasco'); fr.classList.remove('sai'); void fr.offsetWidth; fr.classList.add('entra');   // entra dramático
   quizMiniEl.classList.add('show');
@@ -13478,23 +13478,23 @@ function qmUmaVez(audio, fn, fallbackMs) {
   if (audio) audio.addEventListener('ended', run); else run();
 }
 function qmResponder(val, btn) {
-  cortarAudiosQuiz();
-  if (qmResp || !quizMiniEl.classList.contains('show')) return; qmResp = true;
-  const acido = qmQuestoes[qmIdx], certo = (val === acido.t);
-  qmUltimaCerta = certo;
-  quizMiniEl.querySelectorAll('.qm-opt').forEach(b => b.disabled = true);
-  btn.classList.add(certo ? 'certo' : 'errado');
-  quizMiniEl.querySelector('.qm-opt[data-v="' + acido.t + '"]').classList.add('certo');   // destaca a correta
-  let feedback;
-  if (certo) {
-    qmAcertos++; playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete(); const elg = qmElogio(); tocarAudioQuiz(elg); feedback = elg;   // funfare + applause + confete + elogio aleatório
-  } else {
+  if (qmResp || btn.disabled || !quizMiniEl.classList.contains('show')) return;
+  cortarAudiosQuiz(); const vez = ++qmVez;
+  const base = qmQuestoes[qmIdx];
+  btn.disabled = true;
+  if (val !== base.t) {   // (v1.33.0) errou: a questão continua aberta. A escolhida fica vermelha, a dica toca e o aluno escolhe outra
+    qmErrou = true; btn.classList.add('errado', 'treme');
     playSfx('error'); playSfx('lowscore');
-    feedback = acido.t === 'sol' ? qmD16R : acido.t === 'pou' || acido.exc ? qmD16S : qmD16W;
-    const fb = feedback, tok = qmToken;
-    setTimeout(() => { if (tok === qmToken) tocarAudioQuiz(fb); }, 900);
+    const dica = base.t === 'sol' ? qmD16R : base.t === 'pou' || base.exc ? qmD16S : qmD16W, tok = qmToken;
+    setTimeout(() => { if (tok === qmToken && vez === qmVez) tocarAudioQuiz(dica); }, 900);
+    return;
   }
-  qmUmaVez(feedback, qmDepoisFeedback, certo ? 4000 : 11000);
+  qmResp = true;
+  quizMiniEl.querySelectorAll('.qm-opt').forEach(b => b.disabled = true);
+  btn.classList.add('certo');
+  if (!qmErrou) qmAcertos++;   // só conta ponto quem acerta de primeira
+  playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete(); const elg = qmElogio(); tocarAudioQuiz(elg);   // funfare + applause + confete + elogio aleatório
+  qmUmaVez(elg, qmDepoisFeedback, 4000);
 }
 function qmDepoisFeedback() {
   const proceder = () => {
@@ -13505,14 +13505,13 @@ function qmDepoisFeedback() {
     // o áudio (eesseaqui/maisesse) toca JUNTO com a troca do ácido: entra o próximo logo após o "sai" (0,5s), sem esperar o áudio terminar
     setTimeout(() => { if (tok === qmToken) qmMostrar(prox); }, 500);
   };
-  if (!qmUltimaCerta) { const tok = qmToken; setTimeout(() => { if (tok === qmToken) proceder(); }, 1000); }   // 1s de delay depois do 1.6W/1.6R
-  else proceder();
+  proceder();
 }
 function qmFimQuiz() {
   quizMiniEl.classList.remove('show');
   const nota = (qmAcertos / 6) * 10;
   $id('qmFimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('qmFimSub').textContent = qmAcertos + ' de 6 acertos';
+  $id('qmFimSub').textContent = qmAcertos + ' de 6 acertos de primeira';
   $id('qmFim').classList.add('show');
   playSfx('statistics');
   if (nota >= 6) festaConfete();
