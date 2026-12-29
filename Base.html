@@ -1276,6 +1276,7 @@
     font-family: system-ui, sans-serif; font-weight: 900; color: #fff; line-height: 1;
     font-size: clamp(46px, 15vw, 84px); margin: .3em 0 .55em; text-shadow: 0 3px 18px rgba(0, 0, 0, .55), 0 0 26px rgba(255, 93, 177, .25);
   }
+  #qff .qfffam { font-weight: 800; font-size: clamp(18px, 5vw, 26px); line-height: 1.2; color: #ffc233; margin-top: .55em; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
   #qff .qffformula sub { font-size: .56em; vertical-align: sub; }
   #qff .qffopts { display: flex; justify-content: center; gap: clamp(8px, 3vw, 16px); flex-wrap: wrap; }
   #qff .qffopt {
@@ -2802,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.5</div>
+<div id="versao">v1.38.6</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11792,7 +11793,8 @@ let qffIdx = 0, qffResp = false;
 function qffMostrar(idx) {
   qffIdx = idx; qffResp = false;
   const it = QF_FORCA[idx];
-  $id('qffformula').innerHTML = fmtFormula(it.f);
+  const sim = it.f.match(/^[A-Z][a-z]?/)[0];
+  $id('qffformula').innerHTML = fmtFormula(it.f) + '<div class="qfffam">' + sim + ' = ' + QM_FAM[sim] + '</div>';   // (v1.38.6) a família do metal embaixo da fórmula
   $id('qff').querySelectorAll('.qffopt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado'); });
 }
 // entra numa questão de força; 'saindo' = classe da questão anterior a remover
