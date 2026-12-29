@@ -262,7 +262,7 @@
   /* (v1.513) sumário redesenhado: painel de vidro escuro, alça, cabeçalho com contagem, itens em linhas arredondadas com selo numerado */
   #sheetOverlay {
     position: fixed; inset: 0; z-index: 69;
-    background: radial-gradient(ellipse at 50% 100%, rgba(9, 5, 7, .35), rgba(6, 2, 4, .7)); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+    background: radial-gradient(ellipse at 50% 100%, rgba(9, 5, 7, .35), rgba(6, 2, 4, .7));   /* (v1.38.9) sem desfoque: pesava na rolagem do celular */
   }
   #sheet {   /* fino e centralizado: a largura do maior título da lista */
     position: fixed; left: 50%; bottom: 0; z-index: 70;
@@ -290,7 +290,7 @@
   #sheetClose:hover { background: rgba(247, 217, 232, .16); }
   #sheetClose:active { transform: scale(.92); }
   #sheetList {
-    list-style: none; margin: 8px 0 0; padding: 4px 12px 18px; overflow-y: auto; counter-reset: sm;
+    list-style: none; margin: 8px 0 0; padding: 4px 12px 18px; overflow-y: auto; overscroll-behavior: contain; counter-reset: sm;
     border-top: 1px solid rgba(255, 93, 177, .14);
     scrollbar-width: thin; scrollbar-color: rgba(255, 93, 177, .45) transparent;
   }
@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.8</div>
+<div id="versao">v1.38.9</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6683,9 +6683,14 @@ function animate() {
 
   // (v1.514) enquanto as cadeias sobem, a câmera está parada atrás de um véu: o 3D é desenhado só 1 quadro em 3
   if (typeof cadeiasRAF !== 'undefined' && cadeiasRAF && (_quadro3d = (_quadro3d + 1) % 3)) return;
+  // (v1.38.9) com o sumário aberto a cena 3D para de ser desenhada (a imagem fica parada atrás): a lista rola leve. Girou a tela: desenha uma vez
+  const _tela = innerWidth + 'x' + innerHeight;
+  if (_sumAberto.contains('open') && _tela === _telaVista) return;
+  _telaVista = _tela;
   renderer.render(scene, camera);
 }
-let _quadro3d = 0;
+let _quadro3d = 0, _telaVista = '';
+const _sumAberto = document.getElementById('sheet').classList;
 animate();
 
 addEventListener('resize', () => {
@@ -8726,6 +8731,14 @@ $id('toqueTela').addEventListener('click', () => {
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.2') { tocarFaixa(idxFaixa('dialogo1.3')); return; }   // (v1.6.1) pula o 1.2 sem introdução
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cy') { tocarFaixa(idxFaixa('dialogo1.5C2')); return; }   // o acerto da carga pula a fala do erro
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
+});
+// (v1.38.9) o áudio não abriu: quase sempre é o app aberto há dias numa versão antiga, pedindo uma fala que já foi regravada com outro nome.
+// Recarrega uma vez (pega a versão nova e volta à mesma fala); se não resolver, avisa em vez de ficar mudo.
+player.addEventListener('error', () => {
+  if (faixaAtual < 0 || !player.getAttribute('src')) return;
+  let ha = 0; try { ha = +sessionStorage.getItem('bases-recarregou') || 0; } catch (e) {}
+  if (navigator.onLine && Date.now() - ha > 60000) { try { sessionStorage.setItem('bases-recarregou', Date.now()); location.reload(); return; } catch (e) {} }
+  showMsg(navigator.onLine ? 'O áudio não abriu. Feche o app e abra de novo.' : 'Sem internet: o áudio não abriu.');
 });
 player.addEventListener('ended', () => {
   animRetomar();   // fim NATURAL da faixa: as animações continuam (o freeze é só pro pause manual)
@@ -14736,7 +14749,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
       const naCapa = !$id('cover').classList.contains('saindo') && !(tut0CapaAberta && !faixaTerminou);   // o fim do tutorial também é capa
       if (faixaAtual < 0 || naCapa) { sessionStorage.removeItem(K); return; }
       sessionStorage.setItem(K, JSON.stringify({
-        i: faixaAtual, g: c18gEstado(), t: player.currentTime, fim: faixaTerminou, tocando: !player.paused,
+        i: faixaAtual, id: FAIXAS[faixaAtual].id, g: c18gEstado(), t: player.currentTime, fim: faixaTerminou, tocando: !player.paused,
         cam: { theta, phi, dist, target: [target.x, target.y, target.z] }
       }));
     } catch (e) {}
@@ -14746,6 +14759,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
   let s = null;
   try { s = JSON.parse(sessionStorage.getItem(K)); } catch (e) {}
   sessionStorage.removeItem(K);
+  if (s && s.id && idxFaixa(s.id) >= 0) s.i = idxFaixa(s.id);   // a versão nova pode ter a fala em outra posição da lista
   if (!s || !FAIXAS[s.i]) { preloadCapa(); return; }
   const cv = $id('cover'); cv.style.transition = 'none'; cv.classList.add('saindo');
   requestAnimationFrame(() => { cv.style.transition = ''; });
