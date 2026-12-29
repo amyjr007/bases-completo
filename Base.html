@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.0</div>
+<div id="versao">v1.18.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5033,7 +5033,7 @@ bancadaCom('bases');
 
 // 4º exemplo (1.3B3 a 1.3B7): a solução aquosa de amônia, sozinha ao lado da água. É líquida, então aqui a ferramenta é a pipeta
 const AMONIA_X = 2.5, amonia = { name: 'NH₃', pos: [AMONIA_X, 0.3, 1.5], locked: false, beaker: makeBeaker(1.1, 2.6, 0xe6f2fa, 0.5, 0.3) }, amoniaLista = [amonia];
-amonia.label = addLabel(amonia.beaker, [{ t: 'NH' }, { t: '3', sub: true }], 1.1, 2.6);
+amonia.label = addLabel(amonia.beaker, [{ t: 'NH' }, { t: '3', sub: true }], 1.1, 2.6, 'amônia');   // a etiqueta padrão dos outros frascos: a fórmula e, na faixa, o nome
 amonia.beaker.position.set(...amonia.pos); amonia.beaker.traverse(o => { if (o.isMesh) o.castShadow = true; }); amonia.beaker.visible = false; scene.add(amonia.beaker);
 function amoniaMontar() {   // a bancada do 4º exemplo já pronta (também pra quem volta ou repete a fala)
   bancadaCom('bases'); limparHmais(); limparNomesAcido(); limparRotuloAcido(); pipReagentes = reagents;
@@ -7255,6 +7255,7 @@ const EVENTOS = {
   ]),
   'dialogo1.3B6': () => rodarStory([
     { t: 0.0,  fn: () => { amoniaMontar(); pipette.visible = false; irParaCamera(camExp(CAM_13A), true, 900); } },
+    { t: 3.4,  fn: () => irParaCamera(innerWidth < innerHeight ? { theta: -0.012, phi: 1.534, dist: 19.6, target: [(WATER_X + AMONIA_X) / 2 - 0.2, 4.07, 0.8] } : { theta: -0.012, phi: 1.534, dist: 13.84, target: [-0.42, 4.07, 0.8] }, true, 1500) },   // "como é que a amônia": a câmera do professor (em pé, mais longe, pra caberem os dois frascos)
     { t: 13.2, fn: () => { $id('veuTut').classList.add('on'); escMostra('qsSim'); escMostra('qsNao'); } },   // "Você quer saber?": os dois botões
     { t: 13.9, fn: () => $id('querSaber').classList.add('pisca') },   // piscam até o aluno escolher
   ]),
