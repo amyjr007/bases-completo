@@ -1999,9 +1999,10 @@
     font-family: system-ui, sans-serif; font-size: clamp(14px, 4vw, 19px); font-weight: 800; letter-spacing: .3px;
     color: #fbe4f0; background: rgba(19, 9, 14, .72); border: 1.5px solid rgba(255, 93, 177, .5);
     padding: 10px 24px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
-    opacity: 0; pointer-events: none; transition: opacity .5s ease, border-color .2s ease, background .2s ease;
+    opacity: 0; pointer-events: none; transition: opacity .5s ease, border-color .2s ease, background .2s ease, filter .4s ease;
   }
   #c18gEscolher.show { opacity: 1; pointer-events: auto; }
+  #c18gEscolher.travado { filter: brightness(.1); cursor: default; pointer-events: none; }   /* (v1.38.2) enquanto não dá pra escolher: 90% mais escuro */
   #c18gEscolher.aberto { border-color: #ff5db1; background: rgba(43, 19, 31, .9); }
   #c18gLista {
     position: fixed; left: 12px; bottom: 92px; z-index: 60;
@@ -2799,7 +2800,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.1</div>
+<div id="versao">v1.38.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6656,6 +6657,7 @@ function animate() {
   projNomeAc(document.getElementById('c18dAlfa'), 5.4, 5.2);
   projNomeAc(document.getElementById('c18dForca'), 3.8, 3.85);
   projNomeAc(document.getElementById('c18dCorr'), -0.9, 4.9);
+  document.getElementById('c18gEscolher').classList.toggle('travado', c18gTravado);
   { const r = document.getElementById('c18gRot'); if (r && r.classList.contains('show')) { (innerWidth >= innerHeight ? _nomeVec.set(1.67, 1.53, 5.93) : _nomeVec.set(1.67, 7.5, 0.6)).project(camera); const pe = innerWidth < innerHeight, y = (-_nomeVec.y * 0.5 + 0.5) * innerHeight;   // (v1.404) celular: ao lado do béquer (posição do professor), sem descer até o "Toque na tela"
     r.style.left = ((_nomeVec.x * 0.5 + 0.5 + (pe ? 0.01 : 0)) * innerWidth) + 'px'; r.style.top = (pe ? Math.min(y + 0.31 * innerHeight, innerHeight - 178) : y) + 'px'; } }   // (v1.396) Forte!/Fraco!
   projNomeAc(document.getElementById('c18dA1'), -0.5, 4.7);        // α do NaOH e do NH₃, em cima de cada béquer
@@ -8963,7 +8965,7 @@ function c18gRefazerComparacao() {   // (v1.399) ↻ no 1.8G3: volta o 1º ácid
 function c18gModerado(i) { const f = C18G_ACIDOS[i].f; return f > 0.1 && f < 0.75; }
 // (v1.396) 1.8G3 forte/fraco: a mãozinha abre a lista e escolhe o ácido de força oposta; a fala espera a lâmpada acender (+0,5 s)
 let _c18gDemoT = 0;
-function c18gDemoAbrir(i) { c18gAbrirLista(); setTimeout(() => maoApontarEl(c18gLista.children[i]), 250); }
+function c18gDemoAbrir(i) { c18gRotTxt(null); c18gAbrirLista(); setTimeout(() => maoApontarEl(c18gLista.children[i]), 250); }
 function c18gDemoEscolher(i) {
   const ac = C18G_ACIDOS[i], b = c18gLista.children[i];
   if (b) b.classList.add('sel'); maoTutParar(); c18gRotTxt(null);
