@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.23.0</div>
+<div id="versao">v1.23.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4803,11 +4803,12 @@ function lousaEqAlum(ids = []) {   // 1.5C e o quiz da carga: as duas primeiras 
 // 1.5C2: a amônia com a água, embaixo das outras três. A água participa da reação, então não fica em cima da seta.
 // n-h1 e n-h2 = o H⁺ que passa da água pra amônia (em cima de uma e depois da outra)
 function lousaEqAmonia() {
-  const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, y = 562;
+  const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, y = 541;
   lousaEqAbrir(TIT_DISS, [..._linhasTres(''),
     { y, px: 20, festa: 1, pecas: [['n-nh3', 'NH_3', B, 0, 0, 'aq'], ['n-m1', '+', B, 4], ['n-agua', 'H_2O', B, 4, 0, 'l'], ['n-seta', '→', B, 4, 24], ['n-nh4', 'NH_4^+', C, 5, 0, 'aq'], ['n-m2', '+', B, 4], ['n-ohm', 'OH^−', A, 4, 0, 'aq']] },
     { y: y - 28, px: 18, sobre: 'n-agua', pecas: [['n-h1', 'H^+', C]] },
     { y: y - 28, px: 18, sobre: 'n-nh3', pecas: [['n-h2', 'H^+', C]] },
+    { y: y + 31, px: 19, pecas: [['n-nome', 'Equação de ionização', B]] },   // o nome desta, embaixo dela; o título do quadro não muda
   ]);
   lousaPronto(...NAOH_IDS, ...CALC_IDS, ...ALUM_IDS, 'f-carga');
 }
@@ -7495,7 +7496,7 @@ const EVENTOS = {
     { t: 48.1, fn: () => lousaLuzCarga('n-ohm') },                                // "uma negativa aqui"
     { t: 55.7, fn: () => lousaBrilha('n-nh3', 1.8) },                             // "o êni agá três é molecular"
     { t: 57.95, fn: () => lousaBrilha(['n-nh4', 'n-ohm'], 1.6) },                 // "Os íons se formaram"
-    { t: 67.1, fn: () => { lousaEq.titulo = 'Equação de ionização'; lousaTituloBrilha(); } },   // "é ionização!"
+    { t: 66.8, fn: () => { lousaEscreve('n-nome'); lousaBrilha('n-nome', 2.4); } },   // "é ionização!": o nome se escreve embaixo da equação
     { t: 69.3, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } },
   ]),
   'dialogo1.5D':  () => rodarStory([
