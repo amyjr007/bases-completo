@@ -2790,7 +2790,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.17.3</div>
+<div id="versao">v1.17.4</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6755,7 +6755,7 @@ const FAIXAS = [
   { id: 'dialogo1.3B1', arquivo: 'audios/dialogo1.3B1.mp3', titulo: 'Diálogo 1.3B1' },
   { id: 'dialogo1.3B2', arquivo: 'audios/dialogo1.3B2_v3.mp3', titulo: 'Diálogo 1.3B2', toque: true },
   { id: 'dialogo1.3B3', arquivo: 'audios/dialogo1.3B3.mp3', titulo: 'Diálogo 1.3B3', toque: true },
-  { id: 'dialogo1.3B4', arquivo: 'audios/dialogo1.3B4.mp3', titulo: 'Diálogo 1.3B4' },
+  { id: 'dialogo1.3B4', arquivo: 'audios/dialogo1.3B4_v2.mp3', titulo: 'Diálogo 1.3B4' },
   { id: 'dialogo1.3B5', arquivo: 'audios/dialogo1.3B5.mp3', titulo: 'Diálogo 1.3B5', toque: true },
   { id: 'dialogo1.3B6', arquivo: 'audios/dialogo1.3B6.mp3', titulo: 'Diálogo 1.3B6', toque: true },
   { id: 'dialogo1.3B7', arquivo: 'audios/dialogo1.3B7_v2.mp3', titulo: 'Diálogo 1.3B7', toque: true },
@@ -7233,9 +7233,9 @@ const EVENTOS = {
   ]),
   'dialogo1.3B4': () => rodarStory([
     { t: 0.0,  fn: () => { amoniaMontar(); mostrarNomeAcido(AMONIA_X, 'Amônia'); demoInterativo.ativo = false; irParaCamera(camExp(CAM_13A), true, 900); } },
-    { t: 8.4,  fn: esconderNomesFade },                             // silêncio: o nome sai do caminho da pipeta
-    { t: 9.0,  fn: pipetaProntaAmonia },                            // "Tá, agora desça a pipeta": aparece e libera a interação
-    { t: 9.7,  fn: () => { if (innerWidth >= innerHeight) irParaCamera(CAM_INTER, true, 1500); } },
+    { t: 9.7,  fn: esconderNomesFade },                             // silêncio: o nome sai do caminho da pipeta
+    { t: 10.3,  fn: pipetaProntaAmonia },                            // "Tá, agora desça a pipeta": aparece e libera a interação
+    { t: 11.0,  fn: () => { if (innerWidth >= innerHeight) irParaCamera(CAM_INTER, true, 1500); } },
   ]),
   'dialogo1.3B5': () => rodarStory([
     { t: 0.0,  fn: () => { const p = pipette.visible; amoniaMontar(); pipette.visible = p; irParaCamera(CAM_7, true, 1000); } },

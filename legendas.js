@@ -27,13 +27,13 @@ var LEGENDAS = {
     [8.48, 12.12, "Por isso, pela definição de Arrhenius, ela é uma base."],
     [12.12, 13.24, "Sacou?"]
   ],
-  "dialogo1.3B4": [
-    [0.0, 2.4, "Pura, a amônia é um gás."],
-    [2.4, 5.96, "Mas, aqui, a gente vai usar uma solução aquosa dela,"],
-    [5.96, 9.4, "ou seja, amônia dissolvida em água."],
-    [9.68, 12.56, "Tá, agora desça a pipeta até a amônia,"],
-    [12.56, 16.84, "toque na ponta pra encher e despeje na água, apertando a ponta de novo."],
-    [16.84, 18.04, "Vai lá!"]
+  "dialogo1.3B4_v2": [
+    [0.0, 3.84, "Só um detalhe: quando pura, a amônia é um gás."],
+    [3.84, 7.68, "Mas, aqui, a gente vai usar uma solução aquosa dela,"],
+    [7.68, 10.68, "ou seja, amônia dissolvida em água."],
+    [10.94, 13.84, "Tá, agora desça a pipeta até a amônia,"],
+    [13.84, 18.48, "toque na ponta pra encher e despeje na água, apertando a ponta de novo."],
+    [18.48, 19.64, "Vai lá!"]
   ],
   "dialogo1.3B3": [
     [0.0, 5.4, "Tá, antes de seguir, deixa eu te mostrar só mais um exemplo prático: a amônia."],
