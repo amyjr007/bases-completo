@@ -2005,12 +2005,12 @@
   #c18gEscolher.aberto { border-color: #ff5db1; background: rgba(43, 19, 31, .9); }
   #c18gLista {
     position: fixed; left: 12px; bottom: 92px; z-index: 60;
-    display: flex; flex-direction: column-reverse; align-items: stretch; gap: 6px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;   /* (v1.38.0) 8 opções: 2 colunas */
     transform-origin: bottom left; transform: scaleY(0);
     opacity: 0; pointer-events: none; transition: opacity .26s ease, transform .3s cubic-bezier(.2, .9, .3, 1.15);
   }
   #c18gLista.show { opacity: 1; pointer-events: auto; transform: scaleY(1); }   /* sobe (cresce pra cima) */
-  @media (orientation: landscape) { #c18gEscolher { left: calc(12px + 72vw); bottom: 50px; } #c18gLista { left: calc(12px + 72vw); bottom: 96px; } }   /* PC: à direita, perto do aparelho */
+  @media (orientation: landscape) { #c18gEscolher { left: calc(12px + 72vw); bottom: 50px; } #c18gLista { left: min(calc(12px + 72vw), calc(100vw - 290px)); bottom: 96px; } }   /* PC: à direita, perto do aparelho */
   /* (v1.37.2) fim da comparação forte/fraca: o convite em cima do botão "Béquer"; com a lista aberta, sai da frente */
   #c18gConvite {
     position: fixed; left: 12px; bottom: 102px; z-index: 59; pointer-events: none; max-width: 215px;
@@ -2799,7 +2799,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.37.2</div>
+<div id="versao">v1.38.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7741,8 +7741,8 @@ const EVENTOS = {
   'dialogo1.8G3forte': () => rodarStory([
     { t: 0.0,   fn: () => { c18gTravado = true; maoTutParar(); c18gFecharLista(); c18gRotTxt(null); } },   // trava tudo até o toque
     { t: 7.12,  fn: () => c18gRotTxt('Forte!') },              // "é bem forte!"
-    { t: 20.72, fn: () => c18gDemoAbrir(2) },                  // "Olha essa outra base": a mãozinha abre a lista e aponta o NH₄OH (fraca)
-    { t: 21.7,  fn: () => c18gDemoEscolher(2) },               // escolhe; o "Forte!" sai
+    { t: 20.72, fn: () => c18gDemoAbrir(4) },                  // "Olha essa outra base": a mãozinha abre a lista e aponta o NH₄OH (fraca)
+    { t: 21.7,  fn: () => c18gDemoEscolher(4) },               // escolhe; o "Forte!" sai
     { t: 23.1,  fn: c18gDemoEspera },                          // fim de "em comparação": espera a lâmpada + 0,5 s
     { t: 29.76, fn: () => c18gRotTxt('Fraca!') },             // "uma base fraca!"
   ]),
@@ -8389,17 +8389,38 @@ function c18gIniciar() {
   escurecerCena18g(true);                                             // -30% na iluminação durante toda a interação do 1.8G
   irParaCamera(innerWidth >= innerHeight ? { theta: -1.633, phi: 1.551, dist: 15.82, target: [1.77, 5.68, -0.03] } : { theta: -1.638, phi: 1.547, dist: 20.42, target: [1.73, 6.75, 0.84] }, true, 1500);   // PC: mais perto do aparelho; (v1.404) celular: posição do professor
 }
+// (v1.38.0) recarregou a página no teste de condutibilidade: o aparelho volta como estava (base, fonte, eletrodos, lista)
+function c18gEstado() { return { ac: C18G_ACIDOS.indexOf(c18gAcAtual), g3: C18G_ACIDOS.indexOf(c18gG3Ac), v: c18gG3Var, lig: fonte18Ligada, baixo: eletrodos18Baixo }; }
+function c18gRemontar(id, e, t, fim) {   // devolve true se remontou
+  if (!e || !/^dialogo1\.8(G[123]|H)/.test(id) || (id === 'dialogo1.8H' && (fim || t >= 14.6))) return false;
+  const comp = /G3(forte|fraco)$/.test(id), meio = comp && !fim;   // no meio da comparação, quem troca a base é a própria fala
+  c18gIniciar(); fade3D(aparelho18e, 1, 1);
+  c18g1Disparado = true; c18gG3Var = e.v; c18gG3Ac = C18G_ACIDOS[e.g3] || null;
+  if (e.lig || meio) { togglePower18(); snd18Click.pause(); }
+  if (id === 'dialogo1.8G1') return true;
+  c18g2Tocado = true; c18gEscolherUsado = true; $id('c18gEscolher').classList.add('show');
+  const ac = (meio && c18gG3Ac) || C18G_ACIDOS[e.ac]; if (ac) c18gTrocarLiquido(ac);
+  if (id === 'dialogo1.8G2') return true;
+  ele18Bloqueado = false; eleUsado = true; aguaLiberada = true;
+  if (e.baixo || meio) { eletrodos18Baixo = true; eletrodos18Grp.position.y = ELE18_Y_BAIXO; atualizarFios18e(); atualizarSeta18(); }
+  atualizarLampada18e();
+  return true;
+}
 function c18gEsconderEscolha() {
   const b = $id('c18gEscolher'), c = $id('c18gLista');
   if (b) b.classList.remove('show', 'aberto');
   if (c) c.classList.remove('show');
 }
-// lista de líquidos do 1.8G1 — f = fator de brilho: fortes 100%, fraca 1%. Só bases solúveis: as outras acenderiam pouco por outro motivo (dissolvem pouco)
+// lista de líquidos do 1.8G1 (f = brilho da lâmpada: fortes 100%, fracas 1%). (v1.38.0) mais 4 bases: LiOH, Ba(OH)₂, Mg(OH)₂ e Al(OH)₃
 const C18G_ACIDOS = [
-  { html: 'NaOH', parts: [{ t: 'NaOH' }], f: 1, nome: 'hidróxido de sódio' },                                                          // forte
-  { html: 'KOH', parts: [{ t: 'KOH' }], f: 1, nome: 'hidróxido de potássio' },                                                         // forte
-  { html: 'NH<sub>4</sub>OH', parts: [{ t: 'NH' }, { t: '4', sub: true }, { t: 'OH' }], f: 0.01, nome: 'hidróxido de amônio' },          // fraca
-  { html: 'H<sub>2</sub>O', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'O' }], f: 0, agua: true, nome: 'água' },   // H2O: só libera após a 1ª acesa; não conduz (f=0)
+  { html: 'NaOH', parts: [{ t: 'NaOH' }], f: 1, nome: 'hidróxido de sódio' },            // fortes
+  { html: 'KOH', parts: [{ t: 'KOH' }], f: 1, nome: 'hidróxido de potássio' },
+  { html: 'LiOH', parts: [{ t: 'LiOH' }], f: 1, nome: 'hidróxido de lítio' },
+  { html: 'Ba(OH)<sub>2</sub>', parts: [{ t: 'Ba(OH)' }, { t: '2', sub: true }], f: 1, nome: 'hidróxido de bário' },
+  { html: 'NH<sub>4</sub>OH', parts: [{ t: 'NH' }, { t: '4', sub: true }, { t: 'OH' }], f: 0.01, nome: 'hidróxido de amônio' },   // fracas
+  { html: 'Mg(OH)<sub>2</sub>', parts: [{ t: 'Mg(OH)' }, { t: '2', sub: true }], f: 0.01, nome: 'hidróxido de magnésio' },
+  { html: 'Al(OH)<sub>3</sub>', parts: [{ t: 'Al(OH)' }, { t: '3', sub: true }], f: 0.01, nome: 'hidróxido de alumínio' },
+  { html: 'H<sub>2</sub>O', parts: [{ t: 'H' }, { t: '2', sub: true }, { t: 'O' }], f: 0, agua: true, nome: 'água' },   // não conduz (f=0); só libera depois
 ];
 // (o wiring dos cliques do carrossel fica mais abaixo, depois da definição do $id)
 // 28s do 1.8F (junto com a virada de câmera): os béqueres, os nomes das soluções e os α saem em fade out
@@ -14700,7 +14721,7 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
       const naCapa = !$id('cover').classList.contains('saindo') && !(tut0CapaAberta && !faixaTerminou);   // o fim do tutorial também é capa
       if (faixaAtual < 0 || naCapa) { sessionStorage.removeItem(K); return; }
       sessionStorage.setItem(K, JSON.stringify({
-        i: faixaAtual, t: player.currentTime, fim: faixaTerminou, tocando: !player.paused,
+        i: faixaAtual, g: c18gEstado(), t: player.currentTime, fim: faixaTerminou, tocando: !player.paused,
         cam: { theta, phi, dist, target: [target.x, target.y, target.z] }
       }));
     } catch (e) {}
@@ -14714,12 +14735,15 @@ Velocidade.aplicar(player); Velocidade.botao(); LEGENDA.botao();
   const cv = $id('cover'); cv.style.transition = 'none'; cv.classList.add('saindo');
   requestAnimationFrame(() => { cv.style.transition = ''; });
   tocarFaixa(s.i);
+  const remontou = c18gRemontar(FAIXAS[s.i].id, s.g, s.t, s.fim);
+  if (remontou && s.fim) storyCues = [];   // a cena já está pronta: a fala não a refaz
   player.addEventListener('loadedmetadata', () => {
     try { player.currentTime = Math.min(s.t, player.duration || s.t); } catch (e) {}
     if (!s.tocando || s.fim) player.pause();
     // espera os eventos até ali dispararem e então salta a câmera para onde estava
-    setTimeout(() => irParaCamera(s.cam, false), 300);
-    if (s.fim) { faixaTerminou = true; setIconePlay(false); if (FAIXAS[s.i].toque) pedirToque(); else if (FAIXAS[s.i].ok) okMostrar(); else if (!/^dialogo1\.1Q/.test(FAIXAS[s.i].id)) $id('playBtn').style.display = ''; }
+    setTimeout(() => { irParaCamera(s.cam, false); animRetomar(); }, 300);   // e o que estava entrando em cena termina de entrar, mesmo com a fala parada
+    if (s.fim && (remontou || FAIXAS[s.i].id === 'dialogo1.8G')) player.dispatchEvent(new Event('ended'));   // mãozinha, convite ou OK, como no fim da fala
+    else if (s.fim) { faixaTerminou = true; setIconePlay(false); if (FAIXAS[s.i].toque) pedirToque(); else if (FAIXAS[s.i].ok) okMostrar(); else if (!/^dialogo1\.1Q/.test(FAIXAS[s.i].id)) $id('playBtn').style.display = ''; }
   }, { once: true });
 })();
 </script>
