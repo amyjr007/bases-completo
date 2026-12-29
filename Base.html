@@ -42,6 +42,7 @@
 
   /* ================= UI do Audiobook ================= */
   :root {
+    --luz: 0 0 .14em #ffd93b, 0 0 .5em #ffd93b, 0 2px 10px rgba(0, 0, 0, .55);   /* o destaque durante a fala: brilho amarelo + 10% (v1.21.0) */
     --base: #ff5db1;
     --base-2: #ee3092;
     --base-glow: rgba(255, 93, 177, 0.45);
@@ -625,9 +626,10 @@
     55%  { opacity: 1; transform: scale(1.3) translateY(0) rotate(0); }
     100% { opacity: 1; transform: scale(1); }
   }
+  .eqlinha .eqi.acesa { color: #fff6b8; text-shadow: var(--luz); }
   @keyframes eqPulsa {
     0%, 100% { transform: scale(1); color: #fbe4f0; }
-    50%      { transform: scale(1.45); color: #ffd27a; }
+    50%      { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
   }
   .eqlinha .seta { position: relative; margin: 0; }
   .eqlinha .seta .arrow { display: inline-block; }
@@ -1345,7 +1347,7 @@
   .dest.pulsar { animation: destPulsa .6s ease-in-out 2; }
   @keyframes destPulsa {
     0%, 100% { color: #fbe4f0; transform: scale(1);    text-shadow: 0 2px 16px rgba(0, 0, 0, .65); }
-    50%      { color: #ffb27a; transform: scale(1.18); text-shadow: 0 0 18px rgba(207, 106, 47, .95); }
+    50%      { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
   }
   .st-desc {
     font-size: clamp(19px, 5.2vw, 28px); font-weight: 600;
@@ -1616,9 +1618,9 @@
     text-shadow: 0 0 10px rgba(255, 60, 60, .85), 0 0 24px rgba(255, 30, 30, .6);
   }
   .c11a-nao .aga { display: inline-block; transform-origin: 85% 78%; transition: transform .35s cubic-bezier(.2, .9, .25, 1.35); }
-  .c11a-nao.agaGrande .aga { transform: scale(1.75); }
+  .c11a-nao.agaGrande .aga { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
   .c11b-nh3 .f { display: inline-block; transform-origin: 0 70%; transition: transform .35s cubic-bezier(.2, .9, .25, 1.35); }
-  .c11b-nh3.cresce .f { transform: scale(1.6); }
+  .c11b-nh3.cresce .f { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
   /* (v1.252) "⚠️ Exceções", logo acima das duas fórmulas */
   .c11a-exc {
     position: absolute; bottom: calc(63% + 26px); left: 0; right: 0; text-align: center; white-space: nowrap;
@@ -1685,7 +1687,7 @@
   /* ---- NOX variável (1.9E ao 3HW): fórmula com as cargas, tabela, peças do nome e os dois nomes ---- */
   #nv { position: fixed; inset: 0; z-index: 43; pointer-events: none; text-align: center; color: #fff; font-family: system-ui, sans-serif; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); overflow: hidden; }
   #nv .gr { transition: transform .4s cubic-bezier(.2, .9, .3, 1.5), color .3s ease; display: inline-block; transform-origin: center; }
-  #nv .gr.grande { transform: scale(1.34); }
+  #nv .gr.grande { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
   #nvLista { position: absolute; top: 29%; left: 0; right: 0; opacity: 0; transition: opacity .6s ease; }
   #nvLista.show { opacity: 1; }
   #nvLista .t { font-weight: 900; font-size: clamp(18px, 5vw, 30px); color: #ffd21e; margin-bottom: .5em; }
@@ -1708,8 +1710,9 @@
   #nvF #nvEq { left: 100%; translate: none; bottom: 100%; margin: 0 0 .1em .5em; }
   #nvF #nvOx.inc { color: transparent; text-shadow: none; width: 1.7em; height: 1.2em; box-sizing: border-box; border: 2px dashed #ffd21e; border-radius: 6px; }
   #nvF .cg.lento { animation: nvLento 1.4s ease-in-out infinite; } #nvF .cg.pulsa { animation: nvPulsa .7s ease 2; }
-  @keyframes nvLento { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.45); } }
-  @keyframes nvPulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.6); } }
+  @keyframes nvLento { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); filter: drop-shadow(0 0 7px #ffd93b); } }
+  @keyframes nvPulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); } }
+  #nvF .cg.inc.pulsa { animation-name: nvLento; }   /* a caixa vazia: só a borda brilha, a resposta não aparece */
   #nvAt { position: absolute; top: calc(29% + clamp(80px, 23vw, 125px)); left: 0; right: 0; padding: 0 14px; font-weight: 700; font-size: clamp(16px, 4.6vw, 25px); color: #ffd21e; transition: opacity .5s ease; }
   #nvTab { position: absolute; top: calc(29% + clamp(80px, 23vw, 100px)); left: 50%; translate: -50% 0; display: grid; grid-template-columns: auto auto auto auto; border-radius: 14px; padding: 6px 8px; opacity: 0; transform: translateX(-110vw); transition: opacity .3s ease, left .6s ease, transform .9s cubic-bezier(.2, .9, .3, 1.1);
     background: linear-gradient(180deg, rgba(23, 15, 19, .82), rgba(13, 9, 11, .78)); border: 1px solid rgba(247, 217, 232, .16); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
@@ -1730,7 +1733,7 @@
   #nvNome > div.show { opacity: 1; } #nvNome small { display: block; font-size: .42em; font-weight: 700; color: #f3c3dc; letter-spacing: .06em; text-transform: uppercase; }
   #nvT.oso { color: #6fb7ff; } #nvT.ico { color: #ff5c93; } #nvT.sep { margin-left: .3em; } #nvN2 .tx { color: #ffd21e; }
   #nvNome .pulse { animation: nomePulsa .7s ease; } #nvNome .caret { color: #fff; font-weight: 400; animation: caretBlink .8s steps(1) infinite; }
-  @keyframes nomePulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  @keyframes nomePulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); } }
   @media (min-aspect-ratio: 1/1) {   /* PC: a tela é baixa, então a tabela fica à esquerda e o nome à direita */
     #nvTab, #nvPecas, #nvAt { top: calc(24% + 118px); } #nvEx, #nvLista { top: calc(24% + 28px); }
     #nvNome { top: calc(24% + 185px); }
@@ -1746,7 +1749,7 @@
   }
   #c19fNox.show { opacity: 1; }
   #c19fNoxW { display: inline-block; transform-origin: center bottom; transition: transform .35s cubic-bezier(.2, .9, .3, 1.5), color .35s ease, text-shadow .35s ease; }   /* (v1.489) */
-  #c19fNoxW.brilho { transform: scale(1.35); color: #ffd21e; text-shadow: 0 0 12px rgba(255, 210, 30, .95), 0 0 26px rgba(255, 210, 30, .6); }
+  #c19fNoxW.brilho { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
   .nomOpcoes {
     position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
     z-index: 60; display: flex; gap: 14px; opacity: 0; pointer-events: none; transition: opacity .5s ease;
@@ -1799,16 +1802,17 @@
   #cena19 .c19-ex.sai { opacity: 0; }   /* ao trocar de exemplo, o anterior some em fade out (sem encolher) */
   #cena19 .c19-ex sub { font-size: .5em; }
   #cena19 .c19-ex .c19el { display: inline-block; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5), margin .45s ease; transform-origin: center bottom; }
-  #cena19 .c19-ex .c19el.grande { transform: scale(1.28); margin: 0 .24em; }   /* (v1.445) era 1.4 */
+  #cena19 .c19-ex .c19el.grande { transform: scale(1.1); margin: 0 .05em; color: #fff6b8 !important; text-shadow: var(--luz); }
   #cena19 .c19-nome {
     position: absolute; top: 60%; left: 7%; font-family: system-ui, sans-serif; font-weight: 800;
     font-size: clamp(20px, 5.6vw, 32px); color: #ffffff; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); white-space: nowrap;
   }
   /* (v1.435) cores que ligam regra, fórmula e nome: elemento = amarelo, ídrico = azul */
   #cena19 #c19fIdrico, #cena19 .c19-ex .c19el, #cena19 #c19w3 { color: #ffd21e; }   /* o metal em amarelo */
-  #cena19 .c19-ex .c19el.oh { color: inherit; } #cena19 .c19-ex .c19el.oh.grande { color: #ff9fd0; }
+  #cena19 .c19-ex .c19el.oh { color: inherit; }
   #cena19 .c19-nome { transition: scale .4s cubic-bezier(.2, .9, .3, 1.4); transform-origin: left center; }
-  @media (orientation: landscape) { #cena19 .c19-ex, #cena19 .c19-nome { left: 16%; } }   /* dentro do quadro */ #cena19 .c19-nome.grande { scale: 1.14; }
+  @media (orientation: landscape) { #cena19 .c19-ex, #cena19 .c19-nome { left: 16%; } }   /* dentro do quadro */ #cena19 .c19-nome.grande { scale: 1.1; }
+  #cena19 .c19-nome.grande, #cena19 .c19-nome.grande * { color: #fff6b8 !important; text-shadow: var(--luz); }
   #cena19 #c19Nome.junto #c19sp { display: none; }
   #cena19 .c19-nome .caret { color: #ffffff; font-weight: 400; animation: caretBlink .8s steps(1) infinite; }
   /* estantes fixas na "parede" (posição absoluta) — o zoom é um scale a partir da coluna direita */
@@ -1850,7 +1854,7 @@
   /* (v1.338) "hidrogênios" / "ionizáveis": a palavra do subtítulo brilha. A folga em volta é pra máscara de giz não cortar o brilho */
   #cena17 .c17-sub { padding: .7em 0; margin-top: -.7em; }
   #cena17 .c17-pal { display: inline-block; transition: scale .3s cubic-bezier(.2, .9, .3, 1.4), color .3s ease, text-shadow .3s ease; }
-  #cena17 .c17-pal.brilha { scale: 1.1; color: #ff8cc7; text-shadow: 0 0 .5em rgba(255, 93, 177, .75); }
+  #cena17 .c17-pal.brilha { scale: 1.1; color: #fff6b8; text-shadow: var(--luz); }
   #cena17 .c17-pal + .c17-pal { transform-origin: 0 50%; }   /* cresce pra direita: não cobre o H */
   /* ---- Cena do dialogo1.8: força dos ácidos (subtítulo "c)") ---- */
   #cena18 { position: fixed; inset: 0; z-index: 43; pointer-events: none; }
@@ -2048,17 +2052,17 @@
   #cena17 .c17-lab { transition: opacity .3s ease; }
   #cena17 .sem-nomes .c17-lab { opacity: 0; }   /* (v1.341) enquanto os Hₙ crescem no 1.7A, os nomes saem pra não ficar embaixo deles */
   #cena17 .c17-lab .fora { display: none; }
-  #cena17 .c17-h.brilha { color: #ffacd7; text-shadow: 0 0 .14em #ff5db1, 0 0 .5em #ff5db1, 0 2px 10px rgba(0, 0, 0, .55); animation: c17Brilho 1s ease-in-out infinite alternate; }
-  @keyframes c17Brilho { from { filter: brightness(1); } to { filter: brightness(1.25) drop-shadow(0 0 8px rgba(255, 93, 177, .9)); } }
+  #cena17 .c17-h.brilha { color: #fff6b8; text-shadow: var(--luz); animation: c17Brilho 1s ease-in-out infinite alternate; }
+  @keyframes c17Brilho { from { filter: brightness(1); } to { filter: brightness(1.25) drop-shadow(0 0 8px rgba(255, 217, 59, .9)); } }
   /* (v1.361) brilhos do 1.7A */
   #cena17 .c17-h, #cena17 .c17-an, #cena17 .c17-acH { transition: opacity .5s ease, transform .45s cubic-bezier(.2, .9, .3, 1.5), color .25s ease, text-shadow .25s ease; }
-  #cena17 .luz { color: #ffb8dd; text-shadow: 0 0 .14em #ff5db1, 0 0 .5em #ff5db1, 0 2px 10px rgba(0, 0, 0, .55); }
-  #cena17 .c17-lab.luz { scale: 1.3; transition: opacity .3s ease, scale .25s ease; }
+  #cena17 .luz, #cena17 .c17-ac.acesa, #cena17 .c17-h.acesa, #cena17 .c17-eacH.acesa { color: #fff6b8; text-shadow: var(--luz); }
+  #cena17 .c17-lab.luz { scale: 1.1; transition: opacity .3s ease, scale .25s ease; }
   #cena17 .c17-seta.apaga, #cena17 .c17-h.apaga, #cena17 .c17-plus.apaga, #cena17 .c17-an.apaga { opacity: .1 !important; }
   #cena17 .c17-for { display: inline-block; transform-origin: 100% 60%; transition: scale .35s ease, color .3s ease, text-shadow .3s ease; }
-  #cena17 .c17-for.grande { scale: 1.35; color: #ffb8dd; text-shadow: 0 0 .14em #ff5db1, 0 0 .5em #ff5db1, 0 2px 10px rgba(0, 0, 0, .55); }
+  #cena17 .c17-for.grande { scale: 1.1; color: #fff6b8; text-shadow: var(--luz); }
   #cena17 .c17-lab.destaca { animation: c17Destaca 1.7s ease-in-out; }
-  @keyframes c17Destaca { 0%, 100% { scale: 1; color: #ff5db1; } 20%, 70% { scale: 1.5; color: #ffb8dd; text-shadow: 0 0 .2em #ff5db1, 0 0 .7em #ff5db1; } }
+  @keyframes c17Destaca { 0%, 100% { scale: 1; color: #ff5db1; } 20%, 70% { scale: 1.1; color: #fff6b8; text-shadow: var(--luz); } }
   /* ---- dialogo1.7A: alerta + 3 exceções (amarelo brilhante) ---- */
   #cena17 .c17-alerta {
     position: absolute; top: 21.5%; left: 0; right: 0; text-align: center;
@@ -2097,7 +2101,7 @@
   #cena17 .c17-eacH { display: inline-block; transform-origin: 100% 60%; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); }
   #cena17 .c17-eseta { justify-self: center; position: relative; display: inline-block; padding: 0 .12em; }
   #cena17 .c17-eh { justify-self: start; display: inline-block; position: relative; padding: 0 .26em 0 .22em; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); }
-  #cena17 .c17-eh.brilha { color: #ffacd7; text-shadow: 0 0 .14em #ff5db1, 0 0 .5em #ff5db1; animation: c17Brilho 1s ease-in-out infinite alternate; }
+  #cena17 .c17-eh.brilha { color: #fff6b8; text-shadow: var(--luz); animation: c17Brilho 1s ease-in-out infinite alternate; }
   #cena17 .c17-eplus { justify-self: center; }
   #cena17 .c17-ean { justify-self: start; display: inline-block; transform-origin: 0 60%; transition: transform .45s cubic-bezier(.2, .9, .3, 1.5); }
   @media (orientation: portrait) { #cena17 .c17-exc-eqs { translate: 0 4.3vh; scale: 1.22; } }   /* (v1.408) celular: posição e tamanho do professor */
@@ -2109,12 +2113,13 @@
   #cena17 .c17-an, #cena17 .c17-ean { color: #a9d4ff; } #cena17 .c17-h, #cena17 .c17-eh { color: #ff9fd0; }   /* cátion azul, OH⁻ rosa */
   #cena17 .c17-h, #cena17 .c17-eh { transform-origin: 0 60%; }
   #cena17 .c17-edois { display: inline-block; transition: scale .35s cubic-bezier(.2, .9, .3, 1.5), color .3s ease, text-shadow .3s ease; transform-origin: 0 40%; }
-  #cena17 .c17-edois.luz2 { scale: 2; color: #ff8cc7; text-shadow: 0 0 .3em #ff5db1; }
+  #cena17 .c17-edois.luz2 { scale: 1.1; color: #fff6b8; text-shadow: var(--luz); }
+  #cena17 .c17-edois { transition: scale .35s, translate .35s, color .3s, text-shadow .3s; } #cena17 .c17-luzoh + .c17-edois { translate: .28em 0; }   /* o 2 abre espaço pro OH aceso */
   #cena17 .c17-eabre { position: absolute; left: 100%; top: 0; margin-left: .7em; display: flex; gap: .55em; opacity: 0; transition: opacity .35s ease; color: #ff9fd0; }
   #cena17 .c17-eabre b { font-weight: 800; padding: 0 .28em; border-radius: .3em; background: rgba(255, 93, 177, .18); box-shadow: 0 0 0 2px rgba(255, 93, 177, .55); transform: translateX(-1.6em) scale(.4); transition: transform .6s cubic-bezier(.2, .9, .3, 1.4); }
   #cena17 .c17-eabre b + b { transform: translateX(-3.4em) scale(.4); transition-delay: .3s; }
   #cena17 .c17-eabre.on { opacity: 1; } #cena17 .c17-eabre.on b { transform: none; }
-  #cena17 .c17-luzoh { color: #ff8cc7; text-shadow: 0 0 .16em #ff5db1, 0 0 .5em #ff5db1; }   /* o OH da fórmula brilha (sem crescer: não cobre o metal) */
+  #cena17 .c17-luzoh { display: inline-block; transform-origin: 0 60% !important; scale: 1.1; color: #fff6b8; text-shadow: var(--luz); }   /* o OH da fórmula brilha */
   #cena17 .c17-acH, #cena17 .c17-eacH { transition: transform .45s cubic-bezier(.2, .9, .3, 1.5), color .3s ease, text-shadow .3s ease !important; }
   #cena17 .c17-erow:not(.na-tela) .c17-eac { opacity: 0 !important; }
   #cena17 .c17-ebase.reag .c17-elab { right: auto; left: 0; }   /* a amônia fica na beira da tela do celular: o nome começa nela */
@@ -2590,7 +2595,7 @@
   #lupa .lab3d.cl { color: #0b3350; text-shadow: none; }
   #lupa .fundo .lab3d.cl { color: #fff; scale: 1.35; text-shadow: 0 0 .3em rgba(0, 40, 70, .9); }
   #lupa .lab3d.na { color: #fff; text-shadow: 0 0 .15em rgba(0, 40, 70, .7); }   /* (v1.309) cátion que não é H⁺ (Na⁺), na questão 2 do quiz */
-  #lupa .brilha .ion:not(.cl) { color: #ffe0f0; scale: 1.22; text-shadow: 0 0 .18em #ffb8dd, 0 0 .45em #ff7ec1, 0 0 .9em #ff5db1; }
+  #lupa .brilha .ion:not(.cl) { color: #ffe0f0; scale: 1.1; text-shadow: 0 0 .18em #ffb8dd, 0 0 .45em #ff7ec1, 0 0 .9em #ff5db1; }
   #lupa .brilha .ion.nco { color: #fff; scale: 1; text-shadow: 0 0 .15em rgba(0, 40, 70, .7); }   /* 1.8B: só os H⁺ brilham */
   #lupa.c18 .ion.cl, #lupa.c18 .ion.nco { transition: filter .4s ease; }
   #lupa.c18 .brilha .ion.cl, #lupa.c18 .brilha .ion.nco { filter: brightness(.45) opacity(.3); }   /* (v1.369) 1.8B: enquanto os H⁺ brilham, as moléculas e os NCO⁻ ficam escurecidos */
@@ -2796,7 +2801,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.20.1</div>
+<div id="versao">v1.21.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4606,6 +4611,7 @@ function lousaTamanho(id, para) {
   if (!lousaEqOn) return;
   const alvos = [].concat(id).map(i => i.endsWith('^') ? _lousaPeca(i.slice(0, -1)).carga : _lousaPeca(i));
   const muda = (p, v) => { p.e0 = _lousaEscala(p); p.e1 = v; p.eT = animNow(); };
+  if (para > 1) para = 1.1;   // (v1.21.0) o destaque do app todo: brilho amarelo + 10%, no lugar de crescer muito
   if (para > 1) for (const l of lousaEq.linhas) for (const q of l.pecas) for (const r of [q, q.carga]) if (!alvos.includes(r) && r.e1 > 1) muda(r, 1);
   alvos.forEach(r => muda(r, para)); _lousaEqAnda();
 }
@@ -4649,8 +4655,9 @@ function lousaTituloBrilha() { if (!lousaEqOn) return; lousaEq.brilhoT = animNow
 // (v1.20.0, teste no 1.5A2) a peça brilha e cresce 10% por "seg" segundos; o estado físico, (aq) ou (s), não brilha
 function lousaBrilha(ids, seg) { if (!lousaEqOn) return; [].concat(ids).forEach(id => { const p = _lousaPeca(id); p.brT = animNow(); p.brD = seg * 1000; }); _lousaEqAnda(); }
 const _suave = u => u * u * (3 - 2 * u);
-function _lousaLuz(p) { const d = p.brT == null ? 9e9 : animNow() - p.brT; return d < p.brD ? _suave(Math.max(0, Math.min(1, d / 250, (p.brD - d) / 300))) : 0; }   // 0 a 1: o brilho da peça agora
-function _lousaLuzC(p) { const d = p.luzT == null ? 9e9 : animNow() - p.luzT; return d < 1600 ? _suave(Math.max(0, Math.min(1, d / 250, (1600 - d) / 400))) : 0; }   // e o da carga
+const _luzEscala = p => Math.max(0, Math.min(1, (_lousaEscala(p) - 1) * 10));   // o brilho acompanha o tamanho do lousaTamanho: 1 = apagada, 1,1 = acesa
+function _lousaLuz(p) { const d = p.brT == null ? 9e9 : animNow() - p.brT; return d >= p.brD || p.brT == null ? _luzEscala(p) : _suave(Math.max(0, Math.min(1, d / 250, (p.brD - d) / 300))); }   // 0 a 1: o brilho da peça agora
+function _lousaLuzC(p) { const d = p.luzT == null ? 9e9 : animNow() - p.luzT; return d < 1600 ? _suave(Math.max(0, Math.min(1, d / 250, (1600 - d) / 400))) : _luzEscala(p.carga); }   // e o da carga
 function lousaLuzCarga(id) { if (!lousaEqOn) return; _lousaPeca(id).luzT = animNow(); _lousaEqAnda(); }   // a carga da peça brilha por 1,6 s
 // 1.5A2: "e se tivesse mais OH⁻?": n OH⁻ e a carga n+ no cátion, ao mesmo tempo (n = 1: a equação certa de volta)
 function lousaCargaHip(n) {
@@ -4663,12 +4670,11 @@ function lousaCargaSobe() {   // a fala espera: 3OH⁻ e 3+, depois 4OH⁻ e 4+ 
   const l = lousaEq.linhas; falaEspera(2600); lousaCargaHip(3);
   [[1000, 4], [2000, 1]].forEach(([ms, n]) => setTimeout(() => { if (lousaEqOn && lousaEq.linhas === l) { lousaCargaHip(n); } }, ms));
 }
-function lousaEqCarga(p) { return _lousaEscala(p.carga); }
 function _lousaEscala(p) { const k = Math.min(1, Math.max(0, (animNow() - p.eT) / 450)); return p.e0 + (p.e1 - p.e0) * (1 - Math.pow(1 - k, 3)); }
 function _gizPeca(x, p, px, cx, y, n) {   // desenha n letras (n = null: só mede) e devolve a largura
   const ler = []; let modo = '';
   for (const ch of p.txt) { if (ch === '_' || ch === '^') { modo = ch; continue; } ler.push([ch, modo]); modo = ''; }
-  const luz = _lousaLuzC(p), qe = lousaEqCarga(p) * (1 + 0.1 * luz), fonte = m => { x.font = '700 ' + (m ? px * 0.66 * (m === '^' ? qe : 1) : px) + 'px system-ui, Segoe UI, sans-serif'; };
+  const luz = _lousaLuzC(p), qe = 1 + 0.1 * luz, fonte = m => { x.font = '700 ' + (m ? px * 0.66 * (m === '^' ? qe : 1) : px) + 'px system-ui, Segoe UI, sans-serif'; };
   const ls = ler.map(([ch, m]) => { fonte(m); return x.measureText(ch).width; }), tot = ls.reduce((a, b) => a + b, 0);
   if (n == null) return tot;
   let q = cx - tot / 2;
@@ -4692,7 +4698,7 @@ function _lousaEqPasso() {
   const ag = animNow(), x = _folhaLimpa(true), onde = lousaEq.onde;
   let mexe = false, br = 0, apagador = null;
   const linha = (l, quais) => {
-    const med = l.pecas.map(p => { const e = _lousaEscala(p) * (1 + 0.1 * _lousaLuz(p)); if (ag - p.eT < 450 || ag - p.carga.eT < 450 || (p.luzT != null && ag - p.luzT < 1700)) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
+    const med = l.pecas.map(p => { const e = 1 + 0.1 * _lousaLuz(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450 || (p.luzT != null && ag - p.luzT < 1700)) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
     // com uma peça aumentada, a linha pode passar da borda da folha (no celular o "M" do Mg(OH)₂ cortava): aí ela toda encolhe um pouco e cabe
     const fixo = l.pecas.reduce((a, p, i) => a + p.gap + med[i].st, 0), cabe = (FW - 46 - fixo) / med.reduce((a, m) => a + m.w - m.st, 0);
     if (cabe < 1 && (med.some(m => m.e > 1) || l.pecas.some(p => p.hip || _lousaEscala(p.carga) > 1))) med.forEach(m => { m.e *= cabe; m.w = (m.w - m.st) * cabe + m.st; });
@@ -4723,9 +4729,9 @@ function _lousaEqPasso() {
         if (estado) _estPinta(x, p, px, cx - st / 2 + lg / 2, y, n - nt);
       };
       x.save(); x.globalAlpha = op; pinta();
-      if (p.brT != null) {
-        const b = _lousaLuz(p); if (ag - p.brT < p.brD + 50) mexe = true;
-        if (b > 0.02) { const cor = p.cor; x.globalAlpha = op * b; p.cor = '#fff6b8'; x.shadowColor = '#ffd93b'; x.shadowBlur = 46; pinta(false); pinta(false); pinta(false); p.cor = cor; x.shadowColor = 'transparent'; x.globalAlpha = op; }
+      {
+        const b = _lousaLuz(p); if (p.brT != null && ag - p.brT < p.brD + 50) mexe = true;
+        if (b > 0.02) { const cor = p.cor; x.globalAlpha = op * b; p.cor = '#fff6b8'; x.shadowColor = '#ffd93b'; x.shadowBlur = 46; for (let r = p.txt[0] === '^' ? 7 : 3; r--;) pinta(false); p.cor = cor; x.shadowColor = 'transparent'; x.globalAlpha = op; }
       }
       if (l.festa && lousaEq.festaT != null) {   // o brilho corre a equação duas vezes, da esquerda pra direita
         const d = ag - lousaEq.festaT - (i + l.festa - 1) * 130; if (d < 2400) mexe = true;
@@ -7526,8 +7532,8 @@ const EVENTOS = {
   'dialogo1.7A':  () => rodarStory([
     { t: 0.0,  fn: c17aIniciar },                                  // as 4 equações do 1.7 na tela
     { t: 5.7,  fn: () => c17aTodosH(true) },                        // "o número de OH na fórmula": crescem os (OH) das fórmulas
-    { t: 8.1,  fn: () => { c17aTodosH(false); c17aTodosHp(1.35); } },  // "o número de hidróxidos liberados": eles diminuem e crescem os OH⁻
-    { t: 10.3, fn: () => c17aTodosHp(1) },
+    { t: 8.1,  fn: () => { c17aTodosH(false); c17aTodosHp(true); } },  // "o número de hidróxidos liberados": eles diminuem e crescem os OH⁻
+    { t: 10.3, fn: () => c17aTodosHp(false) },
     { t: 14.5, fn: c17aAlerta },                                   // "Mas tem dois cuidados": "⚠️ Alerta!" abaixo do "b)"
     { t: 15.1, fn: c17aExcecoes },                                 // somem as 4 equações (fade); entra o título
     { t: 18.4, fn: () => c17aEntra(0) },                           // "o parêntese": Ba(OH)₂
@@ -10450,7 +10456,7 @@ function esconderEqTitulo() { $id('eqTitulo').classList.remove('show'); }
 // helpers agnósticos de linha (data-k/data-g são únicos entre #eqLinha e #eqLinha2)
 const _eqEl = k => document.querySelector('.eqlinha .eqi[data-k="' + k + '"]');
 function _limparLinha(el) {
-  el.querySelectorAll('.eqi').forEach(e => { e.classList.remove('on', 'enfase'); e.style.cssText = ''; });
+  el.querySelectorAll('.eqi').forEach(e => { e.classList.remove('on', 'enfase', 'acesa'); e.style.cssText = ''; });
   el.querySelectorAll('.anot, .marca, .errado-wrap, .carga').forEach(e => { e.classList.remove('on', 'fadeout'); e.style.cssText = ''; });
   el.querySelectorAll('.grp').forEach(e => { e.style.animation = ''; });
 }
@@ -10475,10 +10481,10 @@ function eqEnfase(k) { eqPulso(k, 2); }
 function eqMaior(k) {
   const e = _eqEl(k); if (!e) return;
   e.style.transition = 'none'; e.style.animation = 'none'; e.style.transform = 'scale(1)'; void e.offsetWidth;
-  e.style.transition = 'transform .45s cubic-bezier(.2, .9, .3, 1.5)'; e.style.transform = 'scale(1.35)';
+  e.style.transition = 'transform .45s cubic-bezier(.2, .9, .3, 1.5), color .3s ease, text-shadow .3s ease'; e.style.transform = 'scale(1.1)'; e.classList.add('acesa');
 }
 // volta ao tamanho normal (desfaz o eqMaior)
-function eqNormal(k) { const e = _eqEl(k); if (!e) return; e.style.transition = 'transform .45s cubic-bezier(.2, .9, .3, 1.5)'; e.style.transform = 'scale(1)'; }
+function eqNormal(k) { const e = _eqEl(k); if (!e) return; e.style.transition = 'transform .45s cubic-bezier(.2, .9, .3, 1.5), color .3s ease, text-shadow .3s ease'; e.style.transform = 'scale(1)'; e.classList.remove('acesa'); }
 // rótulos anotados (molecula, ions, cation, anion) com entrada dramática
 function anotShow(k) { const e = document.querySelector('.eqlinha .anot[data-k="' + k + '"], .eqlinha .marca[data-k="' + k + '"]'); if (e) e.classList.add('on'); }
 // forma ERRADA "H₂⁺" (vermelho + ⚠) e a carga "2−" do CO₃²⁻ (2ª equação)
@@ -12546,12 +12552,13 @@ function q16Desenha(lado) {
   if (G.k > 0) {   // o nome, em giz
     c.save(); c.beginPath(); c.rect(0, 0, W, hc); c.clip();
     let px = hc * 0.44; const linhas = G.nome.split('\n'), fonte = () => { c.font = '800 ' + Math.round(px) + 'px system-ui, Segoe UI, sans-serif'; };
+    if (G.br > 0) px *= 1 + 0.1 * G.br;   // o destaque: brilho + 10%
     fonte(); const maior = Math.max(...linhas.map(l => c.measureText(l).width)); if (maior > W * 0.96) { px *= W * 0.96 / maior; fonte(); }
     c.textBaseline = 'middle'; c.textAlign = 'left';
     let k = G.k;
     const escreve = () => { k = G.k; linhas.forEach((l, i) => { const p = l.slice(0, Math.max(0, k)); k -= l.length + 1; c.fillText(p, (W - c.measureText(l).width) / 2, hc * 0.5 + (i - (linhas.length - 1) / 2) * px * 1.02); }); };
     c.fillStyle = '#fd7fc0'; escreve();
-    if (G.br > 0) { c.globalAlpha = G.br; c.shadowColor = '#ffacd7'; c.shadowBlur = 60 * G.br; c.fillStyle = '#ffb8dd'; escreve(); escreve(); }
+    if (G.br > 0) { c.globalAlpha = G.br; c.shadowColor = '#ffd93b'; c.shadowBlur = 60 * G.br; c.fillStyle = '#fff6b8'; escreve(); escreve(); }
     c.globalAlpha = 1; c.shadowBlur = 0;
     c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(GRAO_GIZ, 'repeat'); c.fillRect(0, 0, W, hc);   // o grão do giz
     c.restore();
@@ -12733,7 +12740,7 @@ function c17Luz() {
 let c17LuzRAF = 0;
 function c17LuzAnda() { cancelAnimationFrame(c17LuzRAF); const passo = () => { if (c17Luz()) c17LuzRAF = requestAnimationFrame(passo); }; passo(); }
 function c17Palavra(n) { cena17El.querySelectorAll('.c17-pal').forEach((p, i) => p.classList.toggle('brilha', i === n)); }   // 0 = o OH⁻ do subtítulo, -1 = nenhuma
-function c17Brilha(i) { const e = c17q('h' + i); e.style.transform = 'scale(1.4)'; e.classList.add('brilha'); }
+function c17Brilha(i) { const e = c17q('h' + i); e.style.transform = 'scale(1.1)'; e.classList.add('brilha'); }
 function c17Feito(i) { c17Normal('h' + i); c17q('h' + i).classList.remove('brilha'); c17Linha(i, '.c17-lab')[0].classList.add('destaca'); playSfx('yes'); }
 // as quatro equações na tela, com os nomes das n primeiras já escritos (começo do 1.71, 1.72, 1.73 e 1.7A)
 function c17Pronto(n) {
@@ -12748,8 +12755,8 @@ function c17Pronto(n) {
   const subB = cena17El.querySelector('.c17-sub'); subB.classList.add('show'); subB.style.transition = 'none'; subB.style.transform = 'none'; subB.style.opacity = '1';
 }
 const c17q = k => cena17El.querySelector('[data-k="' + k + '"]');
-function c17Maior(k) { const e = c17q(k); if (e) e.style.transform = 'scale(1.5)'; }
-function c17Normal(k) { const e = c17q(k); if (e) e.style.transform = 'scale(1)'; }
+function c17Maior(k) { const e = c17q(k); if (e) { e.style.transform = 'scale(1.1)'; e.classList.add('acesa'); } }
+function c17Normal(k) { const e = c17q(k); if (e) { e.style.transform = 'scale(1)'; e.classList.remove('acesa'); } }
 // (v1.336) os títulos desta parte são da tela e só caem no lugar certo com a câmera no quadro inteiro (CAM_2). Vindo do Sumário, a câmera
 // ainda está em outra cena (ou no enquadramento do 1.6) e faltam os títulos: arruma tudo. subA: o "a)" está na tela (é ele que o "b)" empurra)
 function c17Quadro(subA) {
@@ -12832,7 +12839,7 @@ function c17aNomeParte(i, a, b, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab:not(
 function c17aFalso(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-efalso .c17-l'), t0, t1); }
 function c17aRisca(i) { c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('riscado')); }
 function c17aFalsoSai(i) { c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('sai')); }
-function c17aBrilha(i) { const e = c17q('eh' + i); e.style.transform = 'scale(1.4)'; e.classList.add('brilha'); }
+function c17aBrilha(i) { const e = c17q('eh' + i); e.style.transform = 'scale(1.1)'; e.classList.add('brilha'); }
 function c17aFeito(i) { c17Normal('eh' + i); c17q('eh' + i).classList.remove('brilha'); }   // o nome não cresce (v1.343)
 // t0: prepara a cena (garante as 4 equações do 1.7 visíveis) e monta as exceções escondidas
 function c17aIniciar() {
@@ -12842,10 +12849,10 @@ function c17aIniciar() {
 function c17aAlerta() { $id('c17Alerta').classList.add('show'); }          // alerta chamativo abaixo do "b)"
 function c17aLuzOH(k, on) { const e = c17q(k); if (e) e.classList.toggle('c17-luzoh', on); }   // o OH da fórmula brilha
 function c17aTodosH(on) { C17_EQS.forEach((e, i) => c17aLuzOH('acH' + i, on)); }
-function c17aTodosHp(escala) { C17_EQS.forEach((e, i) => { const el = c17q('h' + i); if (el) el.style.transform = 'scale(' + escala + ')'; }); }      // ... e todos os H⁺
+function c17aTodosHp(on) { C17_EQS.forEach((e, i) => (on ? c17Maior : c17Normal)('h' + i)); }      // ... e todos os OH⁻
 function c17aExcecoes() { $id('c17eqs').classList.add('sumindo'); $id('c17ExcTit').classList.add('show'); }   // some as 4 equações; entra "2 cuidados pra contar certo!"
 function c17aReset() {
-  cena17El.querySelectorAll('.luz, .apaga, .grande').forEach(e => e.classList.remove('luz', 'apaga', 'grande'));
+  cena17El.querySelectorAll('.luz, .apaga, .grande, .acesa').forEach(e => e.classList.remove('luz', 'apaga', 'grande', 'acesa'));
   $id('c17eqs').classList.remove('sumindo', 'sem-nomes');
   $id('c17Alerta').classList.remove('show');
   $id('c17ExcTit').classList.remove('show');
