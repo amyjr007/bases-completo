@@ -1568,15 +1568,15 @@ var LEGENDAS = {
   "dialogo1.5Cy_v3": [
     [0.08, 3.72, "Perfeito! Parabéns, você entendeu!"]
   ],
-  "dialogo1.5": [
-    [0.0, 3.04, "Muito bem! Base na água libera íons."],
-    [3.04, 4.56, "Isso a gente já sabe."],
-    [4.56, 8.92, "Agora, precisamos aprender a representar isso numa equação química,"],
-    [8.92, 12.52, "a chamada equação de dissociação iônica."],
-    [12.77, 17.12, "Repare que o nome é diferente do dos ácidos, que era ionização."],
-    [17.12, 19.36, "Daqui a pouco eu te explico por quê, tá bom?!"],
-    [19.36, 23.04, "E, como nos ácidos, a gente vai usar a forma simplificada,"],
-    [23.04, 25.48, "do jeito que Arrhenius escrevia."]
+  "dialogo1.5_v2": [
+    [0.0, 6.0, "Muito bem. Base na água libera íons, e os ânions sempre serão o OH⁻."],
+    [6.0, 7.52, "Isso a gente já sabe."],
+    [7.52, 11.88, "Agora, precisamos aprender a representar isso numa equação química,"],
+    [11.88, 17.16, "que, no caso das bases, a gente chama de equação de dissociação iônica."],
+    [17.42, 21.6, "Repare que o nome é diferente do dos ácidos, que era ionização."],
+    [21.6, 23.92, "Daqui a pouco eu te explico por quê, tá bom?!"],
+    [23.92, 27.52, "E, como nos ácidos, a gente vai usar a forma simplificada,"],
+    [27.52, 30.04, "do jeito que Arrhenius escrevia."]
   ],
   "dialogo1_v7": [
     [0.00, 5.12, "Certo, vamo começar nossa aula já abordando uma questão-chave sobre esse assunto:"],

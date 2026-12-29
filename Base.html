@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.3</div>
+<div id="versao">v1.18.4</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6772,7 +6772,7 @@ const FAIXAS = [
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v3.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
-  { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5.mp3',   titulo: 'Diálogo 1.5', toque: true },
+  { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v4.mp3',  titulo: 'Diálogo 1.5B', toque: true },
@@ -7303,8 +7303,8 @@ const EVENTOS = {
     { t: 0.4, fn: () => irParaCamera(CAM_7, true, 1200) },         // aproxima da solução (na cena só a água)
     { t: 0.9, fn: lupaEntrar },                                    // "Base na água": a lupa
     { t: 1.9, fn: () => lupaIons() },                                 // "libera íons": OH⁻ e Na⁺, os do primeiro exemplo do quadro (NaOH)
-    { t: 7.2, fn: lupaSair },                                      // some em fade antes de a câmera virar
-    { t: 8.2, fn: () => irParaCamera(CAM_2, true, 1900) },         // "a chamada equação de dissociação iônica": a câmera vira pro quadro
+    { t: 12.4,fn: lupaSair },                                      // some em fade antes de a câmera virar
+    { t: 13.4,fn: () => irParaCamera(CAM_2, true, 1900) },         // "a gente chama de equação de dissociação iônica": a câmera vira pro quadro
   ]),
   'dialogo1.5A': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); irParaCamera(CAM_2, true, 900); } },   // a câmera fica no quadro e tudo se escreve em giz
