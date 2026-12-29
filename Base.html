@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.7</div>
+<div id="versao">v1.18.8</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4646,6 +4646,7 @@ function _lousaApagador(x, ag) {   // no meio do desenho: fura o que já foi var
   return k < 1 ? pos : null;
 }
 function lousaTituloBrilha() { if (!lousaEqOn) return; lousaEq.brilhoT = animNow(); _lousaEqAnda(); }   // 2 s
+function lousaLuzCarga(id) { if (!lousaEqOn) return; _lousaPeca(id).luzT = animNow(); _lousaEqAnda(); }   // a carga da peça brilha por 1,6 s
 function lousaEqCarga(p) { return _lousaEscala(p.carga); }
 function _lousaEscala(p) { const k = Math.min(1, Math.max(0, (animNow() - p.eT) / 450)); return p.e0 + (p.e1 - p.e0) * (1 - Math.pow(1 - k, 3)); }
 function _gizPeca(x, p, px, cx, y, n) {   // desenha n letras (n = null: só mede) e devolve a largura
@@ -4656,7 +4657,14 @@ function _gizPeca(x, p, px, cx, y, n) {   // desenha n letras (n = null: só med
   if (n == null) return tot;
   let q = cx - tot / 2;
   x.fillStyle = p.cor; x.textAlign = 'left'; x.textBaseline = 'middle';
-  ler.forEach(([ch, m], i) => { if (i < n) { fonte(m); x.fillText(ch, q, y + (m === '_' ? px * 0.27 : m === '^' ? -px * 0.34 : 0)); } q += ls[i]; });
+  const dl = p.luzT == null ? 9e9 : animNow() - p.luzT, luz = dl < 1600 ? Math.min(1, dl / 250, (1600 - dl) / 400) : 0;
+  ler.forEach(([ch, m], i) => {
+    if (i < n) {
+      const yy = y + (m === '_' ? px * 0.27 : m === '^' ? -px * 0.34 : 0); fonte(m); x.fillText(ch, q, yy);
+      if (luz > 0 && m === '^') { x.save(); x.globalAlpha *= luz; x.fillStyle = '#fff6b8'; x.shadowColor = '#ffe96b'; x.shadowBlur = 40; x.fillText(ch, q, yy); x.fillText(ch, q, yy); x.restore(); }
+    }
+    q += ls[i];
+  });
   return tot;
 }
 // o estado físico da peça: (aq), (l)… menor e embaixo, como índice; x = null: não desenha, só mede. q = onde começa
@@ -4669,7 +4677,7 @@ function _lousaEqPasso() {
   const ag = animNow(), x = _folhaLimpa(true), onde = lousaEq.onde;
   let mexe = false, br = 0, apagador = null;
   const linha = (l, quais) => {
-    const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
+    const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450 || (p.luzT != null && ag - p.luzT < 1700)) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
     // com uma peça aumentada, a linha pode passar da borda da folha (no celular o "M" do Mg(OH)₂ cortava): aí ela toda encolhe um pouco e cabe
     const fixo = l.pecas.reduce((a, p, i) => a + p.gap + med[i].st, 0), cabe = (FW - 46 - fixo) / med.reduce((a, m) => a + m.w - m.st, 0);
     if (cabe < 1 && med.some(m => m.e > 1)) med.forEach(m => { m.e *= cabe; m.w = (m.w - m.st) * cabe + m.st; });
@@ -4775,6 +4783,8 @@ function lousaEqNaOH() {
     { y: 277, px: 17, festa: 3, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
     { y: 244, px: 19, pecas: [['rot2', 'A amônia com a água', N]] },
     { y: 318, px: 20, festa: 1, pecas: [['m-nh3', 'NH_3', B, 0, 0, 'aq'], ['m-m1', '+', B, 4], ['m-agua', 'H_2O', B, 4, 0, 'l'], ['m-seta', '→', B, 4, 24], ['m-nh4', 'NH_4^+', C, 5, 0, 'aq'], ['m-m2', '+', B, 4], ['m-ohm', 'OH^−', A, 4, 0, 'aq']] },
+    { y: 366, px: 21, pecas: [['r-ac', 'Ácidos:', '#b9ec9a'], ['r-io', 'ionização', B, 8]] },      // 1.5A2: a comparação dos nomes
+    { y: 404, px: 21, pecas: [['r-ba', 'Bases:', A], ['r-di', 'dissociação', B, 8]] },
     _somaCargas(),
   ]);
 }
@@ -6774,7 +6784,7 @@ const FAIXAS = [
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
-  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
+  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v3.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v4.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v2.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
@@ -7341,26 +7351,31 @@ const EVENTOS = {
   ]),
   'dialogo1.5A2': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // de volta à equação do NaOH
-    { t: 1.4,  fn: () => lousaSome(...EX_IDS) },                                     // "dois detalhes": o texto de cima some (a soma das cargas vai entrar ali)
-    { t: 14.8, fn: () => lousaTamanho(['a-na', 'a-oh'], 1.3) },                   // "Já o ene á ó agá é um composto iônico"
-    { t: 17.6, fn: () => lousaTamanho(['a-na', 'a-oh'], 1) },
-    { t: 19.4, fn: () => lousaTamanho('a-nam', 1.35) },                           // "o ene á mais"
-    { t: 20.4, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "e o ó agá menos"
-    { t: 21.4, fn: () => lousaTamanho('a-ohm', 1) },
-    { t: 23.1, fn: () => lousaTamanho('a-agua', 1.35) },                          // "A água só separa esses íons"
-    { t: 25.3, fn: () => lousaTamanho('a-nam', 1.35) },                           // "um cátion"
-    { t: 26.1, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "e um ânion"
-    { t: 27.1, fn: () => lousaTamanho('a-ohm', 1) },
-    { t: 28.4, fn: lousaTituloBrilha },                                           // "dissociação iônica": o título brilha 2 s
-    { t: 40.9, fn: () => lousaTamanho('a-nam', 1.35) },                           // "cargas positivas"
-    { t: 43.3, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "cargas negativas"
-    { t: 44.4, fn: () => lousaTamanho('a-ohm', 1) },
-    { t: 45.5, fn: () => lousaTamanho('a-nam', 1.35) },                           // "uma carga positiva aqui, no sódio"
-    { t: 48.8, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "uma negativa aqui, no hidróxido"
-    { t: 50.9, fn: () => lousaTamanho('a-ohm', 1) },
-    { t: 54.3, fn: () => lousaEscreve('s-c', 's-m', 's-a', 's-i', 's-0') },       // "a soma das cargas": (+1) + (−1) = 0
-    { t: 56.8, fn: () => lousaTamanho('s-0', 1.4) },                              // "zero!"
-    { t: 58.0, fn: () => lousaTamanho('s-0', 1) },
+    { t: 6.7,  fn: () => lousaEscreve('r-ac', 'r-io') },                          // "ionização?": Ácidos: ionização
+    { t: 16.0, fn: () => lousaTamanho(['a-na', 'a-oh'], 1.3) },                   // "Já as bases, salvo exceção": o NaOH
+    { t: 18.5, fn: () => lousaTamanho(['a-na', 'a-oh'], 1) },
+    { t: 23.3, fn: () => lousaTamanho('a-na', 1.35) },                            // "sempre um cátion"
+    { t: 24.1, fn: () => lousaTamanho('a-oh', 1.35) },                            // "e um ânion"
+    { t: 25.1, fn: () => lousaTamanho('a-oh', 1) },
+    { t: 27.6, fn: () => lousaTamanho(['a-nam', 'a-ohm'], 1.3) },                 // "separa esses íons": os dois
+    { t: 28.5, fn: () => lousaTamanho(['a-nam', 'a-ohm'], 1) },
+    { t: 28.95, fn: () => lousaTamanho('a-nam', 1.35) },                          // "o cátion"
+    { t: 29.7, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "e o ânion"
+    { t: 30.7, fn: () => lousaTamanho('a-ohm', 1) },
+    { t: 32.0, fn: () => { lousaEscreve('r-ba', 'r-di'); lousaTituloBrilha(); } },   // "dissociação iônica": Bases: dissociação, e o título brilha 2 s
+    { t: 34.1, fn: () => lousaTamanho('b-4', 1.45) },                             // "A amônia é a exceção": o NH₃ da linha de cima
+    { t: 36.9, fn: () => lousaTamanho('b-4', 1) },
+    { t: 42.2, fn: () => lousaSome(...EX_IDS, 'r-ac', 'r-io', 'r-ba', 'r-di') },  // "O segundo detalhe": o quadro volta a ter só a equação (a soma das cargas vai entrar em cima)
+    { t: 46.2, fn: () => lousaTamanho('a-nam', 1.35) },                           // "cargas positivas"
+    { t: 49.0, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "cargas negativas"
+    { t: 50.4, fn: () => lousaTamanho('a-ohm', 1) },
+    { t: 58.4, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "tem um óagá menos aqui"
+    { t: 61.1, fn: () => lousaTamanho('a-nam', 1.35) },                           // "a carga do sódio aqui"
+    { t: 62.6, fn: () => { lousaTamanho('a-nam^', 1.8); lousaLuzCarga('a-nam'); } },   // "uma positiva": o + cresce e brilha
+    { t: 64.2, fn: () => lousaTamanho('a-nam^', 1) },
+    { t: 68.5, fn: () => lousaEscreve('s-c', 's-m', 's-a', 's-i', 's-0') },       // "A soma das cargas": (+1) + (−1) = 0
+    { t: 70.7, fn: () => lousaTamanho('s-0', 1.4) },                              // "zero!"
+    { t: 71.9, fn: () => lousaTamanho('s-0', 1) },
   ]),
   'dialogo1.5B': () => rodarStory([
     { t: 0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCalc(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
