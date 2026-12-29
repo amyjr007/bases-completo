@@ -2819,7 +2819,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.39.1</div>
+<div id="versao">v1.39.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5311,7 +5311,7 @@ const cgVidro = new THREE.Group(); cgVidro.position.set(2.6, 0.3, PLANE_Z); cgVi
   poe(new THREE.CylinderGeometry(0.66, 0.66, 1.1, 36), new THREE.MeshPhongMaterial({ color: 0xe9f6ff, transparent: true, opacity: 0.4 }), 0.58);
   const c = document.createElement('canvas'); c.width = 512; c.height = 200; const x = c.getContext('2d');
   x.fillStyle = '#fdf6fa'; x.fillRect(0, 0, 512, 200); x.fillStyle = '#d6348a'; x.fillRect(0, 0, 512, 22); x.fillRect(0, 178, 512, 22);
-  x.fillStyle = '#5a1236'; x.font = '800 70px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Fenolftaleína', 256, 102, 480);
+  x.fillStyle = '#5a1236'; x.font = '800 58px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Fenolftaleína', 256, 102, 372);
   const R = 0.74, L = 2.2, tex = new THREE.CanvasTexture(c); tex.anisotropy = 8;
   poe(new THREE.CylinderGeometry(R, R, 0.64, 30, 1, true, -L / 2, L), new THREE.MeshBasicMaterial({ map: tex, transparent: true }), 0.75); }
 let cg = { ativo: false, pingou: false, solta: 0 }, solRosa = false, solVez = 0;
@@ -5325,9 +5325,11 @@ function solucaoRosa(sim, ms) {   // a solução do béquer muda de cor com a fe
     if (k < 1) requestAnimationFrame(passo);
   })();
 }
-function cgBancada(suave) {   // só a solução na bancada, com a câmera do 1.4A (também pra quem salta ou recarrega aqui)
+const CAM_14A = { theta: -0.012, phi: 1.534, dist: 22, target: [-0.14, 4.98, 0.76] }, CAM_AZUL = { theta: 0.007, phi: 1.515, dist: 14.23, target: [-0.41, 5.34, 0.74] };
+const emPe = () => innerWidth < innerHeight;
+function cgBancada(suave, cam = CAM_14A) {   // só a solução na bancada, com a câmera do 1.4A (também pra quem salta ou recarrega aqui)
   reagents.forEach(r => { r.beaker.visible = false; }); limparNomesAcido(); restaurarOpacidade(waterBeaker);
-  irParaCamera({ theta: -0.012, phi: 1.534, dist: 22, target: [-0.14, 4.98, 0.76] }, suave, 900);
+  irParaCamera(cam, suave, 900);
 }
 function cgEntra() {
   if (naContaGotas() && pipette.visible) return;
@@ -7457,14 +7459,16 @@ const EVENTOS = {
   ]),
   'dialogo1.4B': () => rodarStory([
     { t: 0.0,  fn: () => { esconderIndicador(); cgBancada(true); } },
+    { t: 0.8,  fn: () => irParaCamera(emPe() ? { ...CAM_AZUL, target: [-1.9, 5.34, 0.74] } : CAM_AZUL, true, 1500) },   // "olha como ficou azul": aproxima (no celular, centrado no béquer)
     { t: 12.4, fn: dissolverTornassol },                                     // "tem outro indicador": os papéis e o bloquinho somem em fade
+    { t: 13.4, fn: () => { if (emPe()) irParaCamera(CAM_14A, true, 1500); } },   // no celular, abre de novo pra caber o vidrinho
     { t: 15.2, fn: cgEntra },                                                // "a fenolftaleína": o vidrinho com o conta-gotas
     { t: 15.9, fn: () => mostrarIndicador('"Fenolftaleína"', true) },
     { t: 21.2, fn: esconderIndicador },                                      // "Quer ver?"
     { t: 22.0, fn: cgLibera },                                               // "Leve o conta-gotas": brilha e o aluno já pode usar; a aula só segue quando ele pingar
   ]),
   'dialogo1.4C': () => rodarStory([
-    { t: 0.0,  fn: () => { cgBancada(false); if (!solRosa) solucaoRosa(true, 0); } },          // quem chega direto aqui também vê a solução rosa
+    { t: 0.0,  fn: () => { cgBancada(false, emPe() ? CAM_14A : CAM_AZUL); if (!solRosa) solucaoRosa(true, 0); } },          // quem chega direto aqui também vê a solução rosa
     { t: 0.8,  fn: () => { mostrarIndicador('Em soluções básicas a mistura fica <span class="rosa">rosa</span>', true); cgSome(); } },   // "ficou rosa!"
     { t: 5.7,  fn: esconderIndicador },
     { t: 6.2,  fn: () => { curio('p-sangue'); sangue(1); } },                // "Ah, lembrei de uma coisa!": escurece, "Curiosidade"
