@@ -2820,7 +2820,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.40.1</div>
+<div id="versao">v1.40.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6941,7 +6941,7 @@ const FAIXAS = [
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v3.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B_v2.mp3',  titulo: 'Diálogo 1.4B' },
-  { id: 'dialogo1.4C',  arquivo: 'audios/dialogo1.4C.mp3',  titulo: 'Diálogo 1.4C', toque: true },
+  { id: 'dialogo1.4C',  arquivo: 'audios/dialogo1.4C_v2.mp3',  titulo: 'Diálogo 1.4C', toque: true },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v4.mp3', titulo: 'Diálogo 1.5A2', toque: true },
@@ -7483,7 +7483,7 @@ const EVENTOS = {
     { t: 30.8, fn: () => sangue(9) },                                        // "deixa a solução básica… fica rosa, bem forte": a mancha volta
     { t: 38.6, fn: () => sangue(10) },                                       // "aos poucos, ela evapora do tecido": o NH₃ sobe e a mancha vai sumindo
     { t: 44.2, fn: () => sangue(11) },                                       // "volta a ficar incolor. Adeus, mancha!"
-    { t: 47.2, fn: () => sangue(12) },                                       // "nada de sair fazendo isso por aí": o aviso. Fica até o toque
+    { t: 47.7, fn: () => sangue(12) },                                       // "a amônia irrita os olhos e a pele": o aviso. Fica até o toque
   ]),
   'dialogo1.5': () => rodarStory([
     { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); quadroTitulo(TIT_DISS); } },   // o título já fica escrito no quadro, antes de a câmera virar

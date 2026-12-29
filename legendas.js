@@ -2,7 +2,7 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
-  "dialogo1.4C": [
+  "dialogo1.4C_v2": [
     [0.0, 2.08, "Olha aí, ficou rosa!"],
     [2.08, 5.88, "É a fenolftaleína avisando que a solução é básica."],
     [6.16, 7.84, "Ah, lembrei de uma coisa!"],
@@ -17,9 +17,9 @@ var LEGENDAS = {
     [35.84, 38.44, "Só que a amônia, lembra, é um gás."],
     [38.44, 42.84, "Aos poucos, ela evapora do tecido, o meio deixa de ser básico,"],
     [42.84, 45.64, "e a fenolftaleína volta a ficar incolor."],
-    [45.64, 50.2, "Adeus, mancha! Mas ó: nada de sair fazendo isso por aí, tá?"],
-    [50.2, 52.84, "A amônia irrita os olhos e a pele."],
-    [52.84, 54.44, "Bacana, né?!"]
+    [45.64, 46.95, "Adeus, mancha!"],
+    [46.95, 50.51, "Mas ó: a amônia irrita os olhos e a pele,"],
+    [50.51, 54.03, "então não tente fazer essa pegadinha por aí, tá?"]
   ],
   "dialogo1.5C2_v2": [
     [0.0, 5.8, "E, pra fechar, o nosso quarto exemplo: a amônia, NH₃."],
