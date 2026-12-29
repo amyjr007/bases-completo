@@ -589,7 +589,7 @@
   }
   #indicadorTxt.show { opacity: 1; }
   #indicadorTxt.menor { font-size: clamp(26px, 7.3vw, 46px); }
-  #indicadorTxt .vermelho { color: #ff6a5e; }
+  #indicadorTxt .vermelho { color: #ff6a5e; } #indicadorTxt .rosa { color: #ff5db1; }
   /* Equação de Arrhenius (dialogo1.5 / 1.5A) — título no topo + linha da equação */
   #eqTitulo {
     position: fixed; top: 6%; left: 0; right: 0; z-index: 41;
@@ -2539,7 +2539,7 @@
     display: flex; align-items: center; justify-content: center; padding: 4vh 16px 14vh; box-sizing: border-box; font-family: system-ui, sans-serif; color: #fbe4f0; }
   #curio.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
   #curio .cu { display: none; flex-direction: column; align-items: center; gap: 3vh; }
-  #curio.p-dia .cu-dia, #curio.p-soda .cu-soda, #curio.p-leite .cu-leite, #curio.p-alum .cu-alum, #curio.p-amon .cu-amon, #curio.p-feno .cu-feno { display: flex; }
+  #curio.p-dia .cu-dia, #curio.p-soda .cu-soda, #curio.p-leite .cu-leite, #curio.p-alum .cu-alum, #curio.p-amon .cu-amon, #curio.p-sangue .cu-sangue { display: flex; }
   #curio .cu-fila { display: flex; gap: min(6vw, 48px); align-items: flex-end; justify-content: center; }
   #curio .cu-dia .cu-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 3vh 8vw; }
   #curio .it { text-align: center; font-weight: 800; font-size: clamp(16px, 4.4vw, 23px); opacity: 0; transform: translateY(34px) scale(.85); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1.25); }
@@ -2562,13 +2562,29 @@
   #curio .adubo { opacity: 0; } #curio.t3 .adubo { animation: cuAdubo 1.1s ease-in calc(.7s + var(--d)) both; }
   @keyframes cuCheiro { 0% { opacity: 0; transform: translateY(14px); } 35% { opacity: .95; } 100% { opacity: 0; transform: translateY(-22px); } }
   @keyframes cuAdubo { 0% { opacity: 0; transform: translateY(-70px); } 20% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-  #curio .fe-gota { opacity: 0; } #curio.t2 .fe-gota { animation: cuGota .8s ease-in 2; }
-  #curio .fe-rosa { opacity: 0; transition: opacity 1.1s ease; } #curio.t3 .fe-rosa { opacity: 1; }
+  /* "sangue do diabo" (1.4C): o desenho segue as classes que sangue(fase) liga no painel */
+  #curio .cu-sangue { gap: 2vh; } #curio .cu-sangue .troca { justify-items: center; align-items: center; } #curio .cu-sangue > svg { height: 44vh; max-width: 88vw; }
+  #curio .sg { opacity: 0; transition: opacity .55s ease; text-align: center; text-wrap: balance; font-weight: 800; }
+  #curio .sg-tit, #curio .sg-nome { font-weight: 900; font-size: clamp(27px, 7.6vw, 42px); line-height: 1.15; } #curio .sg-tit b { color: #ffc233; } #curio .sg-nome { color: #ff5470; }
+  #curio.f-tit .sg-tit, #curio.f-nome .sg-nome, #curio.k8 .k8, #curio.k9 .k9, #curio.k10 .k10, #curio.k11 .k11, #curio.k12 .k12 { opacity: 1; }
+  #curio .sg-gente, #curio .sg-aflito, #curio.f-aflito .sg-calmo { opacity: 0; transition: opacity .4s ease; } #curio.f-gente .sg-gente { opacity: 1; transition-duration: .7s; } #curio.f-aflito .sg-aflito { opacity: 1; }
+  #curio.f-aflito .sg-gente { animation: cuTreme .16s linear 9; }
+  #curio .sg-copo { opacity: 0; transform: translate(60px, -10px); transition: opacity .5s ease, transform .6s ease; } #curio.f-copo .sg-copo { opacity: 1; transform: none; }
+  #curio .sg-vira { transform-box: fill-box; transform-origin: 0% 0%; transition: transform .4s ease-in; } #curio.f-joga .sg-vira { transform: translate(-16px, 6px) rotate(-78deg); }
+  #curio .sg-jato path { stroke-dasharray: 60 160; stroke-dashoffset: 61; opacity: 0; } #curio.f-joga .sg-jato path { animation: cuJato .75s ease-in .25s both; }
+  #curio .sg-mancha { fill: #e01b3c; opacity: 0; transform: scale(.1); transform-box: fill-box; transform-origin: 50% 35%; }
+  #curio.f-mancha .sg-mancha { opacity: 1; transform: none; transition: transform .8s cubic-bezier(.2, .8, .3, 1.1) var(--espera, .7s), opacity .15s ease var(--espera, .7s); }
+  #curio.f-volta .sg-mancha { --espera: .1s; fill: #f5248a; }
+  #curio.f-some .sg-mancha { opacity: 0; fill: #ffc4d6; transform: none; transition: opacity var(--leva, 1.9s) ease-in, fill var(--leva, 1.9s) ease-out; }
+  #curio.f-evapora .sg-mancha { --leva: 6.4s; }
+  #curio .sg-gas g { opacity: 0; } #curio.f-evapora .sg-gas g { animation: cuGas 2.8s ease-out var(--d) 2 both; }
+  @keyframes cuTreme { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  @keyframes cuJato { 0% { opacity: 1; stroke-dashoffset: 61; } 90% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
+  @keyframes cuGas { 0% { opacity: 0; transform: translateY(20px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-190px); } }
   #curio.parado * { animation-play-state: paused !important; }
   @keyframes cuCaminhao { from { transform: translateX(-130px); } to { transform: none; } }
   @keyframes cuGel { to { transform: scale(1); } }
   @keyframes cuFloco { to { transform: translateY(var(--y)); } }
-  @keyframes cuGota { 0% { opacity: 1; transform: none; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(112px); } }
   body:has(#curio.on) #toqueTela span { bottom: calc(min(88px, 11.2vh) + env(safe-area-inset-bottom)); }
   @media (min-aspect-ratio: 1/1) { #curio .cu-dia .cu-fila { grid-template-columns: repeat(4, auto); gap: 5vw; align-items: end; } #curio svg { height: 32vh; max-width: 22vw; } #curio .gde svg { height: 44vh; } #curio .cu-leite { flex-direction: row; gap: 5vw; } }
   /* (v1.288) a amônia e a água, na tela escura do 1.5A1 */
@@ -2803,7 +2819,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.11</div>
+<div id="versao">v1.39.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3256,7 +3272,17 @@
   <div class="cu cu-leite"><div class="it i1 gde"><svg viewBox="0 0 130 210"><rect x="44" y="4" width="42" height="28" rx="5" fill="#f4f6fa"/><path d="M46 11 v15 M54 11 v15 M62 11 v15 M70 11 v15 M78 11 v15" stroke="#c4ccd8" stroke-width="3"/><path d="M46 32 L84 32 L84 46 Q86 56 104 66 Q114 72 114 84 L114 188 Q114 202 100 202 L30 202 Q16 202 16 188 L16 84 Q16 72 26 66 Q44 56 46 46 Z" fill="#2f6fd0"/><path d="M28 86 Q28 78 36 74" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="16" y="94" width="98" height="78" fill="#fff"/><text x="65" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#1c3f7d">Leite de</text><text x="65" y="141" text-anchor="middle" font-size="16" font-weight="800" fill="#1c3f7d">magnésia</text><text x="65" y="163" text-anchor="middle" font-size="15" font-weight="700" fill="#d6348a">Mg(OH)₂</text></svg></div><div class="cu"  style="display:flex"><div class="it i2 cartao">azia = excesso de <b>ácido</b> no estômago</div><div class="it i3 cartao"><b>base</b> + <b>ácido</b> → neutralização</div></div></div>
   <div class="cu cu-alum"><div class="troca"><div class="it i1 cena"><svg viewBox="0 0 320 236"><defs><clipPath id="cuMina"><rect width="320" height="236" rx="14"/></clipPath></defs><g clip-path="url(#cuMina)"><rect width="320" height="236" fill="#8fd0f2"/><circle cx="44" cy="34" r="18" fill="#ffe27a"/><ellipse cx="0" cy="82" rx="24" ry="19" fill="#1f6b34"/><ellipse cx="34" cy="74" rx="24" ry="19" fill="#2a7d3f"/><ellipse cx="70" cy="82" rx="24" ry="19" fill="#1f6b34"/><ellipse cx="106" cy="75" rx="24" ry="19" fill="#2f8745"/><ellipse cx="142" cy="82" rx="24" ry="19" fill="#236f38"/><ellipse cx="178" cy="74" rx="24" ry="19" fill="#2a7d3f"/><ellipse cx="214" cy="82" rx="24" ry="19" fill="#1f6b34"/><ellipse cx="250" cy="75" rx="24" ry="19" fill="#2f8745"/><ellipse cx="286" cy="82" rx="24" ry="19" fill="#236f38"/><ellipse cx="320" cy="76" rx="24" ry="19" fill="#2a7d3f"/><path d="M0 90 H320 V236 H0 Z" fill="#c9693c"/><path d="M0 118 H52 L66 142 H320 V236 H0 Z" fill="#b5552d"/><path d="M0 150 H96 L112 178 H320 V236 H0 Z" fill="#9f4524"/><path d="M0 90 H320 M0 118 H52 L66 142 H320 M0 150 H96 L112 178 H320" fill="none" stroke="#e89a6a" stroke-width="3" stroke-opacity=".7"/><path d="M0 206 H320 V236 H0 Z" fill="#85371c"/><g class="caminhao"><path d="M30 162 H96 L88 186 H38 Z" fill="#f2b21d" stroke="#a8740a" stroke-width="2"/><path d="M36 162 Q46 146 58 152 Q68 142 78 152 Q88 150 92 162 Z" fill="#c25a30"/><path d="M96 168 H118 L124 180 V192 H96 Z" fill="#f2b21d" stroke="#a8740a" stroke-width="2"/><rect x="101" y="171" width="13" height="10" rx="2" fill="#cfeaf7"/><rect x="34" y="185" width="90" height="8" fill="#5a4738"/><g fill="#2a2a2e"><circle cx="50" cy="198" r="12"/><circle cx="78" cy="198" r="12"/><circle cx="110" cy="198" r="12"/></g><g fill="#b9bec6"><circle cx="50" cy="198" r="5"/><circle cx="78" cy="198" r="5"/><circle cx="110" cy="198" r="5"/></g></g><g fill="#c8643a" stroke="#7c3318" stroke-width="2"><path d="M166 208 L172 190 L186 184 L198 194 L200 208 Z"/><path d="M190 210 L196 198 L208 196 L216 210 Z" fill="#d57a4c"/></g><g class="lata"><path d="M212 178 H234 M226 170 L236 178 L226 186" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 142 L256 134 H292 L298 142 V204 L292 212 H256 L250 204 Z" fill="#d9dfe6" stroke="#8d99a5" stroke-width="2.5"/><ellipse cx="274" cy="135" rx="18" ry="4.5" fill="#f3f6f9" stroke="#8d99a5" stroke-width="2"/><rect x="250" y="152" width="48" height="42" fill="#ff5db1"/><path d="M258 146 V206" stroke="#fff" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/><text x="277" y="181" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Al</text></g></g></svg>bauxita: o minério do alumínio<br><small>Paragominas e Oriximiná, no Pará</small></div><div class="it i3 cena"><svg viewBox="0 0 320 236"><defs><clipPath id="cuEta"><rect width="320" height="236" rx="14"/></clipPath></defs><g clip-path="url(#cuEta)"><rect width="320" height="236" fill="#bfe4f7"/><path d="M0 60 Q60 34 120 52 Q190 30 250 50 Q290 40 320 54 V236 H0 Z" fill="#5aa862"/><rect x="18" y="44" width="284" height="180" rx="6" fill="#9aa5ae"/><rect x="32" y="44" width="256" height="166" fill="#e4f4fd"/><rect x="32" y="58" width="256" height="152" fill="#6cbcea"/><rect class="turva" x="32" y="58" width="256" height="152" fill="#8a6a44"/><path d="M32 60 H288" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><path d="M0 28 H50 V54" fill="none" stroke="#5f6b76" stroke-width="13"/><g class="floco" style="--d:0.00s;--y:100px"><path class="gel" d="M46 88 Q44 70 62 70 Q74 60 86 72 Q100 78 94 94 Q88 108 72 105 Q52 110 46 88 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="57" cy="81" r="2.6"/><circle cx="66" cy="95" r="3.3"/><circle cx="76" cy="77" r="4.0"/><circle cx="83" cy="92" r="2.6"/><circle cx="71" cy="86" r="3.3"/><circle cx="61" cy="98" r="4.0"/></g></g><g class="floco" style="--d:0.16s;--y:54px"><path class="gel" d="M98 134 Q96 116 114 116 Q126 106 138 118 Q152 124 146 140 Q140 154 124 151 Q104 156 98 134 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="109" cy="127" r="2.6"/><circle cx="118" cy="141" r="3.3"/><circle cx="128" cy="123" r="4.0"/><circle cx="135" cy="138" r="2.6"/><circle cx="123" cy="132" r="3.3"/><circle cx="113" cy="144" r="4.0"/></g></g><g class="floco" style="--d:0.32s;--y:94px"><path class="gel" d="M152 94 Q150 76 168 76 Q180 66 192 78 Q206 84 200 100 Q194 114 178 111 Q158 116 152 94 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="163" cy="87" r="2.6"/><circle cx="172" cy="101" r="3.3"/><circle cx="182" cy="83" r="4.0"/><circle cx="189" cy="98" r="2.6"/><circle cx="177" cy="92" r="3.3"/><circle cx="167" cy="104" r="4.0"/></g></g><g class="floco" style="--d:0.48s;--y:48px"><path class="gel" d="M202 140 Q200 122 218 122 Q230 112 242 124 Q256 130 250 146 Q244 160 228 157 Q208 162 202 140 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="213" cy="133" r="2.6"/><circle cx="222" cy="147" r="3.3"/><circle cx="232" cy="129" r="4.0"/><circle cx="239" cy="144" r="2.6"/><circle cx="227" cy="138" r="3.3"/><circle cx="217" cy="150" r="4.0"/></g></g><g class="floco" style="--d:0.64s;--y:102px"><path class="gel" d="M238 86 Q236 68 254 68 Q266 58 278 70 Q292 76 286 92 Q280 106 264 103 Q244 108 238 86 Z" fill="#f6fbff" fill-opacity=".78" stroke="#fff" stroke-width="2"/><g fill="#6b4423"><circle cx="249" cy="79" r="2.6"/><circle cx="258" cy="93" r="3.3"/><circle cx="268" cy="75" r="4.0"/><circle cx="275" cy="90" r="2.6"/><circle cx="263" cy="84" r="3.3"/><circle cx="253" cy="96" r="4.0"/></g></g><path d="M32 210 V204 Q90 196 160 203 Q230 197 288 204 V210 Z" fill="#7a5330"/></g></svg>tratamento de água<br><small>o gel de hidróxido de alumínio leva a sujeira pro fundo</small></div></div></div>
   <div class="cu cu-amon"><div class="troca"><div class="it i1 gde"><svg viewBox="0 0 220 300"><path class="cheiro" style="--d:0s" d="M82 62 q-11 -13 0 -26 t0 -26" fill="none" stroke="#c9f2b0" stroke-width="6" stroke-linecap="round"/><path class="cheiro" style="--d:0.35s" d="M110 62 q-11 -13 0 -26 t0 -26" fill="none" stroke="#c9f2b0" stroke-width="6" stroke-linecap="round"/><path class="cheiro" style="--d:0.7s" d="M138 62 q-11 -13 0 -26 t0 -26" fill="none" stroke="#c9f2b0" stroke-width="6" stroke-linecap="round"/><rect x="88" y="78" width="44" height="30" rx="6" fill="#ff5db1"/><path d="M94 82v22M102 82v22M110 82v22M118 82v22M126 82v22" stroke="#c22f80" stroke-width="2.5"/><path d="M90 108 H130 V122 Q132 134 154 144 Q170 152 170 172 V274 Q170 292 152 292 H68 Q50 292 50 274 V172 Q50 152 66 144 Q88 134 90 122 Z" fill="#e9f3fa"/><path d="M62 178 Q62 162 76 155" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="50" y="182" width="120" height="82" fill="#2a8f8a"/><text x="110" y="215" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">Amoníaco</text><text x="110" y="243" text-anchor="middle" font-size="17" font-weight="700" fill="#d5fff9">limpeza</text></svg>amoníaco</div><div class="it i3 cena"><svg viewBox="0 0 320 236"><defs><clipPath id="cuRoca"><rect width="320" height="236" rx="14"/></clipPath></defs><g clip-path="url(#cuRoca)"><rect width="320" height="236" fill="#9fd8f5"/><circle cx="272" cy="38" r="20" fill="#ffe27a"/><path d="M0 104 Q80 78 160 98 T320 90 V236 H0Z" fill="#4c9a4f"/><path d="M0 118 H320 V236 H0Z" fill="#7a4a2a"/><path d="M0 146 H320 M0 184 H320 M0 222 H320" stroke="#5f371d" stroke-width="9"/><g transform="translate(20 146) scale(0.75)"><g class="planta" style="--d:0.44s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.25s" cx="7" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.67s" cx="15" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.33s" cx="26" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.00s" cx="34" cy="150" r="2.6" fill="#fff"/><g transform="translate(60 146) scale(0.75)"><g class="planta" style="--d:0.25s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.50s" cx="47" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.17s" cx="55" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.58s" cx="66" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.25s" cx="74" cy="150" r="2.6" fill="#fff"/><g transform="translate(100 146) scale(0.75)"><g class="planta" style="--d:0.06s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.00s" cx="87" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.42s" cx="95" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.08s" cx="106" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.50s" cx="114" cy="150" r="2.6" fill="#fff"/><g transform="translate(140 146) scale(0.75)"><g class="planta" style="--d:0.50s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.25s" cx="127" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.67s" cx="135" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.33s" cx="146" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.00s" cx="154" cy="150" r="2.6" fill="#fff"/><g transform="translate(180 146) scale(0.75)"><g class="planta" style="--d:0.31s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.50s" cx="167" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.17s" cx="175" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.58s" cx="186" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.25s" cx="194" cy="150" r="2.6" fill="#fff"/><g transform="translate(220 146) scale(0.75)"><g class="planta" style="--d:0.12s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.00s" cx="207" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.42s" cx="215" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.08s" cx="226" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.50s" cx="234" cy="150" r="2.6" fill="#fff"/><g transform="translate(260 146) scale(0.75)"><g class="planta" style="--d:0.56s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.25s" cx="247" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.67s" cx="255" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.33s" cx="266" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.00s" cx="274" cy="150" r="2.6" fill="#fff"/><g transform="translate(300 146) scale(0.75)"><g class="planta" style="--d:0.38s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.50s" cx="287" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.17s" cx="295" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.58s" cx="306" cy="150" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.25s" cx="314" cy="150" r="2.6" fill="#fff"/><g transform="translate(27 184) scale(1)"><g class="planta" style="--d:0.19s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.00s" cx="14" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.42s" cx="22" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.08s" cx="33" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.50s" cx="41" cy="188" r="2.6" fill="#fff"/><g transform="translate(80 184) scale(1)"><g class="planta" style="--d:0.00s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.25s" cx="67" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.67s" cx="75" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.33s" cx="86" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.00s" cx="94" cy="188" r="2.6" fill="#fff"/><g transform="translate(133 184) scale(1)"><g class="planta" style="--d:0.44s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.50s" cx="120" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.17s" cx="128" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.58s" cx="139" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.25s" cx="147" cy="188" r="2.6" fill="#fff"/><g transform="translate(187 184) scale(1)"><g class="planta" style="--d:0.25s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.00s" cx="174" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.42s" cx="182" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.08s" cx="193" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.50s" cx="201" cy="188" r="2.6" fill="#fff"/><g transform="translate(240 184) scale(1)"><g class="planta" style="--d:0.06s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.25s" cx="227" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.67s" cx="235" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.33s" cx="246" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.00s" cx="254" cy="188" r="2.6" fill="#fff"/><g transform="translate(293 184) scale(1)"><g class="planta" style="--d:0.50s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.50s" cx="280" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.17s" cx="288" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.58s" cx="299" cy="188" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.25s" cx="307" cy="188" r="2.6" fill="#fff"/><g transform="translate(32 224) scale(1.25)"><g class="planta" style="--d:0.31s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.00s" cx="19" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.42s" cx="27" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.08s" cx="38" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.50s" cx="46" cy="228" r="2.6" fill="#fff"/><g transform="translate(96 224) scale(1.25)"><g class="planta" style="--d:0.12s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.25s" cx="83" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.67s" cx="91" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.33s" cx="102" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.00s" cx="110" cy="228" r="2.6" fill="#fff"/><g transform="translate(160 224) scale(1.25)"><g class="planta" style="--d:0.56s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.50s" cx="147" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.17s" cx="155" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.58s" cx="166" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.25s" cx="174" cy="228" r="2.6" fill="#fff"/><g transform="translate(224 224) scale(1.25)"><g class="planta" style="--d:0.38s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.00s" cx="211" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.42s" cx="219" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.08s" cx="230" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.50s" cx="238" cy="228" r="2.6" fill="#fff"/><g transform="translate(288 224) scale(1.25)"><g class="planta" style="--d:0.19s"><path d="M0 0 V-44" stroke="#2c7a34" stroke-width="4"/><path d="M0 -8 Q-20 -14 -22 -32 Q-4 -28 0 -10 Q20 -16 22 -34 Q4 -30 0 -12" fill="#3fae49"/><path d="M0 -26 Q-15 -32 -15 -48 Q-2 -44 0 -28 Q15 -34 15 -50 Q2 -46 0 -30" fill="#62c95f"/></g></g><circle class="adubo" style="--d:0.25s" cx="275" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.67s" cx="283" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.33s" cx="294" cy="228" r="2.6" fill="#fff"/><circle class="adubo" style="--d:0.00s" cx="302" cy="228" r="2.6" fill="#fff"/></g></svg>fertilizante na plantação</div></div></div>
-  <div class="cu cu-feno"><div class="it i1 cartao"><b>Fenolftaleína</b></div><div class="it i1 gde"><svg viewBox="0 0 230 330"><defs><clipPath id="cuErl"><path d="M92 170 V214 L40 304 Q34 318 50 318 H180 Q196 318 190 304 L138 214 V170 Z"/></clipPath></defs><g><path d="M88 10 Q88 0 98 0 H132 Q142 0 142 10 V42 H88 Z" fill="#d6348a"/><rect x="80" y="40" width="70" height="12" rx="4" fill="#a01f63"/><path d="M96 52 H134 L122 104 H108 Z" fill="#eaf6ff" fill-opacity=".55" stroke="#eaf6ff" stroke-width="3"/><path d="M101 66 H129 L121 102 H109 Z" fill="#fff" fill-opacity=".55"/></g><circle class="fe-gota" cx="115" cy="114" r="7" fill="#eef8ff"/><g clip-path="url(#cuErl)"><rect x="20" y="238" width="190" height="90" fill="#cfeaf8" fill-opacity=".55"/><rect class="fe-rosa" x="20" y="238" width="190" height="90" fill="#ff3fa0"/></g><path d="M92 164 V214 L40 304 Q34 318 50 318 H180 Q196 318 190 304 L138 214 V164" fill="#fff" fill-opacity=".06" stroke="#e8f6ff" stroke-opacity=".85" stroke-width="5" stroke-linejoin="round"/><path d="M84 164 H146" stroke="#e8f6ff" stroke-width="7" stroke-linecap="round"/><path d="M66 284 L98 230" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/></svg></div><div class="it i2 cartao" style="text-wrap: balance">Em soluções básicas a mistura fica <b>rosa</b></div></div>
+  <div class="cu cu-sangue"><div class="troca"><div class="sg sg-tit"><b>Curiosidade</b></div><div class="sg sg-nome">“Sangue do diabo”</div></div>
+    <svg viewBox="-10 0 350 340"><defs><clipPath id="cuCam"><path id="cuCamP" d="M112 112 L62 132 L30 204 L72 222 L86 190 V336 H214 V190 L228 222 L270 204 L238 132 L188 112 Q150 140 112 112 Z"/></clipPath></defs>
+      <g class="sg-gente"><path d="M132 88 h36 v26 q-18 16 -36 0 Z" fill="#c98f63"/><circle cx="150" cy="58" r="42" fill="#dba476"/><path d="M106 56 Q104 10 150 10 Q196 10 194 56 Q184 34 164 32 Q134 36 116 34 Q108 42 106 56 Z" fill="#3a2418"/>
+        <g class="sg-calmo"><circle cx="134" cy="60" r="4.5" fill="#23150e"/><circle cx="166" cy="60" r="4.5" fill="#23150e"/><path d="M136 78 Q150 90 164 78" fill="none" stroke="#7a3b22" stroke-width="4" stroke-linecap="round"/></g>
+        <g class="sg-aflito"><circle cx="134" cy="60" r="8" fill="#fff"/><circle cx="166" cy="60" r="8" fill="#fff"/><circle cx="134" cy="62" r="4" fill="#23150e"/><circle cx="166" cy="62" r="4" fill="#23150e"/><path d="M122 46 L140 42 M178 46 L160 42" stroke="#3a2418" stroke-width="4" stroke-linecap="round"/><ellipse cx="150" cy="83" rx="9" ry="10" fill="#6d2417"/></g>
+        <use href="#cuCamP" fill="#fbfcff" stroke="#c9d2de" stroke-width="3" stroke-linejoin="round"/><path d="M86 190 L82 160 M214 190 L218 160" stroke="#c9d2de" stroke-width="3" stroke-linecap="round"/>
+        <g clip-path="url(#cuCam)"><g class="sg-mancha"><path d="M150 168 Q180 158 194 184 Q220 194 206 222 Q212 256 180 254 Q162 280 142 258 Q108 264 110 232 Q88 212 112 194 Q122 164 150 168 Z"/><path d="M130 250 q8 0 8 14 v26 q0 10 -8 10 t-8 -10 v-26 q0 -14 8 -14 Z"/><path d="M176 248 q7 0 7 12 v40 q0 9 -7 9 t-7 -9 v-40 q0 -12 7 -12 Z"/><circle cx="104" cy="262" r="8"/><circle cx="204" cy="272" r="7"/><circle cx="98" cy="176" r="6"/></g></g></g>
+      <g class="sg-jato"><path d="M268 104 Q214 112 172 206" fill="none" stroke="#e01b3c" stroke-width="15" stroke-linecap="round" pathLength="100"/></g>
+      <g class="sg-copo"><g class="sg-vira"><path d="M272 84 H324 L317 140 H279 Z" fill="#e01b3c"/><path d="M267 62 H329 L318 146 Q317 150 312 150 H284 Q279 150 278 146 Z" fill="#fff" fill-opacity=".14" stroke="#eaf6ff" stroke-width="4" stroke-linejoin="round"/></g></g>
+      <g class="sg-gas"><g style="--d:0s"><circle cx="122" cy="196" r="21" fill="#2b6fb5" fill-opacity=".85" stroke="#bfe0ff" stroke-width="2.5"/><text x="122" y="202" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">NH₃</text></g><g style="--d:0.7s"><circle cx="178" cy="206" r="21" fill="#2b6fb5" fill-opacity=".85" stroke="#bfe0ff" stroke-width="2.5"/><text x="178" y="212" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">NH₃</text></g><g style="--d:1.4s"><circle cx="150" cy="222" r="21" fill="#2b6fb5" fill-opacity=".85" stroke="#bfe0ff" stroke-width="2.5"/><text x="150" y="228" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">NH₃</text></g><g style="--d:2.1s"><circle cx="196" cy="240" r="21" fill="#2b6fb5" fill-opacity=".85" stroke="#bfe0ff" stroke-width="2.5"/><text x="196" y="246" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">NH₃</text></g></g></svg>
+    <div class="troca"><div class="sg cartao k8">água + amônia (NH₃) + <b>fenolftaleína</b></div><div class="sg cartao k9">Solução básica: <b>rosa, bem forte</b></div><div class="sg cartao k10">A <b>amônia</b> é um gás e evapora</div><div class="sg cartao k11">Sem amônia: fica <b>incolor</b></div><div class="sg cartao perigo k12">A amônia irrita os olhos e a pele!</div></div></div>
 </div>
 <canvas id="ligCv" aria-hidden="true"></canvas>
 <div id="lupa" aria-hidden="true"><div class="boia"><canvas></canvas><div class="ions"></div>
@@ -5265,10 +5291,71 @@ const espBolinhas = new THREE.Group(); espBolinhas.position.y = 0.2; espGira.add
 let ferramentaAtual = 'pipeta', espTipo = 'po', espEnchendo = false;
 function ferramenta(qual, tipo = 'po') {   // 'pipeta' ou 'espatula' (com 'bolinhas' ou 'po')
   ferramentaAtual = qual; espTipo = tipo; espEnchendo = false;
-  pipBody.visible = qual === 'pipeta'; espBody.visible = qual === 'espatula';
+  pipBody.visible = qual === 'pipeta'; espBody.visible = qual === 'espatula'; cgBody.visible = qual === 'contagotas';
   espPo.visible = tipo === 'po'; espBolinhas.visible = tipo === 'bolinhas';
 }
-const naEspatula = () => ferramentaAtual === 'espatula';
+const naEspatula = () => ferramentaAtual === 'espatula', naContaGotas = () => ferramentaAtual === 'contagotas';
+
+// ---- Conta-gotas da fenolftaleína (1.4B): mora no mesmo grupo da pipeta (arraste e fade iguais); a origem é a ponta. Já vem cheio, dentro do vidrinho ----
+const CG_Y = 0.95, CG_AGUA = 0x4aa8e8, CG_ROSA = 0xff3fa0;
+const cgBody = new THREE.Group(), cgBorracha = new THREE.MeshPhongMaterial({ color: 0xd6348a, shininess: 60 }); cgBody.visible = false; pipette.add(cgBody);
+const cgPeca = (geo, mat, y) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; cgBody.add(m); return m; };
+cgPeca(new THREE.CylinderGeometry(0.15, 0.045, 1.7, 20), new THREE.MeshPhongMaterial({ color: 0xe6f3ff, transparent: true, opacity: 0.5, shininess: 140, specular: 0xffffff, depthWrite: false }), 0.85);
+cgPeca(new THREE.CylinderGeometry(0.11, 0.035, 1.15, 16), new THREE.MeshPhongMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.7 }), 0.62);
+cgPeca(new THREE.CylinderGeometry(0.36, 0.36, 0.3, 28), new THREE.MeshPhongMaterial({ color: 0xa01f63, shininess: 60 }), 1.8).castShadow = true;
+const cgPera = new THREE.Group(); cgPera.position.y = 1.95; cgBody.add(cgPera);
+{ const a = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.27, 0.7, 24), cgBorracha), b = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 14), cgBorracha); a.position.y = 0.35; b.position.y = 0.7; a.castShadow = true; cgPera.add(a, b); }
+const cgVidro = new THREE.Group(); cgVidro.position.set(2.6, 0.3, PLANE_Z); cgVidro.visible = false; scene.add(cgVidro);
+{ const vid = new THREE.MeshPhongMaterial({ color: 0xd8ecff, transparent: true, opacity: 0.32, shininess: 140, specular: 0xffffff, depthWrite: false, side: THREE.DoubleSide }), poe = (geo, mat, y) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; cgVidro.add(m); return m; };
+  poe(new THREE.CylinderGeometry(0.72, 0.72, 1.5, 36, 1, true), vid, 0.75).castShadow = true; poe(new THREE.CylinderGeometry(0.36, 0.72, 0.3, 36, 1, true), vid, 1.65); poe(new THREE.CylinderGeometry(0.36, 0.36, 0.3, 36, 1, true), vid, 1.95);
+  poe(new THREE.CylinderGeometry(0.66, 0.66, 1.1, 36), new THREE.MeshPhongMaterial({ color: 0xe9f6ff, transparent: true, opacity: 0.4 }), 0.58);
+  const c = document.createElement('canvas'); c.width = 512; c.height = 200; const x = c.getContext('2d');
+  x.fillStyle = '#fdf6fa'; x.fillRect(0, 0, 512, 200); x.fillStyle = '#d6348a'; x.fillRect(0, 0, 512, 22); x.fillRect(0, 178, 512, 22);
+  x.fillStyle = '#5a1236'; x.font = '800 70px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Fenolftaleína', 256, 102, 480);
+  const R = 0.74, L = 2.2, tex = new THREE.CanvasTexture(c); tex.anisotropy = 8;
+  poe(new THREE.CylinderGeometry(R, R, 0.64, 30, 1, true, -L / 2, L), new THREE.MeshBasicMaterial({ map: tex, transparent: true }), 0.75); }
+let cg = { ativo: false, pingou: false, solta: 0 }, solRosa = false, solVez = 0;
+const cgLiquidos = () => waterBeaker.children.filter(o => o.material && o.userData.agua || (o.material && o.material.color.getHex() === CG_AGUA && (o.userData.agua = true)));
+function solucaoRosa(sim, ms) {   // a solução do béquer muda de cor com a fenolftaleína (e volta ao azul de sempre ao sair do 1.4)
+  if (sim === solRosa) return;
+  solRosa = sim; const vez = ++solVez, L = cgLiquidos(), de = L.map(o => o.material.color.clone()), alvo = new THREE.Color(sim ? CG_ROSA : CG_AGUA), t0 = performance.now();
+  (function passo() {
+    if (vez !== solVez) return;
+    const k = ms ? Math.min(1, (performance.now() - t0) / ms) : 1; L.forEach((o, i) => o.material.color.copy(de[i]).lerp(alvo, k));
+    if (k < 1) requestAnimationFrame(passo);
+  })();
+}
+function cgBancada(suave) {   // só a solução na bancada, com a câmera do 1.4A (também pra quem salta ou recarrega aqui)
+  reagents.forEach(r => { r.beaker.visible = false; }); limparNomesAcido(); restaurarOpacidade(waterBeaker);
+  irParaCamera({ theta: -0.012, phi: 1.534, dist: 22, target: [-0.14, 4.98, 0.76] }, suave, 900);
+}
+function cgEntra() {
+  if (naContaGotas() && pipette.visible) return;
+  ferramenta('contagotas'); cg = { ativo: false, pingou: false, solta: 0 }; pipDrag = null; pipDragBloqueada = true; pipFill = pipTargetFill = 1; pipLiquid.material.color.setHex(0xf4fbff);
+  const x = innerWidth < innerHeight ? 1.3 : 2.6; cgVidro.position.x = x; pipette.position.set(x, CG_Y, PLANE_Z); fade3D(pipette, 1, 700); fade3D(cgVidro, 1, 700);
+}
+function cgLibera() { cgEntra(); if (cg.pingou) return; cg.ativo = true; pipDragBloqueada = false; avisoTornassol(true, 'Leve o conta-gotas até o béquer e aperte a ponta'); }
+function cgAperta() {   // toque no conta-gotas: caem umas gotas; se caírem no béquer, a solução fica rosa e a aula segue
+  if (!cg.ativo || cg.solta) return;
+  const daqui = faixaAtual, dentro = Math.abs(pipette.position.x - WATER_X) < 1.35;
+  squeezeTime = clock.getElapsedTime(); vib18(10); cg.solta = 1; pipFill = 1; pipTargetFill = 0.65;
+  if (!dentro) { showMsg('Quase! A gota precisa cair dentro do béquer.'); setTimeout(() => { cg.solta = 0; }, 700); return; }
+  cg.ativo = false; cg.pingou = true; pipDragBloqueada = true; avisoTornassol(false);
+  if (!player.paused) { cenaSegue = true; player.pause(); }   // corta a fala sem congelar a cena
+  setTimeout(() => { if (faixaAtual === daqui) solucaoRosa(true, 1300); }, 550);
+  setTimeout(() => { cenaSegue = false; const i = idxFaixa('dialogo1.4C'); if (i >= 0 && faixaAtual === daqui && $id('cover').classList.contains('saindo')) tocarFaixa(i); }, 1700);
+}
+function cgSome() { if (naContaGotas() && pipette.visible) fade3D(pipette, 0, 700); if (cgVidro.visible) fade3D(cgVidro, 0, 700); }
+function cgSai(id) {   // a cada troca de faixa: fora do 1.4B/1.4C, nada da fenolftaleína fica na bancada
+  if (id === 'dialogo1.4C') return;
+  if (naContaGotas()) { ferramenta('pipeta'); pipette.visible = false; pipFill = pipTargetFill = 0; pipDragBloqueada = false; }
+  cg = { ativo: false, pingou: false, solta: 0 }; cgVidro.visible = false; solucaoRosa(false, 0);
+}
+function cgAnda(t) {   // a cada quadro: a flutuação, o aperto e o brilho do convite
+  cgBody.position.y = pipDrag || !cg.ativo ? 0 : Math.sin(t * 1.6) * 0.05;
+  const sq = Math.sin(Math.max(0, 1 - (t - squeezeTime) * 3) * Math.PI); cgPera.scale.set(1 - 0.28 * sq, 1, 1 - 0.28 * sq);
+  const b = cg.ativo && !pipDrag ? 0.5 + 0.5 * Math.sin(t * 4.5) : 0; cgBorracha.emissive.setRGB(0.55 * b, 0.42 * b, 0.05 * b); cgBody.scale.setScalar(1 + 0.1 * b);
+}
 function espatulaAnda(t, dt, soltando) {   // a cada quadro: o monte na concha e a virada
   espBody.position.y = pipDrag ? 0 : Math.sin(t * 1.6) * 0.06;
   const k = Math.max(0.001, Math.cbrt(pipFill)); espPo.scale.set(1.3 * k, 0.8 * k, 0.88 * k); espBolinhas.scale.setScalar(k);
@@ -5752,7 +5839,7 @@ function spawnDrop() {
 }
 function dropFloorY(x) {
   if (Math.abs(x - pipAguaX) < 1.4) return WATER_SURF; // água
-  for (const r of pipReagentes) if (Math.abs(x - r.pos[0]) < 0.95) return ACID_SURF;
+  if (!naContaGotas()) for (const r of pipReagentes) if (Math.abs(x - r.pos[0]) < 0.95) return ACID_SURF;
   return 0.36; // bancada
 }
 
@@ -6438,7 +6525,8 @@ function endPointer(e) {
     return;
   }
   if (pipDrag && e.pointerId === pipDrag.id) {
-    if (naEspatula()) { if (!pipDrag.moved) calarAvisoAgua(); espatulaEncosta(); if (!espEnchendo || pipDrag.moved) espatulaSolta(!pipDrag.moved); }
+    if (naContaGotas()) { if (!pipDrag.moved) cgAperta(); }
+    else if (naEspatula()) { if (!pipDrag.moved) calarAvisoAgua(); espatulaEncosta(); if (!espEnchendo || pipDrag.moved) espatulaSolta(!pipDrag.moved); }
     else if (pipDrag.part === 'bulb' || pipDrag.part === 'tip') endBulbPress(pipDrag);
     else if (!pipDrag.moved) showMsg(pipFill > 0.1 ? 'Aperte a ponta da pipeta pra soltar' : 'Aperte a ponta da pipeta pra encher');
     pipDrag = null;
@@ -6509,6 +6597,7 @@ function animate() {
   // flutuação suave da pipeta (só visual, quando não está sendo arrastada)
   pipBody.position.y = pipDrag ? 0 : Math.sin(t * 1.6) * 0.06;
 
+  if (naContaGotas()) cgAnda(t);
   // sucção enquanto segura a pêra (ponta precisa estar submersa)
   if (sucking) {
     if (tipContainer() && pipFill < 1) {
@@ -6848,7 +6937,8 @@ const FAIXAS = [
   { id: 'dialogo1.3B7', arquivo: 'audios/dialogo1.3B7_v3.mp3', titulo: 'Diálogo 1.3B7', toque: true },
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v3.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
-  { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
+  { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B_v2.mp3',  titulo: 'Diálogo 1.4B' },
+  { id: 'dialogo1.4C',  arquivo: 'audios/dialogo1.4C.mp3',  titulo: 'Diálogo 1.4C', toque: true },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v4.mp3', titulo: 'Diálogo 1.5A2', toque: true },
@@ -7366,12 +7456,29 @@ const EVENTOS = {
     { t: 16.1, fn: () => { if (!litmusVermelhoUsado) { esconderIndicador(); avisoTornassol(true); } } },   // "É só pegar um e soltar…": o aviso fica até o papel azular
   ]),
   'dialogo1.4B': () => rodarStory([
-    { t: 0.0,  fn: esconderIndicador },
-    { t: 16.6, fn: () => curio('p-feno') },                                  // "muito usado com as bases": a tela escurece
-    { t: 17.6, fn: () => curio('t1') },                                      // "a fenolftaleína": o conta-gotas e a solução
-    { t: 20.4, fn: () => curio('t2') },                                      // "mas, numa solução básica": as gotas caem
-    { t: 21.6, fn: () => curio('t3') },                                      // "fica rosa!"
-    { t: 23.8, fn: () => { curioFora(); $id('veuTut').classList.remove('on'); } },   // "Se precisar de outro papel": volta pra bancada
+    { t: 0.0,  fn: () => { esconderIndicador(); cgBancada(true); } },
+    { t: 12.4, fn: dissolverTornassol },                                     // "tem outro indicador": os papéis e o bloquinho somem em fade
+    { t: 15.2, fn: cgEntra },                                                // "a fenolftaleína": o vidrinho com o conta-gotas
+    { t: 15.9, fn: () => mostrarIndicador('"Fenolftaleína"', true) },
+    { t: 21.2, fn: esconderIndicador },                                      // "Quer ver?"
+    { t: 22.0, fn: cgLibera },                                               // "Leve o conta-gotas": brilha e o aluno já pode usar; a aula só segue quando ele pingar
+  ]),
+  'dialogo1.4C': () => rodarStory([
+    { t: 0.0,  fn: () => { cgBancada(false); if (!solRosa) solucaoRosa(true, 0); } },          // quem chega direto aqui também vê a solução rosa
+    { t: 0.8,  fn: () => { mostrarIndicador('Em soluções básicas a mistura fica <span class="rosa">rosa</span>', true); cgSome(); } },   // "ficou rosa!"
+    { t: 5.7,  fn: esconderIndicador },
+    { t: 6.2,  fn: () => { curio('p-sangue'); sangue(1); } },                // "Ah, lembrei de uma coisa!": escurece, "Curiosidade"
+    { t: 7.9,  fn: () => sangue(2) },                                        // "aquela pegadinha": o menino de camiseta branca
+    { t: 8.9,  fn: () => sangue(3) },                                        // "do líquido vermelho": o copo
+    { t: 10.3, fn: () => sangue(4) },                                        // "joga na roupa": o líquido cai e a mancha se abre
+    { t: 12.0, fn: () => sangue(5) },                                        // "a vítima fica desesperada"
+    { t: 17.9, fn: () => sangue(6) },                                        // "a mancha some sozinha!"
+    { t: 21.2, fn: () => sangue(7) },                                        // "sangue do diabo"
+    { t: 25.8, fn: () => sangue(8) },                                        // "esse líquido é uma mistura de água, amônia e fenolftaleína"
+    { t: 30.8, fn: () => sangue(9) },                                        // "deixa a solução básica… fica rosa, bem forte": a mancha volta
+    { t: 38.6, fn: () => sangue(10) },                                       // "aos poucos, ela evapora do tecido": o NH₃ sobe e a mancha vai sumindo
+    { t: 44.2, fn: () => sangue(11) },                                       // "volta a ficar incolor. Adeus, mancha!"
+    { t: 47.2, fn: () => sangue(12) },                                       // "nada de sair fazendo isso por aí": o aviso. Fica até o toque
   ]),
   'dialogo1.5': () => rodarStory([
     { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); quadroTitulo(TIT_DISS); } },   // o título já fica escrito no quadro, antes de a câmera virar
@@ -8546,10 +8653,11 @@ function tocarFaixa(i) {
     if (f.id === 'dialogo1.5' && typeof papel !== 'undefined' && papel && typeof dissolverTornassol === 'function') dissolverTornassol();   // ao ir pra equação: some em fade
     else limparTornassol();
   }
-  if (f.id !== 'dialogo1.4' && f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B') $id('indicadorTxt').classList.remove('show');   // texto dos indicadores só na família 1.4
+  if (f.id !== 'dialogo1.4' && f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B' && f.id !== 'dialogo1.4C') $id('indicadorTxt').classList.remove('show');   // texto dos indicadores só na família 1.4
   if (i < idxFaixa('dialogo1.5')) { $id('eqTitulo').classList.remove('show'); if (typeof esconderEquacao === 'function') esconderEquacao(); }   // equação persiste daqui pra frente; só some ao voltar pra antes do 1.5
   if (i >= idxFaixa('dialogo1.3R')) { $id('tituloDef').classList.remove('show', 'subiu'); if (typeof desenharSlide === 'function' && !(f.id === 'dialogo1.5D' && lousaEqOn) && !(quadroForcaOn && /^dialogo1\.8./.test(f.id))) desenharSlide('', 0, false); }   // a definição de Arrhenius (título + quadro) some depois do 1.3 (no 1.5D quem limpa o quadro é o apagador)
-  if (i > idxFaixa('dialogo1.4') && typeof pipette !== 'undefined') { ferramenta('pipeta'); pipette.visible = false; pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001; }   // a pipeta só existe no 1.3; some pra sempre a partir do 1.4
+  cgSai(f.id);
+  if (i > idxFaixa('dialogo1.4') && typeof pipette !== 'undefined' && !(f.id === 'dialogo1.4C' && naContaGotas())) { ferramenta('pipeta'); pipette.visible = false; pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001; }   // a pipeta só existe no 1.3; some pra sempre a partir do 1.4
   document.body.classList.toggle('toque-baixo', f.id === 'dialogo1.5C2');
   document.body.classList.toggle('toque-pe', f.id === 'dialogo1.6');
   if (f.id !== 'dialogo1.5Cy' && f.id !== 'dialogo1.5Cn') $id('quizCarga').classList.remove('show');   // quiz da carga só some ao sair (as respostas mantêm)
@@ -8576,7 +8684,7 @@ function tocarFaixa(i) {
   const pr = player.play();
   if (pr && pr.catch) pr.catch(() => {});
   marcarSumario();
-  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.3B3', 'dialogo1.3B4', 'dialogo1.3B5', 'dialogo1.3B6', 'dialogo1.3B6A', 'dialogo1.3B7', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id) || (/^dialogo1\.8[GH]/.test(f.id) && fonte18Ligada));   // (v1.398) 1.8G…: com a fonte ligada o fundo segue escuro entre as falas   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
+  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.3B3', 'dialogo1.3B4', 'dialogo1.3B5', 'dialogo1.3B6', 'dialogo1.3B6A', 'dialogo1.3B7', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.4C', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id) || (/^dialogo1\.8[GH]/.test(f.id) && fonte18Ligada));   // (v1.398) 1.8G…: com a fonte ligada o fundo segue escuro entre as falas   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
   mesaTransparente(f.id.startsWith('dialogo1.1'));   // do 1.1 ao 1.1E a mesa do centro fica transparente (o professor vai dizer quando ela volta)
   limparStory();
   amoniaSai(f.id);
@@ -8770,6 +8878,8 @@ player.addEventListener('ended', () => {
   if (FAIXAS[faixaAtual] && /^quiz5/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }
   // fim do 1.5D: em vez do play, aparece o botão "Quiz" (abre a questão 1)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5D') { $id('playBtn').style.display = 'none'; mostrarQuizBtn(); return; }
+  // fim do 1.4B: sem play; a aula espera o aluno pingar a fenolftaleína (passo obrigatório)
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.4B') { $id('playBtn').style.display = 'none'; if (!cg.ativo && !cg.pingou) { cgEntra(); cgLibera(); } return; }
   // fim do 1.4A: some o texto e o play (força a interação do papel de tornassol; o 1.4B entra quando o papel fica vermelho)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.4A') { esconderIndicador(); $id('playBtn').style.display = 'none'; return; }
   // fim do 1.6: as duas colunas ficam iluminadas (a iluminação volta em fade)
@@ -10542,7 +10652,7 @@ function trocarIndicador(html, menor) {   // troca com fade curto (mantém "no l
   el.classList.remove('show');
   setTimeout(() => { el.classList.toggle('menor', !!menor); el.innerHTML = html; el.classList.add('show'); }, 300);
 }
-function avisoTornassol(sim) { $id('avisoTorn').classList.toggle('on', sim); }   // convite da interação do 1.4A
+function avisoTornassol(sim, txt = 'Arraste o papel de tornassol pra solução básica') { if (sim) $id('avisoTorn').textContent = txt; $id('avisoTorn').classList.toggle('on', sim); }   // convite da interação do 1.4A
 function esconderIndicador() { $id('indicadorTxt').classList.remove('show'); }
 
 // ---- Equação de Arrhenius (dialogo1.5 / 1.5A) ----
@@ -14004,6 +14114,9 @@ function curio(parte) {
   if (parte.startsWith('p-')) { curioEl.className = ''; void curioEl.offsetWidth; $id('veuTut').classList.add('on'); }
   curioEl.classList.add('on', parte);
 }
+const SANGUE_FASES = ['', 'f-tit', 'f-tit f-gente', 'f-tit f-gente f-copo', 'f-tit f-gente f-copo f-joga f-mancha', 'f-tit f-gente f-mancha f-aflito', 'f-tit f-gente f-some', 'f-nome f-gente',
+  'f-nome f-gente k8', 'f-nome f-gente f-mancha f-volta k9', 'f-nome f-gente f-some f-evapora k10', 'f-nome f-gente f-some f-evapora k11', 'f-nome f-gente k12'];
+function sangue(fase) { curioEl.className = 'on p-sangue ' + SANGUE_FASES[fase]; }   // 1.4C: cada fase do desenho do "sangue do diabo"
 function curioFora() { curioEl.classList.remove('on', 'parado'); }   // o painel e as partes ficam até o próximo curio('p-…'): o desenho não muda durante o fade
 player.addEventListener('pause', () => { if (!player.ended) curioEl.classList.add('parado'); });   // pausou a fala, pausa o desenho
 player.addEventListener('play', () => curioEl.classList.remove('parado'));

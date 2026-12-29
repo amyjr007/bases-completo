@@ -2,6 +2,25 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.4C": [
+    [0.0, 2.08, "Olha aí, ficou rosa!"],
+    [2.08, 5.88, "É a fenolftaleína avisando que a solução é básica."],
+    [6.16, 7.84, "Ah, lembrei de uma coisa!"],
+    [7.84, 11.88, "Sabe aquela pegadinha do líquido vermelho que a pessoa joga na roupa da outra?"],
+    [11.88, 15.32, "A vítima fica desesperada, achando que a roupa já era."],
+    [15.32, 17.96, "Só que, pouco tempo depois…"],
+    [17.96, 20.44, "a mancha some sozinha!"],
+    [20.55, 22.68, "É o famoso \"sangue do diabo\"."],
+    [22.68, 25.72, "E não tem nada de mágica, é química!"],
+    [25.82, 30.04, "Esse líquido é uma mistura de água, amônia e fenolftaleína."],
+    [30.04, 35.84, "A amônia deixa a solução básica, e aí a fenolftaleína fica rosa, bem forte."],
+    [35.84, 38.44, "Só que a amônia, lembra, é um gás."],
+    [38.44, 42.84, "Aos poucos, ela evapora do tecido, o meio deixa de ser básico,"],
+    [42.84, 45.64, "e a fenolftaleína volta a ficar incolor."],
+    [45.64, 50.2, "Adeus, mancha! Mas ó: nada de sair fazendo isso por aí, tá?"],
+    [50.2, 52.84, "A amônia irrita os olhos e a pele."],
+    [52.84, 54.44, "Bacana, né?!"]
+  ],
   "dialogo1.5C2_v2": [
     [0.0, 5.8, "E, pra fechar, o nosso quarto exemplo: a amônia, NH₃."],
     [5.92, 8.24, "Lembra que eu falei que ela é a exceção?"],
@@ -1467,14 +1486,14 @@ var LEGENDAS = {
     [14.52, 16.16, "Quer ver? Testa aí!"],
     [16.16, 19.48, "É só pegar um e soltar na solução básica."]
   ],
-  "dialogo1.4B": [
-    [0.0, 3.32, "Pronto, olha como ficou azul…"],
-    [3.42, 8.0, "O azul aí indica a presença de íons OH⁻ na solução."],
-    [8.0, 13.64, "E, se tem OH⁻, pela definição de Arrhenius, a solução é básica, certo?"],
-    [14.0, 19.2, "Ah, e tem outro indicador muito usado com as bases: a fenolftaleína."],
-    [19.2, 23.4, "Ela é incolor, mas, numa solução básica, fica rosa!"],
-    [23.92, 27.16, "Se precisar de outro papel, é só puxar do bloquinho."],
-    [27.16, 30.84, "Se não, quando quiser, aperta o play pra continuar."]
+  "dialogo1.4B_v2": [
+    [0.0, 2.79, "Pronto, olha como ficou azul…"],
+    [2.79, 7.16, "O azul aí indica a presença de íons OH⁻ na solução."],
+    [7.16, 12.28, "E, se tem OH⁻, pela definição de Arrhenius, a solução é básica, certo?"],
+    [12.4, 17.75, "Ah, e tem outro indicador muito usado com as bases: a fenolftaleína."],
+    [17.75, 21.36, "Ela é incolor, mas, numa solução básica, muda de cor."],
+    [21.36, 26.56, "Quer ver? Leve o conta-gotas até o béquer e aperte a ponta pra pingar na solução."],
+    [26.56, 27.8, "Vai lá!"]
   ],
   "dialogo1.4_v3": [
     [0.0, 4.12, "Perfeito! Agora você já sabe como Arrhenius definia as bases"],
