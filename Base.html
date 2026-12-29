@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.10</div>
+<div id="versao">v1.19.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4647,6 +4647,17 @@ function _lousaApagador(x, ag) {   // no meio do desenho: fura o que já foi var
 }
 function lousaTituloBrilha() { if (!lousaEqOn) return; lousaEq.brilhoT = animNow(); _lousaEqAnda(); }   // 2 s
 function lousaLuzCarga(id) { if (!lousaEqOn) return; _lousaPeca(id).luzT = animNow(); _lousaEqAnda(); }   // a carga da peça brilha por 1,6 s
+// 1.5A2: "e se tivesse mais OH⁻?": n OH⁻ e a carga n+ no cátion, ao mesmo tempo (n = 1: a equação certa de volta)
+function lousaCargaHip(n) {
+  if (!lousaEqOn) return;
+  _lousaPeca('a-ohm').txt = (n > 1 ? n : '') + 'OH^−'; _lousaPeca('a-nam').txt = 'Na' + (n > 1 ? '^' + n : '') + '^+';
+  if (n > 1) lousaLuzCarga('a-nam'); else _lousaPeca('a-nam').luzT = null;
+  _lousaEqAnda();
+}
+function lousaCargaSobe() {   // a fala espera: 3OH⁻ e 3+, depois 4OH⁻ e 4+ (0,5 s cada), e volta
+  const l = lousaEq.linhas; falaEspera(1600); lousaCargaHip(3);
+  [[500, 4], [1000, 1]].forEach(([ms, n]) => setTimeout(() => { if (lousaEqOn && lousaEq.linhas === l) { lousaCargaHip(n); if (n === 1) lousaTamanho('a-nam^', 1); } }, ms));
+}
 function lousaEqCarga(p) { return _lousaEscala(p.carga); }
 function _lousaEscala(p) { const k = Math.min(1, Math.max(0, (animNow() - p.eT) / 450)); return p.e0 + (p.e1 - p.e0) * (1 - Math.pow(1 - k, 3)); }
 function _gizPeca(x, p, px, cx, y, n) {   // desenha n letras (n = null: só mede) e devolve a largura
@@ -4680,7 +4691,7 @@ function _lousaEqPasso() {
     const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450 || (p.luzT != null && ag - p.luzT < 1700)) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
     // com uma peça aumentada, a linha pode passar da borda da folha (no celular o "M" do Mg(OH)₂ cortava): aí ela toda encolhe um pouco e cabe
     const fixo = l.pecas.reduce((a, p, i) => a + p.gap + med[i].st, 0), cabe = (FW - 46 - fixo) / med.reduce((a, m) => a + m.w - m.st, 0);
-    if (cabe < 1 && med.some(m => m.e > 1)) med.forEach(m => { m.e *= cabe; m.w = (m.w - m.st) * cabe + m.st; });
+    if (cabe < 1 && (med.some(m => m.e > 1) || l.pecas.some(p => _lousaEscala(p.carga) > 1))) med.forEach(m => { m.e *= cabe; m.w = (m.w - m.st) * cabe + m.st; });
     const tot = l.pecas.reduce((a, p, i) => a + p.gap + med[i].w, 0);
     let q = (l.sobre ? onde[l.sobre].mx : 512) - tot / 2;
     l.pecas.forEach((p, i) => {
@@ -6784,7 +6795,7 @@ const FAIXAS = [
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
-  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v3.mp3', titulo: 'Diálogo 1.5A2' },
+  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v4.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v4.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v2.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
@@ -7374,10 +7385,13 @@ const EVENTOS = {
     { t: 58.4, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "tem um óagá menos aqui"
     { t: 61.1, fn: () => lousaTamanho('a-nam', 1.35) },                           // "a carga do sódio aqui"
     { t: 62.6, fn: () => { lousaTamanho('a-nam^', 1.8); lousaLuzCarga('a-nam'); } },   // "uma positiva": o + cresce e brilha
-    { t: 64.2, fn: () => lousaTamanho('a-nam^', 1) },
-    { t: 68.5, fn: () => lousaEscreve('s-c', 's-m', 's-a', 's-i', 's-0') },       // "A soma das cargas": (+1) + (−1) = 0
-    { t: 70.7, fn: () => lousaTamanho('s-0', 1.4) },                              // "zero!"
-    { t: 71.9, fn: () => lousaTamanho('s-0', 1) },
+    { t: 63.9, fn: () => lousaTamanho('a-nam^', 1) },
+    { t: 64.6, fn: () => { _lousaPeca('a-ohm').txt = '2OH^−'; lousaTamanho('a-ohm', 1.2); } },   // "Se tivesse dois óagá menos": o 2 na frente
+    { t: 67.5, fn: () => { lousaCargaHip(2); lousaTamanho('a-nam^', 1.5); } },    // "a carga do cátion seria mais dois"
+    { t: 69.8, fn: lousaCargaSobe },                                              // silêncio depois de "E assim por diante": 3 e 3+, 4 e 4+, e volta
+    { t: 74.7, fn: () => lousaEscreve('s-c', 's-m', 's-a', 's-i', 's-0') },       // "A soma das cargas": (+1) + (−1) = 0
+    { t: 76.9, fn: () => lousaTamanho('s-0', 1.4) },                              // "zero!"
+    { t: 78.1, fn: () => lousaTamanho('s-0', 1) },
   ]),
   'dialogo1.5B': () => rodarStory([
     { t: 0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCalc(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou

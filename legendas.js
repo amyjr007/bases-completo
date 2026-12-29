@@ -1500,7 +1500,7 @@ var LEGENDAS = {
     [38.72, 44.4, "Liberou OH⁻, então, pela definição de Arrhenius, a amônia também é uma base."],
     [44.4, 50.52, "E repare: aqui a água participa da reação, como na forma moderna dos ácidos."]
   ],
-  "dialogo1.5A2_v3": [
+  "dialogo1.5A2_v4": [
     [0.0, 3.28, "Antes de continuar, dois detalhes importantes."],
     [3.28, 8.32, "O primeiro: lembra que, nos ácidos, a gente falava em ionização?"],
     [8.32, 14.2, "É que o ácido é uma molécula, e os íons só se formam quando ele reage com a água."],
@@ -1515,10 +1515,12 @@ var LEGENDAS = {
     [45.48, 51.03, "a quantidade de cargas positivas é sempre igual à de cargas negativas."],
     [51.03, 52.72, "Pra ficar fácil pra você,"],
     [52.72, 57.52, "a carga do cátion é sempre igual à quantidade de OH⁻ que sai."],
-    [57.52, 64.04, "Por exemplo, tem um OH⁻ aqui, então a carga do sódio aqui vai ser uma positiva."],
-    [64.04, 68.48, "Ou seja, a solução sempre deve ser eletricamente neutra."],
-    [68.48, 71.68, "A soma das cargas sempre vai ser zero!"],
-    [71.68, 75.0, "Lembre-se disso, vai ser importante mais à frente."]
+    [57.52, 63.92, "Por exemplo, tem um OH⁻ aqui, então a carga do sódio aqui vai ser uma positiva."],
+    [63.92, 68.64, "Se tivesse 2 OH⁻, a carga do cátion seria +2."],
+    [68.64, 70.26, "E assim por diante."],
+    [70.26, 74.7, "Ou seja, a solução sempre deve ser eletricamente neutra."],
+    [74.7, 77.9, "A soma das cargas sempre vai ser zero!"],
+    [77.9, 81.22, "Lembre-se disso, vai ser importante mais à frente."]
   ],
   "dialogo1.5A_v2": [
     [0.0, 3.28, "Certo, deixa eu te mostrar como se monta essa equação."],
