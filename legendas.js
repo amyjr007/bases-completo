@@ -1470,15 +1470,17 @@ var LEGENDAS = {
     [23.92, 27.16, "Se precisar de outro papel, é só puxar do bloquinho."],
     [27.16, 30.84, "Se não, quando quiser, aperta o play pra continuar."]
   ],
-  "dialogo1.4_v2": [
-    [0.0, 4.84, "Perfeito! Agora você já sabe o que Arrhenius dizia sobre as bases."],
-    [5.37, 10.92, "Mas, assim como nos ácidos, é claro que não dá pra ver os íons OH⁻ numa solução."],
-    [10.92, 12.72, "Eles são pequenos demais!"],
-    [12.72, 17.0, "Isso aqui é só um recurso didático, pra facilitar o entendimento."],
-    [17.25, 20.65, "Então, pra saber se uma solução tem OH⁻,"],
-    [20.65, 23.69, "a gente usa aquelas substâncias que mudam de cor."],
-    [23.69, 26.09, "Se você já estudou pelo aplicativo de ácidos,"],
-    [26.09, 30.97, "vai lembrar deles: são os famosos indicadores ácido-base."]
+  "dialogo1.4_v3": [
+    [0.0, 4.12, "Perfeito! Agora você já sabe como Arrhenius definia as bases"],
+    [4.12, 7.64, "através da interação dessas substâncias com a água."],
+    [8.09, 13.6, "Mas, assim como nos ácidos, é claro que não dá pra ver os íons OH⁻ numa solução."],
+    [13.6, 15.52, "Eles são pequenos demais!"],
+    [15.52, 19.96, "Isso aqui é só um recurso didático, pra facilitar o entendimento."],
+    [20.19, 23.36, "Então, pra saber se uma solução tem OH⁻,"],
+    [23.36, 26.4, "a gente usa aquelas substâncias que mudam de cor."],
+    [26.4, 28.85, "Se você já estudou pelo aplicativo de ácidos,"],
+    [28.85, 33.24, "vai lembrar deles: são os famosos indicadores ácido-base."],
+    [33.24, 38.92, "Eles mudam de cor quando interagem quimicamente com H⁺ ou OH⁻."]
   ],
   "dialogo1.5A1_v2": [
     [0.0, 5.16, "Certo, vamo pro próximo exemplo: a amônia, NH₃."],
