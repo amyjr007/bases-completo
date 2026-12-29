@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.6</div>
+<div id="versao">v1.18.7</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6773,7 +6773,7 @@ const FAIXAS = [
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
-  { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A.mp3',  titulo: 'Diálogo 1.5A', toque: true },
+  { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v4.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v2.mp3',  titulo: 'Diálogo 1.5C' },
@@ -7310,17 +7310,18 @@ const EVENTOS = {
   ]),
   'dialogo1.5A': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); irParaCamera(CAM_2, true, 900); } },   // a câmera fica no quadro e tudo se escreve em giz
-    { t: 5.6,  fn: () => lousaEscreve(...EX_IDS) },                             // "as mesmas bases": NaOH, Mg(OH)₂, Al(OH)₃ e NH₃, lado a lado embaixo do título
-    { t: 9.4,  fn: () => lousaEscreve('a-na', 'a-oh') },                          // "Vamos começar pelo ene á ó agá"
-    { t: 12.2, fn: () => lousaTamanho('a-na', 1.35) },                            // "ene á…"
-    { t: 13.1, fn: () => lousaTamanho('a-oh', 1.35) },                            // "ó agá…"
-    { t: 14.0, fn: () => { lousaTamanho('a-oh', 1); lousaEscreve('a-seta'); } },  // "Dissolve"
-    { t: 14.7, fn: () => lousaEscreve('a-agua') },                                // "na água": H₂O em cima da seta
-    { t: 18.2, fn: () => { lousaEscreve('a-nam'); lousaTamanho('a-nam', 1.35); } }, // "um cátion ene á mais"
-    { t: 19.2, fn: () => { lousaTamanho('a-nam', 1); lousaEscreve('a-mais'); } }, // "E um ânion"
-    { t: 20.1, fn: () => { lousaEscreve('a-ohm'); lousaTamanho('a-ohm', 1.35); } },   // "ó agá menos bem aqui"
-    { t: 22.0, fn: () => lousaTamanho('a-ohm', 1) },
-    { t: 28.4, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // depois de "Facinho, né?": brilho, confetes e fanfarra, no silêncio antes do toque na tela
+    { t: 5.8,  fn: () => lousaEscreve(...EX_IDS) },                               // "as mesmas bases": NaOH, Mg(OH)₂, Al(OH)₃ e NH₃, lado a lado embaixo do título
+    { t: 9.1,  fn: () => lousaEscreve('a-na', 'a-oh') },                          // "Vamos começar pelo êniá óagá"
+    { t: 11.5, fn: () => lousaTamanho('a-na', 1.35) },                            // "êniá…"
+    { t: 12.7, fn: () => lousaTamanho('a-oh', 1.35) },                            // "óagá…"
+    { t: 13.8, fn: () => { lousaTamanho('a-oh', 1); lousaEscreve('a-seta'); } },  // "Dissolve"
+    { t: 14.4, fn: () => lousaEscreve('a-agua') },                                // "na água": H₂O em cima da seta
+    { t: 20.2, fn: () => { lousaEscreve('a-ohm'); lousaTamanho('a-ohm', 1.35); } },   // "O ânion a gente já sabe, é o óagá menos"
+    { t: 21.8, fn: () => lousaTamanho('a-ohm', 1) },
+    { t: 23.0, fn: () => lousaEscreve('a-mais') },                                // "sempre na frente": o + abre o lugar do cátion, antes do OH⁻
+    { t: 25.7, fn: () => { lousaEscreve('a-nam'); lousaTamanho('a-nam', 1.35); } },   // "Nesse caso, o êniá mais"
+    { t: 27.0, fn: () => lousaTamanho('a-nam', 1) },
+    { t: 32.4, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // "Facinho, né?": brilho, confetes e fanfarra, antes do toque na tela
   ]),
   'dialogo1.5A1': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); ligSair(); ligMapa = LIG_AMONIA; lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A deixou

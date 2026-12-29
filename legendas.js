@@ -1517,16 +1517,18 @@ var LEGENDAS = {
     [53.72, 57.56, "Ou seja, a soma das cargas sempre vai ser zero!"],
     [57.56, 60.92, "Lembre-se disso, vai ser importante mais à frente."]
   ],
-  "dialogo1.5A": [
-    [0.0, 3.2, "Certo, deixa eu te mostrar como se monta essa equação."],
-    [3.2, 4.8, "É bem fácil, você vai ver."],
-    [4.8, 8.08, "A gente vai usar as mesmas bases de ainda há pouco, tá?"],
-    [8.08, 11.04, "Vamos começar pelo NaOH aqui."],
-    [11.04, 15.8, "Vamos lá. Na… OH… Dissolve na água…"],
-    [15.8, 19.44, "E o resultado é… um cátion Na⁺."],
-    [19.44, 22.08, "E um ânion OH⁻ bem aqui."],
-    [22.08, 27.52, "Pronto! É isso! Essa é a equação de dissociação do NaOH."],
-    [27.52, 29.08, "Facinho, né?"]
+  "dialogo1.5A_v2": [
+    [0.0, 3.28, "Certo, deixa eu te mostrar como se monta essa equação."],
+    [3.28, 5.04, "É bem fácil, você vai ver."],
+    [5.04, 8.32, "A gente vai usar as mesmas bases de ainda há pouco, tá?"],
+    [8.32, 10.72, "Vamos começar pelo NaOH aqui."],
+    [10.72, 15.32, "Vamos lá. Na… OH… Dissolve na água…"],
+    [15.32, 18.64, "E o resultado é… um cátion e um ânion."],
+    [18.64, 21.76, "O ânion a gente já sabe, é o OH⁻."],
+    [21.76, 24.96, "O cátion fica sempre na frente, e é positivo."],
+    [24.96, 26.96, "Nesse caso, o Na⁺."],
+    [26.96, 31.84, "Pronto! É isso! Essa é a equação de dissociação do NaOH."],
+    [31.84, 33.4, "Facinho, né?"]
   ],
   "dialogo1.5B_v4": [
     [0.0, 6.55, "Certo, vamo pro segundo exemplo: o hidróxido de magnésio, Mg(OH)₂."],
