@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.9</div>
+<div id="versao">v1.18.10</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7351,7 +7351,8 @@ const EVENTOS = {
   ]),
   'dialogo1.5A2': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // de volta à equação do NaOH
-    { t: 6.7,  fn: () => lousaEscreve('r-ac', 'r-io') },                          // "ionização?": Ácidos: ionização
+    { t: 5.25, fn: () => lousaEscreve('r-ac') },                                  // "nos ácidos": Ácidos:
+    { t: 6.75, fn: () => lousaEscreve('r-io') },                                  // "ionização?": ionização
     { t: 15.0, fn: () => lousaTamanho(['a-na', 'a-oh'], 1.3) },                   // "Já as bases": o NaOH cresce em "bases"
     { t: 18.5, fn: () => lousaTamanho(['a-na', 'a-oh'], 1) },
     { t: 23.3, fn: () => lousaTamanho('a-na', 1.35) },                            // "sempre um cátion"
@@ -7362,7 +7363,8 @@ const EVENTOS = {
     { t: 28.95, fn: () => lousaTamanho('a-nam', 1.35) },                          // "o cátion"
     { t: 29.7, fn: () => lousaTamanho('a-ohm', 1.35) },                           // "e o ânion"
     { t: 30.7, fn: () => lousaTamanho('a-ohm', 1) },
-    { t: 32.0, fn: () => { lousaEscreve('r-ba', 'r-di'); lousaTituloBrilha(); } },   // "dissociação iônica": Bases: dissociação, e o título brilha 2 s
+    { t: 31.4, fn: () => lousaEscreve('r-ba') },                                  // "a gente chama de…": Bases:
+    { t: 32.0, fn: () => { lousaEscreve('r-di'); lousaTituloBrilha(); } },        // "dissociação iônica": dissociação, e o título brilha 2 s
     { t: 34.1, fn: () => lousaTamanho('b-4', 1.45) },                             // "A amônia é a exceção": o NH₃ da linha de cima
     { t: 36.9, fn: () => lousaTamanho('b-4', 1) },
     { t: 42.2, fn: () => lousaSome(...EX_IDS, 'r-ac', 'r-io', 'r-ba', 'r-di') },  // "O segundo detalhe": o quadro volta a ter só a equação (a soma das cargas vai entrar em cima)
