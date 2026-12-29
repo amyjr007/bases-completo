@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.24.0</div>
+<div id="versao">v1.25.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4591,7 +4591,7 @@ function _tituloGiz(x, txt, brilho) {   // brilho de 0 a 1
 // Cada linha é uma fila de peças centrada na lousa. A peça se escreve letra a letra, aumenta e volta ao normal; as
 // vizinhas abrem espaço para ela. No texto da peça, _ = índice (H_2O) e ^ = carga (H^+). O tempo é o animNow():
 // pausou o áudio, a escrita para. Só redesenha enquanto há algo se mexendo.
-const GIZ = { branco: '#f9f4f7', cation: '#fd7fc0', anion: '#8fd0ff', nota: '#e1d6dc', erro: '#ff7b6b' };
+const GIZ = { branco: '#f9f4f7', cation: '#fd7fc0', anion: '#8fd0ff', nota: '#e1d6dc', ambar: '#ffc233', erro: '#ff7b6b' };
 const lousaEq = { titulo: '', linhas: [], brilhoT: null, festaT: null, apagaT: null, onde: {}, rodando: false };
 function lousaEqAbrir(titulo, linhas) {
   // linhas: [{ y, px, pecas: [[id, texto, cor, espaço antes]] }]; texto '→' (seta) ou '⟋' (risco por cima da peça de trás) com 5º item = comprimento; 6º item = estado físico ('aq', 'l'), escrito pequeno depois da peça e que não aumenta com ela
@@ -4731,7 +4731,8 @@ function _lousaEqPasso() {
         const st = _estMede(x, p, px), lg = _gizPeca(x, p, px * med[i].e, cx - st / 2, y, n);
         if (estado) _estPinta(x, p, px, cx - st / 2 + lg / 2, y, n - nt);
       };
-      x.save(); x.globalAlpha = op; pinta();
+      const vez = _lousaVez(p); if (p.vT != null && ag - p.vT < 750) mexe = true;
+      x.save(); x.globalAlpha = op * vez; pinta();
       {
         const b = _lousaLuz(p); if (p.brT != null && ag - p.brT < p.brD + 50) mexe = true;
         if (b > 0.02) { const cor = p.cor; x.globalAlpha = op * b; p.cor = '#fff6b8'; x.shadowColor = '#ffd93b'; x.shadowBlur = 46; for (let r = p.txt[0] === '^' ? 7 : 3; r--;) pinta(false); p.cor = cor; x.shadowColor = 'transparent'; x.globalAlpha = op; }
@@ -4774,9 +4775,18 @@ function _lousaEqPasso() {
 // Uma a cada 92 px da lousa: HCl em 298, H₂CO₃ em 390 e H₃PO₄ em 482. "nova" = a que está sendo montada (é ela que brilha no fim)
 // (Bases) NaOH em 298, Mg(OH)₂ em 390 e Al(OH)₃ em 482. O OH⁻ em rosa, a cor das bases; o cátion em azul
 const TIT_DISS = 'Equação de dissociação iônica';
+// (v1.25.0) as quatro bases dos exemplos, em âmbar, no meio do vão entre o título e a primeira equação. A do exemplo da vez fica acesa; as outras escurecem 90%
+const EX_IDS = ['b-1', 'b-2', 'b-3', 'b-4'];
+const _linhaEx = (y = 219) => ({ y, px: 19, apaga: 'arr', fica: [], pecas: ['NaOH', 'Mg(OH)_2', 'Al(OH)_3', 'NH_3'].map((f, i) => [EX_IDS[i], f, GIZ.ambar, i ? 20 : 0]) });
+function lousaVez(id, ja) {   // acende a base da vez e escurece as outras; ja = sem transição
+  if (!lousaEqOn) return;
+  EX_IDS.forEach(k => { const p = _lousaPeca(k); if (!p) return; p.v0 = _lousaVez(p); p.v1 = k === id ? 1 : 0.1; p.vT = ja ? -1e9 : animNow(); });
+  _lousaEqAnda();
+}
+function _lousaVez(p) { return p.vT == null ? 1 : p.v0 + (p.v1 - p.v0) * _suave(Math.max(0, Math.min(1, (animNow() - p.vT) / 700))); }
 function _linhasTres(nova) {
   const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, de = (q, n) => nova === q ? n : 0;
-  return [
+  return [_linhaEx(),
     { y: 298, px: 24, pecas: [['a-na', 'Na', B], ['a-oh', 'OH', B, 0, 0, 's'], ['a-seta', '→', B, 6, 50], ['a-nam', 'Na^+', C, 7, 0, 'aq'], ['a-mais', '+', B, 6], ['a-ohm', 'OH^−', A, 6, 0, 'aq']] },
     { y: 277, px: 17, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
     { y: 390, px: 21, festa: de('c', 1), pecas: [['c-ca', 'Mg', B], ['c-oh', '(OH)_2', B, 0, 0, 's'], ['c-seta', '→', B, 4, 40], ['c-cam', 'Mg', C, 6], ['c-carga', '^2^+', C, 1, 0, 'aq'], ['c-mais', '+', B, 5], ['c-2', '2', A, 5], ['c-ohm', 'OH^−', A, 1, 0, 'aq']] },
@@ -4794,11 +4804,11 @@ function lousaEqCalc() {   // 1.5B: começa com a do NaOH e a conta, como o 1.5A
   lousaEqAbrir(TIT_DISS, [..._linhasTres('c'), _somaCargas(),
     { y: 442, px: 29, sobre: 'c-mais', pecas: [['e-oh', '(OH)_2^−', E], ['e-risco', '⟋', E, -94, 80]] },   // o jeito errado
   ]);
-  lousaPronto(...NAOH_IDS, 's-c', 's-m', 's-a', 's-i', 's-0');
+  lousaPronto(...EX_IDS, ...NAOH_IDS, 's-c', 's-m', 's-a', 's-i', 's-0'); lousaVez('b-1', true);
 }
 function lousaEqAlum(ids = []) {   // 1.5C e o quiz da carga: as duas primeiras prontas; ids = o que já está escrito da terceira
   lousaEqAbrir(TIT_DISS, [..._linhasTres('f'), { y: 482, px: 21, sobre: 'f-carga', pecas: [['f-q', '^?', GIZ.anion]] }]);   // o "?" no lugar da carga
-  lousaPronto(...NAOH_IDS, ...CALC_IDS, ...ids);
+  lousaPronto(...EX_IDS, ...NAOH_IDS, ...CALC_IDS, ...ids); lousaVez(ids.length ? 'b-3' : 'b-2', true);
 }
 // 1.5C2: a amônia com a água, embaixo das outras três. A água participa da reação, então não fica em cima da seta.
 // n-h1 e n-h2 = o H⁺ que passa da água pra amônia (em cima de uma e depois da outra)
@@ -4810,15 +4820,14 @@ function lousaEqAmonia() {
     { y: y - 28, px: 18, sobre: 'n-nh3', pecas: [['n-h2', 'H^+', C]] },
     { y: y + 31, px: 19, pecas: [['n-nome', 'Equação de ionização', B]] },   // o nome desta, embaixo dela; o título do quadro não muda
   ]);
-  lousaPronto(...NAOH_IDS, ...CALC_IDS, ...ALUM_IDS, 'f-carga');
+  lousaPronto(...EX_IDS, ...NAOH_IDS, ...CALC_IDS, ...ALUM_IDS, 'f-carga'); lousaVez('b-3', true);
 }
 // a equação do NaOH (1.5A e 1.5A2) e a da amônia com a água (1.5A1)
-const EX_IDS = ['b-1', 'b-2', 'b-3', 'b-4'];   // as quatro bases dos exemplos, embaixo do título
 const ARRH_IDS = [...EX_IDS, 'a-na', 'a-oh', 'a-seta', 'a-agua', 'a-nam', 'a-mais', 'a-ohm'];
 function lousaEqNaOH() {
   const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, N = GIZ.nota;
   lousaEqAbrir(TIT_DISS, [
-    { y: 240, px: 19, apaga: 'arr', fica: [], pecas: [['b-1', 'NaOH', N], ['b-2', 'Mg(OH)_2', N, 20], ['b-3', 'Al(OH)_3', N, 20], ['b-4', 'NH_3', N, 20]] },
+    _linhaEx(),
     { y: 298, px: 24, festa: 1, apaga: 'arr', fica: [], pecas: [['a-na', 'Na', B], ['a-oh', 'OH', B, 0, 0, 's'], ['a-seta', '→', B, 6, 50], ['a-nam', 'Na^+', C, 7, 0, 'aq'], ['a-mais', '+', B, 6], ['a-ohm', 'OH^−', A, 6, 0, 'aq']] },
     { y: 277, px: 17, festa: 3, apaga: 'arr', fica: [], sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
     { y: 244, px: 19, pecas: [['rot2', 'A amônia com a água', N]] },
@@ -7362,7 +7371,7 @@ const EVENTOS = {
   'dialogo1.5A': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); irParaCamera(CAM_2, true, 900); } },   // a câmera fica no quadro e tudo se escreve em giz
     { t: 5.8,  fn: () => lousaEscreve(...EX_IDS) },                               // "as mesmas bases": NaOH, Mg(OH)₂, Al(OH)₃ e NH₃, lado a lado embaixo do título
-    { t: 9.1,  fn: () => lousaEscreve('a-na', 'a-oh') },                          // "Vamos começar pelo êniá óagá"
+    { t: 9.1,  fn: () => { lousaEscreve('a-na', 'a-oh'); lousaVez('b-1'); } },                          // "Vamos começar pelo êniá óagá"
     { t: 11.5, fn: () => lousaTamanho('a-na', 1.35) },                            // "êniá…"
     { t: 12.7, fn: () => lousaTamanho('a-oh', 1.35) },                            // "óagá…"
     { t: 13.8, fn: () => { lousaTamanho('a-oh', 1); lousaEscreve('a-seta'); } },  // "Dissolve"
@@ -7391,7 +7400,7 @@ const EVENTOS = {
     { t: 47.9, fn: () => lousaTamanho('m-agua', 1) },
   ]),
   'dialogo1.5A2': () => rodarStory([
-    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // de volta à equação do NaOH
+    { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); lousaVez('b-1', true); irParaCamera(CAM_2, true, 900); } },   // de volta à equação do NaOH
     { t: 5.25, fn: () => lousaEscreve('r-ac') },                                  // "nos ácidos": Ácidos:
     { t: 6.75, fn: () => lousaEscreve('r-io') },                                  // "ionização?": ionização
     { t: 15.0, fn: () => lousaBrilha(['a-na', 'a-oh'], 3.5) },                   // "Já as bases": o NaOH, em "bases"
@@ -7405,7 +7414,7 @@ const EVENTOS = {
     { t: 31.4, fn: () => lousaEscreve('r-ba') },                                  // "a gente chama de…": Bases:
     { t: 32.0, fn: () => { lousaEscreve('r-di'); lousaTituloBrilha(); } },        // "dissociação iônica": dissociação, e o título brilha 2 s
     { t: 34.1, fn: () => lousaBrilha('b-4', 2.8) },                             // "A amônia é a exceção": o NH₃ da linha de cima
-    { t: 42.2, fn: () => lousaSome(...EX_IDS, 'r-ac', 'r-io', 'r-ba', 'r-di') },  // "O segundo detalhe": o quadro volta a ter só a equação (a soma das cargas vai entrar em cima)
+    { t: 42.2, fn: () => lousaSome('r-ac', 'r-io', 'r-ba', 'r-di') },  // "O segundo detalhe": sai a comparação dos nomes
     { t: 46.2, fn: () => lousaBrilha('a-nam', 2.8) },                           // "cargas positivas"
     { t: 49.0, fn: () => lousaBrilha('a-ohm', 1.4) },                           // "cargas negativas"
     { t: 58.4, fn: () => lousaBrilha('a-ohm', 2.7) },                           // "tem um óagá menos aqui"
@@ -7420,7 +7429,7 @@ const EVENTOS = {
   'dialogo1.5B': () => rodarStory([
     { t: 0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCalc(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
     { t: 0.3,  fn: () => lousaSome('s-c', 's-m', 's-a', 's-i', 's-0') },          // a conta "(+1) + (−1) = 0" some em fade
-    { t: 4.4,  fn: () => lousaEscreve('c-ca', 'c-oh') },                          // "ême gê óagá dois": embaixo da equação do NaOH
+    { t: 4.4,  fn: () => { lousaEscreve('c-ca', 'c-oh'); lousaVez('b-2'); } },                          // "ême gê óagá dois": embaixo da equação do NaOH
     { t: 12.95, fn: () => lousaTamanho(['c-ca', 'c-oh'], 1.25) },                  // "ême gê óagá dois…"
     { t: 15.4, fn: () => { lousaTamanho(['c-ca', 'c-oh'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
     { t: 15.9, fn: () => lousaEscreve('c-agua') },                                // "na água"
@@ -7451,7 +7460,7 @@ const EVENTOS = {
   ]),
   'dialogo1.5C': () => rodarStory([
     { t: 0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(); irParaCamera(CAM_2, true, 900); } },   // o Al(OH)₃ no quadro, embaixo das outras duas
-    { t: 4.6,  fn: () => lousaEscreve('f-al', 'f-oh') },                          // "á éle óagá três"
+    { t: 4.6,  fn: () => { lousaEscreve('f-al', 'f-oh'); lousaVez('b-3'); } },                          // "á éle óagá três"
     { t: 12.4,  fn: () => lousaTamanho(['f-al', 'f-oh'], 1.25) },                  // "á éle ó agá três"
     { t: 14,  fn: () => { lousaTamanho(['f-al', 'f-oh'], 1); lousaEscreve('f-seta'); } },   // "Coloca"
     { t: 14.45,  fn: () => lousaEscreve('f-agua') },                                // "na água"
@@ -7476,7 +7485,7 @@ const EVENTOS = {
   ]),
   'dialogo1.5C2': () => rodarStory([   // o quarto exemplo: a ionização da amônia
     { t: 0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAmonia(); irParaCamera(CAM_2, true, 900); } },
-    { t: 3.95, fn: () => lousaEscreve('n-nh3') },                                 // "êni agá três"
+    { t: 3.95, fn: () => { lousaEscreve('n-nh3'); lousaVez('b-4'); } },                                 // "êni agá três"
     { t: 11.45, fn: () => lousaBrilha(['a-oh', 'c-oh', 'f-oh'], 1.7) },           // "já tinham o óagá menos na fórmula": os OH das três
     { t: 15.65, fn: () => lousaBrilha('n-nh3', 1.8) },                            // "a amônia não tem óagá"
     { t: 19.8, fn: () => lousaBrilha(['a-agua', 'c-agua', 'f-agua'], 1.2) },      // "Da água!"
