@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.26.0</div>
+<div id="versao">v1.27.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6838,7 +6838,7 @@ const FAIXAS = [
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v3.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)', toque: true },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
-  { id: 'dialogo1.5C2', arquivo: 'audios/dialogo1.5C2.mp3', titulo: 'Diálogo 1.5C2', toque: true },
+  { id: 'dialogo1.5C2', arquivo: 'audios/dialogo1.5C2_v2.mp3', titulo: 'Diálogo 1.5C2', toque: true },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D.mp3',  titulo: 'Diálogo 1.5D' },
   { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6.mp3',   titulo: 'Diálogo 1.6', toque: true },   // (v1.318) regravado; termina com "toque na tela" -> 1.6A
   { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
@@ -7503,10 +7503,16 @@ const EVENTOS = {
     { t: 44.3, fn: () => lousaBrilha('n-ohm', 1.2) },
     { t: 46.6, fn: () => lousaLuzCarga('n-nh4') },                                // "uma positiva aqui": só a carga
     { t: 48.1, fn: () => lousaLuzCarga('n-ohm') },                                // "uma negativa aqui"
-    { t: 55.7, fn: () => lousaBrilha('n-nh3', 1.8) },                             // "o êni agá três é molecular"
-    { t: 57.95, fn: () => lousaBrilha(['n-nh4', 'n-ohm'], 1.6) },                 // "Os íons se formaram"
-    { t: 66.8, fn: () => { lousaEscreve('n-nome'); lousaBrilha('n-nome', 2.4); } },   // "é ionização!": o nome se escreve embaixo da equação
-    { t: 69.3, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } },
+    { t: 56.05, fn: () => lousaBrilha('n-nh3', 1.7) },                            // "o êni agá três é molecular"
+    { t: 58.35, fn: () => lousaBrilha(['n-nh4', 'n-ohm'], 1.6) },                 // "Os íons se formaram"
+    { t: 67.5, fn: () => { lousaEscreve('n-nome'); lousaBrilha('n-nome', 2.2); } },   // "é ionização!": o nome se escreve embaixo da equação
+    { t: 71.0, fn: () => lousaBrilha(['a-na', 'a-oh', 'c-ca', 'c-oh', 'f-al', 'f-oh'], 2.8) },   // resumo, "as bases normalmente são compostos iônicos": as três fórmulas
+    { t: 76.45, fn: () => lousaTituloBrilha() },                                  // "dissociação": o título
+    { t: 78.6, fn: () => lousaBrilha(['a-nam', 'a-ohm', 'c-cam', 'c-carga', 'c-2', 'c-ohm', 'f-alm', 'f-carga', 'f-3', 'f-ohm'], 3) },   // "a separação de íons que já existem": os íons das três
+    { t: 83.75, fn: () => lousaBrilha('n-nh3', 4.2) },                            // "a amônia… formada por moléculas"
+    { t: 88.9, fn: () => lousaBrilha(['n-nh4', 'n-ohm'], 2.9) },                  // "Os íons só aparecem quando ela reage"
+    { t: 92.75, fn: () => lousaBrilha('n-nome', 1.8) },                           // "ionização"
+    { t: 96.0, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } },
   ]),
   'dialogo1.5D':  () => rodarStory([
     { t: 0.0, fn: () => { esconderEquacao(); esconderEqTitulo(); irParaCamera(CAM_2, true, 1500); } },   // vira pro quadro (posição 2)

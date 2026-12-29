@@ -2,7 +2,7 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
-  "dialogo1.5C2": [
+  "dialogo1.5C2_v2": [
     [0.0, 5.8, "E, pra fechar, o nosso quarto exemplo: a amônia, NH₃."],
     [5.92, 8.24, "Lembra que eu falei que ela é a exceção?"],
     [8.24, 13.12, "Então. As outras três bases já tinham o OH⁻ na fórmula,"],
@@ -17,12 +17,20 @@ var LEGENDAS = {
     [38.24, 41.35, "NH₄⁺, o cátion amônio!"],
     [41.35, 44.0, "E a água, que perdeu o H⁺, vira…"],
     [44.0, 49.28, "OH⁻! Olha as cargas: uma positiva aqui, uma negativa aqui."],
-    [49.28, 51.43, "Soma zero, tá certinho!"],
-    [51.43, 57.92, "E repare numa coisa: antes da reação, não tinha íon nenhum, o NH₃ é molecular."],
-    [57.92, 61.12, "Os íons se formaram por causa da reação com a água,"],
-    [61.12, 63.76, "igualzinho ao que acontece com os ácidos."],
-    [63.76, 68.69, "Por isso, o nome aqui não é dissociação, é ionização!"],
-    [68.69, 69.8, "Sacou?"]
+    [49.28, 51.38, "Soma zero, tá certinho!"],
+    [51.38, 54.18, "E repare numa coisa: antes da reação,"],
+    [54.18, 58.1, "não tinha íon nenhum, já que o NH₃ é molecular."],
+    [58.1, 61.42, "Os íons se formaram por causa da reação com a água,"],
+    [61.42, 64.02, "igualzinho ao que acontece com os ácidos."],
+    [64.02, 69.5, "Por isso, o nome aqui não é dissociação iônica, é ionização!"],
+    [69.86, 74.02, "Resumindo: as bases normalmente são compostos iônicos."],
+    [74.02, 77.74, "Quando são dissolvidas na água, elas sofrem dissociação,"],
+    [77.74, 82.14, "ou seja, a separação de íons que já existem no composto."],
+    [82.25, 85.9, "A exceção famosa é a amônia, NH₃."],
+    [85.9, 88.74, "Ela é formada por moléculas, não por íons."],
+    [88.74, 91.9, "Os íons só aparecem quando ela reage com a água."],
+    [91.9, 94.38, "Daí o nome: ionização."],
+    [94.56, 96.54, "Deu pra pegar a diferença?"]
   ],
   "dialogo1.3B6A": [
     [1.9, 5.54, "Quando a amônia, NH₃, é misturada na água,"],
