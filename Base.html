@@ -2805,7 +2805,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.30.1</div>
+<div id="versao">v1.31.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7533,22 +7533,29 @@ const EVENTOS = {
     { t: 13.1, fn: mostrarCena16Sub },                               // "o quanto ela se dissolve": "a) Quanto à solubilidade em água"
     { t: 19.1, fn: mostrarCena16Estantes },                          // "essas três colunas"
     { t: 21.5, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },   // "essa coluna aqui"
+    { t: 25.15, fn: () => cena16Fam('esq', 0, 1.6) },                 // "família 1A": se escreve junto
     { t: 25.2, fn: () => q16Simbolos('esq', x => x !== 'NH4', 3.35) },   // "metais da família 1A, os metais alcalinos": brilham Na, K, Li, Rb e Cs
     { t: 29.85, fn: () => q16Simbolos('esq', x => x === 'NH4', 2.3) },   // "amônio, NH₄OH": brilha o NH₄
+    { t: 30.5, fn: () => cena16Fam('esq', 1, 1.5) },                  // "NH₄OH"
     { t: 36.96, fn: () => cena16Nome('esq') },                       // "bases solúveis!"
     { t: 38.7, fn: () => toqueNoMeio(39.15) },                       // silêncio: "Toque na tela"
     { t: 39.95, fn: () => { cena16Ilumina('meio'); cena16Zoom('meio'); } },   // "olha essa outra coluna"
+    { t: 42.3, fn: () => { cena16Fam('meio', 0, 1.7); q16Simbolos('meio', () => true, 3.6); q16Simbolos('vj', () => true, 3.6); } },   // "metais da família 2A, os alcalinoterrosos"
     { t: 49.35, fn: () => cena16Nome('meio') },                      // "pouco solúveis!"
     { t: 52.7, fn: () => q16Excecoes(true) },                        // "duas exceções": só o Be(OH)₂ e o Mg(OH)₂ ficam acesos
+    { t: 54.8, fn: () => q16Frasco('Be', 1.15) },                     // "hidróxido de berílio"
+    { t: 56.45, fn: () => q16Frasco('Mg', 1.15) },                    // "hidróxido de magnésio"
     { t: 59.5, fn: () => { q16Escorrega(); cena16Zoom('dir'); } },     // "Esses quase não se dissolvem": os dois escorregam pra terceira estante
     { t: 61.85, fn: () => toqueNoMeio(62.3) },
     { t: 62.6, fn: () => { q16Moveu(); cena16Ilumina('dir'); cena16Zoom('dir'); } },   // "a última coluna"
+    { t: 64.5, fn: () => cena16Fam('dir', 0, 1.4) },                  // "todas as outras bases"
     { t: 69.05, fn: () => cena16Nome('dir') },                       // "praticamente insolúveis!"
     { t: 71.2, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },   // "Família 1A e amônio"
     { t: 72.17, fn: () => q16Simbolos('esq', x => x !== 'NH4', 1.05) },   // "Família 1A"
     { t: 73.3, fn: () => q16Simbolos('esq', x => x === 'NH4', 0.9) },     // "e amônio"
     { t: 74.16, fn: () => cena16Pulsa('esq') },
     { t: 75.12, fn: () => cena16Ilumina('meio') },
+    { t: 75.2, fn: () => q16Simbolos('meio', () => true, 1.2) },      // "Família 2A"
     { t: 76.6, fn: () => cena16Pulsa('meio') },
     { t: 77.84, fn: () => cena16Ilumina('dir') },
     { t: 78.76, fn: () => cena16Pulsa('dir') },
@@ -12578,7 +12585,7 @@ const Q16 = { g: null, grupos: {}, rodando: false };
     const m = new THREE.Mesh(new THREE.PlaneGeometry(Q16_W, Q16_H), mat);
     m.position.set(Q16_X[lado], Q16_LY, lado === 'vj' ? 0.09 : 0.06); m.renderOrder = lado === 'vj' ? 3 : 2; g.add(m);
     Q16.grupos[lado] = { cv, tex, mat, m, img: null, nome: { esq: 'Solúveis', meio: 'Pouco solúveis', dir: 'Praticamente\ninsolúveis', vj: '' }[lado],
-                         fam: { esq: 'Bases da família 1A + NH₄OH' }[lado] || '',   // (v1.29.0) escrito logo depois, embaixo do nome
+                         fam: { esq: ['Bases da família 1A', ' + NH₄OH'], meio: ['Bases da família 2A'], dir: ['Todas as outras bases'] }[lado] || [], famT: [], fk: 0,   // (v1.31.0) embaixo do nome; cada pedaço se escreve quando a fala o diz
                          nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 };
   });
   // (v1.321) o título e o subtítulo também ficam no quadro, em giz, acima dos grupos
@@ -12660,7 +12667,10 @@ function etiquetaAcesa(e) {
   g.restore(); return cv;
 }
 function q16Simbolos(lado, quais, seg) {   // acende os símbolos dos frascos da estante por seg segundos
-  (Q16.grupos[lado].etiquetas || []).forEach(e => { if (quais(e.sim)) { e.brT = animNow(); e.brD = seg * 1000; } }); q16Anda();
+  (Q16.grupos[lado].etiquetas || []).forEach(e => { if (quais(e.sim)) { e.brT = animNow(); e.brD = seg * 1000; e.todo = false; } }); q16Anda();
+}
+function q16Frasco(sim, seg) {   // Be(OH)₂ e Mg(OH)₂: o frasco inteiro brilha e cresce 10%
+  (Q16.grupos.vj.etiquetas || []).forEach(e => { if (e.sim === sim) { e.brT = animNow(); e.brD = seg * 1000; e.todo = true; } }); q16Anda();
 }
 function q16Desenha(lado) {
   const G = Q16.grupos[lado], c = G.cv.getContext('2d'), W = G.cv.width, hc = Q16_CAB * Q16_PX;
@@ -12668,22 +12678,33 @@ function q16Desenha(lado) {
   if (G.img) {
     c.drawImage(G.img, 0, hc, W, W * 520 / 300);
     const s = W / 300, lw = 54, lh = lw * 300 / 512;   // em unidades do SVG: ~3/4 da largura do frasco (69)
-    (G.etiquetas || []).forEach(e => etiquetaColada(c, e.br > 0 ? etiquetaAcesa(e) : e.cv, e.cx * s, hc + (e.by - 44 - lh / 2) * s, lw * s, lh * s));
+    (G.etiquetas || []).forEach(e => {
+      const todo = e.br > 0 && e.todo;
+      if (todo) {   // cresce a partir da prateleira (só na folha "vj", que não tem prateleiras desenhadas)
+        const k = 1 + 0.1 * e.br, X = e.cx * s, Y = hc + e.by * s, r = [e.cx - 48, e.by - 148, 96, 152], q = G.img.width / 300;
+        c.clearRect(r[0] * s, hc + r[1] * s, r[2] * s, r[3] * s);
+        c.save(); c.translate(X, Y); c.scale(k, k); c.translate(-X, -Y);
+        const pinta = () => c.drawImage(G.img, r[0] * q, r[1] * q, r[2] * q, r[3] * q, r[0] * s, hc + r[1] * s, r[2] * s, r[3] * s);
+        c.shadowColor = 'rgba(255,217,59,' + e.br + ')'; c.shadowBlur = 45; pinta(); pinta(); c.shadowBlur = 0; c.shadowColor = 'transparent';
+      }
+      etiquetaColada(c, e.br > 0 && !todo ? etiquetaAcesa(e) : e.cv, e.cx * s, hc + (e.by - 44 - lh / 2) * s, lw * s, lh * s);
+      if (todo) c.restore();
+    });
   }
-  if (G.k > 0) {   // o nome, em giz
+  if (G.k > 0 || G.fk > 0) {   // o nome, em giz
     c.save(); c.beginPath(); c.rect(0, 0, W, hc); c.clip();
     let px = hc * 0.34; const linhas = G.nome.split('\n'), fonte = () => { c.font = '800 ' + Math.round(px) + 'px system-ui, Segoe UI, sans-serif'; };
     if (G.br > 0) px *= 1 + 0.1 * G.br;   // o destaque: brilho + 10%
     fonte(); const maior = Math.max(...linhas.map(l => c.measureText(l).width)); if (maior > W * 0.96) { px *= W * 0.96 / maior; fonte(); }
     c.textBaseline = 'middle'; c.textAlign = 'left';
     let k = G.k;
-    const escreve = () => { k = G.k; linhas.forEach((l, i) => { const p = l.slice(0, Math.max(0, k)); k -= l.length + 1; c.fillText(p, (W - c.measureText(l).width) / 2, hc * (G.fam ? 0.42 : 0.5) + (i - (linhas.length - 1) / 2) * px * 1.02); }); };
+    const escreve = () => { k = G.k; linhas.forEach((l, i) => { const p = l.slice(0, Math.max(0, k)); k -= l.length + 1; c.fillText(p, (W - c.measureText(l).width) / 2, hc * (linhas.length > 1 ? 0.36 : 0.42) + (i - (linhas.length - 1) / 2) * px * 1.02); }); };
     c.fillStyle = '#fd7fc0'; escreve();
     if (G.br > 0) { c.globalAlpha = G.br; c.shadowColor = '#ffd93b'; c.shadowBlur = 60 * G.br; c.fillStyle = '#fff6b8'; escreve(); escreve(); }
     c.globalAlpha = 1; c.shadowBlur = 0;
-    if (G.fam && G.k > G.nome.length) {
-      c.font = '700 ' + Math.round(hc * 0.2) + 'px system-ui, Segoe UI, sans-serif'; c.fillStyle = '#f9f4f7';
-      c.fillText(G.fam.slice(0, G.k - G.nome.length), (W - c.measureText(G.fam).width) / 2, hc * 0.75);
+    if (G.fk > 0) {
+      const f = G.fam.join(''); c.font = '700 ' + Math.round(hc * 0.2) + 'px system-ui, Segoe UI, sans-serif'; c.fillStyle = '#f9f4f7';
+      c.fillText(f.slice(0, G.fk), (W - c.measureText(f).width) / 2, hc * (linhas.length > 1 ? 0.84 : 0.75));
     }
     c.globalCompositeOperation = 'destination-out'; c.fillStyle = c.createPattern(GRAO_GIZ, 'repeat'); c.fillRect(0, 0, W, hc);   // o grão do giz
     c.restore();
@@ -12708,9 +12729,11 @@ function q16Passo() {
   }
   Q16_LADOS.forEach(l => {
     const G = Q16.grupos[l]; let suja = false;
-    if (G.nomeT != null) { const n = G.nome.length + G.fam.length, te = ag - G.nomeT, tn = G.nome.length * 85,
-      k = Math.max(0, Math.min(n, te < tn ? Math.floor(te / 85) + 1 : G.nome.length + Math.floor((te - tn) / 28)));   // a segunda linha se escreve mais depressa: acaba antes do "Toque na tela"
-      if (k !== G.k) { G.k = k; suja = true; } if (k < n) mexe = true; }
+    if (G.nomeT != null) { const n = G.nome.length, k = Math.max(0, Math.min(n, Math.floor((ag - G.nomeT) / 85) + 1)); if (k !== G.k) { G.k = k; suja = true; } if (k < n) mexe = true; }
+    if (G.famT.length) {   // a linha de baixo, pedaço a pedaço
+      let fk = 0; G.famT.forEach((q, i) => { const n = G.fam[i].length, k = Math.max(0, Math.min(n, Math.floor((ag - q.t) / q.ms * n) + 1)); fk += k; if (k < n) mexe = true; });
+      if (fk !== G.fk) { G.fk = fk; suja = true; }
+    }
     if (G.pulsaT != null) {   // brilha e apaga em 1,3 s
       const t = (ag - G.pulsaT) / 1300;
       if (t < 1) { G.br = Math.sin(Math.PI * t); mexe = true; } else { G.pulsaT = null; G.br = 0; }
@@ -12742,7 +12765,7 @@ function q16Passo() {
 function q16Some() { Q16_LADOS.forEach(l => { Q16.grupos[l].visAlvo = 0; }); Q16.cab.visAlvo = 0; q16Anda(); }
 function q16Zera() {   // some na hora e apaga os nomes
   Q16.vjT = null; Q16.grupos.vj.m.position.x = 0;
-  Q16_LADOS.forEach(l => { const G = Q16.grupos[l]; (G.etiquetas || []).forEach(e => { e.brT = null; e.br = 0; }); Object.assign(G, { nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
+  Q16_LADOS.forEach(l => { const G = Q16.grupos[l]; (G.etiquetas || []).forEach(e => { e.brT = null; e.br = 0; }); Object.assign(G, { nomeT: null, k: 0, famT: [], fk: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
   Object.assign(Q16.cab, { tT: null, sT: null, kt: 0, ks: 0, vis: 1, visAlvo: 1 }); Q16.cab.mat.opacity = 1; q16DesenhaCab();
   Q16.g.visible = false;
 }
@@ -12796,6 +12819,10 @@ function q16Excecoes() { q16Luz(['vj']); }             // só o Be(OH)₂ e o Mg
 function q16Escorrega() { Q16.vjT = animNow(); q16Anda(); }
 function q16Moveu() { if (Q16.vjT == null) Q16.vjT = animNow() - 1700; }   // garante os dois na terceira estante
 function cena16Nome(qual) { const G = Q16.grupos[qual]; if (G.nomeT == null) { G.nomeT = animNow(); q16Anda(); } }   // o nome se escreve em giz
+function cena16Fam(qual, i, seg) {   // escreve o pedaço i da linha de baixo em seg segundos
+  const G = Q16.grupos[qual]; for (let j = 0; j <= i; j++) if (!G.famT[j]) G.famT[j] = { t: animNow() - (j < i ? 1e5 : 0), ms: seg * 1000 };
+  q16Anda();
+}
 function cena16Pulsa(qual) { Q16.grupos[qual].pulsaT = animNow(); q16Anda(); }
 function esconderCena16() {
   q16Some();
