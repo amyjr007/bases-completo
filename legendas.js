@@ -90,10 +90,10 @@ var LEGENDAS = {
     [7.4, 10.16, "Que tal voltar no sumário e revisar essa parte?"],
     [10.16, 13.88, "Depois, refaz o quiz pra ver como você evoluiu!"]
   ],
-  "quiz4-1Ei": [
-    [0.0, 6.44, "Não, calma. As da família 2A são pouco solúveis, menos o berílio e o magnésio."],
-    [6.44, 8.84, "O resto é praticamente insolúvel."],
-    [8.84, 10.36, "Tenta de novo."]
+  "quiz4-1Ei_v2": [
+    [0.0, 6.52, "Não, calma. As da família 2A são pouco solúveis, menos o berílio e o magnésio."],
+    [6.52, 8.92, "O resto é praticamente insolúvel."],
+    [8.92, 10.44, "Tenta de novo."]
   ],
   "quiz4-1Es": [
     [0.0, 5.68, "Pera. Lembra que as bases da família 1A e o hidróxido de amônio são solúveis."],
