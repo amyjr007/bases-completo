@@ -590,16 +590,15 @@ var LEGENDAS = {
     [22.68, 28.72, "que liberam pouquíssimos OH⁻, com o α bem baixo, menor que 5%."],
     [28.72, 30.04, "É isso!"]
   ],
-  "dialogo1.8F": [
-    [0.0, 5.36, "Muito bem! Matematicamente, usamos o α pra determinar a força das bases."],
-    [5.36, 9.32, "E a lupa aqui é uma forma lúdica de estimar a força delas,"],
-    [9.32, 14.0, "mas não esqueça que mostrar os íons na solução é só um recurso didático."],
-    [14.0, 17.24, "Na prática, eles são invisíveis!"],
-    [17.73, 23.12, "Então, como os químicos sabem se uma base liberou mais ou menos íons?"],
-    [23.12, 24.88, "Você já sabe a resposta, né?"],
-    [24.88, 30.4, "A mesma dos ácidos: medindo a condutibilidade elétrica da solução!"],
-    [30.4, 32.92, "Vamos usar de novo aquele aparelho da lâmpada."],
-    [32.92, 34.36, "Lembra dele?"]
+  "dialogo1.8F_v2": [
+    [0.0, 5.92, "Muito bem! A força de uma base é expressa pelo α, o grau de dissociação."],
+    [5.92, 9.48, "E a lupa aqui é uma forma lúdica de estimar essa força,"],
+    [9.48, 14.4, "mas não esqueça que mostrar os íons na solução é só um recurso didático."],
+    [14.4, 17.88, "Na prática, eles são invisíveis!"],
+    [17.97, 22.84, "Então, como os químicos sabem se uma base liberou mais ou menos íons?"],
+    [23.2, 26.6, "Se você já fez o app de ácidos, já sabe a resposta:"],
+    [26.6, 29.99, "medindo a condutibilidade elétrica da solução!"],
+    [29.99, 33.4, "Pra isso, a gente usa um aparelho como este aqui."]
   ],
   "dialogo1.8K": [
     [0.0, 6.16, "Certo, vamo treinar com um exemplo: o hidróxido de potássio, KOH, aqui."],
@@ -1046,11 +1045,12 @@ var LEGENDAS = {
     [37.84, 39.4, "Mas isso é uma coisa à parte."],
     [39.4, 43.88, "Daqui a pouco você vai ver uma base fraca que também é perigosa!"]
   ],
-  "dialogo1.8G": [
-    [0.0, 5.51, "Relembrando: bem aqui tem uma lâmpada que tá ligada numa fonte de energia."],
-    [5.51, 10.63, "E aqui estão os dois eletrodos que a gente vai usar pra atrair os íons em solução."],
-    [10.8, 13.49, "Antes de prosseguir, vamos ligar o aparelho."],
-    [13.49, 15.96, "Clique aqui pra ativar o circuito."]
+  "dialogo1.8G_v2": [
+    [0.0, 5.35, "Olha só: bem aqui tem uma lâmpada, ligada numa fonte de energia."],
+    [5.35, 7.36, "E aqui estão os dois eletrodos,"],
+    [7.36, 11.35, "por onde a corrente vai passar pela solução, levada pelos íons."],
+    [11.68, 14.4, "Antes de prosseguir, vamos ligar o aparelho."],
+    [14.4, 16.92, "Toque aqui pra ativar o circuito."]
   ],
   "dialogo1.8G1": [
     [0.0, 5.64, "Certo! Agora, toque aqui pra escolher uma das bases da lista pra testar."]

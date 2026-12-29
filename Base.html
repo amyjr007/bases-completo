@@ -2790,7 +2790,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.35.0</div>
+<div id="versao">v1.36.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6849,8 +6849,8 @@ const FAIXAS = [
   { id: 'dialogo1.8D',  arquivo: 'audios/dialogo1.8D.mp3',  titulo: 'Diálogo 1.8D', toque: true },
   { id: 'dialogo1.8E',  arquivo: 'audios/dialogo1.8E.mp3',  titulo: 'Diálogo 1.8E', toque: true },
   { id: 'quizForca', arquivo: 'audios/quizf-0_v2.mp3', titulo: 'Quiz da força das bases', semPlay: true },   // (v1.380) Q1 classificar pelo α; Q2 o mais forte; Q3 ordem crescente
-  { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F.mp3',  titulo: 'Diálogo 1.8F' },
-  { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G.mp3',  titulo: 'Diálogo 1.8G' },
+  { id: 'dialogo1.8F',  arquivo: 'audios/dialogo1.8F_v2.mp3',  titulo: 'Diálogo 1.8F' },
+  { id: 'dialogo1.8G',  arquivo: 'audios/dialogo1.8G_v2.mp3',  titulo: 'Diálogo 1.8G' },
   { id: 'dialogo1.8G1', arquivo: 'audios/dialogo1.8G1.mp3', titulo: 'Diálogo 1.8G1' },
   { id: 'dialogo1.8G2', arquivo: 'audios/dialogo1.8G2_v3.mp3', titulo: 'Diálogo 1.8G2' },
   { id: 'dialogo1.8G3forte', arquivo: 'audios/dialogo1.8G3forte_v2.mp3', titulo: 'Diálogo 1.8G3 (base forte)', toque: true },   // 1º ácido aceso forte; o toque leva ao 1.8G3 (fala fixa)
@@ -7700,22 +7700,22 @@ const EVENTOS = {
   'dialogo1.8F':  () => rodarStory([
     { t: 0.0,  fn: c18fPreparar },                                     // pulo direto pelo sumário: monta o estado pós-1.8D (no fluxo normal não faz nada)
     { t: 1.0,  fn: c18fSomeTabela },                                   // a tabela da força sai em fade out
-    { t: 2.1,  fn: () => irParaCamera(innerWidth >= innerHeight ? { theta: -0.002, phi: 1.539, dist: 20.4, target: [1.5, 7.54, 0.68] } : { theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500) },   // "o alfa": a câmera volta pra onde estava antes do quiz
-    { t: 5.36, fn: () => c18dLupasPar(true) },                         // "a lupa aqui": uma lupa em cada béquer
-    { t: 15.5, fn: () => c18dLupasPar(false) },                        // "invisíveis": as lupas saem
+    { t: 2.9,  fn: () => irParaCamera(innerWidth >= innerHeight ? { theta: -0.002, phi: 1.539, dist: 20.4, target: [1.5, 7.54, 0.68] } : { theta: -0.005, phi: 1.538, dist: 28.33, target: [2.33, 7.98, 0.72] }, true, 1500) },   // "o alfa": a câmera volta pra onde estava antes do quiz
+    { t: 5.95, fn: () => c18dLupasPar(true) },                         // "a lupa aqui": uma lupa em cada béquer
+    { t: 16.1, fn: () => c18dLupasPar(false) },                        // "invisíveis": as lupas saem
     { t: 18.1, fn: () => stShow('center', 'Como os químicos sabem se uma base liberou mais ou menos íons?', 'st-menor3 st-sobe3') },
     { t: 26.0, fn: stSair },
     { t: 26.7, fn: () => stShow('center', 'Medindo a condutibilidade elétrica da solução', 'st-menor3 st-sobe25') },
-    { t: 29.9, fn: () => { stSair(); focoExperimento(false, 1200); irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 2600); c18fSomeBancada(); } },   // "Vamos usar de novo": a câmera vira; os béqueres saem
-    { t: 31.5, fn: montarAparelho18e },                                // "aquele aparelho da lâmpada": o aparelho em fade in
+    { t: 29.95, fn: () => { stSair(); focoExperimento(false, 1200); irParaCamera({ theta: -1.711, phi: 1.551, dist: 30.22, target: [1.67, 3.29, 0.64] }, true, 2200); c18fSomeBancada(); } },   // "Pra isso, a gente usa": a câmera vira; os béqueres saem
+    { t: 31.1, fn: montarAparelho18e },                                // "um aparelho como este aqui": o aparelho em fade in
   ]),
   'dialogo1.8G':  () => rodarStory([
     { t: 0.0,  fn: c18gIniciar },                                      // câmera nova + estado inicial (fonte OFF, eletrodos em cima); só o interruptor clicável
-    { t: 1.36, fn: () => setaTutApontar(1.67, 6.43, 0.31) },           // "bem aqui tem uma lâmpada": seta -> lâmpada
-    { t: 5.0,  fn: setaTutSair },
-    { t: 5.6,  fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "E aqui estão os dois eletrodos": seta -> eletrodos
-    { t: 10.1, fn: setaTutSair },
-    { t: 13.6, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // "Clique aqui": mão -> interruptor (repete até ligar)
+    { t: 1.7,  fn: () => setaTutApontar(1.67, 6.43, 0.31) },           // "bem aqui tem uma lâmpada": seta -> lâmpada
+    { t: 4.9,  fn: setaTutSair },
+    { t: 5.9,  fn: () => setaTutApontar(1.67, 3.8, 3.4) },             // "E aqui estão os dois eletrodos": seta -> eletrodos
+    { t: 11.0, fn: setaTutSair },
+    { t: 14.4, fn: () => maoTutIniciar(() => mao18Apontar(0.99, 5.9, -3.15), () => c18g1Disparado) },   // "Toque aqui": mão -> interruptor (repete até ligar)
   ]),
   'dialogo1.8G1': () => rodarStory([
     { t: 1.8, fn: () => { $id('c18gEscolher').classList.add('show'); maoTutIniciar(() => maoApontarEl($id('c18gEscolher')), () => c18gEscolherUsado); } },   // "toque aqui": o botão da lista + mão apontando
