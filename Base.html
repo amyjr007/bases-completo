@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.9</div>
+<div id="versao">v1.38.10</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7355,6 +7355,7 @@ const EVENTOS = {
     { t: 21.2, fn: esconderCoposAcidosFade },    // com a câmera chegando, as 3 bases e as sombras delas somem em fade, devagar (2 s); a solução fica
     { t: 30.2, fn: () => focoExperimento(true, 1000) },                      // "são os famosos": a tela escurece (fica assim até o fim do 1.4B)
     { t: 31.2, fn: () => mostrarIndicador('"Indicadores<br>ácido-base"') },  // "indicadores ácido-base": 2 linhas
+    { t: 32.9, fn: () => falaEspera(600) },                                 // silêncio depois de "ácido-base" (já tem 0,45 s): completa 1 s antes de "Eles mudam de cor"
   ]),
   'dialogo1.4A': () => rodarStory([
     { t: 0.0,  fn: () => { reagents.forEach(r => { r.beaker.visible = false; }); limparNomesAcido(); } },   // quem pulou o fim do 1.4 também começa só com a solução
