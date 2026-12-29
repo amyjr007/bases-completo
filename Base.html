@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.6</div>
+<div id="versao">v1.38.7</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11235,7 +11235,7 @@ const quizF42Ea = new Audio('audios/quiz4-2Ea_v2.mp3');   // (v1.421) Questão 2
 const quizF42Eb = new Audio('audios/quiz4-2Eb_v2.mp3');   // (v1.421) Questão 2, errou uma exceção (H3PO2, H3PO3, H3BO3): "Opa, cuidado: esse ácido é uma exceção!…"
 // (v1.423) dica de erro das questões 3 a 8 (uma por questão); o erro não passa pra próxima: ele tenta de novo
 const quizFDica = { 3: new Audio('audios/quiz4-3E_v2.mp3'), 4: new Audio('audios/quiz4-4E_v2.mp3'), 5: new Audio('audios/quiz4-5E_v2.mp3'),
-                    6: new Audio('audios/quiz4-6E_v2.mp3'), 7: new Audio('audios/quiz4-7E_v2.mp3') };
+                    6: new Audio('audios/quiz4-6E_v2.mp3'), 7: new Audio('audios/quiz4-7E_v3.mp3') };
 const qfPararDicas = () => { clearTimeout(qfDicaTimer); [quizF41Es, quizF41Ei, quizF42Ea, quizF42Eb, ...Object.values(quizFDica)].forEach(pararAudioQuiz); };
 function qfDica(a) { qfPararDicas(); const q = qfState.questao; qfDicaTimer = setTimeout(() => { if (qfState.questao === q) tocarAudioQuiz(a); }, 350); }
 // a nota vale a 1ª tentativa de cada questão (as novas tentativas não contam)

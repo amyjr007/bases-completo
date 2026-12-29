@@ -532,10 +532,10 @@ var LEGENDAS = {
     [2.76, 7.52, "família 1A e família 2A, menos o berílio e o magnésio."],
     [7.52, 10.44, "O resto é fraco. Tenta de novo."]
   ],
-  "quiz4-7E_v2": [
-    [0.0, 3.84, "Olha o metal da base e procura a família dele na tabelinha."],
-    [3.84, 6.64, "Depois, vê se é uma das exceções."],
-    [6.64, 8.2, "Tenta de novo."]
+  "quiz4-7E_v3": [
+    [0.0, 5.6, "Pera aí. As bases de metais das famílias 1A e 2A são fortes."],
+    [5.6, 7.92, "Exceto as do berílio e do magnésio."],
+    [7.92, 9.48, "Tenta de novo."]
   ],
   "quiz4-2Ea_v2": [
     [0.0, 3.96, "Quase! Conta quantos grupos OH tem na fórmula,"],
