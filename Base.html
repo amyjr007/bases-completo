@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.27.0</div>
+<div id="versao">v1.28.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5993,14 +5993,14 @@ const litmusBloco = new THREE.Group(); litmusBloco.visible = false; scene.add(li
 let litmusAtivo = false, litmusDrag = null, litmusVermelhoUsado = false;
 let papel = null;
 let litmusSpawnX = LITMUS_X, litmusSpawnY = LITMUS_Y;   // onde nasce o bloco/tira (padrão: 1.4A). Quiz 2 usa outro ponto
-let quiz2Litmus = false;                                // no quiz 2 só o béquer do meio (B) avermelha
+let quiz2Litmus = false, quiz2Certo = 1;                // no quiz 2 só um béquer (sorteado) muda a cor da tira
 
 const quedaTiras = [];   // tiras caindo (gravidade)
 const tirasTornassol = [];   // tiras de tornassol na tela (máx. 3; a 4ª remove a mais antiga)
 // a tira mergulhada na ÁGUA (que virou ácida com os H+) fica vermelha; os ácidos sumiram
 function coposMergulho(x, y) {
-  if (quiz2Litmus) {   // quiz 2: só o béquer do MEIO (B = AC_X[1]) avermelha; A e C ficam azuis
-    if (Math.abs(x - AC_X[1]) < 0.95 && (y - LITMUS_HH) < ACID_SURF - 0.15) return ACID_SURF;
+  if (quiz2Litmus) {   // quiz 2: só o béquer sorteado muda a tira; os outros dois não
+    if (Math.abs(x - AC_X[quiz2Certo]) < 0.95 && (y - LITMUS_HH) < ACID_SURF - 0.15) return ACID_SURF;
     return null;
   }
   // dentro da coluna de água E com a PONTA abaixo da superfície (margem, pra não disparar na boca)
@@ -10115,6 +10115,18 @@ function embaralhar(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// (v1.28.0) o gabarito muda de lugar a cada vez que o quiz abre: a certa nunca cai na mesma posição da vez anterior (guardada no aparelho).
+// ordemNova devolve a ordem dos índices originais (certa = o índice da resposta); misturaBotoes aplica isso a botões que já estão na página
+const _posAnt = (() => { try { return JSON.parse(localStorage.getItem('bases-gabarito')) || {}; } catch (e) { return {}; } })();
+function ordemNova(chave, n, certa) {
+  const livres = [...Array(n).keys()].filter(k => n < 3 || k !== _posAnt[chave]), pos = livres[Math.floor(Math.random() * livres.length)];
+  _posAnt[chave] = pos; try { localStorage.setItem('bases-gabarito', JSON.stringify(_posAnt)); } catch (e) {}
+  const o = embaralhar([...Array(n).keys()].filter(k => k !== certa)); o.splice(pos, 0, certa); return o;
+}
+function misturaBotoes(chave, botoes, ehCerta) {
+  const b = [...botoes], o = ordemNova(chave, b.length, b.findIndex(ehCerta)).map(k => b[k]);
+  o.forEach(x => x.parentNode.appendChild(x)); return o;
+}
 function montarFilaJogo() {
   const fila = [];
   for (let c = 1; c < 5; c++) fila.push({ cat: 0, cfg: SHELF_CFGS[0][c] });   // ácidos sem o HCl (4)
@@ -10573,6 +10585,7 @@ const _cargaErradas = new Set();   // opções já erradas: continuam marcadas a
 function mostrarQuizCarga() {
   const q = $id('quizCarga');
   q.classList.remove('resp');
+  if (!_cargaErradas.size) misturaBotoes('carga', q.querySelectorAll('.opt'), b => b.dataset.v === '3');   // depois de um erro, a ordem fica
   q.querySelectorAll('.opt').forEach(b => { const e = _cargaErradas.has(b.dataset.v); b.disabled = e; b.classList.remove('certo'); b.classList.toggle('errado', e); });
   q.classList.add('show');
 }
@@ -10696,6 +10709,7 @@ function montarBequer(el, defs) {
 function montarQuiz1() {
   quiz1Resp = false;
   const q = $id('quiz1');
+  misturaBotoes('q1', q.querySelectorAll('.q1opt'), b => b.dataset.c === 'c').forEach((b, i) => { b.querySelector('.q1letra').textContent = 'ABC'[i]; });   // a letra é a do lugar
   q.querySelectorAll('.q1opt').forEach(b => {
     b.disabled = false; b.classList.remove('certo', 'errado', 'treme', 'pista');
     montarBequer(b.querySelector('.q1beaker'), QUIZ1_IONS[b.dataset.c]);
@@ -10845,6 +10859,9 @@ function montarCenaQuizAcido() {
   // esconde os 3 ácidos do 1.3 + a água principal
   reagents.forEach((r, i) => { if (r.beaker) fade3D(r.beaker, 0, 300); if (r.label) r.label.visible = false; });
   if (waterBeaker.visible) fade3D(waterBeaker, 0, 300);
+  // cada pó vai pra um lugar sorteado; o botão A, B ou C fica com o código do pó que está ali
+  const lugares = [QA_X.a, QA_X.b, QA_X.c], botoes = $id('quizAcido').querySelectorAll('.q2opt');
+  ordemNova('q2', 3, 1).forEach((k, i) => { const s = quizAcidoSubs[k]; s.pos[0] = lugares[i]; s.beaker.position.x = lugares[i]; s.letra = 'ABC'[i]; botoes[i].dataset.c = 'abc'[k]; });
   // mostra os 4 béqueres da questão (3 substâncias + água)
   quizAcidoSubs.forEach(s => { s.beaker.visible = true; restaurarOpacidade(s.beaker); fade3D(s.beaker, 1, 500); });
   quizAcidoAgua.visible = true; restaurarOpacidade(quizAcidoAgua); fade3D(quizAcidoAgua, 1, 500);
@@ -10969,6 +10986,7 @@ function irParaQuiz2() {
 function abrirQuiz2() {
   quiz2Resp = false;
   const q = $id('quiz2');
+  { const o = ordemNova('q3', 3, 1); quiz2Certo = o.indexOf(1); q.querySelectorAll('.q2opt').forEach((b, i) => { b.dataset.c = 'abc'[o[i]]; }); }   // 'b' = a base
   q.querySelectorAll('.q2opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado', 'treme', 'pista'); });
   q._erros = 0; q._tok = (q._tok || 0) + 1; q._interagiu = false;
   $id('dica2Btn').style.display = 'none';   // (v1.301) sem o botão "Dicas": a dica vem sozinha no erro
@@ -11034,6 +11052,7 @@ function irParaQuiz3() {
 function abrirQuiz3() {
   quiz3Resp = false;
   const q = $id('quiz3');
+  misturaBotoes('q4', q.querySelectorAll('.q3opt'), b => b.dataset.c === 'a');
   q.querySelectorAll('.q3opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado', 'treme', 'pista'); });
   q._erros = 0; q._tok = (q._tok || 0) + 1; q._interagiu = false;
   $id('q3eq').classList.remove('show');   // a equação do HBr só aparece enquanto a dica fala
@@ -11098,7 +11117,7 @@ function q4Montar() {
   $id('q4prods').innerHTML = cel(eq.p1) + '<span class="q4mais">+</span>' + cel(eq.p2); // ou um dos produtos
   const opts = $id('q4opts'); opts.innerHTML = '';
   opts.classList.toggle('menor', !!eq.respMenor);   // fonte menor pra respostas mais longas caberem numa linha
-  eq.opts.forEach(o => {
+  ordemNova('q5' + q4Idx, eq.opts.length, eq.opts.findIndex(o => o.ok)).map(k => eq.opts[k]).forEach(o => {
     const b = document.createElement('button');
     b.className = 'q4chip'; b.innerHTML = o.t; b.dataset.ok = o.ok ? '1' : '0';
     b.addEventListener('pointerdown', e => q4PointerDown(e, b));
@@ -11609,6 +11628,7 @@ function qfQuestao3() {
 }
 function qf3Montar() {
   qf3Resp = false;
+  misturaBotoes('f3', $id('qf3').querySelectorAll('.qf3opt'), b => b.dataset.c === 'c');
   $id('qf3').querySelectorAll('.qf3opt').forEach(b => { b.disabled = false; b.classList.remove('certo', 'errado'); });
 }
 function qf3Responder(letra, btn) {
@@ -12067,7 +12087,8 @@ function nvBotoes(txts, fn, longo) {
 }
 function nvPergunta(q) {
   _perguntaMostrar(q.p); if (/NOX do/.test(q.p) && !/^Qual/.test(q.p)) nvOxLento();
-  let resp = false; nvBotoes(q.o, (i, b) => { if (resp) return; resp = true; nvResponder(q, i, b); });
+  const o = ordemNova('nv' + q.p, q.o.length, q.c), m = { ...q, o: o.map(k => q.o[k]), c: o.indexOf(q.c) };   // as opções em ordem sorteada
+  let resp = false; nvBotoes(m.o, (i, b) => { if (resp) return; resp = true; nvResponder(m, i, b); });
 }
 function nvResponder(q, i, btn) {
   cortarAudiosQuiz(); $id('nvOx').classList.remove('lento');   // regra 9
@@ -12193,6 +12214,7 @@ function q5OcultarItem() { ['q5frasco', 'q5alts', 'q5letra'].forEach(id => { con
 function q5ProximoItem() { q5AplicarConteudo(); q5RevelarItem(true); }
 function q5MontarQuestao(qi) {
   q5.qi = qi; q5.ii = 0;
+  QUIZ5[qi].itens.forEach((it, k) => { const o = ordemNova('5-' + qi + '-' + k, it.alts.length, it.correta); it.alts = o.map(j => it.alts[j]); it.correta = o.indexOf(it.correta); });
   const t = QUIZ5[qi].titulo, k = t.indexOf(': ');
   $id('q5num').textContent = k >= 0 ? t.slice(0, k) : t;        // "Questão 01" (em cima)
   $id('q5perg').textContent = (k >= 0 && !QUIZ5[qi].digitar) ? t.slice(k + 2) : '';     // "Qual o nome..." (embaixo); (v1.470) a Questão 4 é digitada durante a fala
@@ -12429,6 +12451,7 @@ function tnConfirmar() {
 function tnOpcoesMostrar() {
   const P = TN_PASSOS[tn.passo]; if (!P || !P.ops) return;
   tn.respOp = false;
+  { const m = ordemNova('tn' + tn.passo, P.ops.length, P.certa); P.ops = m.map(k => P.ops[k]); P.certa = m.indexOf(P.certa); }
   tnTitulo(P.pergOp, true);
   const o = $id('tnOpcoes');
   o.querySelectorAll('.nom-opt').forEach((b, i) => { b.textContent = P.ops[i]; b.classList.remove('certo', 'errado'); b.disabled = false; });
