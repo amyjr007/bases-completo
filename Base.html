@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.8</div>
+<div id="versao">v1.18.9</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7352,7 +7352,7 @@ const EVENTOS = {
   'dialogo1.5A2': () => rodarStory([
     { t: 0.0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqNaOH(); lousaPronto(...ARRH_IDS); irParaCamera(CAM_2, true, 900); } },   // de volta à equação do NaOH
     { t: 6.7,  fn: () => lousaEscreve('r-ac', 'r-io') },                          // "ionização?": Ácidos: ionização
-    { t: 16.0, fn: () => lousaTamanho(['a-na', 'a-oh'], 1.3) },                   // "Já as bases, salvo exceção": o NaOH
+    { t: 15.0, fn: () => lousaTamanho(['a-na', 'a-oh'], 1.3) },                   // "Já as bases": o NaOH cresce em "bases"
     { t: 18.5, fn: () => lousaTamanho(['a-na', 'a-oh'], 1) },
     { t: 23.3, fn: () => lousaTamanho('a-na', 1.35) },                            // "sempre um cátion"
     { t: 24.1, fn: () => lousaTamanho('a-oh', 1.35) },                            // "e um ânion"
