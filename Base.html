@@ -444,7 +444,8 @@
   body.toque-baixo #toqueTela span { bottom: calc(100px + env(safe-area-inset-bottom)); }   /* 1.5C2: a quarta equação fica no pé do quadro */
   @media (orientation: landscape) { body.toque-baixo #toqueTela span { bottom: 58px; } }
   body.toque-pe #toqueTela span { bottom: calc(62px + env(safe-area-inset-bottom)); }   /* 1.6: os frascos ocupam a tela; o aviso fica embaixo da última prateleira */
-  @media (orientation: landscape) { body.toque-pe #toqueTela span { bottom: 5px; left: calc(50% + 84px); transform: none; } }   /* ao lado do Sumário */
+  @media (orientation: landscape) { body.toque-pe #toqueTela span { bottom: 75px; }   /* centralizado, na altura escolhida pelo professor */
+    body.toque-pe.toque-zoom #toqueTela span { bottom: 42px; } }   /* com o zoom numa coluna: logo acima do Sumário, sem cobrir os rótulos */
   #toqueTela.on span { animation: toqueRespira 2.2s ease-in-out .3s infinite; }
   /* (v1.280) aviso da interação do papel de tornassol (1.4A) */
   #avisoTorn { position: fixed; left: 50%; top: 17%; z-index: 41; transform: translate(-50%, -12px); box-sizing: border-box; width: max-content; max-width: min(86vw, 560px); pointer-events: none;
@@ -2805,7 +2806,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.31.0</div>
+<div id="versao">v1.31.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12785,6 +12786,7 @@ const q16Cam = qual => { if (innerWidth > innerHeight) return qual ? { ...CAM_16
   return qual ? camQuadro16(Q16_X[qual], Q16_LY, Q16_W + 0.5, Q16_H, 0.02, true)
               : camQuadro16(0, (Q16_TOPO + Q16_BASE) / 2, Q16_CW, Q16_TOPO - Q16_BASE, 0.02); };
 function cena16Zoom(qual) {   // (v1.319) a câmera enquadra o grupo da esquerda, o da direita ou os dois (null)
+  document.body.classList.toggle('toque-zoom', !!qual);
   irParaCamera(q16Cam(qual), true, 1400);
 }
 function iniciarCena16() {
