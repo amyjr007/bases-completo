@@ -2801,7 +2801,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.21.0</div>
+<div id="versao">v1.22.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4618,6 +4618,7 @@ function lousaTamanho(id, para) {
 function lousaPronto(...ids) { ids.forEach(id => { const p = _lousaPeca(id); p.t0 = -1e9; p.dur = 1; p.pronta = true; }); _lousaEqAnda(); }   // já escrita, sem animação
 function lousaSome(...ids) { if (!lousaEqOn) return; ids.forEach(id => { _lousaPeca(id).someT = animNow(); }); _lousaEqAnda(); }   // fade out
 function lousaApaga(grupo) { if (!lousaEqOn || !lousaEq.titulo) return; lousaEq.apagaT = animNow(); lousaEq.apagaG = grupo; lousaEq.apagou = false; _lousaEqAnda(); }   // o apagador limpa as linhas com apaga: grupo (menos as peças de "fica")
+function lousaTexto(id, txt) { if (!lousaEqOn) return; _lousaPeca(id).txt = txt; _lousaEqAnda(); }   // troca o que está escrito numa peça
 function lousaFesta() { if (!lousaEqOn) return; lousaEq.festaT = animNow(); _lousaEqAnda(); }   // as linhas com festa brilham, peça por peça (festa = a vez da primeira peça da linha)
 // a peça "id" nasce no lugar das peças "de" (que somem) e desliza até o lugar dela
 function lousaDesliza(id, de) {
@@ -6810,7 +6811,7 @@ const FAIXAS = [
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v4.mp3', titulo: 'Diálogo 1.5A2' },
-  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v4.mp3',  titulo: 'Diálogo 1.5B', toque: true },
+  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v5.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v2.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
@@ -7425,9 +7426,13 @@ const EVENTOS = {
     { t: 50.55, fn: () => lousaTamanho('c-cam', 1) },
     { t: 55.65, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "Se tem dois ó agá menos"
     { t: 57.15, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 58.75, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
-    { t: 60.25, fn: () => lousaTamanho('c-carga', 1) },
-    { t: 62.45, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
+    { t: 59.05, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
+    { t: 60.5, fn: () => lousaTamanho('c-carga', 1) },
+    { t: 64.05, fn: () => lousaTamanho('c-carga', 1.1) },                          // "pode ser dois mais…": a carga brilha
+    { t: 65.2, fn: () => lousaTexto('c-carga', '^+^2') },                          // "…ou mais dois": vira +2, ainda brilhando
+    { t: 66.5, fn: () => lousaTamanho('c-carga', 1) },
+    { t: 69.6, fn: () => lousaTexto('c-carga', '^2^+') },                          // depois de "a mesma coisa": volta pra 2+, como nas outras equações
+    { t: 71.0, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
   ]),
   'dialogo1.5C': () => rodarStory([
     { t: 0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(); irParaCamera(CAM_2, true, 900); } },   // o Al(OH)₃ no quadro, embaixo das outras duas

@@ -1535,7 +1535,7 @@ var LEGENDAS = {
     [26.96, 31.84, "Pronto! É isso! Essa é a equação de dissociação do NaOH."],
     [31.84, 33.4, "Facinho, né?"]
   ],
-  "dialogo1.5B_v4": [
+  "dialogo1.5B_v5": [
     [0.0, 6.55, "Certo, vamo pro segundo exemplo: o hidróxido de magnésio, Mg(OH)₂."],
     [6.6, 9.48, "Lembra dele? É o do leite de magnésia!"],
     [9.57, 12.05, "Como fica a equação de dissociação dele?"],
@@ -1549,9 +1549,12 @@ var LEGENDAS = {
     [39.46, 43.54, "Então: dois OH aqui, dois OH⁻ aqui."],
     [43.54, 48.98, "Agora, o cátion… O cátion é o metal, que fica do lado esquerdo da fórmula."],
     [48.98, 51.38, "Assim! Falta a carga."],
-    [51.38, 55.46, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
-    [55.46, 60.42, "Se tem dois OH⁻, a carga do cátion tem que ser dois mais, certo?"],
-    [60.42, 63.02, "Pronto, tá aí! Deu pra pegar?!"]
+    [51.38, 55.38, "Lembra do que eu falei antes: a soma das cargas tem que dar zero."],
+    [55.38, 61.02, "Se tem dois OH⁻, a carga do cátion tem que ser dois mais, certo?"],
+    [61.28, 63.54, "Pronto, tá aí. Ah!"],
+    [63.54, 66.54, "Pode ser 2+ ou +2, tá?"],
+    [66.54, 69.85, "Ambos significam rigorosamente a mesma coisa."],
+    [70.02, 71.5, "Deu pra pegar?!"]
   ],
   "dialogo1.5Cn": [
     [0.0, 7.24, "Quase! Vamos pensar juntos: cada OH⁻ tem uma carga negativa, e aqui são três."],
