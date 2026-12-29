@@ -2,6 +2,15 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.3B6A": [
+    [1.9, 5.54, "Quando a amônia, NH₃, é misturada na água,"],
+    [5.54, 9.14, "ela captura um H⁺ de uma molécula de água."],
+    [9.14, 14.49, "Com isso, ela vira o cátion NH₄⁺, chamado de amônio."],
+    [14.49, 19.5, "E o que sobra da água é justamente o ânion OH⁻, aqui."],
+    [19.52, 22.62, "É por isso que, mesmo sem ter OH na fórmula,"],
+    [22.62, 27.62, "a amônia é uma base: o OH⁻ não vem dela, vem da água!"],
+    [27.62, 28.78, "Sacou?"]
+  ],
   "dialogo1.3B7_v2": [
     [0.0, 5.12, "Só pra fechar sobre a amônia, essa solução em água é o famoso amoníaco,"],
     [5.12, 7.6, "usado em vários produtos de limpeza."],
@@ -10,15 +19,11 @@ var LEGENDAS = {
     [14.44, 16.6, "que ajudam as plantas a crescer."],
     [16.6, 17.88, "Legal, né?!"]
   ],
-  "dialogo1.3B6": [
-    [0.0, 4.46, "E a explicação química de como isso acontece é bem interessante."],
-    [4.6, 8.24, "Quando a amônia, NH₃, é misturada na água,"],
-    [8.24, 11.84, "ela captura um H⁺ de uma molécula de água."],
-    [11.84, 17.19, "Com isso, ela vira o cátion NH₄⁺, chamado de amônio."],
-    [17.19, 22.2, "E o que sobra da água é justamente o ânion OH⁻, aqui."],
-    [22.22, 25.32, "É por isso que, mesmo sem ter OH na fórmula,"],
-    [25.32, 30.32, "a amônia é uma base: o OH⁻ não vem dela, vem da água!"],
-    [30.32, 31.48, "Sacou?"]
+  "dialogo1.3B6_v2": [
+    [0.0, 2.96, "Bom, mas agora você pode se perguntar:"],
+    [2.96, 8.12, "como é que a amônia produz OH⁻ se nem tem OH na fórmula dela?"],
+    [8.59, 13.2, "Então. A explicação química de como isso acontece é bem interessante."],
+    [13.2, 14.68, "Você quer saber?"]
   ],
   "dialogo1.3B5": [
     [0.0, 2.84, "Olha que legal o que aparece na solução!"],

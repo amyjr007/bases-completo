@@ -417,16 +417,16 @@
     border: 2px solid var(--base); background: rgba(8, 20, 8, .55); color: var(--base); box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
   #capaAc .ac-bt.cheio { background: linear-gradient(145deg, #baf34f, var(--base-2)); border-color: transparent; background-origin: border-box; color: #0a1a06; box-shadow: 0 0 26px var(--base-glow), 0 8px 20px rgba(0, 0, 0, .4); }
   @media (max-width: 520px) { #capaAc .ac-bt { width: min(78vw, 280px); } }
-  #escolha { position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; gap: 44px 56px; flex-wrap: wrap; align-content: center;
+  :is(#escolha, #querSaber) { position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; gap: 44px 56px; flex-wrap: wrap; align-content: center;
     padding: 0 20px; pointer-events: none; visibility: hidden; font-family: system-ui, sans-serif; }
-  #escolha > div { width: min(80vw, 300px); text-align: center; opacity: 0; }
-  #escolha > div.on { visibility: visible; pointer-events: auto; opacity: 1; animation: stIn .7s cubic-bezier(.18, .9, .24, 1.35) both; }
-  #escolha button { width: 100%; padding: 18px 0; border-radius: 999px; cursor: pointer; font-size: 23px; font-weight: 800; letter-spacing: 1.5px; }
-  #escBases { border: none; background: linear-gradient(145deg, #ff85c4, var(--base-2)); color: #180810; box-shadow: 0 0 26px var(--base-glow), 0 8px 20px rgba(0,0,0,.4); }
-  #escZero { border: 2px solid var(--base); background: rgba(24, 8, 16, .55); color: var(--base); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
-  #escolha button:active { transform: scale(.95); }
-  #escolha.pisca button { animation: playPisca 1s ease-in-out infinite; }
-  #escolha p { margin: 12px 0 0; font-size: clamp(15px, 4.2vw, 18px); line-height: 1.3; font-weight: 600; color: #f3c4dc; }
+  :is(#escolha, #querSaber) > div { width: min(80vw, 300px); text-align: center; opacity: 0; }
+  :is(#escolha, #querSaber) > div.on { visibility: visible; pointer-events: auto; opacity: 1; animation: stIn .7s cubic-bezier(.18, .9, .24, 1.35) both; }
+  :is(#escolha, #querSaber) button { width: 100%; padding: 18px 0; border-radius: 999px; cursor: pointer; font-size: 23px; font-weight: 800; letter-spacing: 1.5px; }
+  #escBases, #qsSim { border: none; background: linear-gradient(145deg, #ff85c4, var(--base-2)); color: #180810; box-shadow: 0 0 26px var(--base-glow), 0 8px 20px rgba(0,0,0,.4); }
+  #escZero, #qsNao { border: 2px solid var(--base); background: rgba(24, 8, 16, .55); color: var(--base); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+  :is(#escolha, #querSaber) button:active { transform: scale(.95); }
+  :is(#escolha, #querSaber).pisca button { animation: playPisca 1s ease-in-out infinite; }
+  :is(#escolha, #querSaber) p { margin: 12px 0 0; font-size: clamp(15px, 4.2vw, 18px); line-height: 1.3; font-weight: 600; color: #f3c4dc; }
   #veuD1 { position: fixed; inset: 0; z-index: 39; pointer-events: none; background: rgba(6, 2, 4,.90); opacity: 0; transition: opacity 1.2s ease; }   /* (v1.505) dialogo1: escurece em "mas não é" e clareia em "E aqui" */
   #veuD1.on { opacity: 1; }
   /* (v1.229) "TOQUE NA TELA": a tela inteira espera o dedo (abaixo do Home e da navegação),
@@ -2789,8 +2789,14 @@
   <div><button id="escZero" type="button">Do zero</button><p>Não sei nada sobre o assunto</p></div>
 </div>
 
+<!-- 1.3B6: ver ou não a explicação química da amônia -->
+<div id="querSaber">
+  <div><button id="qsSim" type="button">Sim, quero saber</button></div>
+  <div><button id="qsNao" type="button">Não precisa</button></div>
+</div>
+
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.17.4</div>
+<div id="versao">v1.18.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5035,7 +5041,7 @@ function amoniaMontar() {   // a bancada do 4º exemplo já pronta (também pra 
   restaurarOpacidade(waterBeaker); restaurarOpacidade(amonia.beaker);
 }
 function amoniaSai(id) {   // chamada a cada troca de faixa: fora do 4º exemplo e do começo do 1.4, o frasco não aparece
-  if (/^dialogo1\.3B[3-7]$/.test(id)) return;
+  if (/^dialogo1\.3B([3-7]|6A)$/.test(id)) return;
   if (pipReagentes === amoniaLista) pipReagentes = reagents;
   if (id !== 'dialogo1.4') amonia.beaker.visible = false;
 }
@@ -6757,7 +6763,8 @@ const FAIXAS = [
   { id: 'dialogo1.3B3', arquivo: 'audios/dialogo1.3B3.mp3', titulo: 'Diálogo 1.3B3', toque: true },
   { id: 'dialogo1.3B4', arquivo: 'audios/dialogo1.3B4_v2.mp3', titulo: 'Diálogo 1.3B4' },
   { id: 'dialogo1.3B5', arquivo: 'audios/dialogo1.3B5.mp3', titulo: 'Diálogo 1.3B5', toque: true },
-  { id: 'dialogo1.3B6', arquivo: 'audios/dialogo1.3B6.mp3', titulo: 'Diálogo 1.3B6', toque: true },
+  { id: 'dialogo1.3B6', arquivo: 'audios/dialogo1.3B6_v2.mp3', titulo: 'Diálogo 1.3B6' },   // termina esperando a escolha (#querSaber): Sim -> 1.3B6A; Não precisa -> 1.3B7
+  { id: 'dialogo1.3B6A', arquivo: 'audios/dialogo1.3B6A.mp3', titulo: 'Diálogo 1.3B6A', toque: true },
   { id: 'dialogo1.3B7', arquivo: 'audios/dialogo1.3B7_v2.mp3', titulo: 'Diálogo 1.3B7', toque: true },
   { id: 'dialogo1.4',   arquivo: 'audios/dialogo1.4_v3.mp3',   titulo: 'Diálogo 1.4', toque: true },
   { id: 'dialogo1.4A',  arquivo: 'audios/dialogo1.4A.mp3',  titulo: 'Diálogo 1.4A' },
@@ -7247,8 +7254,12 @@ const EVENTOS = {
     { t: 10.9, fn: () => mostrarRotuloAcido(AMONIA_X) },             // "ela é uma base"
   ]),
   'dialogo1.3B6': () => rodarStory([
-    { t: 0.0,  fn: () => { amoniaMontar(); pipette.visible = false; ligMapa = LIG_13B6; irParaCamera(camExp(CAM_13A), true, 900); } },
-    { t: 2.4,  fn: () => { $id('veuTut').classList.add('on'); ligEntrar(2.4); } },   // "bem interessante": a tela escurece e entram o NH₃ e a H₂O (tempos em LIG_13B6). Fica até o toque
+    { t: 0.0,  fn: () => { amoniaMontar(); pipette.visible = false; irParaCamera(camExp(CAM_13A), true, 900); } },
+    { t: 13.2, fn: () => { $id('veuTut').classList.add('on'); escMostra('qsSim'); escMostra('qsNao'); } },   // "Você quer saber?": os dois botões
+    { t: 13.9, fn: () => $id('querSaber').classList.add('pisca') },   // piscam até o aluno escolher
+  ]),
+  'dialogo1.3B6A': () => rodarStory([
+    { t: 0.0,  fn: () => { amoniaMontar(); pipette.visible = false; ligMapa = LIG_13B6; irParaCamera(camExp(CAM_13A), true, 900); $id('veuTut').classList.add('on'); ligEntrar(0); } },   // a tela fica escura e entram o NH₃ e a H₂O, antes de "Quando a amônia" (tempos em LIG_13B6). Fica até o toque
   ]),
   'dialogo1.3B7': () => rodarStory([
     { t: 0.0,  fn: () => { amoniaMontar(); pipette.visible = false; irParaCamera(camExp(CAM_13A), true, 900); } },
@@ -8445,7 +8456,7 @@ function tocarFaixa(i) {
   const pr = player.play();
   if (pr && pr.catch) pr.catch(() => {});
   marcarSumario();
-  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.3B3', 'dialogo1.3B4', 'dialogo1.3B5', 'dialogo1.3B6', 'dialogo1.3B7', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id) || (/^dialogo1\.8[GH]/.test(f.id) && fonte18Ligada));   // (v1.398) 1.8G…: com a fonte ligada o fundo segue escuro entre as falas   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
+  focoExperimento(['dialogo1.3R', 'dialogo1.3A', 'dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B2', 'dialogo1.3B3', 'dialogo1.3B4', 'dialogo1.3B5', 'dialogo1.3B6', 'dialogo1.3B6A', 'dialogo1.3B7', 'dialogo1.4A', 'dialogo1.4B', 'dialogo1.8A', 'dialogo1.8B', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'dialogo1.8F'].includes(f.id) || (/^dialogo1\.8[GH]/.test(f.id) && fonte18Ligada));   // (v1.398) 1.8G…: com a fonte ligada o fundo segue escuro entre as falas   // no 1.3, no 1.4 e no 1.81 ele entra no meio da fala
   mesaTransparente(f.id.startsWith('dialogo1.1'));   // do 1.1 ao 1.1E a mesa do centro fica transparente (o professor vai dizer quando ela volta)
   limparStory();
   amoniaSai(f.id);
@@ -8631,7 +8642,7 @@ player.addEventListener('ended', () => {
   // fim do dialogo4 (encerramento): esconde o play e mostra o botão de Quiz (abre o Quiz 5)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo4.1') { $id('playBtn').style.display = 'none'; if (typeof mostrarQuiz5Btn === 'function') mostrarQuiz5Btn(); return; }
   // faixas do Quiz 5 (interativas): sem play ao terminar o áudio
-  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo_0.1') { $id('playBtn').style.display = 'none'; return; }   // (v1.4.0) espera a escolha
+  if (FAIXAS[faixaAtual] && ['dialogo_0.1', 'dialogo1.3B6'].includes(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }   // (v1.4.0) espera a escolha
   if (FAIXAS[faixaAtual] && /^quiz5/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }
   // fim do 1.5D: em vez do play, aparece o botão "Quiz" (abre a questão 1)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5D') { $id('playBtn').style.display = 'none'; mostrarQuizBtn(); return; }
@@ -8722,7 +8733,7 @@ function escCapa(on) {   // a capa aparece sem os botões e sai, sempre no escur
 function escLimpaCapa() { if ($id('cover').classList.contains('saindo')) $id('cover').classList.remove('sem-botoes', 'montando', 'acidos'); }
 function escMostra(id) { $id(id).parentElement.classList.add('on'); }
 function escFora() {
-  $id('escolha').classList.remove('pisca'); $id('escolha').querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+  ['escolha', 'querSaber'].forEach(id => { $id(id).classList.remove('pisca'); $id(id).querySelectorAll('.on').forEach(e => e.classList.remove('on')); });
   $id('veuTut').classList.remove('ja'); $id('cover').classList.remove('sem-botoes', 'acidos');
 }
 let escPre = null;     // as falas das duas escolhas, baixadas durante o dialogo_0.1
@@ -8739,6 +8750,8 @@ function escolher(id) {
 }
 $id('escBases').addEventListener('click', () => escolher('dialogo1.2_sem_introdução'));
 $id('escZero').addEventListener('click', () => escolher('dialogo1'));
+$id('qsSim').addEventListener('click', () => { vib18(10); tocarFaixa(idxFaixa('dialogo1.3B6A')); });   // 1.3B6: a explicação química…
+$id('qsNao').addEventListener('click', () => { vib18(10); tocarFaixa(idxFaixa('dialogo1.3B7')); });    // …ou direto pro amoníaco
 $id('homeBtn').addEventListener('click', () => { if ($id('veuD1')) $id('veuD1').classList.remove('on');
   player.pause(); calarAvisoAgua(); c18gAguaParar(); okEsconder();
   limparStory();
@@ -13737,8 +13750,8 @@ function _ligKit(x, T) {   // as peças dos desenhos: átomos, elétrons, ligaç
 // 1.5A1: a amônia (à esquerda) pega um H⁺ da água (à direita). O par livre do N vira a ligação nova; o par da ligação O–H fica com o O: sobra o OH⁻.
 // [segundo da fala, momento do desenho]: a amônia entra em 5,3; a água, em 6,6; a captura do H⁺, de 8,3 a 9,9; NH₄⁺ em 12,4; o OH⁻ brilha em 17,6 e ganha o nome em 17,8
 const LIG_AMONIA = [[2.4, 5.3], [3.1, 5.95], [11.85, 6.55], [13.4, 8.05], [13.7, 8.3], [15.5, 9.95], [16.9, 11.3], [17.8, 12.4], [18.5, 13.05], [22.8, 17.55], [24.0, 17.8], [24.6, 18.4]];
-// 1.3B6: as duas moléculas entram na primeira frase; o H⁺ passa de 8,5 a 10,9; NH₄⁺ em 13,6 e "amônio" em 16; o OH⁻ brilha em 19,9
-const LIG_13B6 = [[3.0, 5.3], [3.6, 6.0], [4.0, 6.6], [5.4, 8.0], [8.5, 8.3], [10.9, 9.95], [12.4, 11.3], [13.6, 12.4], [14.2, 13.05], [15.9, 14.0], [16.5, 14.6], [19.9, 17.55], [20.2, 17.8], [20.8, 18.4]];
+// 1.3B6A: as duas moléculas entram antes da fala; o H⁺ passa de 5,8 a 8,2; NH₄⁺ em 10,9 e "amônio" em 13,3; o OH⁻ brilha em 17,2
+const LIG_13B6 = [[0.3, 5.3], [0.9, 6.0], [1.3, 6.6], [2.7, 8.0], [5.8, 8.3], [8.2, 9.95], [9.7, 11.3], [10.9, 12.4], [11.5, 13.05], [13.2, 14.0], [13.8, 14.6], [17.2, 17.55], [17.5, 17.8], [18.1, 18.4]];
 let ligMapa = LIG_AMONIA;
 function _ligAmonia(t) {
   const L = ligMapa, n = L.length - 1; if (t <= L[0][0]) return t - L[0][0] + L[0][1]; if (t >= L[n][0]) return t - L[n][0] + L[n][1];
