@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.18.2</div>
+<div id="versao">v1.18.3</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4670,6 +4670,9 @@ function _lousaEqPasso() {
   let mexe = false, br = 0, apagador = null;
   const linha = (l, quais) => {
     const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
+    // com uma peça aumentada, a linha pode passar da borda da folha (no celular o "M" do Mg(OH)₂ cortava): aí ela toda encolhe um pouco e cabe
+    const fixo = l.pecas.reduce((a, p, i) => a + p.gap + med[i].st, 0), cabe = (FW - 46 - fixo) / med.reduce((a, m) => a + m.w - m.st, 0);
+    if (cabe < 1 && med.some(m => m.e > 1)) med.forEach(m => { m.e *= cabe; m.w = (m.w - m.st) * cabe + m.st; });
     const tot = l.pecas.reduce((a, p, i) => a + p.gap + med[i].w, 0);
     let q = (l.sobre ? onde[l.sobre].mx : 512) - tot / 2;
     l.pecas.forEach((p, i) => {
@@ -6772,8 +6775,8 @@ const FAIXAS = [
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v2.mp3', titulo: 'Diálogo 1.5A2' },
-  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v3.mp3',  titulo: 'Diálogo 1.5B', toque: true },
-  { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C.mp3',  titulo: 'Diálogo 1.5C' },
+  { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v4.mp3',  titulo: 'Diálogo 1.5B', toque: true },
+  { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v2.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D.mp3',  titulo: 'Diálogo 1.5D' },
@@ -7359,44 +7362,45 @@ const EVENTOS = {
   'dialogo1.5B': () => rodarStory([
     { t: 0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqCalc(); irParaCamera(CAM_2, true, 900); } },   // o quadro como o 1.5A2 deixou
     { t: 0.3,  fn: () => lousaSome('s-c', 's-m', 's-a', 's-i', 's-0') },          // a conta "(+1) + (−1) = 0" some em fade
-    { t: 3.7,  fn: () => lousaEscreve('c-ca', 'c-oh') },                          // "ême gê óagá dois": embaixo da equação do NaOH
-    { t: 9.95, fn: () => lousaTamanho(['c-ca', 'c-oh'], 1.25) },                  // "ême gê óagá dois…"
-    { t: 12.4, fn: () => { lousaTamanho(['c-ca', 'c-oh'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
-    { t: 12.9, fn: () => lousaEscreve('c-agua') },                                // "na água"
-    { t: 16.95, fn: () => lousaTamanho('c-oh', 1.4) },                             // "nesse parêntese com o dois do lado"
-    { t: 22.25, fn: () => lousaTamanho('c-oh', 1) },
-    { t: 24.05, fn: () => { lousaEscreve('c-2', 'c-ohm'); lousaTamanho(['c-2', 'c-ohm'], 1.35); } },   // "dois ó agá menos liberados"
-    { t: 27.45, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 29.95, fn: () => lousaEscreve('e-oh') },                                  // "não escrever ó agá dois menos": o jeito errado, em vermelho
-    { t: 31.35, fn: () => lousaEscreve('e-risco') },                               // "no lugar": riscado
-    { t: 33.15, fn: () => lousaSome('e-oh', 'e-risco') },
-    { t: 34.65, fn: () => lousaTamanho('c-ohm', 1.35) },                           // "como um ó agá menos"
-    { t: 36.35, fn: () => lousaTamanho('c-ohm', 1) },
-    { t: 37.35, fn: () => lousaTamanho('c-oh', 1.4) },                             // "dois ó agá aqui"
-    { t: 38.75, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "dois ó agá menos aqui"
-    { t: 40.55, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 43.25, fn: () => lousaTamanho('c-ca', 1.4) },                             // "é o metal, que fica do lado esquerdo"
-    { t: 46.15, fn: () => { lousaEscreve('c-cam', 'c-mais'); lousaTamanho('c-cam', 1.35); } },   // "Assim!": o Mg no produto
-    { t: 47.55, fn: () => lousaTamanho('c-cam', 1) },
-    { t: 52.65, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "Se tem dois ó agá menos"
-    { t: 54.15, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
-    { t: 55.75, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
-    { t: 57.25, fn: () => lousaTamanho('c-carga', 1) },
-    { t: 59.45, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
+    { t: 4.4,  fn: () => lousaEscreve('c-ca', 'c-oh') },                          // "ême gê óagá dois": embaixo da equação do NaOH
+    { t: 12.95, fn: () => lousaTamanho(['c-ca', 'c-oh'], 1.25) },                  // "ême gê óagá dois…"
+    { t: 15.4, fn: () => { lousaTamanho(['c-ca', 'c-oh'], 1); lousaEscreve('c-seta'); } },   // "Coloca"
+    { t: 15.9, fn: () => lousaEscreve('c-agua') },                                // "na água"
+    { t: 19.95, fn: () => lousaTamanho('c-oh', 1.4) },                             // "nesse parêntese com o dois do lado"
+    { t: 25.25, fn: () => lousaTamanho('c-oh', 1) },
+    { t: 27.05, fn: () => { lousaEscreve('c-2', 'c-ohm'); lousaTamanho(['c-2', 'c-ohm'], 1.35); } },   // "dois ó agá menos liberados"
+    { t: 30.45, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 32.95, fn: () => lousaEscreve('e-oh') },                                  // "não escrever ó agá dois menos": o jeito errado, em vermelho
+    { t: 34.35, fn: () => lousaEscreve('e-risco') },                               // "no lugar": riscado
+    { t: 36.15, fn: () => lousaSome('e-oh', 'e-risco') },
+    { t: 37.65, fn: () => lousaTamanho('c-ohm', 1.35) },                           // "como um ó agá menos"
+    { t: 39.35, fn: () => lousaTamanho('c-ohm', 1) },
+    { t: 40.35, fn: () => lousaTamanho('c-oh', 1.4) },                             // "dois ó agá aqui"
+    { t: 41.75, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "dois ó agá menos aqui"
+    { t: 43.55, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 46.25, fn: () => lousaTamanho('c-ca', 1.4) },                             // "é o metal, que fica do lado esquerdo"
+    { t: 49.15, fn: () => { lousaEscreve('c-cam', 'c-mais'); lousaTamanho('c-cam', 1.35); } },   // "Assim!": o Mg no produto
+    { t: 50.55, fn: () => lousaTamanho('c-cam', 1) },
+    { t: 55.65, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1.35) },                  // "Se tem dois ó agá menos"
+    { t: 57.15, fn: () => lousaTamanho(['c-2', 'c-ohm'], 1) },
+    { t: 58.75, fn: () => { lousaEscreve('c-carga'); lousaTamanho('c-carga', 1.6); } },   // "dois mais": a carga
+    { t: 60.25, fn: () => lousaTamanho('c-carga', 1) },
+    { t: 62.45, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } }, // fim da fala: brilho, confetes e fanfarra, no silêncio antes do toque na tela
   ]),
   'dialogo1.5C': () => rodarStory([
-    { t: 0.0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(); irParaCamera(CAM_2, true, 900); } },   // o Al(OH)₃ no quadro, embaixo das outras duas
-    { t: 2.0,  fn: () => lousaEscreve('f-al', 'f-oh') },                          // "o hidróxido de alumínio"
-    { t: 4.9,  fn: () => lousaTamanho(['f-al', 'f-oh'], 1.25) },                  // "á éle ó agá três"
-    { t: 6.3,  fn: () => { lousaTamanho(['f-al', 'f-oh'], 1); lousaEscreve('f-seta'); } },   // "Coloca"
-    { t: 6.9,  fn: () => lousaEscreve('f-agua') },                                // "na água"
-    { t: 8.8,  fn: () => lousaTamanho('f-oh', 1.4) },                             // "três grupos ó agá na base"
-    { t: 12.4, fn: () => { lousaEscreve('f-3', 'f-ohm'); lousaTamanho(['f-3', 'f-ohm'], 1.35); } },   // "três ó agá menos, assim!"
-    { t: 14.4, fn: () => lousaTamanho(['f-3', 'f-ohm'], 1) },
-    { t: 14.9, fn: () => lousaTamanho('f-al', 1.35) },                            // "Já o metal forma o cátion"
-    { t: 17.4, fn: () => { lousaEscreve('f-alm', 'f-mais'); lousaTamanho('f-alm', 1.35); } },   // "Então fica á éle!"
-    { t: 18.8, fn: () => lousaTamanho('f-alm', 1) },
-    { t: 19.0, fn: () => { lousaEscreve('f-q'); lousaTamanho('f-q', 1.6); } },    // "falta a carga…": um "?" no lugar dela. No fim entra o quiz
+    { t: 0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(); irParaCamera(CAM_2, true, 900); } },   // o Al(OH)₃ no quadro, embaixo das outras duas
+    { t: 4.6,  fn: () => lousaEscreve('f-al', 'f-oh') },                          // "á éle óagá três"
+    { t: 12.4,  fn: () => lousaTamanho(['f-al', 'f-oh'], 1.25) },                  // "á éle ó agá três"
+    { t: 14,  fn: () => { lousaTamanho(['f-al', 'f-oh'], 1); lousaEscreve('f-seta'); } },   // "Coloca"
+    { t: 14.45,  fn: () => lousaEscreve('f-agua') },                                // "na água"
+    { t: 15.6,  fn: () => lousaTamanho('f-oh', 1.4) },                             // "olha o parêntese: agora o número do lado é três"
+    { t: 22.1, fn: () => lousaTamanho('f-oh', 1) },
+    { t: 23.6, fn: () => { lousaEscreve('f-3', 'f-ohm'); lousaTamanho(['f-3', 'f-ohm'], 1.35); } },   // "três ó agá menos, assim!"
+    { t: 25.7, fn: () => lousaTamanho(['f-3', 'f-ohm'], 1) },
+    { t: 26.2, fn: () => lousaTamanho('f-al', 1.35) },                            // "Já o metal forma o cátion"
+    { t: 28.7, fn: () => { lousaEscreve('f-alm', 'f-mais'); lousaTamanho('f-alm', 1.35); } },   // "Então fica á éle!"
+    { t: 30.1, fn: () => lousaTamanho('f-alm', 1) },
+    { t: 30.3, fn: () => { lousaEscreve('f-q'); lousaTamanho('f-q', 1.6); } },    // "falta a carga…": um "?" no lugar dela. No fim entra o quiz
   ]),
   'dialogo1.5Cy': () => rodarStory([   // acerto: a carga entra no lugar do "?" (os confetes e a fanfarra já saíram no responderCarga)
     { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(ALUM_IDS); irParaCamera(CAM_2, true, 900); lousaEscreve('f-carga'); lousaTamanho('f-carga', 1.7); } },
