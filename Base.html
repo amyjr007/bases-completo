@@ -2800,7 +2800,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.2</div>
+<div id="versao">v1.38.3</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7782,6 +7782,9 @@ const EVENTOS = {
     { t: 30.76, fn: () => { tpCor('Be', 'off'); tpMais('ex', 'Be(OH)2'); } },          // "berílio": apaga na tabelinha
     { t: 33.76, fn: () => { tpCor('Mg', 'off'); tpMais('ex', 'Mg(OH)2'); } },          // "magnésio"
     { t: 39.92, fn: () => tpLinha('pq', 'Quase não se dissolvem na água', 'fr') },     // "porque quase não se dissolvem"
+  ]),
+  'dialogo1.8MR': () => rodarStory([
+    { t: 7.1, fn: () => falaEspera(600) },                              // silêncio depois de "Parabéns, você entendeu!" (já tem 0,5 s): completa 1 s
   ]),
   'dialogo1.8J':  () => rodarStory([
     { t: 0.0,   fn: () => { tpPronta(); tpFam(1, 'f'); tpFam(2, 'f'); tpCor('Be', 'off'); tpCor('Mg', 'off'); } },   // as fortes seguem acesas
