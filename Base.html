@@ -2796,7 +2796,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.20.0</div>
+<div id="versao">v1.20.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4646,8 +4646,11 @@ function _lousaApagador(x, ag) {   // no meio do desenho: fura o que já foi var
   return k < 1 ? pos : null;
 }
 function lousaTituloBrilha() { if (!lousaEqOn) return; lousaEq.brilhoT = animNow(); _lousaEqAnda(); }   // 2 s
-// (v1.20.0, teste no 1.5A2) em vez de aumentar, a peça brilha por "seg" segundos
+// (v1.20.0, teste no 1.5A2) a peça brilha e cresce 10% por "seg" segundos; o estado físico, (aq) ou (s), não brilha
 function lousaBrilha(ids, seg) { if (!lousaEqOn) return; [].concat(ids).forEach(id => { const p = _lousaPeca(id); p.brT = animNow(); p.brD = seg * 1000; }); _lousaEqAnda(); }
+const _suave = u => u * u * (3 - 2 * u);
+function _lousaLuz(p) { const d = p.brT == null ? 9e9 : animNow() - p.brT; return d < p.brD ? _suave(Math.max(0, Math.min(1, d / 250, (p.brD - d) / 300))) : 0; }   // 0 a 1: o brilho da peça agora
+function _lousaLuzC(p) { const d = p.luzT == null ? 9e9 : animNow() - p.luzT; return d < 1600 ? _suave(Math.max(0, Math.min(1, d / 250, (1600 - d) / 400))) : 0; }   // e o da carga
 function lousaLuzCarga(id) { if (!lousaEqOn) return; _lousaPeca(id).luzT = animNow(); _lousaEqAnda(); }   // a carga da peça brilha por 1,6 s
 // 1.5A2: "e se tivesse mais OH⁻?": n OH⁻ e a carga n+ no cátion, ao mesmo tempo (n = 1: a equação certa de volta)
 function lousaCargaHip(n) {
@@ -4656,21 +4659,20 @@ function lousaCargaHip(n) {
   if (n > 1) lousaLuzCarga('a-nam'); else _lousaPeca('a-nam').luzT = null;
   _lousaEqAnda();
 }
-function lousaCargaSobe() {   // a fala espera: 3OH⁻ e 3+, depois 4OH⁻ e 4+ (0,5 s cada), e volta
-  const l = lousaEq.linhas; falaEspera(1600); lousaCargaHip(3);
-  [[500, 4], [1000, 1]].forEach(([ms, n]) => setTimeout(() => { if (lousaEqOn && lousaEq.linhas === l) { lousaCargaHip(n); } }, ms));
+function lousaCargaSobe() {   // a fala espera: 3OH⁻ e 3+, depois 4OH⁻ e 4+ (1 s cada), e volta
+  const l = lousaEq.linhas; falaEspera(2600); lousaCargaHip(3);
+  [[1000, 4], [2000, 1]].forEach(([ms, n]) => setTimeout(() => { if (lousaEqOn && lousaEq.linhas === l) { lousaCargaHip(n); } }, ms));
 }
 function lousaEqCarga(p) { return _lousaEscala(p.carga); }
 function _lousaEscala(p) { const k = Math.min(1, Math.max(0, (animNow() - p.eT) / 450)); return p.e0 + (p.e1 - p.e0) * (1 - Math.pow(1 - k, 3)); }
 function _gizPeca(x, p, px, cx, y, n) {   // desenha n letras (n = null: só mede) e devolve a largura
   const ler = []; let modo = '';
   for (const ch of p.txt) { if (ch === '_' || ch === '^') { modo = ch; continue; } ler.push([ch, modo]); modo = ''; }
-  const qe = lousaEqCarga(p), fonte = m => { x.font = '700 ' + (m ? px * 0.66 * (m === '^' ? qe : 1) : px) + 'px system-ui, Segoe UI, sans-serif'; };
+  const luz = _lousaLuzC(p), qe = lousaEqCarga(p) * (1 + 0.1 * luz), fonte = m => { x.font = '700 ' + (m ? px * 0.66 * (m === '^' ? qe : 1) : px) + 'px system-ui, Segoe UI, sans-serif'; };
   const ls = ler.map(([ch, m]) => { fonte(m); return x.measureText(ch).width; }), tot = ls.reduce((a, b) => a + b, 0);
   if (n == null) return tot;
   let q = cx - tot / 2;
   x.fillStyle = p.cor; x.textAlign = 'left'; x.textBaseline = 'middle';
-  const dl = p.luzT == null ? 9e9 : animNow() - p.luzT, luz = dl < 1600 ? Math.min(1, dl / 250, (1600 - dl) / 400) : 0;
   ler.forEach(([ch, m], i) => {
     if (i < n) {
       const yy = y + (m === '_' ? px * 0.27 : m === '^' ? -px * 0.34 : 0); fonte(m); x.fillText(ch, q, yy);
@@ -4690,7 +4692,7 @@ function _lousaEqPasso() {
   const ag = animNow(), x = _folhaLimpa(true), onde = lousaEq.onde;
   let mexe = false, br = 0, apagador = null;
   const linha = (l, quais) => {
-    const med = l.pecas.map(p => { const e = _lousaEscala(p); if (ag - p.eT < 450 || ag - p.carga.eT < 450 || (p.luzT != null && ag - p.luzT < 1700)) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
+    const med = l.pecas.map(p => { const e = _lousaEscala(p) * (1 + 0.1 * _lousaLuz(p)); if (ag - p.eT < 450 || ag - p.carga.eT < 450 || (p.luzT != null && ag - p.luzT < 1700)) mexe = true; const st = _estMede(x, p, l.px); return { e, st, w: (p.larg ? p.larg : _gizPeca(x, p, l.px, 0, 0, null)) * e + st }; });
     // com uma peça aumentada, a linha pode passar da borda da folha (no celular o "M" do Mg(OH)₂ cortava): aí ela toda encolhe um pouco e cabe
     const fixo = l.pecas.reduce((a, p, i) => a + p.gap + med[i].st, 0), cabe = (FW - 46 - fixo) / med.reduce((a, m) => a + m.w - m.st, 0);
     if (cabe < 1 && (med.some(m => m.e > 1) || l.pecas.some(p => p.hip || _lousaEscala(p.carga) > 1))) med.forEach(m => { m.e *= cabe; m.w = (m.w - m.st) * cabe + m.st; });
@@ -4703,7 +4705,7 @@ function _lousaEqPasso() {
       if (p.vem) { const u = Math.min(1, (ag - p.vem.t) / 900), s = u * u * (3 - 2 * u); if (u < 1) mexe = true; cx = p.vem.cx + (cx - p.vem.cx) * s; y = p.vem.y + (y - p.vem.y) * s; px = p.vem.px + (px - p.vem.px) * s; }
       let op = 1; if (p.someT != null) { op = 1 - Math.min(1, (ag - p.someT) / 900); if (op > 0) mexe = true; else return; }
       const k = Math.min(1, (ag - p.t0) / p.dur); if (k < 1) mexe = true;
-      const pinta = () => {
+      const pinta = (estado = true) => {
         if (p.txt === '→') {
           const a = cx - med[i].w / 2, b = a + med[i].w * k, h = px * 0.2;
           x.strokeStyle = p.cor; x.lineWidth = 3; x.lineCap = x.lineJoin = 'round';
@@ -4718,13 +4720,12 @@ function _lousaEqPasso() {
         const nt = p.txt.replace(/[_^]/g, '').length, ne = p.est ? p.est.length + 2 : 0, n = Math.max(1, Math.ceil((nt + ne) * k));
         if (!p.pronta && p.teclas(n) && n === 1) TECLAS.bate();
         const st = _estMede(x, p, px), lg = _gizPeca(x, p, px * med[i].e, cx - st / 2, y, n);
-        _estPinta(x, p, px, cx - st / 2 + lg / 2, y, n - nt);
+        if (estado) _estPinta(x, p, px, cx - st / 2 + lg / 2, y, n - nt);
       };
       x.save(); x.globalAlpha = op; pinta();
       if (p.brT != null) {
-        const d = ag - p.brT, b = d < p.brD ? Math.min(1, d / 220, (p.brD - d) / 300) : 0;
-        if (d < p.brD + 50) mexe = true;
-        if (b > 0.02) { const cor = p.cor; x.globalAlpha = op * b; p.cor = '#fff6b8'; x.shadowColor = '#ffd93b'; x.shadowBlur = 46; pinta(); pinta(); pinta(); p.cor = cor; x.shadowColor = 'transparent'; x.globalAlpha = op; }
+        const b = _lousaLuz(p); if (ag - p.brT < p.brD + 50) mexe = true;
+        if (b > 0.02) { const cor = p.cor; x.globalAlpha = op * b; p.cor = '#fff6b8'; x.shadowColor = '#ffd93b'; x.shadowBlur = 46; pinta(false); pinta(false); pinta(false); p.cor = cor; x.shadowColor = 'transparent'; x.globalAlpha = op; }
       }
       if (l.festa && lousaEq.festaT != null) {   // o brilho corre a equação duas vezes, da esquerda pra direita
         const d = ag - lousaEq.festaT - (i + l.festa - 1) * 130; if (d < 2400) mexe = true;
