@@ -2117,13 +2117,6 @@
   #cena17 .c17-ereag { color: #cdeaff; }
   #cena17 .c17-an, #cena17 .c17-ean { color: #a9d4ff; } #cena17 .c17-h, #cena17 .c17-eh { color: #ff9fd0; }   /* cátion azul, OH⁻ rosa */
   #cena17 .c17-h, #cena17 .c17-eh { transform-origin: 0 60%; }
-  #cena17 .c17-edois { display: inline-block; transition: scale .35s cubic-bezier(.2, .9, .3, 1.5), color .3s ease, text-shadow .3s ease; transform-origin: 0 40%; }
-  #cena17 .c17-edois.luz2 { scale: 1.1; color: #fff6b8; text-shadow: var(--luz); }
-  #cena17 .c17-edois { transition: scale .35s, translate .35s, color .3s, text-shadow .3s; } #cena17 .c17-luzoh + .c17-edois { translate: .28em 0; }   /* o 2 abre espaço pro OH aceso */
-  #cena17 .c17-eabre { position: absolute; left: 100%; top: 0; margin-left: .7em; display: flex; gap: .55em; opacity: 0; transition: opacity .35s ease; color: #ff9fd0; }
-  #cena17 .c17-eabre b { font-weight: 800; padding: 0 .28em; border-radius: .3em; background: rgba(255, 93, 177, .18); box-shadow: 0 0 0 2px rgba(255, 93, 177, .55); transform: translateX(-1.6em) scale(.4); transition: transform .6s cubic-bezier(.2, .9, .3, 1.4); }
-  #cena17 .c17-eabre b + b { transform: translateX(-3.4em) scale(.4); transition-delay: .3s; }
-  #cena17 .c17-eabre.on { opacity: 1; } #cena17 .c17-eabre.on b { transform: none; }
   #cena17 .c17-luzoh { display: inline-block; transform-origin: 0 60% !important; scale: 1.1; color: #fff6b8; text-shadow: var(--luz); }   /* o OH da fórmula brilha */
   #cena17 .c17-acH, #cena17 .c17-eacH { transition: transform .45s cubic-bezier(.2, .9, .3, 1.5), color .3s ease, text-shadow .3s ease !important; }
   #cena17 .c17-erow:not(.na-tela) .c17-eac { opacity: 0 !important; }
@@ -2139,11 +2132,6 @@
     font-size: .6em; letter-spacing: .3px; text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
   }
   /* (v1.363) o "triácido" errado do H₃PO₃: riscado de vermelho e depois sai */
-  #cena17 .c17-efalso { transition: opacity .5s ease, color .3s ease; }
-  #cena17 .c17-efalso.riscado { color: #ff8a8a; }
-  #cena17 .c17-efalso::after { content: ''; position: absolute; left: -6%; right: -6%; top: 50%; height: .16em; border-radius: .08em; background: #ff3b3b; box-shadow: 0 0 6px rgba(255, 59, 59, .8); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease-out; }
-  #cena17 .c17-efalso.riscado::after { transform: scaleX(1); }
-  #cena17 .c17-efalso.sai { opacity: 0; }
   /* ---- Quiz rápido (hidrácido x oxiácido) entre 1.6 e 1.7 ---- */
   #quizMini { position: fixed; inset: 0; z-index: 44; pointer-events: none; display: none; }
   #quizMini.show { display: block; }   /* escondido = display:none -> some do hit-test (não intercepta outro quiz) */
@@ -2806,7 +2794,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.33.0</div>
+<div id="versao">v1.34.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3083,7 +3071,7 @@
   <div class="c17-eqs" id="c17eqs"></div>
   <!-- 1.7A: alerta + os cuidados (o parêntese e a amônia) -->
   <div class="c17-alerta" id="c17Alerta"><span class="c17-alerta-ico">&#9888;&#65039;</span><span class="c17-alerta-txt">Alerta!</span></div>
-  <div class="c17-exc-titulo" id="c17ExcTit">2 cuidados pra contar certo!</div>
+  <div class="c17-exc-titulo" id="c17ExcTit">Cuidado com a amônia!</div>
   <div class="c17-exc-eqs" id="c17ExcEqs"></div>
 </div>
 
@@ -6855,9 +6843,7 @@ const FAIXAS = [
   { id: 'dialogo1.71',  arquivo: 'audios/dialogo1.71_v2.mp3',  titulo: 'Diálogo 1.71', toque: true },
   { id: 'dialogo1.72',  arquivo: 'audios/dialogo1.72_v2.mp3',  titulo: 'Diálogo 1.72', toque: true },
   { id: 'dialogo1.73',  arquivo: 'audios/dialogo1.73.mp3',  titulo: 'Diálogo 1.73', toque: true },
-  { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A.mp3', titulo: 'Diálogo 1.7A', toque: true },   // (v1.341) desmembrado: 1.7A (alerta, termina no OK), 1.7A1 (H₃PO₃) e 1.7A2 (H₃PO₂ e H₃BO₃)
-  { id: 'dialogo1.7A1', arquivo: 'audios/dialogo1.7A1.mp3', titulo: 'Diálogo 1.7A1', toque: true },
-  { id: 'dialogo1.7A2', arquivo: 'audios/dialogo1.7A2.mp3', titulo: 'Diálogo 1.7A2', toque: true },   // (v1.343) regravado: só o H₃PO₂, com a fórmula estrutural no fim
+  { id: 'dialogo1.7A',  arquivo: 'audios/dialogo1.7A_v2.mp3', titulo: 'Diálogo 1.7A', toque: true },   // (v1.34.0) um alerta só, o da amônia: a apresentação, o "Toque na tela" e a explicação
   { id: 'dialogo1.7A3', arquivo: 'audios/dialogo1.7A3.mp3', titulo: 'Diálogo 1.7A3', toque: true },   // (v1.345) H₃BO₃: a pegadinha do boro, com a estrutura
   { id: 'dialogo1.7A4', arquivo: 'audios/dialogo1.7A4_v2.mp3', titulo: 'Diálogo 1.7A4', ok: true, quiz: true },   // (v1.347) H₂BO₃⁻ é a forma simplificada; termina no botão "Quiz"
   { id: 'dialogo1.7B',  arquivo: 'audios/dialogo1.7B.mp3',  titulo: 'Diálogo 1.7B (quiz)' },
@@ -7612,56 +7598,32 @@ const EVENTOS = {
   'dialogo1.7A':  () => rodarStory([
     { t: 0.0,  fn: c17aIniciar },                                  // as 4 equações do 1.7 na tela
     { t: 5.7,  fn: () => c17aTodosH(true) },                        // "o número de OH na fórmula": crescem os (OH) das fórmulas
-    { t: 8.1,  fn: () => { c17aTodosH(false); c17aTodosHp(true); } },  // "o número de hidróxidos liberados": eles diminuem e crescem os OH⁻
-    { t: 10.3, fn: () => c17aTodosHp(false) },
-    { t: 14.5, fn: c17aAlerta },                                   // "Mas tem dois cuidados": "⚠️ Alerta!" abaixo do "b)"
-    { t: 15.1, fn: c17aExcecoes },                                 // somem as 4 equações (fade); entra o título
-    { t: 18.4, fn: () => c17aEntra(0) },                           // "o parêntese": Ba(OH)₂
-    { t: 19.56, fn: () => c17aEntra(1) },                          // "e a amônia": NH₃
-  ]),
-  'dialogo1.7A1': () => rodarStory([
-    { t: 0.0,  fn: () => c17aPronto(0) },
-    { t: 0.9,  fn: () => c17aSo(0) },                              // "pelo parêntese": só o Ba(OH)₂ fica aceso
-    { t: 6.85, fn: () => c17aLuzOH('eacH0', true) },                      // "olhar pro OH": cresce o (OH)
-    { t: 9.3,  fn: () => c17aLuzOH('eacH0', false) },
-    { t: 10.1, fn: () => c17aFalso(0, 10.1, 10.75) },              // "monobase": o nome errado se escreve
-    { t: 11.92, fn: () => c17aRisca(0) },                          // "Errado!": risca de vermelho
-    { t: 13.9, fn: () => c17aDois(true) },                         // "no 2 do lado de fora": cresce o 2
-    { t: 18.9, fn: () => { c17aDois(false); c17aFalsoSai(0); } },
-    { t: 20.4, fn: () => c17aAbre(true) },                         // "dois grupos OH": o (OH)₂ se abre em OH e OH
-    { t: 23.2, fn: () => { c17aAbre(false); c17aEscreve(0, 23.25, 23.95); } },   // "se libera dois hidróxidos": a equação se escreve
-    { t: 24.0, fn: () => c17aBrilha(0) },                          // e o 2OH⁻ cresce com brilho
-    { t: 25.76, fn: () => c17aNomeParte(0, 0, 2, 25.76, 26.1) },   // "di…"
-    { t: 26.52, fn: () => c17aNomeParte(0, 2, 6, 26.52, 26.95) },  // "base"
-    { t: 27.6, fn: () => c17aFeito(0) },
-    { t: 28.6, fn: () => c17aDois(true) },                         // "É só olhar o número do lado de fora"
-    { t: 30.7, fn: () => c17aDois(false) },
-  ]),
-  'dialogo1.7A2': () => rodarStory([
-    { t: 0.0,  fn: () => { c17aPronto(1); c17aSo(0); } },
-    { t: 0.7,  fn: () => c17aSo(1) },                              // "a amônia": acende
-    { t: 3.2,  fn: () => c17Maior('eacH1') },                      // "não tem nenhum OH na fórmula": cresce o NH₃
-    { t: 5.5,  fn: () => c17Normal('eacH1') },
-    { t: 10.3, fn: () => { c17aEscreveMs(1, 0, 1700); falaEspera(2200); } },   // "Lembra da equação dela?": a equação se escreve; 0,5 s depois, a fala continua
-    { t: 13.8, fn: () => c17aBrilha(1) },                          // "forma um OH⁻"
-    { t: 18.9, fn: () => c17aNome(1, 19.0, 19.8) },                // "monobase"
-    { t: 20.2, fn: () => c17aFeito(1) },
+    { t: 8.3,  fn: () => { c17aTodosH(false); c17aTodosHp(true); } },  // "o número de hidróxidos liberados": eles diminuem e crescem os OH⁻
+    { t: 10.4, fn: () => c17aTodosHp(false) },
+    { t: 14.7, fn: c17aAlerta },                                   // "Mas tem um cuidado": "⚠️ Alerta!" abaixo do "b)"
+    { t: 15.3, fn: c17aExcecoes },                                 // somem as 4 equações (fade); entra o título
+    { t: 18.6, fn: () => c17aEntra(0) },                           // "a amônia": NH₃
+    { t: 20.4, fn: () => toqueNoMeio(20.8) },                      // "Quer ver?": "Toque na tela"
+    { t: 22.6, fn: () => c17Maior('eacH0') },                      // "NH₃, não tem nenhum OH na fórmula": brilha o NH₃
+    { t: 26.1, fn: () => c17Normal('eacH0') },
+    { t: 32.3, fn: () => { c17aEscreveMs(0, 0, 1700); falaEspera(2200); } },   // "Veja:": a equação se escreve; 0,5 s depois, a fala continua
+    { t: 36.1, fn: () => c17aBrilha(0) },                          // "forma um OH⁻"
+    { t: 40.85, fn: () => c17aNome(0, 40.9, 41.55) },              // "monobase"
+    { t: 41.95, fn: () => c17aFeito(0) },
   ]),
   'dialogo1.7A3': () => rodarStory([
-    { t: 0.0,  fn: () => { c17aPronto(2); c17aSo(1); } },
-    { t: 4.8,  fn: () => { c17aEntra(2); c17aSo(2); } },           // "esta fórmula aqui, NH₄OH"
-    { t: 14.5, fn: () => c17aEscreve(2, 14.5, 17.1) },             // "juntando o NH₄⁺ e o OH⁻"
-    { t: 17.35, fn: () => c17aJunta(2) },                          // "numa fórmula só": os dois íons se juntam na fórmula
-    { t: 24.0, fn: () => c17aLuzOH('eacH2', true) },                      // "ajuda a ver o OH": cresce o OH da fórmula
-    { t: 28.0, fn: () => c17aLuzOH('eacH2', false) },
-    { t: 28.2, fn: () => c17aNome(2, 28.24, 28.95) },              // "monobase"
+    { t: 0.0,  fn: () => { c17aPronto(1); c17aSo(0); } },
+    { t: 4.8,  fn: () => { c17aEntra(1); c17aSo(1); } },           // "esta fórmula aqui, NH₄OH"
+    { t: 14.5, fn: () => c17aEscreve(1, 14.5, 17.1) },             // "juntando o NH₄⁺ e o OH⁻"
+    { t: 17.35, fn: () => c17aJunta(1) },                          // "numa fórmula só": os dois íons se juntam na fórmula
+    { t: 24.0, fn: () => c17aLuzOH('eacH1', true) },                      // "ajuda a ver o OH": cresce o OH da fórmula
+    { t: 28.0, fn: () => c17aLuzOH('eacH1', false) },
+    { t: 28.2, fn: () => c17aNome(1, 28.24, 28.95) },              // "monobase"
   ]),
   'dialogo1.7A4': () => rodarStory([
-    { t: 0.0,  fn: () => { c17aPronto(3); c17aAcende(3); } },
-    { t: 4.2,  fn: () => c17aDois(true) },                         // "o número do lado de fora do parêntese"
-    { t: 6.6,  fn: () => c17aDois(false) },
-    { t: 7.0,  fn: () => c17Maior('eacH1') },                      // "E a amônia"
-    { t: 8.95, fn: () => { c17Normal('eacH1'); falaEspera(600); } },
+    { t: 0.0,  fn: () => { c17aPronto(2); c17aAcende(2); } },
+    { t: 7.0,  fn: () => c17Maior('eacH0') },                      // "E a amônia"
+    { t: 8.95, fn: () => { c17Normal('eacH0'); falaEspera(600); } },
     { t: 11.76, fn: okMostrar },                                   // "Clica ali no quiz": o botão "Quiz" entra no lugar do play
   ]),
   'dialogo1.7B':  () => rodarStory([
@@ -8571,8 +8533,8 @@ function tocarFaixa(i) {
   if (typeof fecharQuizFim === 'function') fecharQuizFim();   // some o card de nota final
   if (typeof limparOverlaysQuiz === 'function') limparOverlaysQuiz();   // garante que nenhum overlay de quiz/cena fique sobreposto
   if (f.id !== 'dialogo1.8') { const al = $id('c18Alerta'); if (al) al.classList.remove('show'); const fc = $id('c18Forcas'); if (fc) fc.innerHTML = ''; }   // (v1.395) pulando pelo Sumário no meio do 1.8: o alerta e as palavras de força não ficam na tela
-  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
-  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A1', 'dialogo1.7A2', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
+  if (!['dialogo1.6', 'dialogo1.6A', 'dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena16 === 'function') esconderCena16();   // o título segue nos quizzes, no 1.7 e na família 1.8
+  if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7A3', 'dialogo1.7A4', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9D', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
   if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9G', 'dialogo1.9GR', 'dialogo1.9GW', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo1.9T0', 'dialogo1.9T1', 'dialogo1.9T1W', 'dialogo1.9T2', 'dialogo1.9T2W', 'dialogo1.9T3', 'dialogo1.9T3W', 'dialogo1.9T3R', 'dialogo1.9T3RW', 'dialogo1.9T4', 'dialogo1.9T4W', 'dialogo1.9T4R', 'dialogo1.9T4RW', 'dialogo1.9T5', 'dialogo1.9T5W', 'dialogo1.9T5R', 'dialogo1.9T5RW', 'dialogo1.9T6', 'dialogo1.9T6W', 'dialogo1.9T7', 'dialogo2', 'dialogo2R', 'dialogo2W', 'dialogo2A', 'dialogo2AR', 'dialogo2AW', 'dialogo2B', 'dialogo2BR', 'dialogo2BW', 'dialogo2C', 'dialogo3', 'dialogo3N', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW', 'dialogo3C', 'dialogo3D', 'dialogo3DR', 'dialogo3DW', 'dialogo3E', 'dialogo3ER', 'dialogo3EW', 'dialogo3F', 'dialogo3G', 'dialogo3GR', 'dialogo3GW', 'dialogo3H', 'dialogo3HR', 'dialogo3HW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
@@ -12962,10 +12924,9 @@ function esconderCena17() {
   c17aReset();
 }
 
-// ---- dialogo1.7A: os cuidados pra contar o OH: o parêntese (Ba(OH)₂), a amônia (NH₃) e o NH₄OH dos livros ----
-// a = antes do OH; hp = o que cresce; agua: a água entra como reagente (escrita com a equação); falso: o nome errado, riscado
+// ---- dialogo1.7A: o cuidado com a amônia (NH₃) e o NH₄OH dos livros ----
+// a = antes do OH; hp = o que cresce; agua: a água entra como reagente (escrita com a equação)
 const C17_EXC = [
-  { a: 'Ba', hp: '(OH)', dois: true, an: 'Ba<sup>2+</sup>', h: '2' + C17_OH, pre: 'di', falso: 'mono' },
   { a: '', hp: 'NH<sub>3</sub>', agua: true, an: 'NH<sub>4</sub><sup>+</sup>', h: C17_OH, pre: 'mono' },
   { a: 'NH<sub>4</sub>', hp: 'OH', an: 'NH<sub>4</sub><sup>+</sup>', h: C17_OH, pre: 'mono' },
 ];
@@ -12973,10 +12934,8 @@ function c17aMontar() {
   $id('c17ExcEqs').innerHTML = C17_EXC.map((e, i) =>
     '<div class="c17-erow">' +
       '<span class="c17-eac" data-k="eac' + i + '"><span class="c17-ebase' + (e.agua ? ' reag' : '') + '">' + e.a +
-        '<span class="c17-eacH" data-k="eacH' + i + '">' + e.hp + '</span>' + (e.dois ? '<sub class="c17-edois">2</sub>' : '') +
+        '<span class="c17-eacH" data-k="eacH' + i + '">' + e.hp + '</span>' +
         '<span class="c17-elab">' + c17Letras(e.pre + 'base') + '</span>' +
-        (e.falso ? '<span class="c17-elab c17-efalso">' + c17Letras(e.falso + 'base') + '</span>' : '') +
-        (e.dois ? '<span class="c17-eabre"><b>OH</b><b>OH</b></span>' : '') +
       '</span>' + (e.agua ? '<span class="c17-ereag">' + c17Letras(' + H<sub>2</sub>O').replace('> <', '>&nbsp;<') + '</span>' : '') + '</span>' +
       '<span class="c17-eseta"><span class="c17-arrow">' + c17Letras('&#8594;') + '</span>' + (e.agua ? '' : '<span class="c17-eagua">' + c17Letras('H<sub>2</sub>O') + '</span>') + '</span>' +
       '<span class="c17-ean">' + c17Letras(e.an) + '</span>' +
@@ -12985,27 +12944,20 @@ function c17aMontar() {
     '</div>').join('');
   $id('c17ExcEqs').querySelectorAll('.c17-l').forEach(l => l.classList.add('off'));   // só as bases; as equações e os nomes se escrevem depois
 }
-function c17aDois(on) { $id('c17ExcEqs').querySelectorAll('.c17-edois').forEach(e => e.classList.toggle('luz2', on)); }   // o 2 do lado de fora do parêntese
-function c17aAbre(on) { $id('c17ExcEqs').querySelectorAll('.c17-eabre').forEach(e => e.classList.toggle('on', on)); }       // o (OH)₂ se abre em OH e OH
 function c17aJunta(i) { $id('c17ExcEqs').children[i].classList.add('junta'); setTimeout(() => { const r = $id('c17ExcEqs').children[i]; if (r) r.classList.remove('junta'); }, 2200); }   // o NH₄⁺ e o OH⁻ correm pra fórmula, que brilha
 const c17aLinha = (i, sel) => [...$id('c17ExcEqs').children[i].querySelectorAll(sel)];
 const C17A_EQ = '.c17-ereag .c17-l, .c17-eseta .c17-l, .c17-ean .c17-l, .c17-eplus .c17-l, .c17-eh .c17-l';
 // as bases do alerta na tela, com as n primeiras equações e nomes prontos (o NH₄OH só entra no 1.7A3)
 function c17aPronto(n) {
   c17aIniciar(); c17aAlerta(); c17aExcecoes();
-  C17_EXC.forEach((e, i) => { $id('c17ExcEqs').children[i].classList.toggle('na-tela', i < Math.max(2, n)); if (i < n) { c17aLinha(i, '.c17-l').forEach(l => l.classList.remove('off')); c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('sai')); } });
+  C17_EXC.forEach((e, i) => { $id('c17ExcEqs').children[i].classList.toggle('na-tela', i < Math.max(1, n)); if (i < n) { c17aLinha(i, '.c17-l').forEach(l => l.classList.remove('off')); } });
 }
 function c17aEntra(i) { $id('c17ExcEqs').children[i].classList.add('na-tela', 'entra'); }                              // a base i entra (dramático)
 function c17aAcende(n) { [...$id('c17ExcEqs').children].forEach((e, i) => e.classList.toggle('escura', i >= n)); }     // as n primeiras acesas, as outras escuras
 function c17aSo(n) { [...$id('c17ExcEqs').children].forEach((e, i) => e.classList.toggle('escura', i !== n)); }     // só a linha n acesa
 function c17aEscreve(i, t0, t1) { c17Digita(c17aLinha(i, C17A_EQ), t0, t1); }
 function c17aEscreveMs(i, t0, t1) { c17DigitaMs(c17aLinha(i, C17A_EQ), t0, t1); }
-function c17aNome(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab:not(.c17-efalso) .c17-l'), t0, t1); }
-// (v1.363) o nome em partes (letras a..b-1), o nome errado ("triácido") que se escreve, é riscado de vermelho e sai
-function c17aNomeParte(i, a, b, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab:not(.c17-efalso) .c17-l').slice(a, b), t0, t1); }
-function c17aFalso(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-efalso .c17-l'), t0, t1); }
-function c17aRisca(i) { c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('riscado')); }
-function c17aFalsoSai(i) { c17aLinha(i, '.c17-efalso').forEach(f => f.classList.add('sai')); }
+function c17aNome(i, t0, t1) { c17Digita(c17aLinha(i, '.c17-elab .c17-l'), t0, t1); }
 function c17aBrilha(i) { const e = c17q('eh' + i); e.style.transform = 'scale(1.1)'; e.classList.add('brilha'); }
 function c17aFeito(i) { c17Normal('eh' + i); c17q('eh' + i).classList.remove('brilha'); }   // o nome não cresce (v1.343)
 // t0: prepara a cena (garante as 4 equações do 1.7 visíveis) e monta as exceções escondidas
@@ -13017,7 +12969,7 @@ function c17aAlerta() { $id('c17Alerta').classList.add('show'); }          // al
 function c17aLuzOH(k, on) { const e = c17q(k); if (e) e.classList.toggle('c17-luzoh', on); }   // o OH da fórmula brilha
 function c17aTodosH(on) { C17_EQS.forEach((e, i) => c17aLuzOH('acH' + i, on)); }
 function c17aTodosHp(on) { C17_EQS.forEach((e, i) => (on ? c17Maior : c17Normal)('h' + i)); }      // ... e todos os OH⁻
-function c17aExcecoes() { $id('c17eqs').classList.add('sumindo'); $id('c17ExcTit').classList.add('show'); }   // some as 4 equações; entra "2 cuidados pra contar certo!"
+function c17aExcecoes() { $id('c17eqs').classList.add('sumindo'); $id('c17ExcTit').classList.add('show'); }   // some as 4 equações; entra "Cuidado com a amônia!"
 function c17aReset() {
   cena17El.querySelectorAll('.luz, .apaga, .grande, .acesa').forEach(e => e.classList.remove('luz', 'apaga', 'grande', 'acesa'));
   $id('c17eqs').classList.remove('sumindo', 'sem-nomes');

@@ -865,24 +865,17 @@ var LEGENDAS = {
     [5.4, 7.92, "É uma tetra… base."],
     [7.92, 11.32, "Tetrabase! Facinho, né?!"]
   ],
-  "dialogo1.7A": [
+  "dialogo1.7A_v2": [
     [0.0, 5.64, "Muito bem. E aqui, diferente dos ácidos, a boa notícia é que, nas bases,"],
-    [5.64, 10.48, "o número de OH na fórmula coincide com o número de hidróxidos liberados."],
-    [10.48, 14.04, "Não tem aquelas pegadinhas dos hidrogênios ionizáveis!"],
-    [14.38, 18.28, "Mas tem dois cuidados que você precisa tomar pra contar certo:"],
-    [18.28, 20.32, "o parêntese e a amônia."],
-    [20.32, 21.56, "Quer ver?"]
-  ],
-  "dialogo1.7A1": [
-    [0.0, 2.08, "Vamo começar pelo parêntese."],
-    [2.08, 4.72, "Olha o Ba(OH)₂ aqui."],
-    [4.72, 8.24, "Um aluno desavisado poderia olhar pro OH e dizer:"],
-    [8.24, 11.88, "“Só tem um OH, então é monobase”, certo?"],
-    [11.92, 16.48, "Errado! Repare no 2 do lado de fora do parêntese."],
-    [16.48, 18.84, "Ele multiplica tudo o que está dentro."],
-    [18.84, 22.72, "Então, na verdade, tem dois grupos OH na fórmula."],
-    [22.72, 26.52, "Ora, se libera dois hidróxidos, ele é uma di…"],
-    [26.52, 31.48, "base. Sacou?! É só olhar o número do lado de fora do parêntese."]
+    [5.64, 10.64, "o número de OH na fórmula coincide com o número de hidróxidos liberados."],
+    [10.64, 14.68, "Não tem aquelas pegadinhas dos hidrogênios ionizáveis!"],
+    [14.7, 19.68, "Mas tem um cuidado que você precisa tomar em se tratando de fórmula: a amônia."],
+    [19.68, 20.92, "Quer ver?"],
+    [21.14, 26.22, "Repare que a amônia, NH₃, não tem nenhum OH na fórmula."],
+    [26.22, 29.38, "Então, como a gente classifica essa base?"],
+    [29.38, 31.78, "Vamo pra equação de ionização dela."],
+    [31.78, 37.85, "Veja: Cada molécula de amônia, reagindo com a água, forma um OH⁻."],
+    [38.06, 42.78, "Bom, se libera um hidróxido, então ela é uma monobase, certo?"]
   ],
   "dialogo1.7A1B": [
     [0, 3.6, "Antes de seguir, deixa eu te mostrar por que isso acontece."],
@@ -896,14 +889,6 @@ var LEGENDAS = {
     [36.85, 40.5, "então a água não consegue arrancar esse hidrogênio."],
     [41.3, 42.1, "Sacou?"],
     [42.15, 45.0, "É por isso que ele é um diácido."]
-  ],
-  "dialogo1.7A2": [
-    [0.0, 3.2, "Agora, a amônia, NH₃."],
-    [3.2, 5.6, "Ela não tem nenhum OH na fórmula."],
-    [5.6, 8.96, "Então, quantos hidróxidos ela libera?"],
-    [8.96, 10.56, "Lembra da equação dela?"],
-    [10.56, 15.58, "Cada molécula de amônia, reagindo com a água, forma um OH⁻."],
-    [15.76, 21.24, "Bom, se libera um hidróxido, então ela é uma monobase, certo?"]
   ],
   "dialogo1.7A3": [
     [0.0, 3.32, "Por fim, um detalhe sobre a amônia: nos livros,"],
