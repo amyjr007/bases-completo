@@ -2819,7 +2819,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.39.2</div>
+<div id="versao">v1.40.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -9025,7 +9025,12 @@ const SUMARIO = [
     { titulo: 'Exemplo 3: Al(OH)<sub>3</sub>', faixa: idxFaixa('dialogo1.3B') },
     { titulo: 'Exemplo 4: NH<sub>3</sub>', faixa: idxFaixa('dialogo1.3B3') },
   ] },
-  { titulo: 'Os indicadores ácido-base', faixa: idxFaixa('dialogo1.4'), acao: irParaIndicadores },
+  { titulo: 'Os indicadores ácido-base', faixa: idxFaixa('dialogo1.4'), subs: [
+    { titulo: 'O que são os indicadores', faixa: idxFaixa('dialogo1.4'), acao: () => irParaIndicadores() },
+    { titulo: 'Papel de tornassol', faixa: idxFaixa('dialogo1.4A'), acao: () => irParaIndicadores('dialogo1.4A') },
+    { titulo: 'Fenolftaleína', faixa: idxFaixa('dialogo1.4B'), desde: 12.2, acao: () => irParaIndicadores('dialogo1.4B') },   // no meio da 1.4B: "Ah, e tem outro indicador"
+    { titulo: 'Curiosidade: “sangue do diabo”', faixa: idxFaixa('dialogo1.4C'), desde: 6, acao: () => irParaIndicadores('dialogo1.4C') },   // "Ah, lembrei de uma coisa!"
+  ] },
   { titulo: 'A equação de dissociação', faixa: idxFaixa('dialogo1.5'), subs: [
     { titulo: 'O que é essa equação', faixa: idxFaixa('dialogo1.5'), acao: () => irParaEquacao() },
     { titulo: 'Exemplo 1: NaOH', faixa: idxFaixa('dialogo1.5A'), acao: () => irParaEquacao('dialogo1.5A') },
@@ -9061,8 +9066,8 @@ const SUMARIO = [
 
 function irParaItem(item) {
   fecharSumario();
-  if (typeof item.acao === 'function') { item.acao(); return; }
   if (item.desde) player.addEventListener('loadedmetadata', () => { if (faixaAtual === item.faixa) player.currentTime = item.desde; }, { once: true });
+  if (typeof item.acao === 'function') { item.acao(); return; }
   tocarFaixa(item.faixa);
 }
 function abrirSubs(item, abre) { item.li.classList.toggle('aberta', abre); item.li.setAttribute('aria-expanded', abre); item.subs.forEach(x => { x.li.hidden = !abre; }); }
@@ -13969,9 +13974,9 @@ function montarCena14() {
   irParaCamera(camExp(CAM_8), false);    // vista da bancada
 }
 // navegação rápida "Os indicadores ácido-base": monta a cena e toca o 1.4
-function irParaIndicadores() {
-  montarCena14();
-  const i = idxFaixa('dialogo1.4');
+function irParaIndicadores(id = 'dialogo1.4') {
+  montarCena14(); if (id !== 'dialogo1.4') cgBancada(false);
+  const i = idxFaixa(id);
   if (i >= 0) tocarFaixa(i);
 }
 // monta a cena como ao INÍCIO do 1.5 (fim dos indicadores): só a água; ácidos ocultos; sem papel; sem H+ ainda
