@@ -441,6 +441,8 @@
     font: 700 clamp(11px, 3.3vw, 14px)/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
     padding: 11px 18px; border-radius: 999px; background: rgba(12, 7, 10, .78);   /* (v1.257) para ler também sobre a prateleira e os azulejos */
     color: var(--base); text-shadow: 0 0 10px var(--base-glow); opacity: 0; }
+  body.toque-baixo #toqueTela span { bottom: calc(100px + env(safe-area-inset-bottom)); }   /* 1.5C2: a quarta equação fica no pé do quadro */
+  @media (orientation: landscape) { body.toque-baixo #toqueTela span { bottom: 58px; } }
   #toqueTela.on span { animation: toqueRespira 2.2s ease-in-out .3s infinite; }
   /* (v1.280) aviso da interação do papel de tornassol (1.4A) */
   #avisoTorn { position: fixed; left: 50%; top: 17%; z-index: 41; transform: translate(-50%, -12px); box-sizing: border-box; width: max-content; max-width: min(86vw, 560px); pointer-events: none;
@@ -2801,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.22.0</div>
+<div id="versao">v1.23.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4775,7 +4777,7 @@ const TIT_DISS = 'Equação de dissociação iônica';
 function _linhasTres(nova) {
   const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, de = (q, n) => nova === q ? n : 0;
   return [
-    { y: 298, px: 24, pecas: [['a-base', 'NaOH', B, 0, 0, 's'], ['a-seta', '→', B, 6, 50], ['a-nam', 'Na^+', C, 7, 0, 'aq'], ['a-mais', '+', B, 6], ['a-ohm', 'OH^−', A, 6, 0, 'aq']] },
+    { y: 298, px: 24, pecas: [['a-na', 'Na', B], ['a-oh', 'OH', B, 0, 0, 's'], ['a-seta', '→', B, 6, 50], ['a-nam', 'Na^+', C, 7, 0, 'aq'], ['a-mais', '+', B, 6], ['a-ohm', 'OH^−', A, 6, 0, 'aq']] },
     { y: 277, px: 17, sobre: 'a-seta', pecas: [['a-agua', 'H_2O', B, 0, 0, 'l']] },
     { y: 390, px: 21, festa: de('c', 1), pecas: [['c-ca', 'Mg', B], ['c-oh', '(OH)_2', B, 0, 0, 's'], ['c-seta', '→', B, 4, 40], ['c-cam', 'Mg', C, 6], ['c-carga', '^2^+', C, 1, 0, 'aq'], ['c-mais', '+', B, 5], ['c-2', '2', A, 5], ['c-ohm', 'OH^−', A, 1, 0, 'aq']] },
     { y: 369, px: 16, festa: de('c', 3), sobre: 'c-seta', pecas: [['c-agua', 'H_2O', B, 0, 0, 'l']] },
@@ -4783,7 +4785,7 @@ function _linhasTres(nova) {
     { y: 461, px: 16, festa: de('f', 3), sobre: 'f-seta', pecas: [['f-agua', 'H_2O', B, 0, 0, 'l']] },
   ];
 }
-const NAOH_IDS = ['a-base', 'a-seta', 'a-nam', 'a-mais', 'a-ohm', 'a-agua'];
+const NAOH_IDS = ['a-na', 'a-oh', 'a-seta', 'a-nam', 'a-mais', 'a-ohm', 'a-agua'];
 const CALC_IDS = ['c-ca', 'c-oh', 'c-seta', 'c-agua', 'c-2', 'c-ohm', 'c-mais', 'c-cam', 'c-carga'];
 const ALUM_IDS = ['f-al', 'f-oh', 'f-seta', 'f-agua', 'f-3', 'f-ohm', 'f-mais', 'f-alm'];   // sem a carga, que é a resposta do quiz
 const _somaCargas = () => ({ y: 250, px: 24, sobre: 'a-mais', pecas: [['s-c', '(+1)', GIZ.anion], ['s-m', '+', GIZ.branco, 6], ['s-a', '(−1)', GIZ.cation, 6], ['s-i', '=', GIZ.branco, 7], ['s-0', '0', GIZ.branco, 7]] });
@@ -4797,6 +4799,17 @@ function lousaEqCalc() {   // 1.5B: começa com a do NaOH e a conta, como o 1.5A
 function lousaEqAlum(ids = []) {   // 1.5C e o quiz da carga: as duas primeiras prontas; ids = o que já está escrito da terceira
   lousaEqAbrir(TIT_DISS, [..._linhasTres('f'), { y: 482, px: 21, sobre: 'f-carga', pecas: [['f-q', '^?', GIZ.anion]] }]);   // o "?" no lugar da carga
   lousaPronto(...NAOH_IDS, ...CALC_IDS, ...ids);
+}
+// 1.5C2: a amônia com a água, embaixo das outras três. A água participa da reação, então não fica em cima da seta.
+// n-h1 e n-h2 = o H⁺ que passa da água pra amônia (em cima de uma e depois da outra)
+function lousaEqAmonia() {
+  const B = GIZ.branco, C = GIZ.anion, A = GIZ.cation, y = 562;
+  lousaEqAbrir(TIT_DISS, [..._linhasTres(''),
+    { y, px: 20, festa: 1, pecas: [['n-nh3', 'NH_3', B, 0, 0, 'aq'], ['n-m1', '+', B, 4], ['n-agua', 'H_2O', B, 4, 0, 'l'], ['n-seta', '→', B, 4, 24], ['n-nh4', 'NH_4^+', C, 5, 0, 'aq'], ['n-m2', '+', B, 4], ['n-ohm', 'OH^−', A, 4, 0, 'aq']] },
+    { y: y - 28, px: 18, sobre: 'n-agua', pecas: [['n-h1', 'H^+', C]] },
+    { y: y - 28, px: 18, sobre: 'n-nh3', pecas: [['n-h2', 'H^+', C]] },
+  ]);
+  lousaPronto(...NAOH_IDS, ...CALC_IDS, ...ALUM_IDS, 'f-carga');
 }
 // a equação do NaOH (1.5A e 1.5A2) e a da amônia com a água (1.5A1)
 const EX_IDS = ['b-1', 'b-2', 'b-3', 'b-4'];   // as quatro bases dos exemplos, embaixo do título
@@ -6815,6 +6828,7 @@ const FAIXAS = [
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v2.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
+  { id: 'dialogo1.5C2', arquivo: 'audios/dialogo1.5C2.mp3', titulo: 'Diálogo 1.5C2', toque: true },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D.mp3',  titulo: 'Diálogo 1.5D' },
   { id: 'dialogo1.6',   arquivo: 'audios/dialogo1.6.mp3',   titulo: 'Diálogo 1.6', toque: true },   // (v1.318) regravado; termina com "toque na tela" -> 1.6A
   { id: 'dialogo1.6A',  arquivo: 'audios/dialogo1.6A.mp3',  titulo: 'Diálogo 1.6A (quiz)' },
@@ -7458,6 +7472,31 @@ const EVENTOS = {
     { t: 2.7, fn: () => lousaTamanho(['f-3', 'f-ohm'], 1.35) },                   // "cada ó agá menos tem uma carga negativa, e aqui são três"
     { t: 7.2, fn: () => lousaTamanho(['f-3', 'f-ohm'], 1) },
     { t: 10.9, fn: () => lousaTamanho('f-q', 1.8) },                              // "quantas cargas positivas"
+  ]),
+  'dialogo1.5C2': () => rodarStory([   // o quarto exemplo: a ionização da amônia
+    { t: 0,  fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAmonia(); irParaCamera(CAM_2, true, 900); } },
+    { t: 3.95, fn: () => lousaEscreve('n-nh3') },                                 // "êni agá três"
+    { t: 11.45, fn: () => lousaBrilha(['a-oh', 'c-oh', 'f-oh'], 1.7) },           // "já tinham o óagá menos na fórmula": os OH das três
+    { t: 15.65, fn: () => lousaBrilha('n-nh3', 1.8) },                            // "a amônia não tem óagá"
+    { t: 19.8, fn: () => lousaBrilha(['a-agua', 'c-agua', 'f-agua'], 1.2) },      // "Da água!"
+    { t: 28.3, fn: () => lousaBrilha('n-nh3', 1.4) },                             // "êni agá três…"
+    { t: 29.95, fn: () => lousaEscreve('n-m1') },                                 // "mais…"
+    { t: 30.8, fn: () => lousaEscreve('n-agua') },                                // "agá dois ó…"
+    { t: 31.95, fn: () => lousaEscreve('n-seta') },
+    { t: 33.55, fn: () => { lousaEscreve('n-h1'); lousaBrilha('n-h1', 5); } },    // "um agá mais": sai da água…
+    { t: 34.25, fn: () => { lousaDesliza('n-h2', ['n-h1']); lousaBrilha('n-h2', 3.2); } },   // "…pra amônia"
+    { t: 37.6, fn: () => lousaSome('n-h2') },                                     // "vira…"
+    { t: 38.2, fn: () => lousaEscreve('n-nh4') },                                 // "êni agá quatro mais"
+    { t: 39.8, fn: () => lousaBrilha('n-nh4', 1.5) },                             // "o cátion amônio"
+    { t: 41.45, fn: () => lousaBrilha('n-agua', 1.9) },                           // "E a água, que perdeu o agá mais"
+    { t: 43.75, fn: () => lousaEscreve('n-m2', 'n-ohm') },                        // "óagá menos!"
+    { t: 44.3, fn: () => lousaBrilha('n-ohm', 1.2) },
+    { t: 46.6, fn: () => lousaLuzCarga('n-nh4') },                                // "uma positiva aqui": só a carga
+    { t: 48.1, fn: () => lousaLuzCarga('n-ohm') },                                // "uma negativa aqui"
+    { t: 55.7, fn: () => lousaBrilha('n-nh3', 1.8) },                             // "o êni agá três é molecular"
+    { t: 57.95, fn: () => lousaBrilha(['n-nh4', 'n-ohm'], 1.6) },                 // "Os íons se formaram"
+    { t: 67.1, fn: () => { lousaEq.titulo = 'Equação de ionização'; lousaTituloBrilha(); } },   // "é ionização!"
+    { t: 69.3, fn: () => { lousaFesta(); playSfx('funfare'); festaConfete(); } },
   ]),
   'dialogo1.5D':  () => rodarStory([
     { t: 0.0, fn: () => { esconderEquacao(); esconderEqTitulo(); irParaCamera(CAM_2, true, 1500); } },   // vira pro quadro (posição 2)
@@ -8484,6 +8523,7 @@ function tocarFaixa(i) {
   if (i < idxFaixa('dialogo1.5')) { $id('eqTitulo').classList.remove('show'); if (typeof esconderEquacao === 'function') esconderEquacao(); }   // equação persiste daqui pra frente; só some ao voltar pra antes do 1.5
   if (i >= idxFaixa('dialogo1.3R')) { $id('tituloDef').classList.remove('show', 'subiu'); if (typeof desenharSlide === 'function' && !(f.id === 'dialogo1.5D' && lousaEqOn) && !(quadroForcaOn && /^dialogo1\.8./.test(f.id))) desenharSlide('', 0, false); }   // a definição de Arrhenius (título + quadro) some depois do 1.3 (no 1.5D quem limpa o quadro é o apagador)
   if (i > idxFaixa('dialogo1.4') && typeof pipette !== 'undefined') { ferramenta('pipeta'); pipette.visible = false; pipFill = 0; pipTargetFill = 0; pipLiquid.scale.y = 0.0001; }   // a pipeta só existe no 1.3; some pra sempre a partir do 1.4
+  document.body.classList.toggle('toque-baixo', f.id === 'dialogo1.5C2');
   if (f.id !== 'dialogo1.5Cy' && f.id !== 'dialogo1.5Cn') $id('quizCarga').classList.remove('show');   // quiz da carga só some ao sair (as respostas mantêm)
   if (typeof fecharQuiz1 === 'function') fecharQuiz1();   // some o botão/questão do quiz 1 e para a narração do exercício
   if (typeof fecharQuizAcido === 'function') fecharQuizAcido();   // some a Q2 interativa (béqueres/pipeta), limpa íons/labels e reseta a pipeta
@@ -8543,9 +8583,9 @@ $id('playBtn').addEventListener('click', () => {
   if (jogarPronto) { comecarJogo(); return; }
   if (faixaAtual < 0) { tocarFaixa(0); return; }
   if (faixaTerminou) {
-    // fim do 1.5C (acerto): o play pula o 1.5Cn (narração do erro) e vai direto pro 1.5D
+    // fim do 1.5C (acerto): o play pula o 1.5Cn (narração do erro) e vai direto pro 1.5C2, a amônia
     const _cur = FAIXAS[faixaAtual];
-    if (_cur && _cur.id === 'dialogo1.5Cy') { const d = idxFaixa('dialogo1.5D'); if (d >= 0) { tocarFaixa(d); return; } }
+    if (_cur && _cur.id === 'dialogo1.5Cy') { const d = idxFaixa('dialogo1.5C2'); if (d >= 0) { tocarFaixa(d); return; } }
     if (_cur && nvIrApos(_cur.id)) return;   // Parte 5: o acerto pula a fala do erro
     if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
     return;

@@ -2,6 +2,28 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.5C2": [
+    [0.0, 5.8, "E, pra fechar, o nosso quarto exemplo: a amônia, NH₃."],
+    [5.92, 8.24, "Lembra que eu falei que ela é a exceção?"],
+    [8.24, 13.12, "Então. As outras três bases já tinham o OH⁻ na fórmula,"],
+    [13.12, 15.36, "e a água só separava os íons."],
+    [15.36, 17.68, "Mas a amônia não tem OH."],
+    [17.68, 19.72, "Então, de onde ele vem?"],
+    [19.82, 24.48, "Da água! Por isso, aqui a água não fica em cima da seta."],
+    [24.48, 26.56, "Ela participa da reação!"],
+    [26.56, 29.96, "Então a gente escreve assim: NH₃…"],
+    [29.96, 35.2, "mais… H₂O… A água passa um H⁺ pra amônia."],
+    [35.2, 38.24, "O NH₃ ganha esse H⁺ e vira…"],
+    [38.24, 41.35, "NH₄⁺, o cátion amônio!"],
+    [41.35, 44.0, "E a água, que perdeu o H⁺, vira…"],
+    [44.0, 49.28, "OH⁻! Olha as cargas: uma positiva aqui, uma negativa aqui."],
+    [49.28, 51.43, "Soma zero, tá certinho!"],
+    [51.43, 57.92, "E repare numa coisa: antes da reação, não tinha íon nenhum, o NH₃ é molecular."],
+    [57.92, 61.12, "Os íons se formaram por causa da reação com a água,"],
+    [61.12, 63.76, "igualzinho ao que acontece com os ácidos."],
+    [63.76, 68.69, "Por isso, o nome aqui não é dissociação, é ionização!"],
+    [68.69, 69.8, "Sacou?"]
+  ],
   "dialogo1.3B6A": [
     [1.9, 5.54, "Quando a amônia, NH₃, é misturada na água,"],
     [5.54, 9.14, "ela captura um H⁺ de uma molécula de água."],
