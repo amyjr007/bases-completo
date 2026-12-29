@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.23.1</div>
+<div id="versao">v1.24.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -8881,7 +8881,13 @@ const SUMARIO = [
     { titulo: 'Exemplo 4: NH<sub>3</sub>', faixa: idxFaixa('dialogo1.3B3') },
   ] },
   { titulo: 'Os indicadores ácido-base', faixa: idxFaixa('dialogo1.4'), acao: irParaIndicadores },
-  { titulo: 'A equação de dissociação', faixa: idxFaixa('dialogo1.5'), acao: irParaEquacao },
+  { titulo: 'A equação de dissociação', faixa: idxFaixa('dialogo1.5'), subs: [
+    { titulo: 'O que é essa equação', faixa: idxFaixa('dialogo1.5'), acao: () => irParaEquacao() },
+    { titulo: 'Exemplo 1: NaOH', faixa: idxFaixa('dialogo1.5A'), acao: () => irParaEquacao('dialogo1.5A') },
+    { titulo: 'Exemplo 2: Mg(OH)<sub>2</sub>', faixa: idxFaixa('dialogo1.5B'), acao: () => irParaEquacao('dialogo1.5B') },
+    { titulo: 'Exemplo 3: Al(OH)<sub>3</sub>', faixa: idxFaixa('dialogo1.5C'), acao: () => irParaEquacao('dialogo1.5C') },
+    { titulo: 'Exemplo 4: NH<sub>3</sub> (ionização)', faixa: idxFaixa('dialogo1.5C2'), acao: () => irParaEquacao('dialogo1.5C2') },
+  ] },
   { titulo: 'Quiz', faixa: idxFaixa('dialogo1.5D') },
   { titulo: 'Classificação quanto à solubilidade em água', faixa: idxFaixa('dialogo1.6') },
   { titulo: 'Quiz 2', faixa: idxFaixa('dialogo1.6A') },
@@ -13769,9 +13775,9 @@ function montarCenaEquacao() {
   irParaCamera({ theta: -0.012, phi: 1.534, dist: 22, target: [-0.14, 4.98, 0.76] }, false);   // vista da água (como no 1.4A)
 }
 // navegação rápida "A equação de ionização": monta a cena e toca o 1.5
-function irParaEquacao() {
+function irParaEquacao(id = 'dialogo1.5') {
   montarCenaEquacao();
-  const i = idxFaixa('dialogo1.5');
+  const i = idxFaixa(id);
   if (i >= 0) tocarFaixa(i);
 }
 // navegação rápida "Bases de NOX variável": reconstrói o quadro das bases de NOX fixo (fim do 1.9D) na posição 2 e toca o 1.9E — a transição leva à posição 1
