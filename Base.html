@@ -2790,7 +2790,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.36.0</div>
+<div id="versao">v1.37.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -4395,7 +4395,7 @@ function texLousa() {
   const giz = a => { g.strokeStyle = g.fillStyle = `rgba(232,238,236,${a})`; };
   const hexa = (x, y, t) => { g.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; g.lineTo(x + t * Math.cos(a), y + t * Math.sin(a)); } g.closePath(); g.stroke(); };
   g.font = 'italic 600 58px Georgia, "Times New Roman", serif'; g.lineWidth = 5;
-  [['HCl → H⁺ + Cl⁻', 150, 250, -0.03], ['pH < 7', 1640, 300, 0.04], ['NaOH', 260, 1010, 0.03], ['H₂SO₄', 1600, 1060, -0.04], ['α = n / N', 1480, 800, 0.02], ['H₃O⁺', 380, 820, -0.05]].forEach(([t, x, y, a]) => {
+  [['KOH → K⁺ + OH⁻', 150, 250, -0.03], ['pH > 7', 1640, 300, 0.04], ['NaOH', 260, 1010, 0.03], ['Ca(OH)₂', 1600, 1060, -0.04], ['α = n / N', 1480, 800, 0.02], ['NH₃', 380, 820, -0.05]].forEach(([t, x, y, a]) => {
     g.save(); g.translate(x, y); g.rotate(a); giz(0.085); g.fillText(t, 0, 0); g.restore(); });
   giz(0.08); hexa(1500, 910, 62); hexa(1607, 910, 62); hexa(240, 440, 62); hexa(600, 1130, 58);
   // passadas do apagador: faixas largas em arco, feitas de muitos fios finos
@@ -4650,10 +4650,15 @@ function _lousaLuz(p) { const d = p.brT == null ? 9e9 : animNow() - p.brT; retur
 function _lousaLuzC(p) { const d = p.luzT == null ? 9e9 : animNow() - p.luzT; return d < 1600 ? _suave(Math.max(0, Math.min(1, d / 250, (1600 - d) / 400))) : _luzEscala(p.carga); }   // e o da carga
 function lousaLuzCarga(id) { if (!lousaEqOn) return; _lousaPeca(id).luzT = animNow(); _lousaEqAnda(); }   // a carga da peça brilha por 1,6 s
 // 1.5A2: "e se tivesse mais OH⁻?": n OH⁻ e a carga n+ no cátion, ao mesmo tempo (n = 1: a equação certa de volta)
-function lousaCargaHip(n) {
+// (v1.37.0) com 2+, 3+ e 4+ o metal vira M, um metal qualquer: M(OH)ₙ → Mⁿ⁺ + nOH⁻ (Na²⁺ não existe). semCarga: a carga ainda não foi dita
+const _SUB = ['', '', '_2', '_3', '_4'];
+function lousaCargaHip(n, semCarga) {
   if (!lousaEqOn) return;
-  _lousaPeca('a-ohm').hip = n > 1; _lousaPeca('a-ohm').txt = (n > 1 ? n : '') + 'OH^−'; _lousaPeca('a-nam').txt = 'Na' + (n > 1 ? '^' + n : '') + '^+';
-  if (n > 1) lousaLuzCarga('a-nam'); else _lousaPeca('a-nam').luzT = null;
+  const h = n > 1, P = _lousaPeca;
+  ['a-na', 'a-oh', 'a-nam', 'a-ohm'].forEach(id => { P(id).hip = h; });
+  P('a-na').txt = h ? 'M' : 'Na'; P('a-oh').txt = h ? '(OH)' + _SUB[n] : 'OH';
+  P('a-ohm').txt = (h ? n : '') + 'OH^−'; P('a-nam').txt = h ? 'M' + (semCarga ? '' : '^' + n + '^+') : 'Na^+';
+  if (h && !semCarga) lousaLuzCarga('a-nam'); else P('a-nam').luzT = null;
   _lousaEqAnda();
 }
 function lousaCargaSobe() {   // a fala espera: 3OH⁻ e 3+, depois 4OH⁻ e 4+ (1 s cada), e volta
@@ -6826,7 +6831,7 @@ const FAIXAS = [
   { id: 'dialogo1.4B',  arquivo: 'audios/dialogo1.4B.mp3',  titulo: 'Diálogo 1.4B' },
   { id: 'dialogo1.5',   arquivo: 'audios/dialogo1.5_v2.mp3',   titulo: 'Diálogo 1.5', toque: true },
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
-  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v4.mp3', titulo: 'Diálogo 1.5A2' },
+  { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v4.mp3', titulo: 'Diálogo 1.5A2', toque: true },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v5.mp3',  titulo: 'Diálogo 1.5B', toque: true },
   { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v3.mp3',  titulo: 'Diálogo 1.5C' },
   { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)', toque: true },
@@ -7409,7 +7414,7 @@ const EVENTOS = {
     { t: 58.4, fn: () => lousaBrilha('a-ohm', 2.7) },                           // "tem um óagá menos aqui"
     { t: 61.1, fn: () => lousaBrilha('a-nam', 1.5) },                           // "a carga do sódio aqui"
     { t: 62.6, fn: () => lousaLuzCarga('a-nam') },   // "uma positiva": só o + brilha
-    { t: 64.6, fn: () => { const p = _lousaPeca('a-ohm'); p.txt = '2OH^−'; p.hip = true; lousaBrilha('a-ohm', 2.7); } },   // "Se tivesse dois óagá menos": o 2 na frente
+    { t: 64.6, fn: () => { lousaCargaHip(2, true); lousaBrilha('a-ohm', 2.7); } },   // "Se tivesse dois óagá menos": o 2 na frente, e o Na vira M
     { t: 67.5, fn: () => lousaCargaHip(2) },    // "a carga do cátion seria mais dois"
     { t: 69.8, fn: lousaCargaSobe },                                              // silêncio depois de "E assim por diante": 3 e 3+, 4 e 4+, e volta
     { t: 74.7, fn: () => lousaEscreve('s-c', 's-m', 's-a', 's-i', 's-0') },       // "A soma das cargas": (+1) + (−1) = 0
@@ -13590,9 +13595,9 @@ const QZ_AC = {   // as bases do quiz; c: 1 fraca (menor α), 2 fraca (α um pou
 const qzBase = (L, v, c) => { const k = 'x' + L + v; QZ_AC[k] = { v, a: String(v).replace('.', ',') + '%', c, f: 'Base ' + L, cat: L + '<sup>+</sup>', mol: L + 'OH' }; return k; };
 const qzHtml = f => f.replace(/(\d+)/g, '<sub>$1</sub>');
 const qzAudio = { q2: new Audio('audios/quizf-2_v2.mp3'), q3: new Audio('audios/quizf-3_v2.mp3'), d1: new Audio('audios/dicaf-1_v2.mp3'),
-  d2a: new Audio('audios/dicaf-2a_v2.mp3'), d2b: new Audio('audios/dicaf-2b_v2.mp3'), d3: new Audio('audios/dicaf-3_v2.mp3'), certa: new Audio('audios/dicaf-certa_v2.mp3') };
+  d2a: new Audio('audios/dicaf-2a_v2.mp3'), d2b: new Audio('audios/dicaf-2b_v2.mp3'), d3: new Audio('audios/dicaf-3_v2.mp3') };
 const quizForcaEl = $id('quizForca');
-let qzItens = [], qzIdx = 0, qzErros = 0, qzAcertos = 0, qzTrava = false, qzOrdem = [], qzToken = 0;
+let qzItens = [], qzIdx = 0, qzErros = 0, qzAcertos = 0, qzTrava = false, qzOrdem = [], qzToken = 0, qzVez = 0, qzLimpa = false;   // qzVez: conta os toques (a dica atrasada não toca se já houve outro)
 const qzEmb = arr => arr.slice().sort(() => Math.random() - 0.5);
 function qzSortear() {
   const itens = [], forte = qzEmb(['NaOH', 'KOH']);
@@ -13632,7 +13637,7 @@ function iniciarQuizForca() {
 const QZ_ENUN = { 1: 'Essa base aqui é?', 2: 'Qual é a base mais forte?', 3: 'Toque nos frascos em ordem crescente de força' };
 function qzMostrar(i) {
   if (!qzItens.length) iniciarQuizForca();
-  qzIdx = i; qzErros = 0; qzTrava = false; qzOrdem = []; $id('playBtn').style.display = 'none';
+  qzVez++; qzLimpa = false; qzIdx = i; qzErros = 0; qzTrava = false; qzOrdem = []; $id('playBtn').style.display = 'none';
   const it = qzItens[i], n = it.ac.length;
   $id('qzNum').textContent = 'Questão 0' + it.q + ' · ' + 'abc'[i % 3] + ')';
   $id('qzEnun').textContent = QZ_ENUN[it.q];
@@ -13657,42 +13662,38 @@ function qzCerta(it) {   // Q1: a classe; Q2: o índice do mais forte; Q3: os í
   return v.map((x, j) => j).sort((a, b) => v[a] - v[b]);
 }
 function qzDica(it) { return it.q === 1 ? qzAudio.d1 : it.q === 3 ? qzAudio.d3 : (it.modo[0] === 'a' ? qzAudio.d2a : qzAudio.d2b); }
-function qzResultado(certo, marcarCerta) {
+function qzResultado(certo) {
   const it = qzItens[qzIdx], tok = qzToken;
   if (certo) {
-    if (!qzErros) qzAcertos++;
+    if (!qzErros) qzAcertos++;   // só conta quem acerta de primeira
     playSfx('funfare'); tocarAudioQuiz(qmApplause); festaConfete(); const elg = qmElogio(); tocarAudioQuiz(elg);
     qzTrava = true; qmUmaVez(elg, () => qzProximo(), 4000); return;
   }
-  playSfx('error'); qzErros++;
-  if (qzErros === 1) {   // 1ª vez: dica e tenta de novo
-    const d = qzDica(it); setTimeout(() => { if (tok === qzToken) tocarAudioQuiz(d); }, 600);
-    return;
-  }
-  qzTrava = true; marcarCerta();   // 2ª vez: mostra a certa
-  setTimeout(() => { if (tok === qzToken) { tocarAudioQuiz(qzAudio.certa); qmUmaVez(qzAudio.certa, () => setTimeout(() => { if (tok === qzToken) qzProximo(); }, 900), 5000); } }, 600);
+  playSfx('error'); qzErros++;   // (v1.37.0) errou: a dica, e escolhe de novo até acertar
+  const d = qzDica(it), vez = qzVez; setTimeout(() => { if (tok === qzToken && vez === qzVez) tocarAudioQuiz(d); }, 600);
 }
 function qzResponderOpt(btn) {
   const it = qzItens[qzIdx]; if (!it || it.q !== 1 || qzTrava || btn.disabled) return;
-  cortarAudiosQuiz(); vib18(10);
+  qzVez++; cortarAudiosQuiz(); vib18(10);
   const certa = qzCerta(it), v = +btn.dataset.v;
   if (v === certa) { btn.classList.add('certo'); quizForcaEl.querySelectorAll('.qf-opt').forEach(b => b.disabled = true); qzResultado(true); return; }
   btn.classList.add('errado'); btn.disabled = true;
-  qzResultado(false, () => { quizForcaEl.querySelectorAll('.qf-opt').forEach(b => b.disabled = true); quizForcaEl.querySelector('.qf-opt[data-v="' + certa + '"]').classList.add('certo'); });
+  qzResultado(false);
 }
 function qzItensEl() { return [...$id('qzPalco').children]; }
 function qzTocarItem(j) {
   const it = qzItens[qzIdx]; if (!it || qzTrava) return;
-  cortarAudiosQuiz(); vib18(10);
+  qzVez++; cortarAudiosQuiz(); vib18(10);
   const els = qzItensEl();
   if (it.q === 2) {
     const certa = qzCerta(it);
     if (j === certa) { els[j].classList.add('certo'); qzResultado(true); return; }
     els[j].classList.add('errado'); setTimeout(() => els[j].classList.remove('errado'), 1200);
-    qzResultado(false, () => { els.forEach(e => e.classList.remove('errado')); els[certa].classList.add('certo'); });
+    qzResultado(false);
     return;
   }
   // Q3: numera na ordem dos toques; tocar de novo num numerado desfaz dele em diante
+  if (qzLimpa) qzLimpar();
   const p = qzOrdem.indexOf(j);
   if (p >= 0) qzOrdem = qzOrdem.slice(0, p); else qzOrdem.push(j);
   qzNumerar(qzOrdem);
@@ -13705,14 +13706,15 @@ function qzNumerar(ordem, cls) {
     e.classList.add(cls || 'sel'); const b = document.createElement('div'); b.className = 'qf-badge'; b.textContent = p + 1; e.appendChild(b);
   });
 }
+function qzLimpar() { qzLimpa = false; qzOrdem = []; qzNumerar([]); }
 function qzConfirmar() {
   const it = qzItens[qzIdx]; if (!it || it.q !== 3 || qzTrava || qzOrdem.length !== it.ac.length) return;
-  cortarAudiosQuiz(); vib18(20); $id('qzConfirmar').classList.remove('show');
+  const vez = ++qzVez; cortarAudiosQuiz(); vib18(20); $id('qzConfirmar').classList.remove('show');
   const certa = qzCerta(it);
   if (certa.every((x, i) => x === qzOrdem[i])) { qzNumerar(qzOrdem, 'certo'); qzResultado(true); return; }
   qzNumerar(qzOrdem, 'errado');
-  qzResultado(false, () => qzNumerar(certa, 'certo'));
-  if (qzErros === 1) setTimeout(() => { if (!qzTrava) { qzOrdem = []; qzNumerar([]); } }, 1400);   // limpa pra tentar de novo
+  qzLimpa = true; qzResultado(false);
+  setTimeout(() => { if (vez === qzVez && qzLimpa) qzLimpar(); }, 1400);   // limpa pra tentar de novo
 }
 function qzProximo() {
   const prox = qzIdx + 1, tok = qzToken;
@@ -13727,7 +13729,7 @@ function qzFim() {
   quizForcaEl.classList.remove('show');
   const nota = qzAcertos / qzItens.length * 10;
   $id('qzFimNota').innerHTML = nota.toFixed(1).replace('.', ',') + '<small>/10</small>';
-  $id('qzFimSub').textContent = qzAcertos + ' de ' + qzItens.length + ' acertos';
+  $id('qzFimSub').textContent = qzAcertos + ' de ' + qzItens.length + ' acertos de primeira';
   $id('qzFim').classList.add('show'); playSfx('statistics'); if (nota >= 6) festaConfete();
 }
 function esconderQuizForca() {
