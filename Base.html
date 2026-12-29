@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.38.7</div>
+<div id="versao">v1.38.8</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -11684,11 +11684,12 @@ function qf4Montar() {
   });
 }
 function qf4Clique(b) {
-  if (qf4Resp || b.classList.contains('sel')) return;
+  if (qf4Resp) return;
   pararAudioQuiz(quizF44); qfPararDicas(); vib18(10);   // (v1.307) regra 9: o 1º toque já corta o enunciado (v1.423: e a dica)
-  qf4Ordem.push(b);
-  b.classList.add('sel');
-  b.querySelector('.qf4ord').textContent = qf4Ordem.length + 'º';
+  if (b.classList.contains('sel')) {   // (v1.38.8) tocou de novo num já escolhido: desmarca só ele, e os outros se renumeram
+    qf4Ordem = qf4Ordem.filter(x => x !== b); b.classList.remove('sel'); b.blur();
+  } else { qf4Ordem.push(b); b.classList.add('sel'); }
+  qf4Ordem.forEach((x, i) => { x.querySelector('.qf4ord').textContent = (i + 1) + 'º'; });
   if (qf4Ordem.length === 3) qf4Avaliar();
 }
 function qf4Avaliar() {
