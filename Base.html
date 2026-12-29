@@ -2805,7 +2805,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.29.0</div>
+<div id="versao">v1.30.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -5016,7 +5016,7 @@ function labelTexture(parts, nome) {
   return tex;
 }
 // (v1.324) a etiqueta de papel dos béqueres (fórmula + faixa verde com o nome), num canvas: serve também pros frascos do quadro (1.6)
-function etiquetaCanvas(parts, nome) {
+function etiquetaCanvas(parts, nome, semSimbolo) {   // semSimbolo: não desenha as partes marcadas com s (elas brilham por cima); cv.simb guarda onde elas ficam
   const W = 512, H = 300, cv = _cv(W, H), g = cv.getContext('2d');
   roundRect(g, 4, 4, W - 8, H - 8, 22); g.save(); g.clip();
   const pap = g.createLinearGradient(0, 0, 0, H); pap.addColorStop(0, '#fffaf0'); pap.addColorStop(1, '#eadfc6');
@@ -5037,7 +5037,13 @@ function etiquetaCanvas(parts, nome) {
   const k = Math.min(1, 420 / larg(1)), meio = nome ? 108 : H / 2;
   g.fillStyle = '#2d1923'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   let x = (W - larg(k)) / 2;
-  parts.forEach(q => { g.font = fonte(q, k); g.fillText(q.t, x, meio + 43 * k + (q.sub ? 20 * k : 0)); x += g.measureText(q.t).width; });
+  cv.simb = [];
+  parts.forEach(q => {
+    g.font = fonte(q, k); const y = meio + 43 * k + (q.sub ? 20 * k : 0);
+    if (q.s) cv.simb.push({ t: q.t, fonte: g.font, x, y, w: g.measureText(q.t).width });
+    if (!(q.s && semSimbolo)) g.fillText(q.t, x, y);
+    x += g.measureText(q.t).width;
+  });
   return cv;
 }
 const partesFormula = f => f.split(/(\d+)/).filter(Boolean).map(t => /^\d+$/.test(t) ? { t, sub: true } : { t });   // 'H2SO4' -> H, 2 (índice), SO, 4
@@ -7527,6 +7533,8 @@ const EVENTOS = {
     { t: 13.1, fn: mostrarCena16Sub },                               // "o quanto ela se dissolve": "a) Quanto à solubilidade em água"
     { t: 19.1, fn: mostrarCena16Estantes },                          // "essas três colunas"
     { t: 21.5, fn: () => { cena16Ilumina('esq'); cena16Zoom('esq'); } },   // "essa coluna aqui"
+    { t: 25.2, fn: () => q16Simbolos('esq', x => x !== 'NH4', 3.35) },   // "metais da família 1A, os metais alcalinos": brilham Na, K, Li, Rb e Cs
+    { t: 29.85, fn: () => q16Simbolos('esq', x => x === 'NH4', 2.3) },   // "amônio, NH₄OH": brilha o NH₄
     { t: 36.96, fn: () => cena16Nome('esq') },                       // "bases solúveis!"
     { t: 38.7, fn: () => toqueNoMeio(39.15) },                       // silêncio: "Toque na tela"
     { t: 39.95, fn: () => { cena16Ilumina('meio'); cena16Zoom('meio'); } },   // "olha essa outra coluna"
@@ -7536,7 +7544,9 @@ const EVENTOS = {
     { t: 61.85, fn: () => toqueNoMeio(62.3) },
     { t: 62.6, fn: () => { q16Moveu(); cena16Ilumina('dir'); cena16Zoom('dir'); } },   // "a última coluna"
     { t: 69.05, fn: () => cena16Nome('dir') },                       // "praticamente insolúveis!"
-    { t: 72.17, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },   // "Família 1A e amônio"
+    { t: 71.2, fn: () => { cena16Zoom(null); cena16Ilumina('esq'); } },   // "Família 1A e amônio"
+    { t: 72.17, fn: () => q16Simbolos('esq', x => x !== 'NH4', 1.05) },   // "Família 1A"
+    { t: 73.3, fn: () => q16Simbolos('esq', x => x === 'NH4', 0.9) },     // "e amônio"
     { t: 74.16, fn: () => cena16Pulsa('esq') },
     { t: 75.12, fn: () => cena16Ilumina('meio') },
     { t: 76.6, fn: () => cena16Pulsa('meio') },
@@ -12636,13 +12646,29 @@ function etiquetaAdesivaSVG(parts, nome, cx, cy, lw) {   // (nome próprio: etiq
   return '<image href="' + cv.toDataURL() + '" x="' + (cx - cv.width / k / 2) + '" y="' + (cy - lh / 2 - arco - 2 / k) +
     '" width="' + (cv.width / k) + '" height="' + (cv.height / k) + '"/>';
 }
+// (v1.30.0) o símbolo (Na, K… ou NH₄) brilha na etiqueta: halo amarelo, cor viva e um pouco maior (cresce para a esquerda, sem cobrir o OH)
+function etiquetaAcesa(e) {
+  const cv = e.quente || (e.quente = _cv(e.sem.width, e.sem.height)), g = cv.getContext('2d'), S = e.cv.simb, b = e.br;
+  const x0 = S[0].x, xd = S[S.length - 1].x + S[S.length - 1].w, y = S[0].y, cx = (x0 + xd) / 2, k = 1 + 0.18 * b;
+  g.clearRect(0, 0, cv.width, cv.height); g.drawImage(e.sem, 0, 0);
+  g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = b;
+  const r = (xd - x0) / 2 + 95, h = g.createRadialGradient(cx, y - 43, 20, cx, y - 43, r);
+  h.addColorStop(0, '#ffd21f'); h.addColorStop(0.5, 'rgba(255,214,50,.85)'); h.addColorStop(1, 'rgba(255,217,59,0)');
+  g.fillStyle = h; g.fillRect(0, 0, cv.width, 207); g.restore();
+  g.save(); g.translate(xd, y); g.scale(k, k); g.translate(-xd, -y); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  S.forEach(q => { g.font = q.fonte; g.globalAlpha = 1; g.fillStyle = '#2d1923'; g.fillText(q.t, q.x, q.y); g.globalAlpha = b; g.fillStyle = '#d1005f'; g.fillText(q.t, q.x, q.y); });
+  g.restore(); return cv;
+}
+function q16Simbolos(lado, quais, seg) {   // acende os símbolos dos frascos da estante por seg segundos
+  (Q16.grupos[lado].etiquetas || []).forEach(e => { if (quais(e.sim)) { e.brT = animNow(); e.brD = seg * 1000; } }); q16Anda();
+}
 function q16Desenha(lado) {
   const G = Q16.grupos[lado], c = G.cv.getContext('2d'), W = G.cv.width, hc = Q16_CAB * Q16_PX;
   c.clearRect(0, 0, W, G.cv.height);
   if (G.img) {
     c.drawImage(G.img, 0, hc, W, W * 520 / 300);
     const s = W / 300, lw = 54, lh = lw * 300 / 512;   // em unidades do SVG: ~3/4 da largura do frasco (69)
-    (G.etiquetas || []).forEach(e => etiquetaColada(c, e.cv, e.cx * s, hc + (e.by - 44 - lh / 2) * s, lw * s, lh * s));
+    (G.etiquetas || []).forEach(e => etiquetaColada(c, e.br > 0 ? etiquetaAcesa(e) : e.cv, e.cx * s, hc + (e.by - 44 - lh / 2) * s, lw * s, lh * s));
   }
   if (G.k > 0) {   // o nome, em giz
     c.save(); c.beginPath(); c.rect(0, 0, W, hc); c.clip();
@@ -12667,7 +12693,9 @@ function q16Desenha(lado) {
 function q16Monta(lado) {   // desenha a estante do grupo
   const G = Q16.grupos[lado], itens = C16_ESTANTES[lado];
   // (v1.324) as etiquetas são as de papel dos béqueres (exemplos com pipeta): fórmula + faixa com o nome
-  G.etiquetas = itens.map(it => ({ cv: etiquetaCanvas(partesFormula(it.f), 'hidróxido de ' + it.n), cx: C16_CX[0] + (C16_CX[1] - C16_CX[0]) * it.p[0], by: C16_BY[it.p[1]] }));
+  G.etiquetas = itens.map(it => {
+    const sim = it.f.match(/^(NH4|[A-Z][a-z]?)/)[0], parts = [...partesFormula(sim).map(q => ({ ...q, s: true })), ...partesFormula(it.f.slice(sim.length))], nome = 'hidróxido de ' + it.n;
+    return { sim, br: 0, cv: etiquetaCanvas(parts, nome), sem: etiquetaCanvas(parts, nome, true), cx: C16_CX[0] + (C16_CX[1] - C16_CX[0]) * it.p[0], by: C16_BY[it.p[1]] }; });
   const img = new Image(); img.onload = () => { G.img = img; q16Desenha(lado); };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(montarEstante16(lado, 1600 + 20 * Q16_LADOS.indexOf(lado)));
 }
@@ -12686,6 +12714,12 @@ function q16Passo() {
       if (t < 1) { G.br = Math.sin(Math.PI * t); mexe = true; } else { G.pulsaT = null; G.br = 0; }
       suja = true;
     }
+    (G.etiquetas || []).forEach(e => {
+      if (e.brT == null) return;
+      const t = ag - e.brT;   // acende em 0,25 s, fica, e apaga em 0,35 s
+      if (t < e.brD) { e.br = Math.max(0.001, Math.min(1, t / 250, (e.brD - t) / 350)); mexe = true; } else { e.brT = null; e.br = 0; }
+      suja = true;
+    });
     if (suja) q16Desenha(l);
     for (const [v, a] of [['luz', 'luzAlvo'], ['vis', 'visAlvo']]) {
       const d = G[a] - G[v]; if (Math.abs(d) > 0.004) { G[v] += d * 0.1; mexe = true; } else G[v] = G[a];
@@ -12706,7 +12740,7 @@ function q16Passo() {
 function q16Some() { Q16_LADOS.forEach(l => { Q16.grupos[l].visAlvo = 0; }); Q16.cab.visAlvo = 0; q16Anda(); }
 function q16Zera() {   // some na hora e apaga os nomes
   Q16.vjT = null; Q16.grupos.vj.m.position.x = 0;
-  Q16_LADOS.forEach(l => { const G = Q16.grupos[l]; Object.assign(G, { nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
+  Q16_LADOS.forEach(l => { const G = Q16.grupos[l]; (G.etiquetas || []).forEach(e => { e.brT = null; e.br = 0; }); Object.assign(G, { nomeT: null, k: 0, pulsaT: null, br: 0, luz: 1, luzAlvo: 1, vis: 0, visAlvo: 0 }); G.mat.opacity = 0; G.mat.color.setScalar(1); q16Desenha(l); });
   Object.assign(Q16.cab, { tT: null, sT: null, kt: 0, ks: 0, vis: 1, visAlvo: 1 }); Q16.cab.mat.opacity = 1; q16DesenhaCab();
   Q16.g.visible = false;
 }
