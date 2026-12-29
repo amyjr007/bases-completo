@@ -1584,18 +1584,18 @@ var LEGENDAS = {
     [9.96, 13.72, "Então, quantas cargas positivas o cátion precisa ter?"],
     [13.72, 15.24, "Tenta de novo!"]
   ],
-  "dialogo1.5C_v2": [
-    [0.0, 4.72, "Agora, a última das nossas três bases: o hidróxido de alumínio,"],
-    [4.72, 8.92, "Al(OH)₃, aquele da bauxita, aqui do Pará!"],
-    [9.17, 12.48, "Você já pegou o jeito, então vamos direto ao ponto!"],
-    [12.48, 15.32, "Al(OH)₃… Coloca na água…"],
-    [15.32, 19.01, "e olha o parêntese: agora o número do lado é 3."],
-    [19.01, 22.12, "Ou seja, são três grupos OH na base."],
-    [22.12, 25.99, "Se os três saírem, teremos três OH⁻, assim!"],
-    [25.99, 28.31, "Já o metal forma o cátion, certo?"],
-    [28.31, 31.51, "Então fica Al! Agora falta a carga…"],
-    [31.51, 33.55, "A gente já sabe que é positiva."],
-    [33.55, 35.11, "Mas de quanto?"]
+  "dialogo1.5C_v3": [
+    [0.0, 4.28, "Agora, a nossa terceira base: o hidróxido de alumínio,"],
+    [4.28, 8.17, "Al(OH)₃, aquele da bauxita, aqui do Pará!"],
+    [8.17, 11.48, "Você já pegou o jeito, então vamos direto ao ponto!"],
+    [11.48, 14.32, "Al(OH)₃… Coloca na água…"],
+    [14.32, 18.02, "e olha o parêntese: agora o número do lado é 3."],
+    [18.02, 21.12, "Ou seja, são três grupos OH na base."],
+    [21.12, 24.99, "Se os três saírem, teremos três OH⁻, assim!"],
+    [24.99, 27.31, "Já o metal forma o cátion, certo?"],
+    [27.31, 30.51, "Então fica Al! Agora falta a carga…"],
+    [30.51, 32.55, "A gente já sabe que é positiva."],
+    [32.55, 34.11, "Mas de quanto?"]
   ],
   "dialogo1.5Cy_v3": [
     [0.08, 3.72, "Perfeito! Parabéns, você entendeu!"]

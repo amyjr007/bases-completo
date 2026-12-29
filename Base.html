@@ -2803,7 +2803,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.25.0</div>
+<div id="versao">v1.26.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6835,8 +6835,8 @@ const FAIXAS = [
   { id: 'dialogo1.5A',  arquivo: 'audios/dialogo1.5A_v2.mp3',  titulo: 'Diálogo 1.5A', toque: true },
   { id: 'dialogo1.5A2', arquivo: 'audios/dialogo1.5A2_v4.mp3', titulo: 'Diálogo 1.5A2' },
   { id: 'dialogo1.5B',  arquivo: 'audios/dialogo1.5B_v5.mp3',  titulo: 'Diálogo 1.5B', toque: true },
-  { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v2.mp3',  titulo: 'Diálogo 1.5C' },
-  { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)' },
+  { id: 'dialogo1.5C',  arquivo: 'audios/dialogo1.5C_v3.mp3',  titulo: 'Diálogo 1.5C' },
+  { id: 'dialogo1.5Cy', arquivo: 'audios/dialogo1.5Cy_v3.mp3', titulo: 'Diálogo 1.5C (acerto)', toque: true },
   { id: 'dialogo1.5Cn', arquivo: 'audios/dialogo1.5Cn.mp3', titulo: 'Diálogo 1.5C (ajuda)' },
   { id: 'dialogo1.5C2', arquivo: 'audios/dialogo1.5C2.mp3', titulo: 'Diálogo 1.5C2', toque: true },
   { id: 'dialogo1.5D',  arquivo: 'audios/dialogo1.5D.mp3',  titulo: 'Diálogo 1.5D' },
@@ -7460,18 +7460,18 @@ const EVENTOS = {
   ]),
   'dialogo1.5C': () => rodarStory([
     { t: 0,  fn: () => { _cargaErradas.clear(); limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(); irParaCamera(CAM_2, true, 900); } },   // o Al(OH)₃ no quadro, embaixo das outras duas
-    { t: 4.6,  fn: () => { lousaEscreve('f-al', 'f-oh'); lousaVez('b-3'); } },                          // "á éle óagá três"
-    { t: 12.4,  fn: () => lousaTamanho(['f-al', 'f-oh'], 1.25) },                  // "á éle ó agá três"
-    { t: 14,  fn: () => { lousaTamanho(['f-al', 'f-oh'], 1); lousaEscreve('f-seta'); } },   // "Coloca"
-    { t: 14.45,  fn: () => lousaEscreve('f-agua') },                                // "na água"
-    { t: 15.6,  fn: () => lousaTamanho('f-oh', 1.4) },                             // "olha o parêntese: agora o número do lado é três"
-    { t: 22.1, fn: () => lousaTamanho('f-oh', 1) },
-    { t: 23.6, fn: () => { lousaEscreve('f-3', 'f-ohm'); lousaTamanho(['f-3', 'f-ohm'], 1.35); } },   // "três ó agá menos, assim!"
-    { t: 25.7, fn: () => lousaTamanho(['f-3', 'f-ohm'], 1) },
-    { t: 26.2, fn: () => lousaTamanho('f-al', 1.35) },                            // "Já o metal forma o cátion"
-    { t: 28.7, fn: () => { lousaEscreve('f-alm', 'f-mais'); lousaTamanho('f-alm', 1.35); } },   // "Então fica á éle!"
-    { t: 30.1, fn: () => lousaTamanho('f-alm', 1) },
-    { t: 30.3, fn: () => { lousaEscreve('f-q'); lousaTamanho('f-q', 1.6); } },    // "falta a carga…": um "?" no lugar dela. No fim entra o quiz
+    { t: 4.25,  fn: () => { lousaEscreve('f-al', 'f-oh'); lousaVez('b-3'); } },                          // "á éle óagá três"
+    { t: 11.4,  fn: () => lousaTamanho(['f-al', 'f-oh'], 1.25) },                  // "á éle ó agá três"
+    { t: 13,  fn: () => { lousaTamanho(['f-al', 'f-oh'], 1); lousaEscreve('f-seta'); } },   // "Coloca"
+    { t: 13.45,  fn: () => lousaEscreve('f-agua') },                                // "na água"
+    { t: 14.6,  fn: () => lousaTamanho('f-oh', 1.4) },                             // "olha o parêntese: agora o número do lado é três"
+    { t: 21.1, fn: () => lousaTamanho('f-oh', 1) },
+    { t: 22.6, fn: () => { lousaEscreve('f-3', 'f-ohm'); lousaTamanho(['f-3', 'f-ohm'], 1.35); } },   // "três ó agá menos, assim!"
+    { t: 24.7, fn: () => lousaTamanho(['f-3', 'f-ohm'], 1) },
+    { t: 25.2, fn: () => lousaTamanho('f-al', 1.35) },                            // "Já o metal forma o cátion"
+    { t: 27.7, fn: () => { lousaEscreve('f-alm', 'f-mais'); lousaTamanho('f-alm', 1.35); } },   // "Então fica á éle!"
+    { t: 29.1, fn: () => lousaTamanho('f-alm', 1) },
+    { t: 29.3, fn: () => { lousaEscreve('f-q'); lousaTamanho('f-q', 1.6); } },    // "falta a carga…": um "?" no lugar dela. No fim entra o quiz
   ]),
   'dialogo1.5Cy': () => rodarStory([   // acerto: a carga entra no lugar do "?" (os confetes e a fanfarra já saíram no responderCarga)
     { t: 0.0, fn: () => { limparHmais(); esconderEquacao(); esconderEqTitulo(); lousaEqAlum(ALUM_IDS); irParaCamera(CAM_2, true, 900); lousaEscreve('f-carga'); lousaTamanho('f-carga', 1.7); } },
@@ -8717,6 +8717,7 @@ $id('toqueTela').addEventListener('click', () => {
   toqueEsconder();
   if (FAIXAS[faixaAtual] && nvIrApos(FAIXAS[faixaAtual].id)) return;   // Parte 5: o acerto pula a fala do erro
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.2') { tocarFaixa(idxFaixa('dialogo1.3')); return; }   // (v1.6.1) pula o 1.2 sem introdução
+  if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cy') { tocarFaixa(idxFaixa('dialogo1.5C2')); return; }   // o acerto da carga pula a fala do erro
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.8G3forte') { tocarFaixa(idxFaixa('dialogo1.8G3')); return; }   // pula a versão "fraco"
   if (faixaAtual < FAIXAS.length - 1) tocarFaixa(faixaAtual + 1);
 });
