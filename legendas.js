@@ -865,7 +865,7 @@ var LEGENDAS = {
     [5.4, 7.92, "É uma tetra… base."],
     [7.92, 11.32, "Tetrabase! Facinho, né?!"]
   ],
-  "dialogo1.7A_v2": [
+  "dialogo1.7A_v3": [
     [0.0, 5.64, "Muito bem. E aqui, diferente dos ácidos, a boa notícia é que, nas bases,"],
     [5.64, 10.64, "o número de OH na fórmula coincide com o número de hidróxidos liberados."],
     [10.64, 14.68, "Não tem aquelas pegadinhas dos hidrogênios ionizáveis!"],
@@ -874,8 +874,9 @@ var LEGENDAS = {
     [21.14, 26.22, "Repare que a amônia, NH₃, não tem nenhum OH na fórmula."],
     [26.22, 29.38, "Então, como a gente classifica essa base?"],
     [29.38, 31.78, "Vamo pra equação de ionização dela."],
-    [31.78, 37.85, "Veja: Cada molécula de amônia, reagindo com a água, forma um OH⁻."],
-    [38.06, 42.78, "Bom, se libera um hidróxido, então ela é uma monobase, certo?"]
+    [31.78, 37.7, "Veja: Cada molécula de amônia, reagindo com a água, forma um OH⁻."],
+    [37.7, 41.62, "Bom, se libera um hidróxido, então ela é umaaa…"],
+    [41.62, 44.7, "monobase! Faz sentido, né?"]
   ],
   "dialogo1.7A1B": [
     [0, 3.6, "Antes de seguir, deixa eu te mostrar por que isso acontece."],
@@ -889,23 +890,6 @@ var LEGENDAS = {
     [36.85, 40.5, "então a água não consegue arrancar esse hidrogênio."],
     [41.3, 42.1, "Sacou?"],
     [42.15, 45.0, "É por isso que ele é um diácido."]
-  ],
-  "dialogo1.7A3": [
-    [0.0, 3.32, "Por fim, um detalhe sobre a amônia: nos livros,"],
-    [3.32, 10.44, "você vai encontrar muito esta fórmula aqui, NH₄OH, o hidróxido de amônio."],
-    [10.79, 13.92, "É um jeito de representar a amônia dissolvida na água,"],
-    [13.92, 18.92, "juntando o NH₄⁺ e o OH⁻ numa fórmula só."],
-    [18.92, 22.16, "Na verdade, essa substância não existe isolada,"],
-    [22.16, 25.28, "mas a representação ajuda a ver o OH."],
-    [25.28, 30.44, "E aí, contando os OH, dá um só: monobase, do mesmo jeito."],
-    [30.44, 31.48, "Sacou?"]
-  ],
-  "dialogo1.7A4_v2": [
-    [0.0, 3.44, "Então, resumindo: conte os OH da fórmula,"],
-    [3.44, 6.8, "sem esquecer o número do lado de fora do parêntese."],
-    [6.8, 9.36, "E a amônia é uma monobase."],
-    [9.36, 11.76, "Muito bem, vamos ver se você entendeu?"],
-    [11.76, 14.28, "Clica ali no quiz pra gente treinar."]
   ],
   "próxima_v2": [
     [0, 0.97, "Próxima!"]
