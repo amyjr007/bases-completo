@@ -589,7 +589,7 @@
   }
   #indicadorTxt.show { opacity: 1; }
   #indicadorTxt.menor { font-size: clamp(26px, 7.3vw, 46px); }
-  #indicadorTxt .vermelho { color: #ff6a5e; } #indicadorTxt .rosa { color: #ff5db1; }
+  #indicadorTxt .vermelho { color: #ff6a5e; } #indicadorTxt .rosa { color: #ff5db1; } @media (min-aspect-ratio: 1/1) { #indicadorTxt .so-pe { display: none; } }
   /* Equação de Arrhenius (dialogo1.5 / 1.5A) — título no topo + linha da equação */
   #eqTitulo {
     position: fixed; top: 6%; left: 0; right: 0; z-index: 41;
@@ -2819,7 +2819,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.39.0</div>
+<div id="versao">v1.39.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7444,7 +7444,7 @@ const EVENTOS = {
     { t: 20.2, fn: () => { lupaSair(); irParaCamera(camExp(CAM_8), true, 1500); esconderHmaisFade(); } },  // "Então, pra saber": a lupa some e volta pra bancada
     { t: 21.2, fn: esconderCoposAcidosFade },    // com a câmera chegando, as 3 bases e as sombras delas somem em fade, devagar (2 s); a solução fica
     { t: 30.2, fn: () => focoExperimento(true, 1000) },                      // "são os famosos": a tela escurece (fica assim até o fim do 1.4B)
-    { t: 31.2, fn: () => mostrarIndicador('"Indicadores<br>ácido-base"') },  // "indicadores ácido-base": 2 linhas
+    { t: 31.2, fn: () => mostrarIndicador('"Indicadores <br class="so-pe">ácido-base"') },  // "indicadores ácido-base": 2 linhas no celular, 1 no PC
     { t: 32.9, fn: () => falaEspera(600) },                                 // silêncio depois de "ácido-base" (já tem 0,45 s): completa 1 s antes de "Eles mudam de cor"
   ]),
   'dialogo1.4A': () => rodarStory([
