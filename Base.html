@@ -1794,13 +1794,23 @@
   }
   #cena19 .c19-regra.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
   #cena19 .c19-formula {
-    position: absolute; top: 33%; left: 0; right: 0; padding: 0 16px;
+    position: absolute; top: 36%; left: 0; right: 0; padding: 0 16px;
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .4em;
     font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(16px, 4.6vw, 26px);
     color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
   }
   #cena19 .c19-formula span { opacity: 0; transition: opacity .5s ease; }
-  #cena19 .c19-formula span.show { opacity: 1; animation: c18FwIn .5s cubic-bezier(.18, .9, .24, 1.35) both; }
+  #cena19 .c19-formula span.show { opacity: 1; }
+  #cena19 .c19-formula > span, #c19fIdrico { white-space: nowrap; }
+  #cena19 .c19-formula > span.show, #cena19 #c19fIdrico.show { transition: none; animation: c19Digita .75s steps(14) both; }   /* a regra aparece letra por letra, sem empurrar o resto */
+  @keyframes c19Digita { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px 0 -10px 0); } }
+  #cena19 .c19-cat { position: relative; }
+  #cena19 .c19-nox {   /* "NOX fixo: 1A, 2A, 3A, Ag e Zn" em cima do cátion */
+    position: absolute; bottom: calc(100% + 2px); right: 0; white-space: nowrap; font-size: .82em; color: #ffc233;
+  }
+  #cena19 .c19-nox span { display: inline-block; transition: opacity .3s ease, scale .35s cubic-bezier(.2, .9, .3, 1.5), color .35s ease; transform-origin: center bottom; }
+  @media (orientation: landscape) { #cena19 .c19-formula { top: 39%; } }
+  #cena19 .c19-nox span.luz { scale: 1.1; margin: 0 .15em; color: #fff6b8; text-shadow: var(--luz); }
   #cena19 .c19-ex {
     position: absolute; top: 48%; left: 7%; font-family: "Cambria Math", Georgia, serif; font-weight: 800;
     font-size: clamp(26px, 7.5vw, 44px); color: #ffffff; text-shadow: 0 2px 8px rgba(0, 0, 0, .55);
@@ -2820,7 +2830,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.40.2</div>
+<div id="versao">v1.41.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3065,7 +3075,7 @@
   <div class="c19-titulo" id="c19Tit">Nomenclatura das bases</div>
   <div class="c19-sub" id="c19Sub">a) Bases de NOX fixo</div>
   <div class="c19-regra" id="c19Regra">Regra</div>
-  <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Hidróxido</span><span id="c19fNome">+ de</span><span id="c19fIdrico">+ nome do metal</span></div>
+  <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Hidróxido</span><span id="c19fNome">+ de</span><div class="c19-cat"><div class="c19-nox"><span id="c19nFixo">NOX fixo:</span> <span id="c19n1">1A,</span> <span id="c19n2">2A,</span> <span id="c19n3">3A,</span> <span id="c19nAg">Ag</span> <span id="c19nZn">e Zn</span></div><span id="c19fIdrico">+ nome do cátion</span></div></div>
   <div class="c19-ex" id="c19Ex">Ex<sub>01</sub>: <span class="c19-f"><span class="c19el" id="c19ExCl">Na</span>OH</span></div>
   <div class="c19-ex" id="c19Ex2">Ex<sub>02</sub>: <span class="c19-f"><span class="c19el" id="c19ExBr">Ca</span><span class="c19el oh" id="c19ExOH">(OH)<sub>2</sub></span></span></div>
   <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f"><span class="c19el" id="c19ExCN">NH<sub>4</sub></span>OH</span></div>
@@ -6986,7 +6996,7 @@ const FAIXAS = [
   { id: 'dialogo1.8M',  arquivo: 'audios/dialogo1.8M.mp3',  titulo: 'Diálogo 1.8M' },
   { id: 'dialogo1.8MR', arquivo: 'audios/dialogo1.8MR.mp3', titulo: 'Diálogo 1.8M (acerto)' },
   { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW.mp3', titulo: 'Diálogo 1.8M (erro)' },
-  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
+  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v2.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
   { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (Ca(OH)₂)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
   { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (NH₄OH)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (Al(OH)₃)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
@@ -7947,15 +7957,30 @@ const EVENTOS = {
   ]),
   'dialogo1.8MW': () => rodarStory([ { t: 2.4, fn: () => { tpUm('Mg'); tpFam(2, 'aro'); } }, { t: 5.6, fn: () => { tpSemAro(); tpCor('Be', 'aro'); tpCor('Mg', 'aro'); } } ]),   // "uma das duas exceções"
   'dialogo1.9':   () => rodarStory([
-    { t: 0.0,   fn: () => { esconderCena19(); mostrarCena19(); c19TitQuadro(true); irParaCamera(CAM_2, true, 2000); } },   // a câmera vai pro quadro, com "Nomenclatura das bases" já escrito nele
-    { t: 17.96, fn: () => c18eTabShow('c19Sub') },       // "Pra maioria das bases": a) Bases de NOX fixo
-    { t: 19.36, fn: () => c18eTabShow('c19Regra') },     // "a regra"
-    { t: 20.92, fn: () => c18eTabShow('c19fAcido') },    // "hidróxido…"
-    { t: 22.04, fn: () => c18eTabShow('c19fNome') },     // "mais… de…"
-    { t: 23.64, fn: () => c18eTabShow('c19fIdrico') },   // "mais… o nome do metal"
-    { t: 26.75, fn: () => toqueNoMeio(26.95) },          // depois de "Só isso!": espera o toque
-    { t: 28.36, fn: () => c18eTabShow('c19Ex') },        // "o NaOH aqui"
-    ...c19Nomear('c19ExCl', 'sódio', [31.48, 32.6, 33.16, 33.96, 35.36]),
+    { t: 0.0,   fn: () => { esconderCena19(); mostrarCena19(); c19TitQuadro(true); irParaCamera(CAM_2, true, 2000); $id('c19fAcido').textContent = 'Nome do ânion'; } },   // a câmera vai pro quadro, com "Nomenclatura das bases" já escrito nele
+    { t: 20.96, fn: () => c18eTabShow('c19Regra') },     // "A regra geral"
+    { t: 23.76, fn: () => c18eTabShow('c19fAcido') },    // "nome do ânion…"
+    { t: 25.08, fn: () => c18eTabShow('c19fNome') },     // "mais “de”…"
+    { t: 26.56, fn: () => c18eTabShow('c19fIdrico') },   // "mais o nome do cátion"
+    { t: 32.5,  fn: () => ['c19fAcido', 'c19fNome', 'c19fIdrico'].forEach(i => $id(i).classList.remove('show')) },   // "a regra fica": apaga pra escrever de novo
+    { t: 33.6,  fn: () => { $id('c19fAcido').textContent = 'Hidróxido'; c18eTabShow('c19fAcido'); } },   // "hidróxido…"
+    { t: 34.8,  fn: () => c18eTabShow('c19fNome') },     // "mais “de”…"
+    { t: 36.16, fn: () => c18eTabShow('c19fIdrico') },   // "mais o nome do cátion"
+    { t: 39.55, fn: () => falaEspera(500) },             // "Simples, né?": com o silêncio da gravação dá pouco mais de 1 s
+    { t: 44.08, fn: () => c18eTabShow('c19Sub') },       // "bases em que o cátion…": a) Bases de NOX fixo
+    { t: 45.4,  fn: () => c18eTabShow('c19nFixo') },     // "nox fixo"
+    { t: 48.72, fn: () => c18eTabShow('c19n1') },        // "um A"
+    { t: 49.4,  fn: () => c18eTabShow('c19n2') },
+    { t: 50.16, fn: () => c18eTabShow('c19n3') },
+    { t: 51.36, fn: () => c18eTabShow('c19nAg') },       // "prata"
+    { t: 52.0,  fn: () => c18eTabShow('c19nZn') },       // "zinco"
+    { t: 54.55, fn: () => toqueNoMeio(54.8) },           // depois de "Bora testar?": espera o toque
+    { t: 56.9,  fn: () => c18eTabShow('c19Ex') },        // "o NaOH aqui"
+    { t: 59.7,  fn: () => $id('c19ExCl').classList.add('grande') },      // "O sódio"
+    { t: 60.9,  fn: () => $id('c19n1').classList.add('luz') },           // "um A"
+    { t: 61.9,  fn: () => { $id('c19ExCl').classList.remove('grande'); $id('c19n1').classList.remove('luz'); $id('c19nFixo').classList.add('luz'); } },   // "nox fixo"
+    { t: 62.9,  fn: () => $id('c19nFixo').classList.remove('luz') },
+    ...c19Nomear('c19ExCl', 'sódio', [64.1, 65.68, 67.75, 68.63, 70.0]),
   ]),
   'dialogo1.9B':  () => rodarStory([
     { t: 0.0,   fn: () => c19Troca('c19Ex') },           // o exemplo anterior sai; título e regra ficam
@@ -12053,7 +12078,7 @@ function esconderCena19() {
   if (!cena19El) return;
   cena19El.setAttribute('aria-hidden', 'true');
   if (typeof c19TitQuadro === 'function') c19TitQuadro(false);   // (v1.432) o título chapado no quadro sai junto
-  cena19El.querySelectorAll('.show').forEach(s => s.classList.remove('show'));
+  cena19El.querySelectorAll('.show, .luz').forEach(s => s.classList.remove('show', 'luz')); $id('c19fAcido').textContent = 'Hidróxido';
   cena19El.querySelectorAll('.c19-ex').forEach(e => e.classList.remove('sai'));   // reseta o "some diminuindo" dos exemplos
   cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande'));   // reseta os elementos aumentados (Cl/Br/CN)
   ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar);   // cancela typewriters + limpa
@@ -12082,9 +12107,10 @@ function c19Nomear(elId, metal, t) {
     { t: t[4], fn: () => nome(false) },
   ];
 }
+const C19_REGRA = ['c19Sub', 'c19Regra', 'c19fAcido', 'c19fNome', 'c19fIdrico', 'c19nFixo', 'c19n1', 'c19n2', 'c19n3', 'c19nAg', 'c19nZn'];   // a regra completa no quadro
 function c19Troca(id) {   // troca de exemplo: título e regra ficam (no pulo direto, monta tudo)
   irParaCamera(CAM_2, false);
-  if (cena19El.getAttribute('aria-hidden') === 'true' || !$id('c19Regra').classList.contains('show')) { mostrarCena19(); c19TitQuadro(true); ['c19Sub', 'c19Regra', 'c19fAcido', 'c19fNome', 'c19fIdrico'].forEach(c18eTabShow); }
+  if (cena19El.getAttribute('aria-hidden') === 'true' || !$id('c19Regra').classList.contains('show')) { mostrarCena19(); c19TitQuadro(true); C19_REGRA.forEach(c18eTabShow); }
   ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar); $id('c19Nome').classList.remove('grande');
   cena19El.querySelectorAll('.c19el').forEach(e => e.classList.remove('grande'));
   cena19El.querySelectorAll('.c19-ex').forEach(e => { e.classList.toggle('sai', e.id === id); e.classList.remove('show'); });
@@ -12107,7 +12133,7 @@ let nomen19Anim = 0;
 function montarNomenHidraFim() {
   if (typeof mostrarCena19 === 'function') mostrarCena19();
   cena19El.style.transform = ''; cena19El.style.opacity = ''; cena19El.style.willChange = '';
-  ['c19Sub', 'c19Regra', 'c19fAcido', 'c19fNome', 'c19fIdrico', 'c19Ex4'].forEach(c18eTabShow);
+  [...C19_REGRA, 'c19Ex4'].forEach(c18eTabShow);
   c19TitQuadro(true);   // (v1.432) o título fica chapado no quadro (3D), não no overlay
   const w1 = $id('c19w1'), w2 = $id('c19w2'), w3 = $id('c19w3');
   if (w1) { if (w1._raf) cancelAnimationFrame(w1._raf); w1.textContent = 'Hidróxido'; }
