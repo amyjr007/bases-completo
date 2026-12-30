@@ -2,6 +2,22 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.9F5R": [
+    [0.0, 6.04, "Isso aí! São três hidróxidos, então o NOX do níquel é +3."],
+    [6.04, 8.4, "Hidróxido de níquel III!"],
+    [8.4, 9.6, "Viu como é prático?"],
+    [9.6, 12.44, "Nem precisou decorar o NOX do níquel!"]
+  ],
+  "dialogo1.9F5E": [
+    [0.0, 5.96, "Quase! Lembra: o NOX do níquel é igual ao número de hidróxidos da fórmula."],
+    [5.96, 9.72, "Aí é só colocar esse número em algarismo romano no final do nome."],
+    [9.72, 11.24, "Tenta de novo!"]
+  ],
+  "dialogo1.9F5": [
+    [0.0, 4.52, "Vamos fazer só mais um exemplo: o Ni(OH)₃."],
+    [4.87, 7.85, "O níquel também tem NOX variável, tá?"],
+    [8.08, 12.12, "Pela lógica que construímos aqui, como fica o nome dele?"]
+  ],
   "dialogo1.9F4": [
     [0.0, 4.2, "Vamo fazer mais um exemplo: o Cu(OH)₂."],
     [4.23, 7.56, "Pela nomenclatura oficial, fica: “Hidróxido…"],
@@ -174,16 +190,6 @@ var LEGENDAS = {
     [2.72, 6.65, "Mas ó, o cálculo do NOX do metal ainda pode melhorar."],
     [6.65, 13.14, "Que tal voltar no sumário e revisar o exemplo do Fe(OH)₂ e o atalho do NOX?"],
     [13.14, 17.02, "Depois, refaz o quiz pra ver como você evoluiu!"]
-  ],
-  "dialogo4": [
-    [0.0, 3.52, "Certo, amigos. Pra encerrar o app, falta só eu te lembrar"],
-    [3.52, 8.0, "quais metais têm um NOX só, ou seja, um NOX fixo."],
-    [8.0, 13.24, "Quando eles aparecerem, nem precisa calcular nada: é só usar a regra simples,"],
-    [13.24, 20.4, "hidróxido de mais o nome do metal, sem algarismo romano e sem terminação OSO ou ICO."],
-    [20.4, 25.8, "São eles: Os metais da família 1A, com NOX +1."],
-    [26.06, 29.56, "Os da família 2A, com NOX +2."],
-    [29.75, 32.2, "O alumínio, com +3."],
-    [32.32, 36.92, "O zinco, com +2. E a prata, com +1."]
   ],
   "dialogo4.1_v2": [
     [0.0, 5.12, "Então, galera… chegamos ao fim do nosso aplicativo sobre bases inorgânicas!"],

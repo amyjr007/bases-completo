@@ -1692,7 +1692,7 @@
     opacity: 0; pointer-events: none; transition: opacity .5s ease;
   }
   #c19bOxi.show { opacity: 1; }
-  /* ---- NOX variável (1.9E ao 1.9F4): fórmula com as cargas, tabela, peças do nome e os dois nomes ---- */
+  /* ---- NOX variável (1.9E ao 1.9F5): fórmula com as cargas, tabela, peças do nome e os dois nomes ---- */
   #nv { position: fixed; inset: 0; z-index: 43; pointer-events: none; text-align: center; color: #fff; font-family: system-ui, sans-serif; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); overflow: hidden; }
   #nv .gr { transition: transform .4s cubic-bezier(.2, .9, .3, 1.5), color .3s ease; display: inline-block; transform-origin: center; }
   #nv .gr.grande { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
@@ -1805,6 +1805,9 @@
     opacity: 0; pointer-events: none; transition: opacity .5s ease;
   }
   #c19hPergunta.show { opacity: 1; }
+  /* opções compridas, uma embaixo da outra (1.9F5) */
+  #nvOpcoes.col { flex-direction: column; bottom: auto; top: 48%; gap: 12px; } #nvOpcoes.col .nom-opt { font-size: clamp(19px, 5.2vw, 25px); white-space: nowrap; }
+  #c19hPergunta.alto { bottom: auto; top: 40.5%; }
   #cena19 .c19-regra {
     position: absolute; top: 26%; left: 0; right: 0; text-align: center;
     font-family: system-ui, sans-serif; font-weight: 900; font-size: clamp(22px, 6vw, 36px);
@@ -1906,19 +1909,6 @@
   #cena17 .c17-pal + .c17-pal { transform-origin: 0 50%; }   /* cresce pra direita: não cobre o H */
   /* ---- Cena do dialogo1.8: força dos ácidos (subtítulo "c)") ---- */
   #cena18 { position: fixed; inset: 0; z-index: 43; pointer-events: none; }
-  /* (v1.471) dialogo4: exceções da nomenclatura */
-  #exc4 { position: fixed; inset: 0; z-index: 43; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: system-ui, sans-serif; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); opacity: 0; transition: opacity .6s ease; }
-  #exc4.on { opacity: 1; }
-  #exc4Tit, #exc4Sub, .exc4-it { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
-  #exc4Tit.show, #exc4Sub.show, .exc4-it.show { opacity: 1; transform: none; }
-  #exc4Tit { translate: -1vw -8.7vh; font-weight: 800; color: #ffd21e; font-size: clamp(24px, 6.5vw, 44px); }
-  #exc4Sub { translate: -.7vw -6.6vh; font-weight: 700; color: #fbe4f0; font-size: clamp(15px, 4.2vw, 24px); margin-top: 2px; }
-  #exc4Sub b, .exc4-it b { color: #ffd21e; margin-left: .3em; }
-  #exc4Lista { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; translate: 0 -6.1vh; scale: .92; }   /* (v1.472) ajuste do professor */
-  .exc4-it { display: flex; align-items: center; gap: 12px; }
-  .exc4-it img { height: clamp(66px, 11.5vh, 120px); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
-  .exc4-it span { font-weight: 800; color: #fbe4f0; font-size: clamp(20px, 5.6vw, 34px); white-space: nowrap; }
   #cena18 .c18-sub {
     position: absolute; top: 16%; left: 0; right: 0; text-align: center;
     font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(15px, 4.4vw, 25px);
@@ -2829,7 +2819,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.47.0</div>
+<div id="versao">v1.48.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2868,8 +2858,6 @@
 <button id="quizFBtn">Quiz</button>
 <button id="quiz3Btn">Quiz</button>
 
-<!-- dialogo4: os metais de NOX fixo -->
-<div id="exc4"><div id="exc4Tit">Metais de NOX fixo</div><div id="exc4Sub">hidróxido de + nome do metal</div><div id="exc4Lista"></div></div>
 <!-- Botão "Quiz" do encerramento (fim do dialogo4.1) -> abre o Quiz 5 -->
 <button id="quiz5Btn">Quiz</button>
 
@@ -3082,7 +3070,7 @@
 </div>
 <!-- "b) Bases de NOX variável" (posição 1, dialogo1.9E) — mesmo estilo/posição do "a)"; fora do #cena19 pra não ser arrastado na transição -->
 <div id="c19bOxi">b) Bases de NOX variável</div>
-<!-- NOX variável (1.9E ao 1.9F4): uma cena só, com o exemplo da vez (NV no JS) -->
+<!-- NOX variável (1.9E ao 1.9F5): uma cena só, com o exemplo da vez (NV no JS) -->
 <div id="nv" aria-hidden="true">
   <div id="nvLista"><div class="t">Bases do ferro</div>
     <div class="li"><div class="fo gr" id="nvL0"><span class="gr" id="nvLm0">Fe</span>(OH)<sub>2</sub></div><div class="no">hidróxido de ferro <b>?</b></div></div>
@@ -7001,7 +6989,8 @@ const FAIXAS = [
   { id: 'dialogo1.9F2', arquivo: 'audios/dialogo1.9F2_v2.mp3', titulo: 'Diálogo 1.9F2 — o nome do Fe(OH)₃', toque: true },
   { id: 'dialogo1.9F3', arquivo: 'audios/dialogo1.9F3.mp3', titulo: 'Diálogo 1.9F3 — o sistema tradicional (OSO e ICO)', toque: true },
   { id: 'dialogo1.9F4', arquivo: 'audios/dialogo1.9F4.mp3', titulo: 'Diálogo 1.9F4 — o nome do Cu(OH)₂', toque: true },
-  { id: 'dialogo4', arquivo: 'audios/dialogo4.mp3', titulo: 'Diálogo 4 — metais de NOX fixo', toque: true },
+  { id: 'dialogo1.9F5', arquivo: 'audios/dialogo1.9F5.mp3', titulo: 'Diálogo 1.9F5 — pergunta: o nome do Ni(OH)₃' },
+  { id: 'dialogo1.9F5R', arquivo: 'audios/dialogo1.9F5R.mp3', titulo: 'Diálogo 1.9F5R — acerto', toque: true },
   { id: 'dialogo4.1', arquivo: 'audios/dialogo4.1_v2.mp3', titulo: 'Diálogo 4.1 — encerramento' },
   { id: 'quiz5-1',       arquivo: 'audios/quiz5-1.mp3',       titulo: 'Quiz 5 — Questão 1 (nome, NOX fixo)' },
   { id: 'quiz5-2',       arquivo: 'audios/quiz5-2.mp3',       titulo: 'Quiz 5 — Questão 2 (fórmula)' },
@@ -8039,20 +8028,26 @@ const EVENTOS = {
     { t: 41.88, fn: () => { $id('nvCl').classList.add('on'); nvBig('nvCl'); } },  // "cuprum"
     { t: 42.9,  fn: () => nvBig(null) },
   ]),
-  // dialogo4: os metais de NOX fixo (frascos com a regra à direita); termina em "Toque na tela" -> 4.1
-  'dialogo4': () => rodarStory([
-    { t: 0.0,   fn: exc4Reset },
-    { t: 6.4,   fn: () => $id('exc4Tit').classList.add('show') },     // "um NOX fixo"
-    { t: 13.24, fn: () => $id('exc4Sub').classList.add('show') },     // "hidróxido de + nome do metal"
-    { t: 22.72, fn: () => exc4Mostrar(0) },   // família 1A
-    { t: 26.24, fn: () => exc4Mostrar(1) },   // família 2A
-    { t: 29.84, fn: () => exc4Mostrar(2) },   // alumínio
-    { t: 32.48, fn: () => exc4Mostrar(3) },   // zinco
-    { t: 34.8,  fn: () => exc4Mostrar(4) },   // prata
+  // Ni(OH)₃: o aluno dá o nome (NVQ); o erro toca a dica e a pergunta continua; o acerto leva ao encerramento
+  'dialogo1.9F5': () => rodarStory([
+    { t: 0.0,   fn: () => { nvReset(); $id('c19bOxi').classList.add('show'); } },
+    { t: 2.2,   fn: () => nvBase('ni3') },                 // "o Ni(OH)₃"
+    { t: 4.96,  fn: () => nvBig('nvM') },                  // "O níquel": brilha por 1 s
+    { t: 5.96,  fn: () => nvBig(null) },
+  ]),
+  'dialogo1.9F5R': () => rodarStory([
+    { t: 0.0,   fn: () => nvBase('ni3') },
+    { t: 0.65,  fn: () => falaEspera(1200) },              // "Isso aí!": os aplausos entram no toque da resposta
+    { t: 1.6,   fn: () => nvBig('nvN') },                  // "três hidróxidos": o 3 brilha por 1 s
+    { t: 2.6,   fn: () => nvBig(null) },
+    { t: 4.88,  fn: () => { nvOx(true); nvBig('nvOx'); } },            // "mais três"
+    { t: 5.88,  fn: () => nvBig(null) },
+    { t: 6.04,  fn: () => { $id('nvNome').classList.add('puro'); nvDig('nvOf', 'Hidróxido de níquel', 6.04, 7.25); } },
+    { t: 7.36,  fn: () => { $id('nvRo').textContent = 'III'; nvBig('nvRo'); } },
+    { t: 8.36,  fn: () => nvBig(null) },
   ]),
   'dialogo4.1': () => rodarStory([       // encerramento: tudo some, câmera se aproxima devagar do quadro (foto do professor); no fim entra o botão de Quiz
     { t: 0.0, fn: () => {
-      exc4Some();
       irParaCamera({ theta: -1.62, phi: 1.447, dist: 17.08, target: [0.36, 11.41, 2.25] }, true, 4000);   // ~90% mais lento que o padrão
       if (typeof quadroFoto === 'function') quadroFoto('imagens/amauri_jr.jpg', 'Professor Amauri Junior');
     } },
@@ -8074,20 +8069,6 @@ function nvNomear(ex, k) {
     ...(k.depois || []).map(([t, fn]) => ({ t, fn })),
   ].sort((a, b) => a.t - b.t));
 }
-// dialogo4: frascos 3D fotografados (fotoFrasco), com o metal e o NOX à direita
-const EXC4 = [['NaOH', 'hidr. de sódio', 'Família 1A', '+1'], ['Ca(OH)2', 'hidr. de cálcio', 'Família 2A', '+2'], ['Al(OH)3', 'hidr. de alumínio', 'Alumínio', '+3'], ['Zn(OH)2', 'hidr. de zinco', 'Zinco', '+2'], ['AgOH', 'hidr. de prata', 'Prata', '+1']];
-function exc4Reset() {
-  const el = $id('exc4'); el.classList.add('on');
-  el.querySelectorAll('.show').forEach(e => e.classList.remove('show'));
-  const lista = $id('exc4Lista');
-  if (!lista.children.length) EXC4.forEach(([f, n, metal, nox]) => {
-    const li = document.createElement('div'); li.className = 'exc4-it';
-    li.innerHTML = '<img alt="' + f + '" src="' + fotoFrasco(f, n, f === 'AgOH' ? 0xb9a58c : 0xf6f6f2, false) + '"><span>' + metal + ' <b>' + nox + '</b></span>';
-    lista.appendChild(li);
-  });
-}
-function exc4Mostrar(i) { const it = $id('exc4Lista').children[i]; if (it) it.classList.add('show'); }
-function exc4Some() { const el = $id('exc4'); if (el) el.classList.remove('on'); }
 // (v1.409) foto de um frasco 3D da estante (etiqueta com fórmula e nome) num PNG transparente, pra usar no quadro
 const _fotoFr = {};
 function fotoFrasco(f, nome, cor = 0xf4e6b0, liquido = true) {
@@ -8469,7 +8450,6 @@ function tocarFaixa(i) {
     else irParaCamera(CAM_PADRAO, false);
     if (typeof mostrarAcidosBancada === 'function') mostrarAcidosBancada(); }
   const f = FAIXAS[i];
-  if (f.id !== 'dialogo4' && typeof exc4Some === 'function') exc4Some();
   if (!/^quiz5-/.test(f.id) && typeof esconderQuiz5 === 'function') esconderQuiz5();
   if (!['dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B4'].includes(f.id)) $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
   if (f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B' && typeof limparTornassol === 'function') {   // papel só na cena dos indicadores
@@ -8497,7 +8477,7 @@ function tocarFaixa(i) {
   if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
-  if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9F2', 'dialogo1.9F3', 'dialogo1.9F4'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
+  if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9F2', 'dialogo1.9F3', 'dialogo1.9F4', 'dialogo1.9F5', 'dialogo1.9F5R'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
   if (f.id !== 'dialogo1.6A' && typeof esconderQuizMini === 'function') esconderQuizMini();   // quiz rápido só no 1.6A
   if (f.id !== 'dialogo1.7B' && typeof esconderQuizMini2 === 'function') esconderQuizMini2();
   if (f.id !== 'quizForca' && typeof esconderQuizForca === 'function') esconderQuizForca();   // (v1.380)   // quiz dos H ionizáveis só no 1.7B
@@ -8690,7 +8670,7 @@ player.addEventListener('ended', () => {
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cn') { quizCargaSemPlay(); return; }   // depois da ajuda, o quiz continua esperando
   // Parte 5: perguntas no fim da fala; depois da resposta, a aula segue (NVQ, NV_AUTO e NV_APOS)
   if (FAIXAS[faixaAtual] && nvFim(FAIXAS[faixaAtual].id)) return;
-  // fim do dialogo4 (encerramento): esconde o play e mostra o botão de Quiz (abre o Quiz 5)
+  // fim do dialogo4.1 (encerramento): esconde o play e mostra o botão de Quiz (abre o Quiz 5)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo4.1') { $id('playBtn').style.display = 'none'; if (typeof mostrarQuiz5Btn === 'function') mostrarQuiz5Btn(); return; }
   // faixas do Quiz 5 (interativas): sem play ao terminar o áudio
   if (FAIXAS[faixaAtual] && ['dialogo_0.1', 'dialogo1.3B6'].includes(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }   // (v1.4.0) espera a escolha
@@ -8871,7 +8851,8 @@ const SUMARIO = [
   { titulo: 'O nome do Fe(OH)<sub>3</sub>', faixa: idxFaixa('dialogo1.9F2'), acao: () => nvIr('dialogo1.9F2') },
   { titulo: 'O sistema tradicional: OSO e ICO', faixa: idxFaixa('dialogo1.9F3'), acao: () => nvIr('dialogo1.9F3') },
   { titulo: 'O nome do Cu(OH)<sub>2</sub>', faixa: idxFaixa('dialogo1.9F4'), acao: () => nvIr('dialogo1.9F4') },
-  { titulo: 'NOX fixo e encerramento', faixa: idxFaixa('dialogo4') },
+  { titulo: 'Pergunta: o nome do Ni(OH)<sub>3</sub>', faixa: idxFaixa('dialogo1.9F5'), acao: () => nvIr('dialogo1.9F5') },
+  { titulo: 'Encerramento', faixa: idxFaixa('dialogo4.1') },
   { titulo: 'Quiz 5', faixa: idxFaixa('quiz5-1'), acao: abrirQuiz5 },
 ];
 
@@ -11923,12 +11904,13 @@ function montarNomenHidraFim() {
   c19TitQuadro(true);   // (v1.432) o título fica chapado no quadro (3D), não no overlay
   ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar);
 }
-// ================= NOX variável (1.9E ao 1.9F4): uma cena só; cada faixa começa montando o próprio estado (nvBase), então o sumário e o "ouvir de novo" funcionam de qualquer ponto =================
+// ================= NOX variável (1.9E ao 1.9F5): uma cena só; cada faixa começa montando o próprio estado (nvBase), então o sumário e o "ouvir de novo" funcionam de qualquer ponto =================
 const NV = {
   fe2: { m: 'Fe', n: 2, nome: 'ferro',   ox: '+2', rom: 'II',  raiz: 'ferr',  term: 'oso' },
   fe3: { m: 'Fe', n: 3, nome: 'ferro',   ox: '+3', rom: 'III', raiz: 'férr',  term: 'ico' },
   cu1: { m: 'Cu', n: 1, nome: 'cobre',   ox: '+1', rom: 'I',   raiz: 'cupr',  term: 'oso', lat: 'cuprum' },
   cu2: { m: 'Cu', n: 2, nome: 'cobre',   ox: '+2', rom: 'II',  raiz: 'cúpr',  term: 'ico', lat: 'cuprum' },
+  ni3: { m: 'Ni', n: 3, nome: 'níquel',  ox: '+3', rom: 'III' },
   sn4: { m: 'Sn', n: 4, nome: 'estanho', ox: '+4', rom: 'IV',  raiz: 'estân', term: 'ico', lat: 'stannum' },
   pb2: { m: 'Pb', n: 2, nome: 'chumbo',  ox: '+2', rom: 'II',  raiz: 'plumb', term: 'oso', lat: 'plumbum' },
 };
@@ -12004,7 +11986,7 @@ function nvTPulsa(...ids) { ids.forEach(i => { const e = $id(i); e.classList.rem
 function nvTradSome() { const t = $id('nvTrad'); t.classList.remove('show'); t.querySelectorAll('.on, .pulsa1').forEach(e => e.classList.remove('on', 'pulsa1')); ['nvTn0', 'nvTo0', 'nvTn1', 'nvTo1', 'nvCn', 'nvCo'].forEach(c19Limpar); ['nvCt', 'nvCl'].forEach(i => $id(i).classList.remove('on')); }
 function nvTradAbre() { nvReset(); $id('c19bOxi').classList.add('show'); $id('nvTrad').classList.add('show'); }
 function nvReset() {
-  nvTradSome();
+  nvTradSome(); nvDicaPara();
   clearTimeout(nvBase._t); nvAtual = ''; $id('nv').classList.remove('lado'); nvOpcoesSome(); nvBig(null); nvRegra(0); nvNomeLimpar(); $id('nvPecas').innerHTML = ''; c19Limpar('nvAt'); nvTabela(false);
   $id('nvEx').classList.remove('show', 'entra', 'sai'); $id('nvLista').classList.remove('show'); $id('nvLista').querySelectorAll('.no').forEach(e => e.classList.remove('show'));
 }
@@ -12012,7 +11994,10 @@ function nvLista(nomes) {   // 1.9E e 1.9F: as duas bases do ferro
   nvReset(); $id('c19bOxi').classList.add('show'); $id('nvLista').classList.add('show'); $id('nvLista').querySelectorAll('.li').forEach(e => e.classList.remove('esc')); $id('nvLista').querySelectorAll('.no').forEach(e => e.classList.toggle('show', !!nomes));
 }
 // perguntas do fim das faixas: p = pergunta, o = opções, c = certa, r/w = fala do acerto e do erro
+const nvDica = new Audio('audios/dialogo1.9F5E.mp3');
+let nvDicaT = [];
 const NVQ = {
+  'dialogo1.9F5': { p: 'Como fica o nome dele?', o: ['hidróxido de níquel', 'hidróxido de níquel II', 'hidróxido de níquel III'], c: 2, r: 'dialogo1.9F5R', dica: nvDica, dicaPulsa: [4.16, 5.16], col: true },
 };
 // para onde a aula vai depois de cada resposta (o acerto pula a fala do erro); NV_AUTO segue sozinha
 const NV_APOS = {};
@@ -12023,6 +12008,14 @@ function nvFim(id) {   // fim da faixa; true = a cena já cuidou do que vem depo
   if (NV_AUTO.test(id)) { $id('playBtn').style.display = 'none'; const k = faixaAtual; setTimeout(() => { if (faixaAtual === k && faixaTerminou) nvIrApos(id); }, 800); return true; }
   return false;
 }
+function nvDicaPara() { nvDicaT.forEach(clearInterval); nvDicaT = []; try { nvDica.pause(); } catch (e) {} }
+function nvDicaToca(q) {   // o erro toca a dica e a pergunta segue aberta; o número de hidróxidos brilha junto com a fala
+  nvDicaPara(); const k = faixaAtual;
+  nvDicaT.push(setTimeout(() => {
+    if (faixaAtual !== k) return; tocarAudioQuiz(q.dica);
+    nvDicaT.push(setInterval(() => { const t = q.dica.currentTime, on = t >= q.dicaPulsa[0] && t < q.dicaPulsa[1]; if (on !== $id('nvN').classList.contains('grande')) nvBig(on ? 'nvN' : null); }, 60));
+  }, 600));
+}
 function nvOpcoesSome() { clearTimeout(nvResponder._t); $id('nvOpcoes').classList.remove('show'); _perguntaEsconder(); }
 function nvBotoes(txts, fn, longo) {
   clearTimeout(nvResponder._t); const o = $id('nvOpcoes'); o.innerHTML = '';
@@ -12030,12 +12023,15 @@ function nvBotoes(txts, fn, longo) {
   o.classList.add('show');
 }
 function nvPergunta(q) {
+  $id('nvOpcoes').classList.toggle('col', !!q.col); $id('c19hPergunta').classList.toggle('alto', !!q.col);
   _perguntaMostrar(q.p); if (/NOX do/.test(q.p) && !/^Qual/.test(q.p)) nvOxLento();
   const o = ordemNova('nv' + q.p, q.o.length, q.c), m = { ...q, o: o.map(k => q.o[k]), c: o.indexOf(q.c) };   // as opções em ordem sorteada
-  let resp = false; nvBotoes(m.o, (i, b) => { if (resp) return; resp = true; nvResponder(m, i, b); });
+  let resp = false; nvBotoes(m.o, (i, b) => { if (resp) return; if (i === m.c || !m.dica) resp = true; nvResponder(m, i, b); });
 }
 function nvResponder(q, i, btn) {
   cortarAudiosQuiz(); $id('nvOx').classList.remove('lento');   // regra 9
+  if (q.dica) { nvDicaPara(); nvBig(null); }
+  if (q.dica && i !== q.c) { btn.classList.add('errado'); btn.disabled = true; playSfx('error'); tremerVermelho(); nvDicaToca(q); return; }   // a errada fica marcada e o aluno escolhe outra
   const bs = $id('nvOpcoes').children, certo = i === q.c; [...bs].forEach(b => b.disabled = true);
   btn.classList.add(certo ? 'certo' : 'errado');
   if (certo) nvFesta(); else { playSfx('error'); tremerVermelho(); if (q.o.length === 2) bs[q.c].classList.add('certo'); }
