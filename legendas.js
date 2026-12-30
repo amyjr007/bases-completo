@@ -2,6 +2,21 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.9F4": [
+    [0.0, 4.2, "Vamo fazer mais um exemplo: o Cu(OH)₂."],
+    [4.23, 7.56, "Pela nomenclatura oficial, fica: “Hidróxido…"],
+    [7.56, 13.04, "de… cobre”. Agora, o NOX do cobre, já que ele tem NOX variável."],
+    [13.04, 15.12, "Quantos hidróxidos tem aqui?"],
+    [15.12, 19.04, "Dois! Então, o NOX do cobre é +2."],
+    [19.04, 21.68, "É só colocar o dois em algarismo romano aqui."],
+    [21.68, 24.76, "Pronto. Hidróxido de cobre II!"],
+    [24.94, 29.8, "Só por curiosidade, o nome tradicional fica “hidróxido cúprico”."],
+    [29.82, 35.52, "É ICO porque o cobre pode ter NOX +1 ou +2, e o +2 é o maior."],
+    [35.52, 37.84, "E é “cúprico”, e não “cóbrico”,"],
+    [37.84, 42.79, "porque em alguns casos usamos o nome que vem do latim, no caso do cobre, cuprum."],
+    [42.79, 45.28, "Tá vendo? É mais uma coisa pra decorar."],
+    [45.28, 48.36, "Por isso o oficial é o mais utilizado!"]
+  ],
   "dialogo1.9F3": [
     [0.0, 2.64, "Antes de prosseguir, só mais um detalhe."],
     [2.64, 7.88, "Pras bases de NOX variável, existe um outro sistema de nomenclatura, o tradicional,"],
