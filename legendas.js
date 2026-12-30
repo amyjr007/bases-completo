@@ -695,13 +695,14 @@ var LEGENDAS = {
     [69.05, 72.97, "Pronto. Tá aí. Hidróxido de sódio."],
     [72.97, 74.53, "Facílimo, né?"]
   ],
-  "dialogo1.9B": [
-    [0.0, 5.04, "Certo, vamo fazer outro exemplo: o Ca(OH)₂ aqui…"],
-    [5.04, 7.32, "Como fica o nome dele pela regra?"],
-    [7.35, 9.72, "Vamos lá: hidróxido…"],
-    [9.72, 13.12, "de… cálcio. Hidróxido de cálcio!"],
-    [13.12, 16.0, "Repare que o número de OH não entra no nome."],
-    [16.0, 17.24, "Pegou?!"]
+  "dialogo1.9B_v2": [
+    [0.0, 4.6, "Vamos pro exemplo 2 agora: o Mg(OH)₂."],
+    [4.71, 8.95, "O magnésio é da família 2A, então tem NOX fixo."],
+    [8.95, 11.68, "O nome fica: hidróxido…"],
+    [11.68, 13.87, "de… e o cátion é o…"],
+    [13.87, 17.24, "magnésio. Pronto. Hidróxido de magnésio."],
+    [17.24, 18.3, "Já foi!"],
+    [18.3, 23.32, "Repara que o número de hidróxidos aqui não interfere em nada no nome, ok?"]
   ],
   "dialogo1.9C": [
     [0.0, 4.68, "Vamos pra mais um exemplo: o NH₄OH agora…"],
