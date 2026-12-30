@@ -1805,7 +1805,7 @@
   #cena19 .c19-formula > span.show, #cena19 #c19fIdrico.show { transition: none; animation: c19Digita .75s steps(14) both; }   /* a regra aparece letra por letra, sem empurrar o resto */
   @keyframes c19Digita { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px 0 -10px 0); } }
   #cena19 .c19-cat { position: relative; }
-  #cena19 .c19-nox {   /* "NOX fixo: 1A, 2A, 3A, Ag e Zn" em cima do cátion */
+  #cena19 .c19-nox {   /* "NOX fixo: 1A, 2A, Al, Ag e Zn" em cima do cátion */
     position: absolute; bottom: calc(100% + 2px); right: 0; white-space: nowrap; font-size: .82em; color: #ffc233;
   }
   #cena19 .c19-nox span { display: inline-block; transition: opacity .3s ease, scale .35s cubic-bezier(.2, .9, .3, 1.5), color .35s ease; transform-origin: center bottom; }
@@ -2830,7 +2830,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.41.0</div>
+<div id="versao">v1.41.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3075,7 +3075,7 @@
   <div class="c19-titulo" id="c19Tit">Nomenclatura das bases</div>
   <div class="c19-sub" id="c19Sub">a) Bases de NOX fixo</div>
   <div class="c19-regra" id="c19Regra">Regra</div>
-  <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Hidróxido</span><span id="c19fNome">+ de</span><div class="c19-cat"><div class="c19-nox"><span id="c19nFixo">NOX fixo:</span> <span id="c19n1">1A,</span> <span id="c19n2">2A,</span> <span id="c19n3">3A,</span> <span id="c19nAg">Ag</span> <span id="c19nZn">e Zn</span></div><span id="c19fIdrico">+ nome do cátion</span></div></div>
+  <div class="c19-formula" id="c19Formula"><span id="c19fAcido">Hidróxido</span><span id="c19fNome">+ de</span><div class="c19-cat"><div class="c19-nox"><span id="c19nFixo">NOX fixo:</span> <span id="c19n1">1A,</span> <span id="c19n2">2A,</span> <span id="c19n3">Al,</span> <span id="c19nAg">Ag</span> <span id="c19nZn">e Zn</span></div><span id="c19fIdrico">+ nome do cátion</span></div></div>
   <div class="c19-ex" id="c19Ex">Ex<sub>01</sub>: <span class="c19-f"><span class="c19el" id="c19ExCl">Na</span>OH</span></div>
   <div class="c19-ex" id="c19Ex2">Ex<sub>02</sub>: <span class="c19-f"><span class="c19el" id="c19ExBr">Ca</span><span class="c19el oh" id="c19ExOH">(OH)<sub>2</sub></span></span></div>
   <div class="c19-ex" id="c19Ex3">Ex<sub>03</sub>: <span class="c19-f"><span class="c19el" id="c19ExCN">NH<sub>4</sub></span>OH</span></div>
@@ -6996,7 +6996,7 @@ const FAIXAS = [
   { id: 'dialogo1.8M',  arquivo: 'audios/dialogo1.8M.mp3',  titulo: 'Diálogo 1.8M' },
   { id: 'dialogo1.8MR', arquivo: 'audios/dialogo1.8MR.mp3', titulo: 'Diálogo 1.8M (acerto)' },
   { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW.mp3', titulo: 'Diálogo 1.8M (erro)' },
-  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v2.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
+  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v3.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
   { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (Ca(OH)₂)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
   { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (NH₄OH)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (Al(OH)₃)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
@@ -7969,18 +7969,18 @@ const EVENTOS = {
     { t: 39.55, fn: () => falaEspera(500) },             // "Simples, né?": com o silêncio da gravação dá pouco mais de 1 s
     { t: 44.08, fn: () => c18eTabShow('c19Sub') },       // "bases em que o cátion…": a) Bases de NOX fixo
     { t: 45.4,  fn: () => c18eTabShow('c19nFixo') },     // "nox fixo"
-    { t: 48.72, fn: () => c18eTabShow('c19n1') },        // "um A"
+    { t: 48.76, fn: () => c18eTabShow('c19n1') },        // "um A"
     { t: 49.4,  fn: () => c18eTabShow('c19n2') },
-    { t: 50.16, fn: () => c18eTabShow('c19n3') },
-    { t: 51.36, fn: () => c18eTabShow('c19nAg') },       // "prata"
-    { t: 52.0,  fn: () => c18eTabShow('c19nZn') },       // "zinco"
-    { t: 54.55, fn: () => toqueNoMeio(54.8) },           // depois de "Bora testar?": espera o toque
-    { t: 56.9,  fn: () => c18eTabShow('c19Ex') },        // "o NaOH aqui"
-    { t: 59.7,  fn: () => $id('c19ExCl').classList.add('grande') },      // "O sódio"
-    { t: 60.9,  fn: () => $id('c19n1').classList.add('luz') },           // "um A"
-    { t: 61.9,  fn: () => { $id('c19ExCl').classList.remove('grande'); $id('c19n1').classList.remove('luz'); $id('c19nFixo').classList.add('luz'); } },   // "nox fixo"
-    { t: 62.9,  fn: () => $id('c19nFixo').classList.remove('luz') },
-    ...c19Nomear('c19ExCl', 'sódio', [64.1, 65.68, 67.75, 68.63, 70.0]),
+    { t: 50.92, fn: () => c18eTabShow('c19n3') },
+    { t: 51.88, fn: () => c18eTabShow('c19nAg') },       // "prata"
+    { t: 52.55,  fn: () => c18eTabShow('c19nZn') },       // "zinco"
+    { t: 55.11, fn: () => toqueNoMeio(55.36) },           // depois de "Bora testar?": espera o toque
+    { t: 57.46,  fn: () => c18eTabShow('c19Ex') },        // "o NaOH aqui"
+    { t: 60.26,  fn: () => $id('c19ExCl').classList.add('grande') },      // "O sódio"
+    { t: 61.46,  fn: () => $id('c19n1').classList.add('luz') },           // "um A"
+    { t: 62.46,  fn: () => { $id('c19ExCl').classList.remove('grande'); $id('c19n1').classList.remove('luz'); $id('c19nFixo').classList.add('luz'); } },   // "nox fixo"
+    { t: 63.46,  fn: () => $id('c19nFixo').classList.remove('luz') },
+    ...c19Nomear('c19ExCl', 'sódio', [64.66, 66.24, 68.31, 69.19, 70.56]),
   ]),
   'dialogo1.9B':  () => rodarStory([
     { t: 0.0,   fn: () => c19Troca('c19Ex') },           // o exemplo anterior sai; título e regra ficam

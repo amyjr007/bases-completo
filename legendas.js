@@ -670,7 +670,7 @@ var LEGENDAS = {
     [12.08, 17.91, "porque ele quase não se dissolve e, por isso, libera pouquíssimo OH⁻ na água."],
     [17.91, 19.4, "Tenta de novo!"]
   ],
-  "dialogo1.9_v2": [
+  "dialogo1.9_v3": [
     [0.0, 3.64, "Uuufffaa… Chegamos à última parte!"],
     [3.76, 6.88, "Falta só aprender as regras de nomenclatura das bases,"],
     [6.88, 9.84, "usando a fórmula química como ponto de partida."],
@@ -683,16 +683,16 @@ var LEGENDAS = {
     [31.28, 34.8, "conforme já vimos, a regra fica: hidróxido…"],
     [34.8, 38.0, "+ “de”… + o nome do cátion."],
     [38.0, 39.96, "É isso. Simples, né?"],
-    [40.06, 43.01, "Tá, mas calma, que tem uma ressalva:"],
-    [43.01, 46.56, "essa regra vale pras bases em que o cátion tem NOX fixo,"],
-    [46.56, 52.88, "ou seja, os cátions das famílias 1A, 2A, 3A, mais a prata e o zinco."],
-    [52.88, 55.0, "É isso. Bora testar?"],
-    [55.02, 58.64, "Certo, vamos fazer um exemplo: o NaOH aqui."],
-    [58.64, 61.68, "Vamo lá. O sódio é da família 1A."],
-    [61.68, 65.04, "Tem NOX fixo. Então fica: “hidróxido”…"],
-    [65.04, 67.79, "+ “de”… e o cátion é o…"],
-    [67.79, 69.84, "“sódio”. Pronto. Tá aí."],
-    [69.84, 71.48, "Facílimo, né?"]
+    [40.06, 42.6, "Tá, mas calma, que tem uma ressalva:"],
+    [42.6, 47.32, "essa regra vale pras bases em que o cátion tem NOX fixo, ou seja,"],
+    [47.32, 53.44, "os cátions das famílias 1A e 2A, mais o alumínio, a prata e o zinco."],
+    [53.44, 55.56, "É isso. Bora testar?"],
+    [55.58, 59.2, "Certo, vamos fazer um exemplo: o NaOH aqui."],
+    [59.2, 62.24, "Vamo lá. O sódio é da família 1A."],
+    [62.24, 65.6, "Tem NOX fixo. Então fica: “hidróxido”…"],
+    [65.6, 68.35, "+ “de”… e o cátion é o…"],
+    [68.35, 70.4, "“sódio”. Pronto. Tá aí."],
+    [70.4, 72.04, "Facílimo, né?"]
   ],
   "dialogo1.9B": [
     [0.0, 5.04, "Certo, vamo fazer outro exemplo: o Ca(OH)₂ aqui…"],
