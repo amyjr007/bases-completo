@@ -1738,6 +1738,7 @@
   #nvTrad .rg .gr.grande.oso { color: #a9d5ff; } #nvTrad .rg .gr.grande.ico { color: #ff9dbd; }
   #nvTrad .ba { margin-top: clamp(38px, 10.5vw, 46px); }
   #nvTrad .fo { font-family: "Cambria Math", Georgia, serif; font-size: clamp(33px, 9.75vw, 52px); line-height: 1.1; white-space: nowrap; } #nvTrad .fo sub { font-size: .5em; }
+  #nvTrad .fo.pulsa1 { animation: nvTPulsa 1s ease-in-out; } @keyframes nvTPulsa { 0%, 100% { transform: none; } 25%, 75% { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); } }
   #nvTrad .fe { position: relative; display: inline-block; }
   #nvTrad .cg { position: absolute; left: 50%; bottom: 92%; translate: -50% 0; font: 800 clamp(17px, 4.8vw, 24px)/1.1 system-ui, sans-serif; color: #ffd21e; }
   #nvTrad .nm { min-height: 1.25em; font-size: clamp(21px, 6vw, 34px); line-height: 1.25; white-space: nowrap; }
@@ -2822,7 +2823,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.46.0</div>
+<div id="versao">v1.46.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7982,14 +7983,20 @@ const EVENTOS = {
     { t: 25.12, fn: () => { nvTv('nvTb1'); nvBig('nvTb1'); } },        // "ICO"
     { t: 26.55, fn: () => { nvBig(null); falaEspera(250); } },         // "É isso!": completa a pausa de 1 s
     { t: 27.92, fn: () => nvTv('nvTf0', 'nvTf1') },        // "nas bases do ferro aqui"
+    { t: 28.8,  fn: () => nvTPulsa('nvTf0', 'nvTf1') },    // "aqui": as duas bases
+    { t: 30.08, fn: () => nvTPulsa('nvTf0') },             // "aqui o NOX é…"
     { t: 31.44, fn: () => { nvTv('nvTc0'); nvBig('nvTc0'); } },        // "mais dois"
-    { t: 33.12, fn: () => { nvTv('nvTc1'); nvBig('nvTc1'); } },        // "mais três"
-    { t: 34.2,  fn: () => nvBig(null) },
+    { t: 32.45, fn: () => { nvBig(null); nvTPulsa('nvTf1'); } },       // "e aqui é…"
+    { t: 33.12, fn: () => nvTv('nvTc1') },                 // "mais três": brilha assim que a base termina de pulsar
+    { t: 33.48, fn: () => nvBig('nvTc1') },
+    { t: 34.4,  fn: () => nvBig(null) },
+    { t: 35.76, fn: () => nvTPulsa('nvTf0') },             // "aqui fica hidróxido ferroso"
     { t: 36.48, fn: () => c19Digitar('nvTn0', 'Hidróxido ferr', 36.48, 37.6) },
     { t: 37.6,  fn: () => c19Digitar('nvTo0', 'oso', 37.6, 38.0) },
     { t: 38.4,  fn: () => nvBig('nvTc0') },                // "já que mais dois…"
     { t: 39.32, fn: () => nvBig('nvTa0') },                // "…é o menor NOX"
     { t: 40.5,  fn: () => nvBig(null) },
+    { t: 40.8,  fn: () => nvTPulsa('nvTf1') },             // "e aqui fica hidróxido férrico"
     { t: 41.68, fn: () => c19Digitar('nvTn1', 'Hidróxido férr', 41.68, 42.88) },
     { t: 42.88, fn: () => c19Digitar('nvTo1', 'ico', 42.88, 43.28) },
     { t: 43.64, fn: () => nvBig('nvTc1') },                // "já que mais três…"
@@ -11959,7 +11966,8 @@ function nvBase(ex, o = {}) {
 }
 // 1.9F3: nvTv mostra partes do quadro do sistema tradicional; nvTradAbre limpa a cena anterior e monta o quadro vazio
 function nvTv(...ids) { ids.forEach(i => $id(i).classList.add('on')); }
-function nvTradSome() { const t = $id('nvTrad'); t.classList.remove('show'); t.querySelectorAll('.on').forEach(e => e.classList.remove('on')); ['nvTn0', 'nvTo0', 'nvTn1', 'nvTo1'].forEach(c19Limpar); }
+function nvTPulsa(...ids) { ids.forEach(i => { const e = $id(i); e.classList.remove('pulsa1'); void e.offsetWidth; e.classList.add('pulsa1'); }); }   // a base pulsa com brilho por 1 s
+function nvTradSome() { const t = $id('nvTrad'); t.classList.remove('show'); t.querySelectorAll('.on, .pulsa1').forEach(e => e.classList.remove('on', 'pulsa1')); ['nvTn0', 'nvTo0', 'nvTn1', 'nvTo1'].forEach(c19Limpar); }
 function nvTradAbre() { nvReset(); $id('c19bOxi').classList.add('show'); $id('nvTrad').classList.add('show'); }
 function nvReset() {
   nvTradSome();
