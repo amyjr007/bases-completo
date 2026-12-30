@@ -723,27 +723,27 @@ var LEGENDAS = {
     [25.34, 27.97, "E esse… hidróxido de zinco."],
     [27.97, 32.81, "Pronto. Todas aí são bases com NOX fixo no cátion."]
   ],
-  "dialogo1.9E_v3": [
+  "dialogo1.9E_v4": [
     [0.0, 3.72, "Tá, e quando o cátion tem NOX variável?"],
     [3.92, 8.88, "Então. Quando o NOX é variável, ele forma mais de uma base, quer ver?"],
-    [8.88, 11.32, "Vamo pegar o ferro aqui, como exemplo."],
-    [11.34, 13.84, "Ele forma o Fe(OH)₂…"],
-    [13.84, 17.96, "e o Fe(OH)₃. Se a gente usar a regra de antes,"],
-    [17.96, 21.12, "as duas iam se chamar “hidróxido de ferro”."],
-    [21.12, 24.36, "E agora? Como diferenciar uma da outra?"]
+    [8.88, 11.1, "Vamo pegar o ferro aqui, como exemplo."],
+    [11.1, 13.98, "Ele forma o Fe(OH)₂…"],
+    [13.98, 16.13, "e o Fe(OH)₃."],
+    [16.13, 21.17, "Se a gente usar a regra de antes, as duas iam se chamar “hidróxido de ferro”."],
+    [21.17, 24.41, "E agora? Como diferenciar uma da outra?"]
   ],
-  "dialogo1.9F_v3": [
+  "dialogo1.9F_v4": [
     [0.0, 3.68, "É muito fácil. Quando o cátion tem NOX variável,"],
     [3.68, 7.84, "basta colocar o NOX em algarismo romano ao lado da regra geral."],
-    [7.84, 10.4, "Só isso! Vamos praticar."],
-    [10.4, 13.24, "Vamo ver o Fe(OH)₂ primeiro."],
-    [13.35, 16.4, "Fica: hidróxido… de ferro…"],
-    [16.4, 18.48, "Agora, o NOX do ferro."],
-    [18.48, 21.81, "Ele é calculado pelo número de hidróxidos aqui."],
-    [21.81, 25.98, "Tem 2. Então o NOX do ferro é +2."],
-    [25.98, 29.0, "Pronto. É só colocar o 2 na frente do nome."],
-    [29.0, 31.8, "Fica: hidróxido de ferro II."],
-    [31.8, 32.92, "Tá aí!"]
+    [7.84, 8.85, "Só isso!"],
+    [8.85, 13.18, "Vamos praticar. Vamo ver o Fe(OH)₂ primeiro."],
+    [13.18, 16.23, "Fica: hidróxido… de ferro…"],
+    [16.23, 18.31, "Agora, o NOX do ferro."],
+    [18.31, 21.64, "Ele é calculado pelo número de hidróxidos aqui."],
+    [21.64, 25.81, "Tem 2. Então o NOX do ferro é +2."],
+    [25.81, 28.83, "Pronto. É só colocar o 2 na frente do nome."],
+    [28.83, 31.63, "Fica: hidróxido de ferro II."],
+    [31.63, 32.75, "Tá aí!"]
   ],
   "dialogo3": [
     [0.0, 4.44, "Ok, vamos pra mais um exemplo: o CuOH."],
