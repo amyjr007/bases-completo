@@ -2840,7 +2840,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.45.4</div>
+<div id="versao">v1.45.5</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6998,7 +6998,7 @@ const FAIXAS = [
   { id: 'dialogo1.8K',  arquivo: 'audios/dialogo1.8K.mp3',  titulo: 'Diálogo 1.8K' },
   { id: 'dialogo1.8KR', arquivo: 'audios/dialogo1.8KR.mp3', titulo: 'Diálogo 1.8K (acerto)' },
   { id: 'dialogo1.8KW', arquivo: 'audios/dialogo1.8KW.mp3', titulo: 'Diálogo 1.8K (erro)' },
-  { id: 'dialogo1.8L',  arquivo: 'audios/dialogo1.8L.mp3',  titulo: 'Diálogo 1.8L' },
+  { id: 'dialogo1.8L',  arquivo: 'audios/dialogo1.8L_v2.mp3',  titulo: 'Diálogo 1.8L' },
   { id: 'dialogo1.8LR', arquivo: 'audios/dialogo1.8LR.mp3', titulo: 'Diálogo 1.8L (acerto)' },
   { id: 'dialogo1.8LW', arquivo: 'audios/dialogo1.8LW.mp3', titulo: 'Diálogo 1.8L (erro)' },
   { id: 'dialogo1.8M',  arquivo: 'audios/dialogo1.8M.mp3',  titulo: 'Diálogo 1.8M' },
@@ -7009,7 +7009,7 @@ const FAIXAS = [
   { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v3.mp3',  titulo: 'Diálogo 1.9C — lista de bases de NOX fixo', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9E   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9E', arquivo: 'audios/dialogo1.9E_v5.mp3', titulo: 'Diálogo 1.9E — as duas bases do ferro', toque: true },
   { id: 'dialogo1.9F', arquivo: 'audios/dialogo1.9F_v5.mp3', titulo: 'Diálogo 1.9F — NOX em algarismo romano: Fe(OH)₂', toque: true },
-  { id: 'dialogo1.9F2', arquivo: 'audios/dialogo1.9F2.mp3', titulo: 'Diálogo 1.9F2 — o nome do Fe(OH)₃', toque: true },
+  { id: 'dialogo1.9F2', arquivo: 'audios/dialogo1.9F2_v2.mp3', titulo: 'Diálogo 1.9F2 — o nome do Fe(OH)₃', toque: true },
   { id: 'dialogo1.9H', arquivo: 'audios/dialogo1.9H.mp3', titulo: 'Diálogo 1.9H — os dois jeitos de dar nome', toque: true },
   { id: 'dialogo1.9H1', arquivo: 'audios/dialogo1.9H1.mp3', titulo: 'Diálogo 1.9H1 — menor ou maior?' },
   { id: 'dialogo1.9H1R', arquivo: 'audios/dialogo1.9H1R.mp3', titulo: 'Diálogo 1.9H1R — acerto' },
@@ -7938,10 +7938,10 @@ const EVENTOS = {
   'dialogo1.8L':  () => rodarStory([
     { t: 0.0,   fn: tpNeutra },
     { t: 2.6,   fn: () => tpExemplo('Fe(OH)3') },          // "hidróxido de ferro três"
-    { t: 7.04,  fn: () => tpUm('Fe') },                    // "O ferro"
-    { t: 8.0,   fn: () => tpFam(1, 'aro') },               // "não é da família um á"
-    { t: 9.44,  fn: () => tpFam(2, 'aro') },               // "nem da dois á"
-    { t: 10.64, fn: () => tpSemAro() },                    // "é um metal de transição"
+    { t: 7.27,  fn: () => tpUm('Fe') },                    // "O ferro"
+    { t: 8.23,   fn: () => tpFam(1, 'aro') },               // "não é da família um á"
+    { t: 9.67,  fn: () => tpFam(2, 'aro') },               // "nem da dois á"
+    { t: 10.87, fn: () => tpSemAro() },                    // "é um metal de transição"
   ]),
   'dialogo1.8LW': () => rodarStory([ { t: 2.72, fn: () => tpUm('Fe') }, { t: 3.36, fn: () => tpFam(1, 'aro') }, { t: 4.84, fn: () => tpFam(2, 'aro') } ]),
   'dialogo1.8M':  () => rodarStory([
@@ -8029,15 +8029,15 @@ const EVENTOS = {
   ]),
   'dialogo1.9F2': () => rodarStory([
     { t: 0.0,   fn: () => nvBase('fe3', { regra: true }) },             // o Fe(OH)₂ sai e entra o Fe(OH)₃; a regra fica
-    { t: 6.84,  fn: () => { $id('nvNome').classList.add('puro'); nvDig('nvOf', 'Hidróxido de ferro', 6.84, 8.65); } },
-    { t: 9.1,   fn: () => nvBig('nvM') },                 // "O ferro tem NOX variável"
-    { t: 10.8,  fn: () => nvBig(null) },
-    { t: 12.0,  fn: () => { nvOx(true); nvBig('nvN'); $id('nvOx').classList.add('grande'); } },   // "mais três": o +3 e o 3 dos hidróxidos brilham juntos por 1,5 s
-    { t: 13.5,  fn: () => nvBig(null) },
-    { t: 15.4,  fn: () => { $id('nvRo').textContent = 'III'; nvBig('nvRo'); } },   // "aqui"
-    { t: 16.9,  fn: () => nvBig(null) },
-    { t: 17.04, fn: () => nvNomePulsa('nvN2') },          // "Hidróxido de ferro III!"
-    { t: 18.8,  fn: nvFesta },
+    { t: 7.33,  fn: () => { $id('nvNome').classList.add('puro'); nvDig('nvOf', 'Hidróxido de ferro', 7.33, 9.14); } },
+    { t: 9.59,   fn: () => nvBig('nvM') },                 // "O ferro tem NOX variável"
+    { t: 11.29,  fn: () => nvBig(null) },
+    { t: 12.49,  fn: () => { nvOx(true); nvBig('nvN'); $id('nvOx').classList.add('grande'); } },   // "mais três": o +3 e o 3 dos hidróxidos brilham juntos por 1,5 s
+    { t: 13.99,  fn: () => nvBig(null) },
+    { t: 15.89,  fn: () => { $id('nvRo').textContent = 'III'; nvBig('nvRo'); } },   // "aqui"
+    { t: 17.39,  fn: () => nvBig(null) },
+    { t: 17.53, fn: () => nvNomePulsa('nvN2') },          // "Hidróxido de ferro III!"
+    { t: 19.29,  fn: nvFesta },
   ]),
   'dialogo1.9H':  () => rodarStory([
     { t: 0.0,   fn: () => nvBase('fe2', { ox: true }) },
@@ -12556,7 +12556,7 @@ addEventListener('resize', () => { if ($id('tnox') && $id('tnox').classList.cont
 // navegação rápida "Revisão da tabela de NOX"
 function irParaRevisaoNox() { nvIr('dialogo1.9T0'); }
 // (v1.488) fim do Quiz 5: card de nota (acerto de primeira conta) + áudio de retorno conforme a nota e a parte mais fraca
-const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot_v2.mp3'), fx: new Audio('audios/quiz5-fim-fx.mp3'), nx: new Audio('audios/quiz5-fim-nx_v2.mp3'), va: new Audio('audios/quiz5-fim-va.mp3') };
+const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot_v2.mp3'), fx: new Audio('audios/quiz5-fim-fx.mp3'), nx: new Audio('audios/quiz5-fim-nx_v3.mp3'), va: new Audio('audios/quiz5-fim-va.mp3') };
 let q5FimTimer = null;
 function q5Fim() {
   const alts = $id('q5alts'); if (alts) alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);

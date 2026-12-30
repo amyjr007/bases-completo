@@ -2,12 +2,12 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
-  "dialogo1.9F2": [
-    [0.0, 5.19, "Usando a mesma lógica, vamos dar nome pro Fe(OH)₃ agora."],
-    [5.19, 7.88, "A regra geral fica: hidróxido…"],
-    [7.88, 11.12, "de ferro. O ferro tem NOX variável, né?"],
-    [11.12, 16.39, "Nesse caso, +3. É só colocar o 3 em algarismo romano aqui."],
-    [16.39, 19.64, "Pronto. Hidróxido de ferro III!"]
+  "dialogo1.9F2_v2": [
+    [0.0, 5.68, "Usando a mesma lógica, vamos dar nome pro Fe(OH)₃ agora."],
+    [5.68, 8.37, "A regra geral fica: hidróxido…"],
+    [8.37, 11.61, "de ferro. O ferro tem NOX variável, né?"],
+    [11.61, 16.88, "Nesse caso, +3. É só colocar o 3 em algarismo romano aqui."],
+    [16.88, 20.13, "Pronto. Hidróxido de ferro III!"]
   ],
   "dialogo1.4C_v2": [
     [0.0, 2.08, "Olha aí, ficou rosa!"],
@@ -214,11 +214,11 @@ var LEGENDAS = {
     [3.2, 6.04, "e já tá dando nome às bases como um profissional!"],
     [6.04, 7.72, "Tá craque, hein?!"]
   ],
-  "quiz5-fim-nx_v2": [
+  "quiz5-fim-nx_v3": [
     [0.0, 2.72, "Muito bem, você chegou até o fim!"],
-    [2.72, 6.88, "Mas ó, o cálculo do NOX do metal ainda pode melhorar."],
-    [6.88, 12.08, "Que tal voltar no sumário e revisar o exemplo do Fe(OH)₂ e o atalho do NOX?"],
-    [12.08, 15.96, "Depois, refaz o quiz pra ver como você evoluiu!"]
+    [2.72, 6.65, "Mas ó, o cálculo do NOX do metal ainda pode melhorar."],
+    [6.65, 13.14, "Que tal voltar no sumário e revisar o exemplo do Fe(OH)₂ e o atalho do NOX?"],
+    [13.14, 17.02, "Depois, refaz o quiz pra ver como você evoluiu!"]
   ],
   "dialogo3F_v2": [
     [0.0, 5.27, "Pra fechar, vamos fazer mais um exemplo: o Pb(OH)₂."],
@@ -641,10 +641,10 @@ var LEGENDAS = {
     [9.11, 12.56, "E as bases dos metais alcalinos são fortes, lembra?"],
     [12.56, 14.04, "Tenta de novo!"]
   ],
-  "dialogo1.8L": [
-    [0.0, 6.88, "Agora, veja este outro exemplo: o hidróxido de ferro III, Fe(OH)₃."],
-    [6.88, 12.72, "O ferro não é da família 1A, nem da 2A: é um metal de transição."],
-    [12.72, 18.68, "E, quando o metal não é da 1A nem da 2A, a base é o quê, mesmo?"]
+  "dialogo1.8L_v2": [
+    [0.0, 7.11, "Agora, veja este outro exemplo: o hidróxido de ferro III, Fe(OH)₃."],
+    [7.11, 12.95, "O ferro não é da família 1A, nem da 2A: é um metal de transição."],
+    [12.95, 18.91, "E, quando o metal não é da 1A nem da 2A, a base é o quê, mesmo?"]
   ],
   "dialogo1.8LR": [
     [0.0, 2.84, "É isso mesmo! Fraca!"]
