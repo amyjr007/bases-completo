@@ -779,13 +779,6 @@
   #q5atalho.show { opacity: 1; transform: none; }
   #q5atalho:not(.show) { display: none; }
   /* (v1.470) Questão 4: tabela do NOX (aparece com a dica de erro) e o NOX já calculado ao lado do frasco */
-  #q5tabela { display: none; margin: 10px auto 0; gap: 6px; justify-content: center; font-family: system-ui, sans-serif; }
-  #q5tabela.show { display: flex; animation: q5tabIn .4s ease; }
-  @keyframes q5tabIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-  #q5tabela > div { display: flex; flex-direction: column; align-items: center; padding: 5px 7px; border-radius: 9px; border: 2px solid; background: rgba(0, 0, 0, .45); min-width: 54px; white-space: nowrap; }
-  #q5tabela i { font-style: normal; font-weight: 700; color: #fbe4f0; font-size: clamp(12px, 3.3vw, 16px); }
-  #q5tabela b { font-weight: 800; font-size: clamp(13px, 3.5vw, 17px); }
-  #q5tabela > div { border-color: rgba(247, 217, 232, .35); } #q5tabela .b { color: #6fb7ff; } #q5tabela .a { color: #ff5c93; }
   #q5nox { display: none; flex-direction: column; align-items: center; margin-left: 4px; font-family: system-ui, sans-serif; color: #ffd21e; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
   #q5nox.show { display: flex; }
   #q5nox span { font-size: clamp(12px, 3.3vw, 16px); font-weight: 700; }
@@ -2819,7 +2812,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.49.0</div>
+<div id="versao">v1.50.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2865,8 +2858,7 @@
 <div id="quiz5" aria-hidden="true">
   <div id="q5inner">
     <div id="q5letra"></div>
-    <div id="q5titulo"><div id="q5num"></div><div id="q5perg"></div><div id="q5atalho">Atalho: NOX do metal = número de OH</div>
-      <div id="q5tabela"><div><i>Fe</i><b class="b">+2 …oso</b><b class="a">+3 …ico</b></div><div><i>Cu</i><b class="b">+1 …oso</b><b class="a">+2 …ico</b></div><div><i>Sn</i><b class="b">+2 …oso</b><b class="a">+4 …ico</b></div><div><i>Pb</i><b class="b">+2 …oso</b><b class="a">+4 …ico</b></div></div></div>
+    <div id="q5titulo"><div id="q5num"></div><div id="q5perg"></div><div id="q5atalho">Atalho: NOX do metal = número de OH</div></div>
     <div id="q5frasco">
       <div id="q5svg"></div>
       <div id="q5nox"></div>
@@ -12079,16 +12071,16 @@ const QUIZ5 = [
   // Questão 4: nome das 5 bases da Questão 3, com o NOX já calculado ao lado do frasco
   { faixa: 'quiz5-6', titulo: 'Questão 04: Observando o NOX do metal, qual o nome dessas bases?', modo: 'frasco', revelarEm: 10.47,
     itens: [
-      { disp: 'Fe(OH)3', el: 'Fe', nox: '+3', alts: ['hidróxido ferroso', 'hidróxido férrico', 'hidróxido de ferro II'], correta: 1 },
-      { disp: 'CuOH',    el: 'Cu', nox: '+1', alts: ['hidróxido cuproso', 'hidróxido cúprico', 'hidróxido de cobre II'], correta: 0 },
-      { disp: 'Sn(OH)2', el: 'Sn', nox: '+2', alts: ['hidróxido estânico', 'hidróxido de estanho IV', 'hidróxido estanoso'], correta: 2 },
-      { disp: 'Pb(OH)4', el: 'Pb', nox: '+4', alts: ['hidróxido plumboso', 'hidróxido de chumbo IV', 'hidróxido de chumbo II'], correta: 1 },
-      { disp: 'Cu(OH)2', el: 'Cu', nox: '+2', alts: ['hidróxido cuproso', 'hidróxido de cobre I', 'hidróxido cúprico'], correta: 2 },
+      { disp: 'Fe(OH)3', el: 'Fe', nox: '+3', alts: ['hidróxido de ferro II', 'hidróxido de ferro III', 'hidróxido de ferro'], correta: 1 },
+      { disp: 'CuOH',    el: 'Cu', nox: '+1', alts: ['hidróxido de cobre I', 'hidróxido de cobre II', 'hidróxido de cobre'], correta: 0 },
+      { disp: 'Sn(OH)2', el: 'Sn', nox: '+2', alts: ['hidróxido de estanho IV', 'hidróxido de estanho', 'hidróxido de estanho II'], correta: 2 },
+      { disp: 'Pb(OH)4', el: 'Pb', nox: '+4', alts: ['hidróxido de chumbo II', 'hidróxido de chumbo IV', 'hidróxido de chumbo'], correta: 1 },
+      { disp: 'Cu(OH)2', el: 'Cu', nox: '+2', alts: ['hidróxido de cobre I', 'hidróxido de cobre III', 'hidróxido de cobre II'], correta: 2 },
     ] },
 ];
 let q5 = { qi: 0, ii: 0, resp: false };
 // (v1.467) dica de erro, uma por questão; o erro não passa pro próximo item: o aluno escolhe de novo, e só o acerto avança
-const q5Dicas = [new Audio('audios/quiz5-1E_v2.mp3'), new Audio('audios/quiz5-2E_v2.mp3'), new Audio('audios/quiz5-3E_v2.mp3'), new Audio('audios/quiz5-4E_v2.mp3')];   // (v1.470) + Questão 4 (tabela)
+const q5Dicas = [new Audio('audios/quiz5-1E_v2.mp3'), new Audio('audios/quiz5-2E_v2.mp3'), new Audio('audios/quiz5-3E_v2.mp3'), new Audio('audios/quiz5-4E_v3.mp3')];
 const q5MaisEsse = new Audio('audios/maisesse_v2.mp3'), q5SoMaisEsse = new Audio('audios/sómaisesse_v2.mp3');   // (v1.470) transições d) e e)
 let q5DicaTimer = 0;
 // o atalho é digitado conforme a fala do quiz5-3E
@@ -12133,7 +12125,6 @@ function q5AplicarConteudo() {   // preenche letra + frasco/etiqueta + alternati
   });
   q5.resp = false;
   $id('q5atalho').classList.remove('show');   // (v1.468) o atalho some no item seguinte
-  $id('q5tabela').classList.remove('show');   // (v1.470) a tabela também
   const nx = $id('q5nox');   // (v1.470) Questão 4: NOX já calculado ao lado do frasco
   if (it.nox) { nx.innerHTML = '<span>NOX do ' + it.el + '</span><b>' + it.nox + '</b>'; nx.classList.add('show'); } else nx.classList.remove('show');
   requestAnimationFrame(q5PosicionarLetra);
@@ -12195,7 +12186,7 @@ function q5Responder(i, btn) {
     btn.classList.add('errado'); btn.disabled = true; q5.errou = true;
     playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
     const qi = q5.qi, ii = q5.ii;
-    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); if (qi === 3) $id('q5tabela').classList.add('show'); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
+    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
     return;
   }
   q5.resp = true;

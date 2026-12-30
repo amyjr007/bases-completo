@@ -204,12 +204,9 @@ var LEGENDAS = {
     [5.84, 9.64, "Vou deixar o NOX que você já calculou pra te ajudar."],
     [10.47, 12.12, "Lá vai a primeira."]
   ],
-  "quiz5-4E_v2": [
-    [0.0, 3.04, "Calma, olha a tabela aí embaixo da pergunta."],
-    [3.04, 7.04, "Se o metal tá com o menor NOX, a terminação é OSO."],
-    [7.04, 9.28, "Se tá com o maior, é ICO."],
-    [9.28, 13.6, "E lembra dos nomes em latim: cuprum, stannum, plumbum."],
-    [13.6, 15.16, "Tenta de novo."]
+  "quiz5-4E_v3": [
+    [0.0, 5.84, "Calma. O algarismo romano é o próprio NOX do metal, que tá aí do lado do frasco."],
+    [5.84, 7.32, "Tenta de novo."]
   ],
   "quiz5-1E_v2": [
     [0.0, 3.96, "Quase! Lembra da regra das bases de NOX fixo:"],
