@@ -670,7 +670,7 @@ var LEGENDAS = {
     [12.08, 17.91, "porque ele quase não se dissolve e, por isso, libera pouquíssimo OH⁻ na água."],
     [17.91, 19.4, "Tenta de novo!"]
   ],
-  "dialogo1.9_v3": [
+  "dialogo1.9_v4": [
     [0.0, 3.64, "Uuufffaa… Chegamos à última parte!"],
     [3.76, 6.88, "Falta só aprender as regras de nomenclatura das bases,"],
     [6.88, 9.84, "usando a fórmula química como ponto de partida."],
@@ -691,8 +691,9 @@ var LEGENDAS = {
     [59.2, 62.24, "Vamo lá. O sódio é da família 1A."],
     [62.24, 65.6, "Tem NOX fixo. Então fica: “hidróxido”…"],
     [65.6, 68.35, "+ “de”… e o cátion é o…"],
-    [68.35, 70.4, "“sódio”. Pronto. Tá aí."],
-    [70.4, 72.04, "Facílimo, né?"]
+    [68.35, 69.05, "“sódio”."],
+    [69.05, 72.97, "Pronto. Tá aí. Hidróxido de sódio."],
+    [72.97, 74.53, "Facílimo, né?"]
   ],
   "dialogo1.9B": [
     [0.0, 5.04, "Certo, vamo fazer outro exemplo: o Ca(OH)₂ aqui…"],

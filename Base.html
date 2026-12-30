@@ -2830,7 +2830,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.41.1</div>
+<div id="versao">v1.41.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -6996,7 +6996,7 @@ const FAIXAS = [
   { id: 'dialogo1.8M',  arquivo: 'audios/dialogo1.8M.mp3',  titulo: 'Diálogo 1.8M' },
   { id: 'dialogo1.8MR', arquivo: 'audios/dialogo1.8MR.mp3', titulo: 'Diálogo 1.8M (acerto)' },
   { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW.mp3', titulo: 'Diálogo 1.8M (erro)' },
-  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v3.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
+  { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v4.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
   { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (Ca(OH)₂)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
   { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C.mp3',  titulo: 'Diálogo 1.9C — Ex. 3 (NH₄OH)', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9D   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9D',  arquivo: 'audios/dialogo1.9D.mp3',  titulo: 'Diálogo 1.9D — Ex. 4 (Al(OH)₃)', toque: true },   // (v1.438) no fim: "Toque na tela" -> 1.9E
@@ -7980,7 +7980,7 @@ const EVENTOS = {
     { t: 61.46,  fn: () => $id('c19n1').classList.add('luz') },           // "um A"
     { t: 62.46,  fn: () => { $id('c19ExCl').classList.remove('grande'); $id('c19n1').classList.remove('luz'); $id('c19nFixo').classList.add('luz'); } },   // "nox fixo"
     { t: 63.46,  fn: () => $id('c19nFixo').classList.remove('luz') },
-    ...c19Nomear('c19ExCl', 'sódio', [64.66, 66.24, 68.31, 69.19, 70.56]),
+    ...c19Nomear('c19ExCl', 'sódio', [64.66, 66.24, 68.31, 71.0, 72.6]),
   ]),
   'dialogo1.9B':  () => rodarStory([
     { t: 0.0,   fn: () => c19Troca('c19Ex') },           // o exemplo anterior sai; título e regra ficam
