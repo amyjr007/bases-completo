@@ -2840,7 +2840,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.45.0</div>
+<div id="versao">v1.45.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7006,7 +7006,7 @@ const FAIXAS = [
   { id: 'dialogo1.8MW', arquivo: 'audios/dialogo1.8MW.mp3', titulo: 'Diálogo 1.8M (erro)' },
   { id: 'dialogo1.9',   arquivo: 'audios/dialogo1.9_v4.mp3',   titulo: 'Diálogo 1.9 — Nomenclatura', toque: true },   // (v1.437) no fim: "Toque na tela" (no lugar do play) -> 1.9B
   { id: 'dialogo1.9B',  arquivo: 'audios/dialogo1.9B_v2.mp3',  titulo: 'Diálogo 1.9B — Ex. 2 (Mg(OH)₂)', toque: true },   // (v1.438) no fim: "Toque na tela" (no lugar do play) -> 1.9C
-  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v2.mp3',  titulo: 'Diálogo 1.9C — lista de bases de NOX fixo', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9E   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
+  { id: 'dialogo1.9C',  arquivo: 'audios/dialogo1.9C_v3.mp3',  titulo: 'Diálogo 1.9C — lista de bases de NOX fixo', toque: true },   // (v1.440) no fim: "Toque na tela" -> 1.9E   // (v1.439) o exemplo 3 volta a ser HCN (grupo ligado ao H)
   { id: 'dialogo1.9E', arquivo: 'audios/dialogo1.9E_v2.mp3', titulo: 'Diálogo 1.9E — as duas bases do ferro', toque: true },
   { id: 'dialogo1.9F', arquivo: 'audios/dialogo1.9F_v2.mp3', titulo: 'Diálogo 1.9F — NOX em algarismo romano: Fe(OH)₂', toque: true },
   { id: 'dialogo1.9F2', arquivo: 'audios/dialogo1.9F2.mp3', titulo: 'Diálogo 1.9F2 — o nome do Fe(OH)₃', toque: true },
@@ -7996,6 +7996,8 @@ const EVENTOS = {
       { t: a, fn: () => $id('c19Lista').children[2 * k].classList.add('show') },
       { t: b, fn: () => $id('c19Lista').children[2 * k + 1].classList.add('show') },
     ]),
+    { t: 30.3,  fn: () => $id('c19nFixo').classList.add('luz') },         // "NOX fixo"
+    { t: 31.8,  fn: () => $id('c19nFixo').classList.remove('luz') },
   ]),
   // ---- Parte 5: NOX variável (cena nv) ----
   'dialogo1.9E':  () => rodarStory([

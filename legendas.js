@@ -711,7 +711,7 @@ var LEGENDAS = {
     [17.24, 18.3, "Já foi!"],
     [18.3, 23.32, "Repara que o número de hidróxidos aqui não interfere em nada no nome, ok?"]
   ],
-  "dialogo1.9C_v2": [
+  "dialogo1.9C_v3": [
     [0.0, 1.8, "Bom, pra não ficar muito longo,"],
     [1.8, 6.28, "vamo colocar algumas bases com NOX fixo e seus nomes."],
     [6.3, 9.32, "Esse aqui… é o hidróxido de alumínio."],
@@ -720,7 +720,8 @@ var LEGENDAS = {
     [16.8, 19.64, "Esse… hidróxido de cálcio."],
     [19.76, 22.44, "Esse… hidróxido de bário."],
     [22.56, 25.32, "Esse… hidróxido de prata."],
-    [25.34, 28.2, "E esse… hidróxido de zinco."]
+    [25.34, 27.97, "E esse… hidróxido de zinco."],
+    [27.97, 32.81, "Pronto. Todas aí são bases com NOX fixo no cátion."]
   ],
   "dialogo1.9E_v2": [
     [0.0, 3.92, "Tá, e quando o cátion tem NOX variável?"],
