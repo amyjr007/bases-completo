@@ -59,6 +59,26 @@
   }
   button { font-family: system-ui, sans-serif; }
 
+  /* ---------- Nome do aluno (v1.51.0): pedido ao tocar num botão da capa e escrito nos cards de nota ---------- */
+  #nomeAluno { position: fixed; inset: 0; z-index: 110; display: flex; align-items: flex-start; justify-content: center; padding: 17vh 20px 20px;
+    background: rgba(9, 5, 7, .82); font-family: system-ui, sans-serif; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+  #nomeAluno.on { opacity: 1; visibility: visible; }
+  #nomeForm { box-sizing: border-box; width: min(90vw, 400px); padding: 26px 24px 22px; text-align: center; color: #f7d9e8; border: 2px solid #ff5db1; border-radius: 22px;
+    background: linear-gradient(165deg, #22111a, #160b11); box-shadow: 0 18px 48px rgba(0, 0, 0, .6), 0 0 40px rgba(255, 93, 177, .2); }
+  #nomeForm label { display: block; font-size: 24px; font-weight: 900; color: #ff5db1; }
+  #nomeForm p { margin: 8px 0 16px; font-size: 16px; line-height: 1.35; color: #f3c3dc; }
+  #nomeCampo { box-sizing: border-box; width: 100%; padding: 13px 16px; font: 700 20px system-ui, sans-serif; text-align: center; color: #fbe4f0; background: #0c070a;
+    border: 2px solid rgba(255, 93, 177, .5); border-radius: 14px; outline: none; touch-action: manipulation; }
+  #nomeCampo:focus { border-color: #ff5db1; box-shadow: 0 0 16px rgba(255, 93, 177, .4); }
+  #nomeCampo::placeholder { color: #f3c3dc; opacity: .45; font-weight: 500; }
+  .nomeBts { display: flex; gap: 12px; margin-top: 18px; }
+  .nomeBts button { flex: 1; padding: 13px 0; border-radius: 999px; font-size: 17px; font-weight: 800; cursor: pointer; }
+  #nomeOk { border: none; background: linear-gradient(145deg, #fd7fc0, #ff0787); color: #180810; }
+  #nomePula { border: 2px solid #ff5db1; background: transparent; color: #ff5db1; }
+  .nomeAl { font-family: system-ui, sans-serif; font-weight: 800; color: #fbe4f0; font-size: clamp(18px, 5vw, 24px); line-height: 1.2; margin-top: .25em; overflow-wrap: anywhere; }
+  .nomeAl:empty { display: none; }
+  body:has(#nomeCampo:focus) #vireCel { display: none; }   /* o teclado aberto encolhe a tela e ela passaria por "deitada" */
+
   /* ---------- Capa ---------- */
   /* (v1.255) o app não funciona no celular deitado: este aviso cobre tudo (a mesma condição está no DEITADO, no script).
      Computador e tablet não entram: a tela deitada deles é alta ou usa mouse */
@@ -2812,7 +2832,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.50.1</div>
+<div id="versao">v1.51.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -2922,7 +2942,7 @@
   <!-- Card final: nota + botão de play -->
   <div id="qfFimCard">
     <div class="qffc-inner">
-      <div class="qffc-tit">Quiz concluído!</div>
+      <div class="qffc-tit">Quiz concluído!</div><div class="nomeAl"></div>
       <div class="qffc-nota" id="qffcNota"></div>
       <div class="qffc-sub" id="qffcSub"></div>
       <button class="qffc-play" id="qffcPlay" aria-label="Continuar"><span>&#9654;</span></button>
@@ -3000,10 +3020,20 @@
   </div>
 </div>
 
+<!-- (v1.51.0) nome do aluno, pedido na capa -->
+<div id="nomeAluno">
+  <form id="nomeForm" autocomplete="off">
+    <label for="nomeCampo">Como você se chama?</label>
+    <p>Seu nome vai aparecer nas notas dos quizzes.</p>
+    <input id="nomeCampo" type="text" maxlength="30" placeholder="Digite seu nome" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    <div class="nomeBts"><button id="nomePula" type="button">Pular</button><button id="nomeOk" type="submit">Continuar</button></div>
+  </form>
+</div>
+
 <!-- Card de nota final do quiz -->
 <div id="quizFim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
+    <div class="qfTit">Fim do quiz!</div><div class="nomeAl"></div>
     <div class="qfNota" id="qfNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qfSub">0 de 0 acertos</div>
     <div class="qfBtns">
@@ -3131,7 +3161,7 @@
 </div>
 <div id="qmFim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
+    <div class="qfTit">Fim do quiz!</div><div class="nomeAl"></div>
     <div class="qfNota" id="qmFimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qmFimSub">0 de 6 acertos</div>
     <div class="qfBtns">
@@ -3155,7 +3185,7 @@
 </div>
 <div id="qm2Fim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
+    <div class="qfTit">Fim do quiz!</div><div class="nomeAl"></div>
     <div class="qfNota" id="qm2FimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qm2FimSub">0 de 8 acertos</div>
     <div class="qfBtns">
@@ -3178,7 +3208,7 @@
 </div>
 <div id="q5Fim">   <!-- (v1.488) fim do Quiz 5: nota + áudio de retorno -->
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
+    <div class="qfTit">Fim do quiz!</div><div class="nomeAl"></div>
     <div class="qfNota" id="q5FimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="q5FimSub">0 de 16 acertos</div>
     <div class="qfBtns">
@@ -3189,7 +3219,7 @@
 </div>
 <div id="qzFim">
   <div class="qfCard">
-    <div class="qfTit">Fim do quiz!</div>
+    <div class="qfTit">Fim do quiz!</div><div class="nomeAl"></div>
     <div class="qfNota" id="qzFimNota">0,0<small>/10</small></div>
     <div class="qfSub" id="qzFimSub">0 de 9 acertos</div>
     <div class="qfBtns">
@@ -3208,7 +3238,7 @@
 <div id="gameConfetti"></div>
 <div id="gameCard">
   <div class="gc-inner">
-    <div class="gc-tit">Fim do jogo!</div>
+    <div class="gc-tit">Fim do jogo!</div><div class="nomeAl"></div>
     <div class="gc-score"></div>
     <div class="gc-sub"></div>
     <div class="gc-btns">
@@ -6820,6 +6850,7 @@ function mostrarCoordenadas() {
   copiaPendente = trecho;      // e copia de novo ao soltar o dedo (gesto válido no celular)
 }
 addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;   // digitando o nome
   if (e.key === 'c' || e.key === 'C') {
     if (!camBox.hidden) camBox.hidden = true;
     else mostrarCoordenadas();
@@ -8735,23 +8766,46 @@ function setIconePlay(tocando) {
 }
 
 // ---------- Capa / Home ----------
+// (v1.51.0) nome do aluno: opcional, guardado só neste aparelho. Perguntado uma vez a cada passagem pela capa
+const NOME = {
+  CHAVE: 'bases-nome', v: '', ok: false, depois: null,
+  poe(n) {
+    this.v = String(n || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    document.querySelectorAll('.nomeAl').forEach(e => { e.textContent = this.v; });
+  },
+  pede(fn) {
+    if (this.ok) { fn(); return; }
+    player.pause();
+    this.depois = fn; $id('nomeCampo').value = this.v; $id('nomeAluno').classList.add('on');
+    if (matchMedia('(pointer: fine)').matches) $id('nomeCampo').focus();   // no celular o teclado só sobe quando o aluno toca no campo
+  },
+  fecha() { $id('nomeCampo').blur(); $id('nomeAluno').classList.remove('on'); this.depois = null; },
+  segue(n) {   // roda dentro do toque do aluno, para o navegador deixar o áudio tocar
+    const fn = this.depois; if (!fn) return;
+    this.poe(n); try { localStorage.setItem(this.CHAVE, this.v); } catch (_) {}
+    this.ok = true; this.fecha(); fn();
+  }
+};
+try { NOME.poe(localStorage.getItem(NOME.CHAVE)); } catch (_) {}
+$id('nomeForm').addEventListener('submit', e => { e.preventDefault(); vib18(10); NOME.segue($id('nomeCampo').value); });
+$id('nomePula').addEventListener('click', () => { vib18(10); NOME.segue(''); });
+$id('nomeAluno').addEventListener('click', e => { if (e.target === $id('nomeAluno')) NOME.fecha(); });   // tocar fora volta à capa
+$id('nomeCampo').addEventListener('keydown', e => { if (e.key === 'Escape') NOME.fecha(); });
 // Tutorial: a capa some, a câmera vai pra posição 1 e toca o dialogo0 (apresentação + tutorial)
-$id('btnTutorial').addEventListener('click', () => {
-  vib18(10);
+$id('btnTutorial').addEventListener('click', () => { vib18(10); NOME.pede(() => {
   $id('cover').classList.add('saindo');
   const s = { theta, phi, dist, t: target.clone() };
   tocarFaixa(idxFaixa('dialogo0'));
   theta = s.theta; phi = s.phi; dist = s.dist; target.copy(s.t); updateCamera();   // o tocarFaixa põe a vista padrão na hora: volta, pra câmera deslizar da capa
   irParaCamera(CAM_1, true, 1400, true);
-});
+}); });
 // Começar: a capa some, a tela continua escura e toca o dialogo_0.1 (escolher por onde começar)
-$id('btnComecar').addEventListener('click', () => {
-  vib18(10);
+$id('btnComecar').addEventListener('click', () => { vib18(10); NOME.pede(() => {
   $id('cover').classList.add('saindo');
   const s = { theta, phi, dist, t: target.clone() };
   tocarFaixa(idxFaixa('dialogo_0.1'));
   theta = s.theta; phi = s.phi; dist = s.dist; target.copy(s.t); updateCamera();   // a câmera fica onde está até a escolha
-});
+}); });
 // (v1.4.0) dialogo_0.1
 function escCapa(on) {   // a capa aparece sem os botões e sai, sempre no escuro
   const c = $id('cover'), veu = $id('veuTut');
@@ -8781,7 +8835,7 @@ $id('escBases').addEventListener('click', () => escolher('dialogo1.2_sem_introdu
 $id('escZero').addEventListener('click', () => escolher('dialogo1'));
 $id('qsSim').addEventListener('click', () => { vib18(10); tocarFaixa(idxFaixa('dialogo1.3B6A')); });   // 1.3B6: a explicação química…
 $id('qsNao').addEventListener('click', () => { vib18(10); tocarFaixa(idxFaixa('dialogo1.3B7')); });    // …ou direto pro amoníaco
-$id('homeBtn').addEventListener('click', () => { if ($id('veuD1')) $id('veuD1').classList.remove('on');
+$id('homeBtn').addEventListener('click', () => { NOME.ok = false; if ($id('veuD1')) $id('veuD1').classList.remove('on');
   player.pause(); calarAvisoAgua(); c18gAguaParar(); okEsconder();
   limparStory();
   prateleira(null);
