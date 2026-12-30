@@ -715,42 +715,27 @@ var LEGENDAS = {
     [22.56, 25.32, "Esse… hidróxido de prata."],
     [25.34, 28.2, "E esse… hidróxido de zinco."]
   ],
-  "dialogo1.9D": [
-    [0.0, 1.84, "Por enquanto tá fácil, né?"],
-    [1.84, 5.8, "Vamos pro último exemplo: Al(OH)₃."],
-    [5.91, 8.48, "Pela regra… hidróxido…"],
-    [8.48, 12.16, "de… alumínio. Hidróxido de alumínio!"],
-    [12.16, 18.06, "É isso! Ele também é usado em remédios antiácidos, assim como o leite de magnésia."],
-    [18.06, 22.0, "Tá, mas tem um tipo de base em que essa regra não basta."],
-    [22.0, 24.2, "Toque na tela aí pra gente ver."]
+  "dialogo1.9E_v2": [
+    [0.0, 3.92, "Tá, e quando o cátion tem NOX variável?"],
+    [3.92, 8.8, "Então. Quando o NOX é variável, ele forma mais de uma base, quer ver?"],
+    [8.8, 11.26, "Vamo pegar o ferro aqui, como exemplo."],
+    [11.26, 13.68, "Ele forma o Fe(OH)₂…"],
+    [13.68, 17.88, "e o Fe(OH)₃. Se a gente usar a regra de antes,"],
+    [17.88, 20.96, "as duas iam se chamar “hidróxido de ferro”."],
+    [20.96, 24.2, "E agora? Como diferenciar uma da outra?"]
   ],
-  "dialogo1.9E": [
-    [0.0, 4.84, "Muito bem… Agora vem a parte um pouco mais complicada."],
-    [5.26, 8.72, "Alguns metais podem formar mais de uma base diferente,"],
-    [8.72, 11.66, "dependendo do número de OH na fórmula."],
-    [11.66, 13.88, "Olha o caso do ferro, por exemplo."],
-    [14.11, 21.96, "Repare que o mesmo metal forma duas bases diferentes: o Fe(OH)₂ e o Fe(OH)₃!"],
-    [22.0, 27.15, "Se a gente usar a regra de antes, as duas iam se chamar “hidróxido de ferro”."],
-    [27.15, 30.36, "E agora? Como diferenciar uma da outra?"]
-  ],
-  "dialogo1.9F": [
-    [0.0, 1.96, "Bom, pra resolver esse problema,"],
-    [1.96, 6.8, "a gente vai usar de novo o número de oxidação, o NOX, do metal…"],
-    [6.8, 10.12, "Sim… aquele mesmo dos ácidos!"],
-    [10.22, 12.64, "Mas aqui é bem mais fácil, você vai ver."],
-    [12.64, 17.08, "E, como o assunto aqui não é NOX, não vamos aprofundar o conceito."],
-    [17.08, 19.92, "Vamos usar um jeito de calcular bem objetivo,"],
-    [19.92, 22.47, "só pra aprender a dar nome mesmo, tá bom?!"],
-    [22.47, 28.68, "Tá, vamos lá! Vamos começar por este exemplo aqui: o Fe(OH)₂."]
-  ],
-  "dialogo1.9G": [
-    [0.0, 5.2, "Pra calcular o NOX do metal, que aqui é o ferro, a gente usa o hidróxido."],
-    [5.2, 8.72, "E o hidróxido, o OH, tem carga −1."],
-    [8.72, 10.44, "Guarde essa informação."],
-    [10.96, 15.36, "Aqui são dois OH, ou seja, menos 1 vezes 2…"],
-    [15.36, 20.64, "dá… −2. Pronto! Agora dá pra calcular o NOX do ferro,"],
-    [20.64, 25.16, "porque a soma das cargas totais numa substância é sempre zero!"],
-    [25.47, 31.16, "Então… que número precisamos colocar aqui em cima do ferro pra que a soma dê zero?"]
+  "dialogo1.9F_v2": [
+    [0.0, 3.8, "É muito fácil. Quando o cátion tem NOX variável,"],
+    [3.8, 8.0, "basta colocar o NOX em algarismo romano ao lado da regra geral."],
+    [8.0, 10.56, "Só isso! Vamos praticar."],
+    [10.56, 13.48, "Vamo ver o Fe(OH)₂ primeiro."],
+    [13.52, 16.56, "Fica: hidróxido… de ferro…"],
+    [16.56, 18.64, "Agora, o NOX do ferro."],
+    [18.64, 21.97, "Ele é calculado pelo número de hidróxidos aqui."],
+    [21.97, 26.14, "Tem 2. Então o NOX do ferro é +2."],
+    [26.14, 29.2, "Pronto. É só colocar o 2 na frente do nome."],
+    [29.2, 32.0, "Fica: hidróxido de ferro II."],
+    [32.0, 33.16, "Tá aí!"]
   ],
   "dialogo2": [
     [0.0, 3.12, "Tá, vamo continuar aplicando nos exemplos a seguir."],
@@ -1165,16 +1150,6 @@ var LEGENDAS = {
     [13.04, 15.2, "Sem íons, sem condutibilidade!"],
     [16.15, 17.76, "Pode continuar testando aí."],
     [17.8, 20.95, "Ou, quando quiser, clique em OK pra continuar."]
-  ],
-  "dialogo1.9GR": [
-    [0.0, 5.04, "Exatamente! Pronto, você calculou o NOX do ferro: mais 2!"],
-    [5.04, 6.44, "Muito bem…"]
-  ],
-  "dialogo1.9GW": [
-    [0.0, 6.99, "Calma, vamos pensar: cada OH aqui é menos 1, e são dois, então dá menos 2."],
-    [6.99, 10.69, "Pra soma dar zero, o ferro só pode ser mais 2."],
-    [10.69, 14.4, "Vamos conferir: mais 2 com menos 2 dá zero."],
-    [14.4, 18.28, "Então tá certo: o NOX do ferro é mais 2."]
   ],
   "dialogo1.9H": [
     [0.0, 4.24, "Com o NOX calculado, tem dois jeitos de dar nome à base."],
