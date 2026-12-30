@@ -1692,7 +1692,7 @@
     opacity: 0; pointer-events: none; transition: opacity .5s ease;
   }
   #c19bOxi.show { opacity: 1; }
-  /* ---- NOX variável (1.9E ao 3HW): fórmula com as cargas, tabela, peças do nome e os dois nomes ---- */
+  /* ---- NOX variável (1.9E ao 1.9F3): fórmula com as cargas, tabela, peças do nome e os dois nomes ---- */
   #nv { position: fixed; inset: 0; z-index: 43; pointer-events: none; text-align: center; color: #fff; font-family: system-ui, sans-serif; text-shadow: 0 2px 8px rgba(0, 0, 0, .55); overflow: hidden; }
   #nv .gr { transition: transform .4s cubic-bezier(.2, .9, .3, 1.5), color .3s ease; display: inline-block; transform-origin: center; }
   #nv .gr.grande { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); }
@@ -1729,6 +1729,18 @@
   @keyframes nvLento { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); filter: drop-shadow(0 0 7px #ffd93b); } }
   @keyframes nvPulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); color: #fff6b8; text-shadow: var(--luz); } }
   #nvF .cg.inc.pulsa { animation-name: nvLento; }   /* a caixa vazia: só a borda brilha, a resposta não aparece */
+  /* 1.9F3: o sistema tradicional (tudo com o lugar reservado: nada se mexe quando uma parte entra) */
+  #nvTrad { position: absolute; top: 25.5%; left: 0; right: 0; display: none; font-weight: 800; } #nvTrad.show { display: block; }
+  #nvTrad .v { opacity: 0; transition: opacity .45s ease, transform .4s cubic-bezier(.2, .9, .3, 1.5), color .3s ease; } #nvTrad .v.on { opacity: 1; }
+  #nvTrad .oso { color: #6fb7ff; } #nvTrad .ico { color: #ff5c93; }
+  #nvTt { font-weight: 900; font-size: clamp(20px, 5.6vw, 32px); color: #ffd21e; margin-bottom: .45em; }
+  #nvTrad .rg { display: inline-grid; grid-template-columns: auto auto; gap: .25em .7em; text-align: left; font-size: clamp(18px, 5.2vw, 28px); line-height: 1.2; }
+  #nvTrad .rg .gr.grande.oso { color: #a9d5ff; } #nvTrad .rg .gr.grande.ico { color: #ff9dbd; }
+  #nvTrad .ba { margin-top: clamp(38px, 10.5vw, 46px); }
+  #nvTrad .fo { font-family: "Cambria Math", Georgia, serif; font-size: clamp(33px, 9.75vw, 52px); line-height: 1.1; white-space: nowrap; } #nvTrad .fo sub { font-size: .5em; }
+  #nvTrad .fe { position: relative; display: inline-block; }
+  #nvTrad .cg { position: absolute; left: 50%; bottom: 92%; translate: -50% 0; font: 800 clamp(17px, 4.8vw, 24px)/1.1 system-ui, sans-serif; color: #ffd21e; }
+  #nvTrad .nm { min-height: 1.25em; font-size: clamp(21px, 6vw, 34px); line-height: 1.25; white-space: nowrap; }
   #nvAt { position: absolute; top: calc(29% + clamp(80px, 23vw, 125px)); left: 0; right: 0; padding: 0 14px; font-weight: 700; font-size: clamp(16px, 4.6vw, 25px); color: #ffd21e; transition: opacity .5s ease; }
   #nvTab { position: absolute; top: calc(29% + clamp(80px, 23vw, 100px)); left: 50%; translate: -50% 0; display: grid; grid-template-columns: auto auto auto auto; border-radius: 14px; padding: 6px 8px; opacity: 0; transform: translateX(-110vw); transition: opacity .3s ease, left .6s ease, transform .9s cubic-bezier(.2, .9, .3, 1.1);
     background: linear-gradient(180deg, rgba(23, 15, 19, .82), rgba(13, 9, 11, .78)); border: 1px solid rgba(247, 217, 232, .16); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
@@ -1753,6 +1765,7 @@
   @media (min-aspect-ratio: 1/1) {   /* PC: a tela é baixa, então a tabela fica à esquerda e o nome à direita */
     #nvTab, #nvPecas, #nvAt { top: calc(24% + 118px); } #nvEx, #nvLista { top: calc(24% + 28px); }
     #nvNome { top: calc(24% + 185px); }
+    #nvTrad { top: calc(24% + 14px); } #nvTrad .ba { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 36px; } #nvTrad .nm { width: 9.4em; text-align: left; }
     #nv.com-tab #nvPecas, #nv.com-tab #nvNome { left: 58%; right: 4%; top: calc(24% + 160px); } #nv.com-tab #nvNome { top: calc(24% + 190px); }
     #nv.com-tab.lado #nvTab { left: 36%; }
   }
@@ -2297,37 +2310,6 @@
   #qzFim .qfSec { color: #ff5db1; background: transparent; border-color: rgba(255, 93, 177, .55); }
   #qzFim .qfSec:hover { background: rgba(255, 93, 177, .12); }
   #qzFim.show .qfCard { animation: quizPop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
-  /* (v1.490) revisão da tabela de NOX: régua 0..+7 com duas bolinhas arrastáveis */
-  #tnox { position: fixed; left: 50%; top: 40%; width: min(86vw, 560px); height: 120px; transform: translate(-50%, -50%); z-index: 44;
-    opacity: 0; pointer-events: none; transition: opacity .5s ease; font-family: system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
-  #tnox.show { opacity: 1; }
-  #tnox.ativo { pointer-events: auto; }
-  #tnTit { position: absolute; left: -4vw; right: -4vw; bottom: 100%; margin-bottom: 14px; text-align: center; font-weight: 800; font-size: clamp(18px, 5vw, 26px); line-height: 1.25; color: #ffd21e; text-shadow: 0 2px 8px rgba(0,0,0,.55); }
-  #tnTit.perg { color: #fbe4f0; font-size: clamp(18px, 4.8vw, 25px); }   /* (v1.491) a pergunta de cada passo, acima da régua */
-  #tnTit.troca { animation: tnTitIn .45s ease; }
-  @keyframes tnTitIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  #tnTrilho { position: absolute; left: 0; right: 0; top: 70px; height: 6px; border-radius: 3px; background: rgba(247, 217, 232, .35); }
-  .tnTick { position: absolute; top: 62px; width: 2px; height: 22px; margin-left: -1px; background: rgba(247, 217, 232, .55); border-radius: 1px; }
-  .tnLab { position: absolute; top: 90px; transform: translateX(-50%); font-weight: 800; font-size: clamp(14px, 3.8vw, 19px); color: #f7d9e8; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-  .tnBola { position: absolute; top: 73px; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; cursor: grab; touch-action: none;
-    background: radial-gradient(circle at 35% 30%, #ffffff, #b9c4b9 45%, #6f7a6f); box-shadow: 0 3px 10px rgba(0,0,0,.55);
-    transition: left .35s cubic-bezier(.2,.9,.3,1.2), background .3s ease, box-shadow .3s ease, opacity .4s ease; display: none; }
-  .tnBola.on { display: block; animation: tnBolaIn .45s cubic-bezier(.2,.9,.3,1.4); }
-  @keyframes tnBolaIn { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
-  .tnBola.travada { cursor: not-allowed; outline: 3px solid rgba(255, 255, 255, .55); outline-offset: 3px; }   /* (v1.493) fixa no +1 */
-  .tnBola.arrastando { transition: background .3s ease, box-shadow .3s ease; cursor: grabbing; }
-  .tnBola.baixo { background: radial-gradient(circle at 35% 30%, #e3f1ff, #6fb7ff 45%, #2d6fb0); box-shadow: 0 0 16px rgba(111,183,255,.75), 0 3px 10px rgba(0,0,0,.5); }
-  .tnBola.alto  { background: radial-gradient(circle at 35% 30%, #ffd9e6, #ff5c93 45%, #a3144a); box-shadow: 0 0 16px rgba(255,92,147,.75), 0 3px 10px rgba(0,0,0,.5); }
-  .tnBola .tnV { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); font-weight: 900; font-size: clamp(20px, 5.4vw, 28px); color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7); white-space: nowrap; }
-  .tnBola.baixo .tnV { color: #6fb7ff; } .tnBola.alto .tnV { color: #ff5c93; }
-  #tnConf { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translateX(-50%) scale(.9); z-index: 60; opacity: 0; pointer-events: none;
-    font: 800 clamp(16px, 4.4vw, 20px) system-ui, sans-serif; color: #180810; border: none; border-radius: 999px; padding: .65em 1.8em; cursor: pointer;
-    background: linear-gradient(145deg, #fd7fc0, #ff0787); box-shadow: 0 6px 18px rgba(231, 75, 156, .45); transition: opacity .3s ease, transform .3s ease; }
-  #tnConf.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1); }
-  #tnConf:active { transform: translateX(-50%) scale(.94); }
-  #tnOpcoes { flex-wrap: wrap; justify-content: center; width: max-content; max-width: 94vw;
-    bottom: calc(84px + 12.7vh + env(safe-area-inset-bottom)); transform: translateX(calc(-50% - 0.4vw)); }   /* (v1.497) ← 0,4% e ↑ 12,7% da tela */
-  #tnOpcoes .nom-opt { font-size: clamp(17px, 4.8vw, 25px); padding: 10px 20px; }
   /* (v1.488) card de nota do Quiz 5 (mesmo visual do qzFim) */
   #q5Fim { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: radial-gradient(circle at 50% 40%, rgba(18, 6, 12, .82), rgba(9, 3, 6, .95)); }
   #q5Fim.show { opacity: 1; pointer-events: auto; }
@@ -2840,7 +2822,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.45.5</div>
+<div id="versao">v1.46.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3093,13 +3075,17 @@
 </div>
 <!-- "b) Bases de NOX variável" (posição 1, dialogo1.9E) — mesmo estilo/posição do "a)"; fora do #cena19 pra não ser arrastado na transição -->
 <div id="c19bOxi">b) Bases de NOX variável</div>
-<!-- NOX variável (1.9E ao 3HW): uma cena só, com o exemplo da vez (NV no JS) -->
+<!-- NOX variável (1.9E ao 1.9F3): uma cena só, com o exemplo da vez (NV no JS) -->
 <div id="nv" aria-hidden="true">
   <div id="nvLista"><div class="t">Bases do ferro</div>
     <div class="li"><div class="fo gr" id="nvL0"><span class="gr" id="nvLm0">Fe</span>(OH)<sub>2</sub></div><div class="no">hidróxido de ferro <b>?</b></div></div>
     <div class="li"><div class="fo gr" id="nvL1"><span class="gr" id="nvLm1">Fe</span>(OH)<sub>3</sub></div><div class="no">hidróxido de ferro <b>?</b></div></div></div>
   <div id="nvEx"><div id="nvF"><span class="nvc"><span class="cg" id="nvRot">carga total</span><span class="cg gr" id="nvOx"></span><span class="gr" id="nvM">Fe</span></span><span class="nvc"><span class="cg gr" id="nvOt"></span><span class="gr" id="nvO"></span><span class="cg gr" id="nvO1">−1</span><span class="cg gr" id="nvEq">= 0</span></span></div></div>
   <div id="nvRegra"><span>Hidróxido + de + nome do cátion</span> <span class="gr" id="nvRg">+ NOX em algarismo romano</span></div>
+  <div id="nvTrad"><div class="v" id="nvTt">Sistema tradicional</div>
+    <div class="rg"><span class="v gr" id="nvTa0">menor NOX</span><span class="v gr oso" id="nvTb0">→ OSO</span><span class="v gr" id="nvTa1">maior NOX</span><span class="v gr ico" id="nvTb1">→ ICO</span></div>
+    <div class="ba"><div class="v fo" id="nvTf0"><span class="fe">Fe<span class="v gr cg" id="nvTc0">+2</span></span>(OH)<sub>2</sub></div><div class="nm"><span id="nvTn0"></span><span class="oso" id="nvTo0"></span></div></div>
+    <div class="ba"><div class="v fo" id="nvTf1"><span class="fe">Fe<span class="v gr cg" id="nvTc1">+3</span></span>(OH)<sub>3</sub></div><div class="nm"><span id="nvTn1"></span><span class="ico" id="nvTo1"></span></div></div></div>
   <div id="nvAt"></div>
   <div id="nvTab"></div>
   <div id="nvPecas"></div>
@@ -3202,11 +3188,6 @@
   </div>
   <button id="qzConfirmar" class="qf-conf">Confirmar</button>
 </div>
-<!-- (v1.490) revisão da tabela de NOX: régua 0..+7 + duas bolinhas (montadas por JS) -->
-<div id="tnox" aria-hidden="true"><div id="tnTit">Tabela de NOX</div><div id="tnTrilho"></div>
-  <div class="tnBola" id="tnA"><span class="tnV"></span></div><div class="tnBola" id="tnB"><span class="tnV"></span></div></div>
-<button id="tnConf">Confirmar</button>
-<div id="tnOpcoes" class="nomOpcoes"><button class="nom-opt" data-i="0"></button><button class="nom-opt" data-i="1"></button><button class="nom-opt" data-i="2"></button></div>
 <div id="q5Fim">   <!-- (v1.488) fim do Quiz 5: nota + áudio de retorno -->
   <div class="qfCard">
     <div class="qfTit">Fim do quiz!</div>
@@ -7010,57 +6991,7 @@ const FAIXAS = [
   { id: 'dialogo1.9E', arquivo: 'audios/dialogo1.9E_v5.mp3', titulo: 'Diálogo 1.9E — as duas bases do ferro', toque: true },
   { id: 'dialogo1.9F', arquivo: 'audios/dialogo1.9F_v5.mp3', titulo: 'Diálogo 1.9F — NOX em algarismo romano: Fe(OH)₂', toque: true },
   { id: 'dialogo1.9F2', arquivo: 'audios/dialogo1.9F2_v2.mp3', titulo: 'Diálogo 1.9F2 — o nome do Fe(OH)₃', toque: true },
-  { id: 'dialogo1.9H', arquivo: 'audios/dialogo1.9H.mp3', titulo: 'Diálogo 1.9H — os dois jeitos de dar nome', toque: true },
-  { id: 'dialogo1.9H1', arquivo: 'audios/dialogo1.9H1.mp3', titulo: 'Diálogo 1.9H1 — menor ou maior?' },
-  { id: 'dialogo1.9H1R', arquivo: 'audios/dialogo1.9H1R.mp3', titulo: 'Diálogo 1.9H1R — acerto' },
-  { id: 'dialogo1.9H1W', arquivo: 'audios/dialogo1.9H1W.mp3', titulo: 'Diálogo 1.9H1W — erro' },
-  { id: 'dialogo1.9H2', arquivo: 'audios/dialogo1.9H2.mp3', titulo: 'Diálogo 1.9H2 — algarismo romano' },
-  { id: 'dialogo1.9H2R', arquivo: 'audios/dialogo1.9H2R.mp3', titulo: 'Diálogo 1.9H2R — acerto' },
-  { id: 'dialogo1.9H2W', arquivo: 'audios/dialogo1.9H2W.mp3', titulo: 'Diálogo 1.9H2W — erro' },
-  { id: 'dialogo1.9H3', arquivo: 'audios/dialogo1.9H3.mp3', titulo: 'Diálogo 1.9H3 — hidróxido ferroso' },
-  // (v1.490) revisão da tabela de NOX com duas bolinhas arrastáveis (entre o Fe(OH)₂ e o Fe(OH)₃)
-  { id: 'dialogo1.9T0', arquivo: 'audios/dialogo1.9T0_v2.mp3', titulo: 'Diálogo 1.9T0 — revisão da tabela de NOX', toque: true },
-  { id: 'dialogo1.9T1', arquivo: 'audios/dialogo1.9T1.mp3', titulo: 'Diálogo 1.9T1 — os dois NOX do ferro' },
-  { id: 'dialogo1.9T1W', arquivo: 'audios/dialogo1.9T1W_v2.mp3', titulo: 'Diálogo 1.9T1W — dica', semPlay: true },
-  { id: 'dialogo1.9T2', arquivo: 'audios/dialogo1.9T2_v2.mp3', titulo: 'Diálogo 1.9T2 — OSO do ferro' },
-  { id: 'dialogo1.9T2W', arquivo: 'audios/dialogo1.9T2W_v2.mp3', titulo: 'Diálogo 1.9T2W — dica', semPlay: true },
-  { id: 'dialogo1.9T3', arquivo: 'audios/dialogo1.9T3.mp3', titulo: 'Diálogo 1.9T3 — os dois NOX do cobre' },
-  { id: 'dialogo1.9T3W', arquivo: 'audios/dialogo1.9T3W_v2.mp3', titulo: 'Diálogo 1.9T3W — dica', semPlay: true },
-  { id: 'dialogo1.9T3R', arquivo: 'audios/dialogo1.9T3R_v2.mp3', titulo: 'Diálogo 1.9T3R — terminação do cobre +1' },
-  { id: 'dialogo1.9T3RW', arquivo: 'audios/dialogo1.9T3RW_v2.mp3', titulo: 'Diálogo 1.9T3RW — dica', semPlay: true },
-  { id: 'dialogo1.9T4', arquivo: 'audios/dialogo1.9T4_v2.mp3', titulo: 'Diálogo 1.9T4 — ICO do estanho' },
-  { id: 'dialogo1.9T4W', arquivo: 'audios/dialogo1.9T4W_v2.mp3', titulo: 'Diálogo 1.9T4W — dica', semPlay: true },
-  { id: 'dialogo1.9T4R', arquivo: 'audios/dialogo1.9T4R_v2.mp3', titulo: 'Diálogo 1.9T4R — nome do estanho +4' },
-  { id: 'dialogo1.9T4RW', arquivo: 'audios/dialogo1.9T4RW_v2.mp3', titulo: 'Diálogo 1.9T4RW — dica', semPlay: true },
-  { id: 'dialogo1.9T5', arquivo: 'audios/dialogo1.9T5_v2.mp3', titulo: 'Diálogo 1.9T5 — maior NOX do chumbo' },
-  { id: 'dialogo1.9T5W', arquivo: 'audios/dialogo1.9T5W_v2.mp3', titulo: 'Diálogo 1.9T5W — dica', semPlay: true },
-  { id: 'dialogo1.9T5R', arquivo: 'audios/dialogo1.9T5R_v2.mp3', titulo: 'Diálogo 1.9T5R — nome do chumbo +4' },
-  { id: 'dialogo1.9T5RW', arquivo: 'audios/dialogo1.9T5RW_v2.mp3', titulo: 'Diálogo 1.9T5RW — dica', semPlay: true },
-  { id: 'dialogo1.9T6', arquivo: 'audios/dialogo1.9T6_v2.mp3', titulo: 'Diálogo 1.9T6 — os dois NOX do ouro' },
-  { id: 'dialogo1.9T6W', arquivo: 'audios/dialogo1.9T6W_v2.mp3', titulo: 'Diálogo 1.9T6W — dica', semPlay: true },
-  { id: 'dialogo1.9T7', arquivo: 'audios/dialogo1.9T7_v2.mp3', titulo: 'Diálogo 1.9T7 — fim da revisão', toque: true },
-  { id: 'dialogo3', arquivo: 'audios/dialogo3.mp3', titulo: 'Diálogo 3 — CuOH e o atalho', toque: true },
-  { id: 'dialogo3N', arquivo: 'audios/dialogo3N_v2.mp3', titulo: 'Diálogo 3N — NOX do cobre pelo atalho', toque: true },
-  { id: 'dialogo3A', arquivo: 'audios/dialogo3A.mp3', titulo: 'Diálogo 3A — menor ou maior?' },
-  { id: 'dialogo3AR', arquivo: 'audios/dialogo3AR.mp3', titulo: 'Diálogo 3AR — acerto' },
-  { id: 'dialogo3AW', arquivo: 'audios/dialogo3AW.mp3', titulo: 'Diálogo 3AW — erro' },
-  { id: 'dialogo3B', arquivo: 'audios/dialogo3B.mp3', titulo: 'Diálogo 3B — português ou latim?' },
-  { id: 'dialogo3BR', arquivo: 'audios/dialogo3BR.mp3', titulo: 'Diálogo 3BR — acerto: hidróxido cuproso' },
-  { id: 'dialogo3BW', arquivo: 'audios/dialogo3BW.mp3', titulo: 'Diálogo 3BW — erro' },
-  { id: 'dialogo3C', arquivo: 'audios/dialogo3C.mp3', titulo: 'Diálogo 3C — Sn(OH)₄', toque: true },
-  { id: 'dialogo3D', arquivo: 'audios/dialogo3D_v2.mp3', titulo: 'Diálogo 3D — menor ou maior?' },
-  { id: 'dialogo3DR', arquivo: 'audios/dialogo3DR_v2.mp3', titulo: 'Diálogo 3DR — acerto' },
-  { id: 'dialogo3DW', arquivo: 'audios/dialogo3DW_v2.mp3', titulo: 'Diálogo 3DW — erro' },
-  { id: 'dialogo3E', arquivo: 'audios/dialogo3E_v2.mp3', titulo: 'Diálogo 3E — estanho em latim' },
-  { id: 'dialogo3ER', arquivo: 'audios/dialogo3ER_v2.mp3', titulo: 'Diálogo 3ER — acerto: hidróxido estânico' },
-  { id: 'dialogo3EW', arquivo: 'audios/dialogo3EW_v2.mp3', titulo: 'Diálogo 3EW — erro' },
-  { id: 'dialogo3F', arquivo: 'audios/dialogo3F_v2.mp3', titulo: 'Diálogo 3F — Pb(OH)₂', toque: true },
-  { id: 'dialogo3G', arquivo: 'audios/dialogo3G_v2.mp3', titulo: 'Diálogo 3G — menor ou maior?' },
-  { id: 'dialogo3GR', arquivo: 'audios/dialogo3GR_v2.mp3', titulo: 'Diálogo 3GR — acerto' },
-  { id: 'dialogo3GW', arquivo: 'audios/dialogo3GW_v2.mp3', titulo: 'Diálogo 3GW — erro' },
-  { id: 'dialogo3H', arquivo: 'audios/dialogo3H_v2.mp3', titulo: 'Diálogo 3H — chumbo em latim' },
-  { id: 'dialogo3HR', arquivo: 'audios/dialogo3HR_v2.mp3', titulo: 'Diálogo 3HR — acerto: hidróxido plumboso' },
-  { id: 'dialogo3HW', arquivo: 'audios/dialogo3HW_v2.mp3', titulo: 'Diálogo 3HW — erro' },
+  { id: 'dialogo1.9F3', arquivo: 'audios/dialogo1.9F3.mp3', titulo: 'Diálogo 1.9F3 — o sistema tradicional (OSO e ICO)', toque: true },
   { id: 'dialogo4', arquivo: 'audios/dialogo4.mp3', titulo: 'Diálogo 4 — metais de NOX fixo', toque: true },
   { id: 'dialogo4.1', arquivo: 'audios/dialogo4.1_v2.mp3', titulo: 'Diálogo 4.1 — encerramento' },
   { id: 'quiz5-1',       arquivo: 'audios/quiz5-1.mp3',       titulo: 'Quiz 5 — Questão 1 (nome, NOX fixo)' },
@@ -8039,128 +7970,36 @@ const EVENTOS = {
     { t: 17.53, fn: () => nvNomePulsa('nvN2') },          // "Hidróxido de ferro III!"
     { t: 19.29,  fn: nvFesta },
   ]),
-  'dialogo1.9H':  () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('fe2', { ox: true }) },
-    { t: 17.4,  fn: () => nvOficial(17.4, 19.6) },        // "hidróxido de ferro… II"
-    { t: 22.4,  fn: () => nvNomePulsa('nvN2') },          // "dois"
-    { t: 25.04, fn: nvNomeLimpar },                       // "tradicional"
-    { t: 31.4,  fn: () => nvTabela(true, false) },        // "Olha a tabela aqui"
-    { t: 35.64, fn: () => nvBig('nvFe0') },               // "menor"
-    { t: 38.2,  fn: () => { nvMostra('nvOso'); nvBig('nvOso'); } },    // "OSO"
-    { t: 40.72, fn: () => nvBig('nvFe1') },               // "maior"
-    { t: 42.4,  fn: () => { nvMostra('nvIco'); nvBig('nvIco'); } },    // "ICO"
-    { t: 43.9,  fn: () => nvBig(null) },
-    { t: 46.16, fn: nvLatim },                            // "nome em latim"
-    { t: 50.56, fn: () => nvBig('nvCuL') },
-    { t: 52.48, fn: () => nvBig('nvSnL') },
-    { t: 54.48, fn: () => nvBig('nvPbL') },
-    { t: 56.4,  fn: () => nvBig('nvAuL') },
-    { t: 57.6,  fn: () => nvBig(null) },
+  // o sistema tradicional: OSO (menor NOX) e ICO (maior NOX), com as duas bases do ferro uma embaixo da outra
+  'dialogo1.9F3': () => rodarStory([
+    { t: 0.0,   fn: () => { if ($id('nvTrad').classList.contains('show')) nvReset(); $id('c19bOxi').classList.add('show'); } },
+    { t: 4.56,  fn: nvTradAbre },                          // "existe um outro sistema": o Fe(OH)₃ sai
+    { t: 7.04,  fn: () => nvTv('nvTt') },                  // "o tradicional"
+    { t: 17.08, fn: () => { nvTv('nvTa0'); nvBig('nvTa0'); } },        // "o menor NOX"
+    { t: 19.68, fn: () => { nvTv('nvTb0'); nvBig('nvTb0'); } },        // "OSO"
+    { t: 21.0,  fn: () => nvBig(null) },
+    { t: 22.4,  fn: () => { nvTv('nvTa1'); nvBig('nvTa1'); } },        // "o maior NOX"
+    { t: 25.12, fn: () => { nvTv('nvTb1'); nvBig('nvTb1'); } },        // "ICO"
+    { t: 26.55, fn: () => { nvBig(null); falaEspera(250); } },         // "É isso!": completa a pausa de 1 s
+    { t: 27.92, fn: () => nvTv('nvTf0', 'nvTf1') },        // "nas bases do ferro aqui"
+    { t: 31.44, fn: () => { nvTv('nvTc0'); nvBig('nvTc0'); } },        // "mais dois"
+    { t: 33.12, fn: () => { nvTv('nvTc1'); nvBig('nvTc1'); } },        // "mais três"
+    { t: 34.2,  fn: () => nvBig(null) },
+    { t: 36.48, fn: () => c19Digitar('nvTn0', 'Hidróxido ferr', 36.48, 37.6) },
+    { t: 37.6,  fn: () => c19Digitar('nvTo0', 'oso', 37.6, 38.0) },
+    { t: 38.4,  fn: () => nvBig('nvTc0') },                // "já que mais dois…"
+    { t: 39.32, fn: () => nvBig('nvTa0') },                // "…é o menor NOX"
+    { t: 40.5,  fn: () => nvBig(null) },
+    { t: 41.68, fn: () => c19Digitar('nvTn1', 'Hidróxido férr', 41.68, 42.88) },
+    { t: 42.88, fn: () => c19Digitar('nvTo1', 'ico', 42.88, 43.28) },
+    { t: 43.64, fn: () => nvBig('nvTc1') },                // "já que mais três…"
+    { t: 44.64, fn: () => nvBig('nvTa1') },                // "…é o maior NOX"
+    { t: 45.7,  fn: () => nvBig(null) },
+    { t: 46.25, fn: () => { nvFesta(); falaEspera(2000); } },          // "Pronto!"
+    { t: 50.24, fn: () => nvBig('nvTa0') },                // "qual é o menor"
+    { t: 51.44, fn: () => nvBig('nvTa1') },                // "e qual é o maior"
+    { t: 52.8,  fn: () => nvBig(null) },
   ]),
-  'dialogo1.9H1': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('fe2', { ox: true, tab: true }) },
-    { t: 4.16,  fn: nvOxLento },                          // "é +2" -> pulsa até a resposta
-  ]),
-  'dialogo1.9H1R': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('fe2', { ox: true, tab: true }) },
-    { t: 1.04,  fn: () => nvBig('nvFe0') },
-    { t: 4.4,   fn: () => { nvBig('nvOso'); nvPecaTerm(); } },
-  ]),
-  'dialogo1.9H1W': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('fe2', { ox: true, tab: true }) },
-    { t: 3.36,  fn: () => nvBig('nvFe0') },
-    { t: 4.4,   fn: () => nvBig('nvFe1') },
-    { t: 5.68,  fn: () => nvBig('nvFe0') },               // "O +2 é o menor"
-    { t: 9.6,   fn: () => { nvBig('nvOso'); nvPecaTerm(); } },
-  ]),
-  'dialogo1.9H2': () => rodarStory([{ t: 0.0, fn: () => nvBase('fe2', { ox: true, tab: true, pecas: ['term'] }) }]),
-  'dialogo1.9H2R': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('fe2', { ox: true, tab: true, pecas: ['term'] }) },
-    { t: 1.68,  fn: () => nvPulsa('nvOx') },
-    { t: 3.44,  fn: () => nvPeca('II', 'rom') },
-  ]),
-  'dialogo1.9H2W': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('fe2', { ox: true, tab: true, pecas: ['term'] }) },
-    { t: 5.2,   fn: () => nvPulsa('nvOx') },
-    { t: 6.88,  fn: () => nvPeca('II', 'rom') },
-  ]),
-  'dialogo1.9H3': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('fe2', { ox: true, tab: true, pecas: ['term', 'rom'] }) },
-    { t: 5.56,  fn: () => nvDig('nvA', 'Hidróxido', 5.56, 6.5) },
-    { t: 6.72,  fn: () => nvDig('nvR', 'ferro', 6.72, 7.3) },
-    { t: 8.48,  fn: () => nvDig('nvT', 'oso', 8.48, 9.0) },
-    { t: 10.08, fn: nvNomeJunto },                        // "ferroso!"
-    { t: 12.72, fn: () => nvOficial(12.72, 14.5) },
-    { t: 15.12, fn: nvFesta },
-  ]),
-  // (v1.490) revisão da tabela de NOX (bolinhas)
-  'dialogo1.9T0': () => rodarStory([
-    { t: 0.0,   fn: tnInicio },
-    { t: 2.8,   fn: tnMostrarTabela },                    // "tabela de NOX"
-    { t: 8.88,  fn: () => tnMostrar(true) },              // "duas bolinhas"
-    { t: 12.76, fn: tnDemo },                             // "assim:"
-  ]),
-  'dialogo1.9T1': () => rodarStory([
-    { t: 0.0,   fn: () => tnPasso(1) },
-    { t: 2.23,  fn: () => { tnTitulo('', true); c19Digitar('tnTit', TN_PASSOS[1].pergDig, 2.23, 5.0); } },
-  ]),
-  'dialogo1.9T2': () => rodarStory([{ t: 0.0, fn: () => tnPasso(2) }]),
-  'dialogo1.9T3': () => rodarStory([
-    { t: 0.0,   fn: () => tnPasso(3) },
-    { t: 0.0,   fn: () => { tnTitulo('', true); c19Digitar('tnTit', TN_PASSOS[3].pergDig, 0.3, 4.25); } },
-  ]),
-  'dialogo1.9T4': () => rodarStory([{ t: 0.0, fn: () => tnPasso(4) }]),
-  'dialogo1.9T5': () => rodarStory([{ t: 0.0, fn: () => tnPasso(5) }]),
-  'dialogo1.9T6': () => rodarStory([{ t: 0.0, fn: () => tnPasso(6) }]),
-  'dialogo3': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('cu1') },
-    { t: 6.16,  fn: () => nvBig('nvM') },
-    { t: 7.3,   fn: () => nvBig(null) },
-    { t: 17.64, fn: () => c19Digitar('nvAt', NV_ATALHO, 17.64, 21.2) },
-  ]),
-  'dialogo3N': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('cu1', { at: true }) },
-    { t: 0.96,  fn: () => nvBig('nvN') },                 // "1 OH"
-    { t: 4.56,  fn: () => { nvBig(null); nvOx(true); nvPulsa('nvOx'); } },
-    { t: 9.64,  fn: () => $id('nvAt').style.opacity = '0' },
-  ]),
-  'dialogo3A': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('cu1', { ox: true }) },
-    { t: 1.36,  fn: nvOxLento },
-  ]),
-  'dialogo3AR': () => rodarStory([{ t: 0.0, fn: () => nvBase('cu1', { ox: true }) }, { t: 5.0, fn: () => nvPecaTerm() }]),
-  'dialogo3AW': () => rodarStory([{ t: 0.0, fn: () => nvBase('cu1', { ox: true }) }, { t: 5.2, fn: () => nvPulsa('nvOx') }, { t: 9.0, fn: () => nvPecaTerm() }]),
-  'dialogo3B':  () => rodarStory([{ t: 0.0, fn: () => nvBase('cu1', { ox: true, pecas: ['term'] }) }]),
-  'dialogo3BR': () => nvNomear('cu1', { lat: 2.0, A: [10.84, 11.8], R: [12.2, 12.9], T: [13.04, 13.6], junto: 14.64, festa: 15.44, of: [17.88, 19.4], depois: [[21.84, () => nvNomePulsa('nvN2')]] }),
-  'dialogo3BW': () => nvNomear('cu1', { lat: 4.8, A: [13.72, 14.7], R: [15.08, 15.8], T: [16.08, 16.5], junto: 17.52, festa: 18.4, of: [21.0, 22.6] }),
-  // Sn(OH)₄
-  'dialogo3C': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('sn4') },
-    { t: 5.92,  fn: () => c19Digitar('nvAt', NV_ATALHO, 5.92, 7.6) },   // "o atalho do NOX"
-    { t: 9.84,  fn: () => nvBig('nvN') },                 // "4 OH"
-    { t: 13.04, fn: () => { nvBig(null); nvOx(true); nvPulsa('nvOx'); } },
-    { t: 15.92, fn: () => $id('nvAt').style.opacity = '0' },
-  ]),
-  'dialogo3D':  () => rodarStory([{ t: 0.0, fn: () => nvBase('sn4', { ox: true }) }, { t: 1.4, fn: nvOxLento }]),
-  'dialogo3DR': () => rodarStory([{ t: 0.0, fn: () => nvBase('sn4', { ox: true }) }, { t: 4.0, fn: () => nvPecaTerm() }]),
-  'dialogo3DW': () => rodarStory([{ t: 0.0, fn: () => nvBase('sn4', { ox: true }) }, { t: 5.28, fn: () => nvPulsa('nvOx') }, { t: 9.3, fn: () => nvPecaTerm() }]),
-  'dialogo3E':  () => rodarStory([{ t: 0.0, fn: () => nvBase('sn4', { ox: true, pecas: ['term'] }) }]),
-  'dialogo3ER': () => nvNomear('sn4', { lat: 0.9, A: [10.24, 11.4], R: [11.76, 12.7], T: [12.96, 13.4], junto: 14.24, of: [15.44, 17.0], festa: 17.24 }),
-  'dialogo3EW': () => nvNomear('sn4', { lat: 3.3, simb: [5.9, 7.5], A: [15.68, 16.7], R: [17.0, 17.8], T: [18.04, 18.5], junto: 19.48, of: [20.72, 22.3], festa: 22.52 }),
-  // Pb(OH)₂
-  'dialogo3F': () => rodarStory([
-    { t: 0.0,   fn: () => nvBase('pb2') },
-    { t: 6.4,   fn: () => c19Digitar('nvAt', NV_ATALHO, 6.4, 7.9) },
-    { t: 8.96,  fn: () => nvBig('nvN') },                 // "2 OH"
-    { t: 12.16, fn: () => { nvBig(null); nvOx(true); nvPulsa('nvOx'); } },
-    { t: 15.2,  fn: () => $id('nvAt').style.opacity = '0' },
-  ]),
-  'dialogo3G':  () => rodarStory([{ t: 0.0, fn: () => nvBase('pb2', { ox: true }) }, { t: 1.4, fn: nvOxLento }]),
-  'dialogo3GR': () => rodarStory([{ t: 0.0, fn: () => nvBase('pb2', { ox: true }) }, { t: 3.0, fn: () => nvPecaTerm() }]),
-  'dialogo3GW': () => rodarStory([{ t: 0.0, fn: () => nvBase('pb2', { ox: true }) }, { t: 5.2, fn: () => nvPulsa('nvOx') }, { t: 9.1, fn: () => nvPecaTerm() }]),
-  'dialogo3H':  () => rodarStory([{ t: 0.0, fn: () => nvBase('pb2', { ox: true, pecas: ['term'] }) }]),
-  'dialogo3HR': () => nvNomear('pb2', { lat: 0.8, simb: [3.1, 4.4], A: [12.08, 13.1], R: [13.36, 14.2], T: [14.48, 14.9], junto: 15.84, of: [17.12, 18.7], festa: 18.88 }),
-  'dialogo3HW': () => nvNomear('pb2', { lat: 3.1, simb: [5.7, 7.0], A: [14.8, 15.8], R: [16.08, 16.9], T: [17.2, 17.6], junto: 18.64, of: [20.0, 21.5], festa: 21.76 }),
   // dialogo4: os metais de NOX fixo (frascos com a regra à direita); termina em "Toque na tela" -> 4.1
   'dialogo4': () => rodarStory([
     { t: 0.0,   fn: exc4Reset },
@@ -8593,9 +8432,6 @@ function tocarFaixa(i) {
   const f = FAIXAS[i];
   if (f.id !== 'dialogo4' && typeof exc4Some === 'function') exc4Some();
   if (!/^quiz5-/.test(f.id) && typeof esconderQuiz5 === 'function') esconderQuiz5();
-  if (/^dialogo1\.9T/.test(f.id)) { nvReset(); $id('c19bOxi').classList.remove('show'); }   // a régua entra com a tela limpa
-  if (!/^dialogo1\.9T/.test(f.id) && typeof tnEsconder === 'function') tnEsconder(false, f.id);   // (v1.490)
-  if (/^dialogo1\.9T/.test(f.id) && typeof tnDemoParar === 'function' && f.id !== 'dialogo1.9T0') tnDemoParar();   // (v1.488) sair do Quiz 5 (ou do card de nota) pelo sumário
   if (!['dialogo1.3B', 'dialogo1.3B1', 'dialogo1.3B4'].includes(f.id)) $id('ajudaBtn').style.display = 'none';   // botão ajuda só na demo interativa
   if (f.id !== 'dialogo1.4A' && f.id !== 'dialogo1.4B' && typeof limparTornassol === 'function') {   // papel só na cena dos indicadores
     if (f.id === 'dialogo1.5' && typeof papel !== 'undefined' && papel && typeof dissolverTornassol === 'function') dissolverTornassol();   // ao ir pra equação: some em fade
@@ -8622,7 +8458,7 @@ function tocarFaixa(i) {
   if (!['dialogo1.7', 'dialogo1.71', 'dialogo1.72', 'dialogo1.73', 'dialogo1.7A', 'dialogo1.7B', 'dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena17 === 'function') esconderCena17();   // cena das equações / subtítulo "b)" (segue até a família 1.8)
   if (!['dialogo1.8', 'dialogo1.81', 'dialogo1.8C', 'dialogo1.8D', 'dialogo1.8E', 'quizForca', 'dialogo1.8F', 'dialogo1.8G', 'dialogo1.8G1', 'dialogo1.8G2', 'dialogo1.8G3forte', 'dialogo1.8G3fraco', 'dialogo1.8G3', 'dialogo1.8H', 'dialogo1.8I', 'dialogo1.8J', 'dialogo1.8K', 'dialogo1.8KR', 'dialogo1.8KW', 'dialogo1.8L', 'dialogo1.8LR', 'dialogo1.8LW', 'dialogo1.8M', 'dialogo1.8MR', 'dialogo1.8MW'].includes(f.id) && typeof esconderCena18 === 'function') esconderCena18();   // cena da força (subtítulo "c)") na família 1.8 (mantém a bancada entre as partes)
   if (!['dialogo1.9', 'dialogo1.9B', 'dialogo1.9C', 'dialogo1.9E'].includes(f.id) && typeof esconderCena19 === 'function') esconderCena19();   // cena da nomenclatura — mantém entre os exemplos (1.9/B/C/D) e no 1.9E (o overlay é congelado numa placa 3D)
-  if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9F2', 'dialogo1.9H', 'dialogo1.9H1', 'dialogo1.9H1R', 'dialogo1.9H1W', 'dialogo1.9H2', 'dialogo1.9H2R', 'dialogo1.9H2W', 'dialogo1.9H3', 'dialogo1.9T0', 'dialogo1.9T1', 'dialogo1.9T1W', 'dialogo1.9T2', 'dialogo1.9T2W', 'dialogo1.9T3', 'dialogo1.9T3W', 'dialogo1.9T3R', 'dialogo1.9T3RW', 'dialogo1.9T4', 'dialogo1.9T4W', 'dialogo1.9T4R', 'dialogo1.9T4RW', 'dialogo1.9T5', 'dialogo1.9T5W', 'dialogo1.9T5R', 'dialogo1.9T5RW', 'dialogo1.9T6', 'dialogo1.9T6W', 'dialogo1.9T7', 'dialogo3', 'dialogo3N', 'dialogo3A', 'dialogo3AR', 'dialogo3AW', 'dialogo3B', 'dialogo3BR', 'dialogo3BW', 'dialogo3C', 'dialogo3D', 'dialogo3DR', 'dialogo3DW', 'dialogo3E', 'dialogo3ER', 'dialogo3EW', 'dialogo3F', 'dialogo3G', 'dialogo3GR', 'dialogo3GW', 'dialogo3H', 'dialogo3HR', 'dialogo3HW'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
+  if (!['dialogo1.9E', 'dialogo1.9F', 'dialogo1.9F2', 'dialogo1.9F3'].includes(f.id) && typeof esconderNomenTransicao === 'function') esconderNomenTransicao();   // a nomenclatura dos oxiácidos segue por toda a família 1.9E→dialogo3B
   if (f.id !== 'dialogo1.6A' && typeof esconderQuizMini === 'function') esconderQuizMini();   // quiz rápido só no 1.6A
   if (f.id !== 'dialogo1.7B' && typeof esconderQuizMini2 === 'function') esconderQuizMini2();
   if (f.id !== 'quizForca' && typeof esconderQuizForca === 'function') esconderQuizForca();   // (v1.380)   // quiz dos H ionizáveis só no 1.7B
@@ -8815,10 +8651,6 @@ player.addEventListener('ended', () => {
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo1.5Cn') { quizCargaSemPlay(); return; }   // depois da ajuda, o quiz continua esperando
   // Parte 5: perguntas no fim da fala; depois da resposta, a aula segue (NVQ, NV_AUTO e NV_APOS)
   if (FAIXAS[faixaAtual] && nvFim(FAIXAS[faixaAtual].id)) return;
-  // (v1.490) revisão da tabela: no fim de cada passo libera as bolinhas; no fim das perguntas (T3R/T4R/T5R) entram as opções
-  if (FAIXAS[faixaAtual] && /^dialogo1\.9T[1-6]$/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; tnLiberar(); return; }
-  if (FAIXAS[faixaAtual] && /^dialogo1\.9T[345]R$/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; tnOpcoesMostrar(); return; }
-  if (FAIXAS[faixaAtual] && /^dialogo1\.9T\d+R?W$/.test(FAIXAS[faixaAtual].id)) { $id('playBtn').style.display = 'none'; return; }   // dica: segue esperando a resposta
   // fim do dialogo4 (encerramento): esconde o play e mostra o botão de Quiz (abre o Quiz 5)
   if (FAIXAS[faixaAtual] && FAIXAS[faixaAtual].id === 'dialogo4.1') { $id('playBtn').style.display = 'none'; if (typeof mostrarQuiz5Btn === 'function') mostrarQuiz5Btn(); return; }
   // faixas do Quiz 5 (interativas): sem play ao terminar o áudio
@@ -8998,12 +8830,7 @@ const SUMARIO = [
   { titulo: 'Nomenclatura das bases de NOX variável', faixa: idxFaixa('dialogo1.9E'), acao: irParaNomenOxi },
   { titulo: 'O nome do Fe(OH)<sub>2</sub>', faixa: idxFaixa('dialogo1.9F'), acao: () => nvIr('dialogo1.9F') },
   { titulo: 'O nome do Fe(OH)<sub>3</sub>', faixa: idxFaixa('dialogo1.9F2'), acao: () => nvIr('dialogo1.9F2') },
-  { titulo: 'Os dois jeitos de dar nome', faixa: idxFaixa('dialogo1.9H'), acao: () => nvIr('dialogo1.9H') },
-  { titulo: 'Aplicação no Fe(OH)<sub>2</sub>', faixa: idxFaixa('dialogo1.9H1'), acao: () => nvIr('dialogo1.9H1') },
-  { titulo: 'Revisão da tabela de NOX', faixa: idxFaixa('dialogo1.9T0'), acao: irParaRevisaoNox },
-  { titulo: 'A nomenclatura do CuOH', faixa: idxFaixa('dialogo3'), acao: () => nvIr('dialogo3') },
-  { titulo: 'O exemplo do Sn(OH)<sub>4</sub>', faixa: idxFaixa('dialogo3C'), acao: () => nvIr('dialogo3C') },
-  { titulo: 'O exemplo do Pb(OH)<sub>2</sub>', faixa: idxFaixa('dialogo3F'), acao: () => nvIr('dialogo3F') },
+  { titulo: 'O sistema tradicional: OSO e ICO', faixa: idxFaixa('dialogo1.9F3'), acao: () => nvIr('dialogo1.9F3') },
   { titulo: 'NOX fixo e encerramento', faixa: idxFaixa('dialogo4') },
   { titulo: 'Quiz 5', faixa: idxFaixa('quiz5-1'), acao: abrirQuiz5 },
 ];
@@ -12056,7 +11883,7 @@ function montarNomenHidraFim() {
   c19TitQuadro(true);   // (v1.432) o título fica chapado no quadro (3D), não no overlay
   ['c19w1', 'c19w2', 'c19w3'].forEach(c19Limpar);
 }
-// ================= NOX variável (1.9E ao 3HW): uma cena só; cada faixa começa montando o próprio estado (nvBase), então o sumário e o "ouvir de novo" funcionam de qualquer ponto =================
+// ================= NOX variável (1.9E ao 1.9F3): uma cena só; cada faixa começa montando o próprio estado (nvBase), então o sumário e o "ouvir de novo" funcionam de qualquer ponto =================
 const NV = {
   fe2: { m: 'Fe', n: 2, nome: 'ferro',   ox: '+2', rom: 'II',  raiz: 'ferr',  term: 'oso' },
   fe3: { m: 'Fe', n: 3, nome: 'ferro',   ox: '+3', rom: 'III', raiz: 'férr',  term: 'ico' },
@@ -12130,7 +11957,12 @@ function nvBase(ex, o = {}) {
   $id('nvAt').style.opacity = '';
   if (novo && el.classList.contains('show')) { el.classList.remove('entra'); el.classList.add('sai'); nvBase._t = setTimeout(monta, 520); } else monta();
 }
+// 1.9F3: nvTv mostra partes do quadro do sistema tradicional; nvTradAbre limpa a cena anterior e monta o quadro vazio
+function nvTv(...ids) { ids.forEach(i => $id(i).classList.add('on')); }
+function nvTradSome() { const t = $id('nvTrad'); t.classList.remove('show'); t.querySelectorAll('.on').forEach(e => e.classList.remove('on')); ['nvTn0', 'nvTo0', 'nvTn1', 'nvTo1'].forEach(c19Limpar); }
+function nvTradAbre() { nvReset(); $id('c19bOxi').classList.add('show'); $id('nvTrad').classList.add('show'); }
 function nvReset() {
+  nvTradSome();
   clearTimeout(nvBase._t); nvAtual = ''; $id('nv').classList.remove('lado'); nvOpcoesSome(); nvBig(null); nvRegra(0); nvNomeLimpar(); $id('nvPecas').innerHTML = ''; c19Limpar('nvAt'); nvTabela(false);
   $id('nvEx').classList.remove('show', 'entra', 'sai'); $id('nvLista').classList.remove('show'); $id('nvLista').querySelectorAll('.no').forEach(e => e.classList.remove('show'));
 }
@@ -12139,19 +11971,9 @@ function nvLista(nomes) {   // 1.9E e 1.9F: as duas bases do ferro
 }
 // perguntas do fim das faixas: p = pergunta, o = opções, c = certa, r/w = fala do acerto e do erro
 const NVQ = {
-  'dialogo1.9H1': { p: 'O +2 é o menor ou o maior NOX do ferro?', o: ['menor', 'maior'], c: 0, r: 'dialogo1.9H1R', w: 'dialogo1.9H1W' },
-  'dialogo1.9H2': { p: 'Qual algarismo romano vai no nome?', o: ['I', 'II', 'III'], c: 1, r: 'dialogo1.9H2R', w: 'dialogo1.9H2W' },
-  'dialogo3A':    { p: 'O +1 é o menor ou o maior NOX do cobre?', o: ['menor', 'maior'], c: 0, r: 'dialogo3AR', w: 'dialogo3AW' },
-  'dialogo3B':    { p: 'O cobre usa o nome em:', o: ['português', 'latim'], c: 1, r: 'dialogo3BR', w: 'dialogo3BW' },
-  'dialogo3D':    { p: 'O +4 é o menor ou o maior NOX do estanho?', o: ['menor', 'maior'], c: 1, r: 'dialogo3DR', w: 'dialogo3DW' },
-  'dialogo3E':    { p: 'Qual é o nome do estanho em latim?', o: ['cuprum', 'stannum', 'plumbum'], c: 1, r: 'dialogo3ER', w: 'dialogo3EW' },
-  'dialogo3G':    { p: 'O +2 é o menor ou o maior NOX do chumbo?', o: ['menor', 'maior'], c: 0, r: 'dialogo3GR', w: 'dialogo3GW' },
-  'dialogo3H':    { p: 'Qual é o nome do chumbo em latim?', o: ['plumbum', 'stannum', 'aurum'], c: 0, r: 'dialogo3HR', w: 'dialogo3HW' },
 };
 // para onde a aula vai depois de cada resposta (o acerto pula a fala do erro); NV_AUTO segue sozinha
-const NV_APOS = { 'dialogo1.9H1R': 'dialogo1.9H2', 'dialogo1.9H1W': 'dialogo1.9H2', 'dialogo1.9H2R': 'dialogo1.9H3', 'dialogo1.9H2W': 'dialogo1.9H3', 
-  'dialogo3AR': 'dialogo3B', 'dialogo3AW': 'dialogo3B', 'dialogo3DR': 'dialogo3E', 'dialogo3DW': 'dialogo3E',
-  'dialogo3GR': 'dialogo3H', 'dialogo3GW': 'dialogo3H', 'dialogo3BR': 'dialogo3C', 'dialogo3BW': 'dialogo3C', 'dialogo3ER': 'dialogo3F', 'dialogo3EW': 'dialogo3F', 'dialogo3HR': 'dialogo4', 'dialogo3HW': 'dialogo4' };
+const NV_APOS = {};
 const NV_AUTO = /^dialogo(1\.9H[12]|3[ADG])[RW]$/;
 function nvIrApos(id) { const i = NV_APOS[id] ? idxFaixa(NV_APOS[id]) : -1; if (i < 0) return false; tocarFaixa(i); return true; }
 function nvFim(id) {   // fim da faixa; true = a cena já cuidou do que vem depois
@@ -12376,186 +12198,7 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
     const Q = QUIZ5[qi]; q5TocarFaixaRevelar(Q.faixa, Q.revelarEm);   // toca o áudio da nova questão e revela no tempo certo
   }, 520);
 }
-// ================= (v1.490) revisão da tabela de NOX: régua 0..+7 com duas bolinhas arrastáveis =================
-const TN_PASSOS = {   // 'X' = a bolinha ativa; ox = [menor, maior] NOX do metal (dá a cor no acerto: azul = OSO, rosa = ICO)
-  1: { bolas: 2, ox: [2, 3], ini: { A: 0, B: 1 }, perg: '', pergDig: 'Quais são os dois NOX possíveis do ferro?', ok: v => tnDois(v, 2, 3), W: 'dialogo1.9T1W', prox: 'dialogo1.9T2' },
-  2: { bolas: 1, ox: [2, 3], ini: { X: 0 }, perg: 'Mova a bolinha até o NOX do ferro que leva a terminação OSO', ok: v => v.X === 2, W: 'dialogo1.9T2W', prox: 'dialogo1.9T3' },
-  3: { bolas: 2, ox: [1, 2], ini: { A: 5, B: 6 }, perg: '', pergDig: 'Quais são os dois NOX possíveis do cobre?', ok: v => tnDois(v, 1, 2), W: 'dialogo1.9T3W', R: 'dialogo1.9T3R',
-       pergOp: 'Com o cobre em +1, a terminação é:', ops: ['oso', 'ico', 'II'], certa: 0, RW: 'dialogo1.9T3RW', prox: 'dialogo1.9T4' },
-  4: { bolas: 1, ox: [2, 4], ini: { X: 0 }, perg: 'Arraste a bolinha até o NOX do estanho que leva a terminação ICO', ok: v => v.X === 4, W: 'dialogo1.9T4W', R: 'dialogo1.9T4R',
-       pergOp: 'Estanho com NOX +4: hidróxido…', ops: ['estanoso', 'estânico', 'estanhico'], certa: 1, RW: 'dialogo1.9T4RW', prox: 'dialogo1.9T5' },
-  5: { bolas: 1, ox: [2, 4], ini: { X: 0 }, perg: 'Arraste a bolinha até o maior NOX do chumbo', ok: v => v.X === 4, W: 'dialogo1.9T5W', R: 'dialogo1.9T5R',
-       pergOp: 'Chumbo com NOX +4: hidróxido…', ops: ['plumboso', 'plúmbico', 'chumbico'], certa: 1, RW: 'dialogo1.9T5RW', prox: 'dialogo1.9T6' },
-  6: { bolas: 2, ox: [1, 3], ini: { A: 5, B: 6 }, perg: 'Coloque as duas bolinhas nos dois NOX do ouro', ok: v => tnDois(v, 1, 3), W: 'dialogo1.9T6W', prox: 'dialogo1.9T7' },
-};
-function tnDois(v, a, b) { return Math.min(v.A, v.B) === a && Math.max(v.A, v.B) === b; }
-const tn = { v: { A: 0, B: 1 }, cor: false, ativa: 'A', passo: 0, ini: null, livre: false, resp: false, drag: null, demoT: [] };
-function tnX(val) { const tr = $id('tnox'); return tr ? tr.clientWidth * val / 7 : 0; }
-function tnPor(id, val, anim) {
-  const b = $id('tn' + id); if (!b) return;
-  tn.v[id] = val;
-  if (anim === false) { b.style.transition = 'none'; b.style.left = tnX(val) + 'px'; void b.offsetWidth; b.style.transition = ''; } else b.style.left = tnX(val) + 'px';
-  tnCor(id, val);
-}
-function tnCor(id, val) {
-  const b = $id('tn' + id); if (!b) return;
-  // (v1.495) sem cor enquanto o aluno escolhe; a cor só aparece no acerto, como confirmação
-  const ox = (TN_PASSOS[tn.passo] || {}).ox || []; b.classList.toggle('baixo', tn.cor && val === ox[0]); b.classList.toggle('alto', tn.cor && val === ox[1]);
-  b.querySelector('.tnV').textContent = val === 0 ? '0' : '+' + val;
-}
-function tnMontar() {
-  const tr = $id('tnox'); if (!tr || tr._montado) return; tr._montado = true;
-  for (let i = 0; i <= 7; i++) {
-    const t = document.createElement('div'); t.className = 'tnTick'; t.style.left = (i / 7 * 100) + '%'; tr.appendChild(t);
-    const l = document.createElement('div'); l.className = 'tnLab'; l.style.left = (i / 7 * 100) + '%'; l.textContent = i === 0 ? '0' : '+' + i; tr.appendChild(l);
-  }
-  ['A', 'B'].forEach(id => { const b = $id('tn' + id); tr.appendChild(b); b.addEventListener('pointerdown', e => tnDragIni(e, id)); });
-}
-function tnInicio() { nvReset(); $id('c19bOxi').classList.remove('show'); tnEsconder(true); }
-function tnTitulo(txt, pergunta) {
-  const t = $id('tnTit'); if (!t) return;
-  t.classList.remove('troca'); void t.offsetWidth; t.classList.add('troca');
-  t.textContent = txt; t.classList.toggle('perg', !!pergunta);
-}
-function tnMostrarTabela() {   // (v1.492) só a régua e o título, sem as bolinhas
-  tnMontar(); $id('tnox').classList.add('show'); tnTitulo('Tabela de NOX', false);
-  ['A', 'B'].forEach(id => $id('tn' + id).classList.remove('on'));
-}
-function tnMostrar(duas) {
-  tnMontar();
-  tnTravar(null);
-  const tr = $id('tnox'); const ja = tr.classList.contains('show'); tr.classList.add('show'); if (!ja || $id('tnTit').textContent !== 'Tabela de NOX') tnTitulo('Tabela de NOX', false); tn.ativa = 'A';
-  ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', id === 'A' || duas));
-  tn.cor = false; tnPor('A', 0, false); tnPor('B', 1, false);
-}
-function tnEsconder(manterLimpo, paraId) {
-  tnDemoParar(); tn.livre = false; tn.drag = null; tn.passo = 0;
-  const tr = $id('tnox'); if (tr) tr.classList.remove('show', 'ativo');
-  const c = $id('tnConf'); if (c) c.classList.remove('show');
-  const o = $id('tnOpcoes'); if (o) o.classList.remove('show');
-  if (!manterLimpo && typeof _perguntaEsconder === 'function') _perguntaEsconder();
-}
-// demonstração: uma bolinha vai pro +3 (baixo, azul) e a outra pro +6 (alto, rosa); repete a cada 3 s até o toque
-function tnDemoParar() { tn.demoT.forEach(clearTimeout); tn.demoT = []; if (typeof maoTutParar === 'function') maoTutParar(); if (typeof tutorHand !== 'undefined') tutorHand.classList.remove('show'); }
-function tnDemo() {
-  tnDemoParar(); tnMostrar(true);
-  const T = (ms, f) => tn.demoT.push(setTimeout(f, ms));
-  const centro = id => { const r = $id('tn' + id).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 + 17 }; };
-  const arrastar = (id, de, ate, t0) => {
-    T(t0, () => { maoMostrar(centro(id)); });
-    T(t0 + 450, () => { maoClique(); });
-    for (let k = 1; k <= Math.abs(ate - de); k++) T(t0 + 500 + k * 220, () => { const v = de + Math.sign(ate - de) * k; tnPor(id, v); const c = centro(id); maoMover({ x: tnBolaXAlvo(id, v), y: c.y }, 220); });
-  };
-  const ciclo = () => {
-    tnPor('A', 0); tnPor('B', 1);
-    arrastar('B', 1, 6, 300);    // primeiro a do +1 vai pro alto (+6, rosa)…
-    arrastar('A', 0, 3, 1900);   // …depois a do 0 vai pro baixo (+3, azul) — assim uma não passa por cima da outra
-    T(3300, () => { if (typeof tutorHand !== 'undefined') tutorHand.classList.remove('show'); });
-    T(4800, ciclo);   // repete (3 s de demonstração + pausa)
-  };
-  ciclo();
-}
-function tnBolaXAlvo(id, v) { const tr = $id('tnox').getBoundingClientRect(); return tr.left + tnX(v); }
-// passos
-function tnPasso(n) {
-  tnDemoParar(); const P = TN_PASSOS[n]; tn.passo = n; tn.resp = false; tn.livre = false; tn.cor = false; ['A', 'B'].forEach(id => tnCor(id, tn.v[id]));
-  tnMontar(); $id('tnox').classList.add('show'); $id('tnox').classList.remove('ativo');
-  $id('tnConf').classList.remove('show'); $id('tnOpcoes').classList.remove('show');
-  ['A', 'B'].forEach(id => $id('tn' + id).classList.toggle('on', P.bolas === 2 || id === tn.ativa));
-  if (P.ini) Object.keys(P.ini).forEach(id => tnPor(id === 'X' ? tn.ativa : id, P.ini[id]));
-  if (P.bolas === 2 && tn.v.B === tn.v.A) tnPor('B', tn.v.A === 7 ? 6 : tn.v.A + 1);
-  tn.ini = { A: tn.v.A, B: tn.v.B };
-  if (n !== 1) tnTravar(null);
-  tnTitulo(P.perg, true);
-  // (v1.498) as bolinhas já se movem enquanto a fala toca; o Confirmar corta a fala
-  tn.livre = true; $id('tnox').classList.add('ativo'); $id('playBtn').style.display = 'none';
-}
-// (v1.494) a pergunta do passo 1 é digitada na fala; no fim (ou se o aluno já agir) fica pronta, sem o cursor
-// (v1.496) vale para todo passo com pergDig (passos 1 e 3)
-function tnPergPronta() { const P = TN_PASSOS[tn.passo]; if (!P || !P.pergDig) return; if (typeof c19Limpar === 'function') c19Limpar('tnTit'); const t = $id('tnTit'); if (t) { t.textContent = P.pergDig; t.classList.add('perg'); } }
-function tnTravar(id) { tn.travada = id; ['A', 'B'].forEach(k => $id('tn' + k).classList.toggle('travada', k === id)); }
-function tnLiberar() { if (!tn.passo) return; tnPergPronta(); tn.livre = true; $id('tnox').classList.add('ativo'); }
-function tnDragIni(e, id) {
-  if (!tn.livre || tn.resp || !$id('tn' + id).classList.contains('on') || tn.travada === id) return;
-  e.preventDefault();
-  tnCortarAudio(false);   // arrastar corta só a dica (W); a fala do passo continua (v1.498)
-  const b = $id('tn' + id); b.classList.add('arrastando'); try { b.setPointerCapture(e.pointerId); } catch (er) {}
-  tn.drag = { id, de: tn.v[id], pid: e.pointerId }; vib18(8);
-  const mover = ev => {
-    if (!tn.drag) return;
-    const r = $id('tnox').getBoundingClientRect();
-    let lo = 0, hi = r.width;
-    const outroId = id === 'A' ? 'B' : 'A';
-    if ($id('tn' + outroId).classList.contains('on')) {   // (v1.493) uma bolinha não passa pro outro lado da outra nem para em cima dela
-      const vo = tn.v[outroId];
-      if (tn.drag.de < vo) hi = r.width * (vo - 1) / 7; else lo = r.width * (vo + 1) / 7;
-    }
-    const x = Math.max(lo, Math.min(hi, ev.clientX - r.left));
-    b.style.left = x + 'px';
-    const v = Math.round(x / r.width * 7);
-    if (v !== tn.v[id]) { tn.v[id] = v; tnCor(id, v); vib18(4); }
-  };
-  const soltar = () => {
-    b.removeEventListener('pointermove', mover); b.removeEventListener('pointerup', soltar); b.removeEventListener('pointercancel', soltar);
-    b.classList.remove('arrastando');
-    const d = tn.drag; tn.drag = null; if (!d) return;
-    let v = tn.v[id]; const outro = id === 'A' ? 'B' : 'A';
-    if ($id('tn' + outro).classList.contains('on') && v === tn.v[outro]) v = d.de;   // não deixa uma bolinha em cima da outra
-    tnPor(id, v);
-    if (v !== d.de || tn.v.A !== tn.ini.A || tn.v.B !== tn.ini.B) $id('tnConf').classList.add('show');
-  };
-  b.addEventListener('pointermove', mover); b.addEventListener('pointerup', soltar); b.addEventListener('pointercancel', soltar);
-}
-function tnCortarAudio(tudo) {
-  const f = FAIXAS[faixaAtual];
-  const re = tudo ? /^dialogo1\.9T[1-6](R?W)?$/ : /^dialogo1\.9T\d+R?W$/;   // (v1.498) Confirmar corta também a fala do passo
-  if (f && re.test(f.id) && !player.paused) { player.pause(); }
-}
-function tnConfirmar() {
-  if (!tn.livre || tn.resp) return;
-  const P = TN_PASSOS[tn.passo]; if (!P) return;
-  vib18(20); tnCortarAudio(true); tnPergPronta(); $id('tnConf').classList.remove('show');
-  if (P.ok({ A: tn.v.A, B: tn.v.B, X: tn.v[tn.ativa] })) {
-    tn.resp = true; tn.livre = false; $id('tnox').classList.remove('ativo');
-    tn.cor = true; ['A', 'B'].forEach(id => tnCor(id, tn.v[id]));   // (v1.495) acertou: as bolinhas ganham a cor
-    playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    const prox = P.R || P.prox;
-    setTimeout(() => tocarFaixa(idxFaixa(prox)), P.R ? 400 : 1300);
-  } else {
-    playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
-    Object.keys(tn.ini).forEach(id => tnPor(id, tn.ini[id]));   // as bolinhas voltam pro começo do passo
-    setTimeout(() => { const i = idxFaixa(P.W); if (i >= 0) tocarFaixa(i); tn.livre = true; $id('tnox').classList.add('ativo'); }, 450);
-  }
-}
-// perguntas de opção (T3R/T4R/T5R): só avança com a resposta certa
-function tnOpcoesMostrar() {
-  const P = TN_PASSOS[tn.passo]; if (!P || !P.ops) return;
-  tn.respOp = false;
-  { const m = ordemNova('tn' + tn.passo, P.ops.length, P.certa); P.ops = m.map(k => P.ops[k]); P.certa = m.indexOf(P.certa); }
-  tnTitulo(P.pergOp, true);
-  const o = $id('tnOpcoes');
-  o.querySelectorAll('.nom-opt').forEach((b, i) => { b.textContent = P.ops[i]; b.classList.remove('certo', 'errado'); b.disabled = false; });
-  o.classList.add('show');
-}
-function tnResponderOp(i, btn) {
-  const P = TN_PASSOS[tn.passo]; if (!P || tn.respOp || btn.disabled) return;
-  vib18(10); cortarAudiosQuiz(); tnCortarAudio();
-  if (i === P.certa) {
-    tn.respOp = true; btn.classList.add('certo'); $id('tnOpcoes').querySelectorAll('.nom-opt').forEach(b => b.disabled = true);
-    playSfx('applause'); playSfx('funfare'); if (typeof festaConfete === 'function') festaConfete();
-    setTimeout(() => { $id('tnOpcoes').classList.remove('show'); tocarFaixa(idxFaixa(P.prox)); }, 1300);
-  } else {
-    btn.classList.add('errado'); btn.disabled = true;
-    playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
-    setTimeout(() => { const k = idxFaixa(P.RW); if (k >= 0) tocarFaixa(k); }, 400);
-  }
-}
-if ($id('tnConf')) $id('tnConf').addEventListener('click', tnConfirmar);
-if ($id('tnOpcoes')) $id('tnOpcoes').querySelectorAll('.nom-opt').forEach(b => b.addEventListener('click', () => tnResponderOp(parseInt(b.dataset.i, 10), b)));
-addEventListener('resize', () => { if ($id('tnox') && $id('tnox').classList.contains('show')) ['A', 'B'].forEach(id => tnPor(id, tn.v[id], false)); });
-// navegação rápida "Revisão da tabela de NOX"
-function irParaRevisaoNox() { nvIr('dialogo1.9T0'); }
-// (v1.488) fim do Quiz 5: card de nota (acerto de primeira conta) + áudio de retorno conforme a nota e a parte mais fraca
+// fim do Quiz 5: card de nota (acerto de primeira) + áudio de retorno conforme a nota e a parte mais fraca
 const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot_v2.mp3'), fx: new Audio('audios/quiz5-fim-fx.mp3'), nx: new Audio('audios/quiz5-fim-nx_v3.mp3'), va: new Audio('audios/quiz5-fim-va.mp3') };
 let q5FimTimer = null;
 function q5Fim() {
