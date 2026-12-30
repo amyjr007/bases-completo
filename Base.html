@@ -778,7 +778,7 @@
   }
   #q5atalho.show { opacity: 1; transform: none; }
   #q5atalho:not(.show) { display: none; }
-  /* (v1.470) Questão 4: tabela do NOX (aparece com a dica de erro) e o NOX já calculado ao lado do frasco */
+  /* Questão 4: o NOX já calculado ao lado do frasco */
   #q5nox { display: none; flex-direction: column; align-items: center; margin-left: 4px; font-family: system-ui, sans-serif; color: #ffd21e; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
   #q5nox.show { display: flex; }
   #q5nox span { font-size: clamp(12px, 3.3vw, 16px); font-weight: 700; }
@@ -2812,7 +2812,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.50.0</div>
+<div id="versao">v1.50.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12232,7 +12232,7 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
   }, 520);
 }
 // fim do Quiz 5: card de nota (acerto de primeira) + áudio de retorno conforme a nota e a parte mais fraca
-const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot_v2.mp3'), fx: new Audio('audios/quiz5-fim-fx.mp3'), nx: new Audio('audios/quiz5-fim-nx_v3.mp3'), va: new Audio('audios/quiz5-fim-va.mp3') };
+const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot_v2.mp3'), fx: new Audio('audios/quiz5-fim-fx.mp3'), nx: new Audio('audios/quiz5-fim-nx_v4.mp3'), va: new Audio('audios/quiz5-fim-va_v2.mp3') };
 let q5FimTimer = null;
 function q5Fim() {
   const alts = $id('q5alts'); if (alts) alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
