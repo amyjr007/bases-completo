@@ -2,6 +2,13 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "dialogo1.9F2": [
+    [0.0, 5.19, "Usando a mesma lógica, vamos dar nome pro Fe(OH)₃ agora."],
+    [5.19, 7.88, "A regra geral fica: hidróxido…"],
+    [7.88, 11.12, "de ferro. O ferro tem NOX variável, né?"],
+    [11.12, 16.39, "Nesse caso, +3. É só colocar o 3 em algarismo romano aqui."],
+    [16.39, 19.64, "Pronto. Hidróxido de ferro III!"]
+  ],
   "dialogo1.4C_v2": [
     [0.0, 2.08, "Olha aí, ficou rosa!"],
     [2.08, 5.88, "É a fenolftaleína avisando que a solução é básica."],
@@ -736,56 +743,6 @@ var LEGENDAS = {
     [26.14, 29.2, "Pronto. É só colocar o 2 na frente do nome."],
     [29.2, 32.0, "Fica: hidróxido de ferro II."],
     [32.0, 33.16, "Tá aí!"]
-  ],
-  "dialogo2": [
-    [0.0, 3.12, "Tá, vamo continuar aplicando nos exemplos a seguir."],
-    [3.12, 6.84, "O próximo é o Fe(OH)₃."],
-    [7.04, 11.92, "Antes de dar o nome, precisamos do NOX do metal, que aqui é o ferro de novo."],
-    [11.92, 15.52, "Vamos lá: cada OH é menos 1."],
-    [15.52, 17.8, "Só que tem 3 OH na fórmula…"],
-    [17.8, 20.64, "Ou seja… menos 1 vezes 3…"],
-    [20.64, 27.72, "dáááá… menos 3! Sabendo que a soma tem que dar zero, qual deve ser o NOX do ferro?"]
-  ],
-  "dialogo2A": [
-    [0.0, 4.52, "Muito bem, agora vamos usar a tabela pra dar nome à base."],
-    [4.87, 7.44, "O NOX do ferro é mais 3."],
-    [7.44, 11.16, "Esse é o menor ou o maior NOX do ferro?"]
-  ],
-  "dialogo2AR": [
-    [0.0, 5.16, "Certo! Se é o maior, pela tabela, a terminação é ICO."]
-  ],
-  "dialogo2AW": [
-    [0.0, 5.52, "Calma, olhe a tabela: os NOX do ferro são +2 e +3."],
-    [5.52, 11.0, "O +3 é o maior. E, se é o maior, a terminação é ICO, não é?"]
-  ],
-  "dialogo2B": [
-    [0.0, 4.52, "E, no jeito oficial, qual algarismo romano vai no nome?"]
-  ],
-  "dialogo2BR": [
-    [0.0, 4.36, "Perfeito! NOX +3, algarismo III!"]
-  ],
-  "dialogo2BW": [
-    [0.0, 5.0, "Não, olha direito: o algarismo romano é o próprio NOX do metal,"],
-    [5.0, 7.88, "e o NOX do ferro aqui é +3."],
-    [7.88, 9.56, "Então é III."]
-  ],
-  "dialogo2C": [
-    [0.0, 6.48, "Então pronto! Pela tabela, descobrimos que a terminação é ICO, e o algarismo é III."],
-    [6.48, 9.76, "Agora, o nome… ééééé…"],
-    [9.76, 13.76, "hidróxido… ferro… ico…"],
-    [13.76, 16.16, "férrico! Hidróxido férrico!"],
-    [16.16, 19.92, "Ou, no jeito oficial, hidróxido de ferro III!"],
-    [19.92, 23.08, "É isso! Tá aí mais um nome de base."]
-  ],
-  "dialogo2R": [
-    [0.0, 5.16, "Exatamente! Você calculou o NOX do ferro: mais 3!"]
-  ],
-  "dialogo2W": [
-    [0.0, 3.28, "Tá, deixa eu te dar um atalho pra você não errar mais."],
-    [3.28, 6.96, "É assim: Como cada OH tem carga −1,"],
-    [6.96, 11.12, "o NOX do metal é sempre igual ao número de OH da fórmula!"],
-    [11.12, 15.08, "Aqui tem 3 OH… então o NOX do ferro é…"],
-    [15.08, 17.56, "mais 3! Legal, né?"]
   ],
   "dialogo3": [
     [0.0, 4.44, "Ok, vamos pra mais um exemplo: o CuOH."],
