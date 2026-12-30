@@ -704,12 +704,16 @@ var LEGENDAS = {
     [17.24, 18.3, "Já foi!"],
     [18.3, 23.32, "Repara que o número de hidróxidos aqui não interfere em nada no nome, ok?"]
   ],
-  "dialogo1.9C": [
-    [0.0, 4.68, "Vamos pra mais um exemplo: o NH₄OH agora…"],
-    [4.77, 10.28, "Aqui, o OH tá ligado a um grupo, o NH₄, que se chama amônio."],
-    [10.28, 12.48, "Então fica: hidróxido…"],
-    [12.48, 15.8, "de… amônio. Hidróxido de amônio!"],
-    [15.8, 17.16, "Legal, né?"]
+  "dialogo1.9C_v2": [
+    [0.0, 1.8, "Bom, pra não ficar muito longo,"],
+    [1.8, 6.28, "vamo colocar algumas bases com NOX fixo e seus nomes."],
+    [6.3, 9.32, "Esse aqui… é o hidróxido de alumínio."],
+    [9.6, 13.0, "Esse é o… hidróxido de amônio."],
+    [13.2, 16.6, "Esse é o… hidróxido de potássio."],
+    [16.8, 19.64, "Esse… hidróxido de cálcio."],
+    [19.76, 22.44, "Esse… hidróxido de bário."],
+    [22.56, 25.32, "Esse… hidróxido de prata."],
+    [25.34, 28.2, "E esse… hidróxido de zinco."]
   ],
   "dialogo1.9D": [
     [0.0, 1.84, "Por enquanto tá fácil, né?"],
