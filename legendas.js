@@ -2,6 +2,11 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz5-2Eb": [
+    [0.0, 4.32, "Calma… Lembra que o cátion amônio tem carga +1."],
+    [4.32, 7.2, "Então, ele precisa de um hidróxido só."],
+    [7.2, 8.76, "Tenta de novo."]
+  ],
   "dialogo1.9F5R": [
     [0.0, 6.04, "Isso aí! São três hidróxidos, então o NOX do níquel é +3."],
     [6.04, 8.4, "Hidróxido de níquel III!"],
@@ -198,11 +203,11 @@ var LEGENDAS = {
     [12.48, 16.32, "e a gente se vê na próxima aula audiovisual interativa."],
     [16.32, 17.64, "Valeu!"]
   ],
-  "quiz5-6_v2": [
-    [0.0, 4.12, "Aproveitando que você calculou o NOX do metal em algumas bases,"],
-    [4.12, 5.84, "vamos dar nome a elas?"],
-    [5.84, 9.64, "Vou deixar o NOX que você já calculou pra te ajudar."],
-    [10.47, 12.12, "Lá vai a primeira."]
+  "quiz5-6_v3": [
+    [0.0, 3.76, "Aproveitando que você calculou o NOX do metal em algumas bases,"],
+    [3.76, 5.68, "vamos dar nome a elas?"],
+    [5.68, 9.51, "Vou deixar o NOX que você já calculou pra te ajudar."],
+    [9.51, 11.16, "Lá vai a primeira."]
   ],
   "quiz5-4E_v3": [
     [0.0, 5.84, "Calma. O algarismo romano é o próprio NOX do metal, que tá aí do lado do frasco."],
@@ -213,10 +218,12 @@ var LEGENDAS = {
     [3.96, 8.64, "hidróxido, mais de, mais o nome do metal."],
     [8.64, 10.2, "Tenta de novo."]
   ],
-  "quiz5-2E_v2": [
-    [0.0, 4.76, "Pera. Confere o símbolo do metal e quantos OH ele precisa:"],
-    [4.76, 8.08, "o NOX do metal é igual ao número de OH."],
-    [8.08, 9.64, "Tenta de novo."]
+  "quiz5-2E_v3": [
+    [0.0, 3.36, "Pera. Confere o símbolo do metal e lembra:"],
+    [3.36, 8.48, "nos metais do bloco A da tabela, o NOX coincide com o número da família."],
+    [8.48, 13.68, "1A é +1, 2A é +2, 3A é +3."],
+    [13.68, 16.64, "E o NOX é igual ao número de hidróxidos."],
+    [16.64, 18.2, "Tenta de novo."]
   ],
   "quiz5-3E_v2": [
     [0.0, 6.0, "Calma. Usa o atalho: o NOX do metal é igual ao número de OH da fórmula."],

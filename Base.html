@@ -815,6 +815,9 @@
   #q5frasco { position: relative; display: flex; align-items: center; justify-content: center; flex: 1; width: 100%; }
   #q5svg { width: clamp(190px, 58vw, 300px); display: flex; align-items: center; justify-content: center; }
   #q5svg svg { display: block; width: 100%; height: auto; max-height: 46vh; }
+  #q5svg.grande { width: min(66vw, 300px); }   /* (v1.52.0) Questão 3: frasco e rótulo maiores */
+  #q5svg.grande svg { max-height: min(46vh, calc(100vh - 380px)); }   /* no celular pequeno sobra lugar para o atalho da dica */
+  #q5svg .q5fam { margin-top: .7em; text-align: center; font: 800 clamp(18px, 5vw, 26px)/1.2 system-ui, sans-serif; color: #ffc233; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); }   /* Questão 2: a família do metal */
   #q5svg .q5etiqueta {   /* Questão 2: etiqueta larga com o nome do ácido (sem frasco) */
     display: inline-block; max-width: 86vw; padding: 20px 34px; border-radius: 12px;
     background: #efe4c6; border: 2px solid #c9b587; color: #2c2013;
@@ -2832,7 +2835,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.51.0</div>
+<div id="versao">v1.52.0</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7021,7 +7024,7 @@ const FAIXAS = [
   { id: 'quiz5-2',       arquivo: 'audios/quiz5-2.mp3',       titulo: 'Quiz 5 — Questão 2 (fórmula)' },
   { id: 'quiz5-4',       arquivo: 'audios/quiz5-4.mp3',       titulo: 'Quiz 5 — Questão 2 b (amônio)' },
   { id: 'quiz5-5',       arquivo: 'audios/quiz5-5.mp3',       titulo: 'Quiz 5 — Questão 3 (NOX do metal)' },
-  { id: 'quiz5-6',       arquivo: 'audios/quiz5-6_v2.mp3',          titulo: 'Quiz 5 — Questão 4 (nome, NOX variável)' },
+  { id: 'quiz5-6',       arquivo: 'audios/quiz5-6_v3.mp3',          titulo: 'Quiz 5 — Questão 4 (nome, NOX variável)' },
 ];
 
 // cenas do 1.2 a partir de "Antigamente", iguais nas duas versões (des: deslocamento em segundos)
@@ -12111,10 +12114,10 @@ const QUIZ5 = [
     ] },
   { faixa: 'quiz5-2', titulo: 'Questão 02: Qual a fórmula da base abaixo:', modo: 'nome', revelarEm: 6.12,
     itens: [
-      { disp: 'Hidróxido de magnésio', alts: ['MgOH', 'Mn(OH)<sub>2</sub>', 'Mg(OH)<sub>2</sub>'], correta: 2 },
-      { disp: 'Hidróxido de amônio',   alts: ['NH<sub>3</sub>', 'NH<sub>4</sub>OH', 'NH<sub>4</sub>(OH)<sub>2</sub>'], correta: 1, faixa: 'quiz5-4', revelarEm: 1.24 },
+      { disp: 'Hidróxido de magnésio', fam: 'Magnésio = 2A', alts: ['MgOH', 'Mn(OH)<sub>2</sub>', 'Mg(OH)<sub>2</sub>'], correta: 2 },
+      { disp: 'Hidróxido de amônio',   alts: ['NH<sub>3</sub>', 'NH<sub>4</sub>OH', 'NH<sub>4</sub>(OH)<sub>2</sub>'], correta: 1, faixa: 'quiz5-4', revelarEm: 1.24, dica: new Audio('audios/quiz5-2Eb.mp3') },
     ] },
-  { faixa: 'quiz5-5', titulo: 'Questão 03: Qual o NOX do metal das bases a seguir?', modo: 'frasco', revelarEm: 7.0,
+  { faixa: 'quiz5-5', titulo: 'Questão 03: Qual o NOX do metal das bases a seguir?', modo: 'frasco', grande: true, revelarEm: 7.0,
     itens: [
       { disp: 'Fe(OH)3', alts: ['+2', '+3', '+1'], correta: 1 },
       { disp: 'CuOH',    alts: ['+1', '+2', '+3'], correta: 0 },
@@ -12123,7 +12126,7 @@ const QUIZ5 = [
       { disp: 'Cu(OH)2', alts: ['+2', '+1', '+4'], correta: 0 },
     ] },
   // Questão 4: nome das 5 bases da Questão 3, com o NOX já calculado ao lado do frasco
-  { faixa: 'quiz5-6', titulo: 'Questão 04: Observando o NOX do metal, qual o nome dessas bases?', modo: 'frasco', revelarEm: 10.47,
+  { faixa: 'quiz5-6', titulo: 'Questão 04: Observando o NOX do metal, qual o nome dessas bases?', modo: 'frasco', revelarEm: 9.6,
     itens: [
       { disp: 'Fe(OH)3', el: 'Fe', nox: '+3', alts: ['hidróxido de ferro II', 'hidróxido de ferro III', 'hidróxido de ferro'], correta: 1 },
       { disp: 'CuOH',    el: 'Cu', nox: '+1', alts: ['hidróxido de cobre I', 'hidróxido de cobre II', 'hidróxido de cobre'], correta: 0 },
@@ -12134,7 +12137,7 @@ const QUIZ5 = [
 ];
 let q5 = { qi: 0, ii: 0, resp: false };
 // (v1.467) dica de erro, uma por questão; o erro não passa pro próximo item: o aluno escolhe de novo, e só o acerto avança
-const q5Dicas = [new Audio('audios/quiz5-1E_v2.mp3'), new Audio('audios/quiz5-2E_v2.mp3'), new Audio('audios/quiz5-3E_v2.mp3'), new Audio('audios/quiz5-4E_v3.mp3')];
+const q5Dicas = [new Audio('audios/quiz5-1E_v2.mp3'), new Audio('audios/quiz5-2E_v3.mp3'), new Audio('audios/quiz5-3E_v2.mp3'), new Audio('audios/quiz5-4E_v3.mp3')];
 const q5MaisEsse = new Audio('audios/maisesse_v2.mp3'), q5SoMaisEsse = new Audio('audios/sómaisesse_v2.mp3');   // (v1.470) transições d) e e)
 let q5DicaTimer = 0;
 // o atalho é digitado conforme a fala do quiz5-3E
@@ -12155,23 +12158,25 @@ function q5AtalhoDigitar(a) {
     q5AtalhoRaf = requestAnimationFrame(passo);
   })();
 }
-function q5PararDicas() { clearTimeout(q5DicaTimer); q5Dicas.forEach(pararAudioQuiz); }
-function q5RenderFrasco(disp, modo) {
+function q5PararDicas() { clearTimeout(q5DicaTimer); q5Dicas.forEach(pararAudioQuiz); QUIZ5.forEach(Q => Q.itens.forEach(it => { if (it.dica) pararAudioQuiz(it.dica); })); }
+function q5RenderFrasco(disp, modo, grande, fam) {
+  $id('q5svg').classList.toggle('grande', !!grande);
   if (modo === 'nome') {   // Questão 2: só o nome numa etiqueta larga (sem frasco)
-    $id('q5svg').innerHTML = '<div class="q5etiqueta">' + subFormula(disp) + '</div>';
+    $id('q5svg').innerHTML = '<div><div class="q5etiqueta">' + subFormula(disp) + '</div>' + (fam ? '<div class="q5fam">' + fam + '</div>' : '') + '</div>';
     return;
   }
   // Questão 1: o MESMO frasco do minigame (fnFrasco), com a fórmula no rótulo
   const defs = [];
   const cfg = { g: 'rgba(214,232,240,0.16)', s: '#8a5a25', t: 'liq', l: 0.82, c: 'rgba(150,200,225,0.5)',
     f: disp, fHTML: subFormula(disp), n: '', hs: 1.15, w2: 52, lw: 152, lh: 52, ff: 36, fn: 8, lyoff: 26, adesivo: 80 };
+  if (grande) { cfg.w2 = 76; cfg.adesivo = 136; }   // corpo largo, para caber o rótulo grande
   const bottle = fnFrasco(160, 270, cfg, 1750, defs);
-  $id('q5svg').innerHTML = '<svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + bottle + '</svg>';
+  $id('q5svg').innerHTML = '<svg viewBox="' + (grande ? '76 26 168 250' : '0 0 320 300') + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs>' + gLabelDef + defs.join('') + '</defs>' + bottle + '</svg>';
 }
 function q5AplicarConteudo() {   // preenche letra + frasco/etiqueta + alternativas do item atual
   const Q = QUIZ5[q5.qi], it = Q.itens[q5.ii];
   $id('q5letra').textContent = String.fromCharCode(97 + q5.ii) + ')';
-  q5RenderFrasco(it.disp, Q.modo);
+  q5RenderFrasco(it.disp, Q.modo, Q.grande, it.fam);
   $id('q5alts').querySelectorAll('.q5alt').forEach((b, i) => {
     b.innerHTML = it.alts[i] != null ? it.alts[i] : '';
     b.style.display = it.alts[i] != null ? '' : 'none';
@@ -12240,7 +12245,7 @@ function q5Responder(i, btn) {
     btn.classList.add('errado'); btn.disabled = true; q5.errou = true;
     playSfx('error'); if (typeof tremerVermelho === 'function') tremerVermelho();
     const qi = q5.qi, ii = q5.ii;
-    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
+    q5DicaTimer = setTimeout(() => { if (q5.qi === qi && q5.ii === ii && !q5.resp) { tocarAudioQuiz(it.dica || q5Dicas[qi]); if (qi === 2) q5AtalhoDigitar(q5Dicas[2]); } }, 350);   // (v1.468) Questão 3: mostra o atalho junto com a dica
     return;
   }
   q5.resp = true;
