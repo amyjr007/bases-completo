@@ -2,6 +2,11 @@
    Chave = nome do arquivo em audios/, sem o .mp3. Feitas a partir das transcrições
    (alinhamento do ElevenLabs nos áudios _v2; Whisper nos outros). Pode corrigir o texto à mão. */
 var LEGENDAS = {
+  "quiz5-1Eb": [
+    [0.0, 3.76, "Opa, isso é uma base, portanto, um hidróxido."],
+    [3.76, 7.04, "Falta só o nome do cátion que vem antes do OH."],
+    [7.04, 8.76, "É o amônio, né?"]
+  ],
   "quiz5-2Eb": [
     [0.0, 4.32, "Calma… Lembra que o cátion amônio tem carga +1."],
     [4.32, 7.2, "Então, ele precisa de um hidróxido só."],
@@ -213,10 +218,9 @@ var LEGENDAS = {
     [0.0, 5.84, "Calma. O algarismo romano é o próprio NOX do metal, que tá aí do lado do frasco."],
     [5.84, 7.32, "Tenta de novo."]
   ],
-  "quiz5-1E_v2": [
-    [0.0, 3.96, "Quase! Lembra da regra das bases de NOX fixo:"],
-    [3.96, 8.64, "hidróxido, mais de, mais o nome do metal."],
-    [8.64, 10.2, "Tenta de novo."]
+  "quiz5-1E_v3": [
+    [0.0, 3.76, "Opa, isso é uma base, portanto, um hidróxido."],
+    [3.76, 7.24, "Falta só o nome do metal que vem antes do OH."]
   ],
   "quiz5-2E_v3": [
     [0.0, 3.36, "Pera. Confere o símbolo do metal e lembra:"],

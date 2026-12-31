@@ -824,7 +824,7 @@
     font-family: system-ui, sans-serif; font-weight: 800; font-size: clamp(22px, 6.6vw, 34px);
     box-shadow: 0 8px 22px rgba(0, 0, 0, .4); white-space: nowrap;
   }
-  #q5frasco.oculto, #q5alts.oculto, #q5letra.oculto { opacity: 0; pointer-events: none; }
+  #q5frasco.oculto, #q5alts.oculto, #q5letra.oculto { opacity: 0; pointer-events: none; transition: none; animation: none; }   /* (v1.52.2) some na hora: o item novo não pode piscar antes da fala */
   #q5frasco, #q5alts, #q5letra { transition: opacity .45s ease; }
   #q5letra {
     position: absolute; left: 6%; top: 60%; transform: translateY(-50%); z-index: 2;
@@ -2835,7 +2835,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.52.1</div>
+<div id="versao">v1.52.2</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -12111,7 +12111,7 @@ const QUIZ5 = [
       { disp: 'NaOH',    alts: ['hidróxido de sódio', 'hidróxido de nitrogênio', 'hidróxido de potássio'], correta: 0 },
       { disp: 'KOH',     alts: ['hidróxido de cálcio', 'hidróxido de fósforo', 'hidróxido de potássio'], correta: 2 },
       { disp: 'Ca(OH)2', alts: ['hidróxido de carbono', 'hidróxido de cálcio', 'hidróxido de cádmio'], correta: 1 },
-      { disp: 'NH4OH',   alts: ['hidróxido de amônio', 'hidróxido de nitrogênio', 'hidróxido de hidrogênio'], correta: 0 },
+      { disp: 'NH4OH',   alts: ['hidróxido de amônio', 'hidróxido de nitrogênio', 'hidróxido de hidrogênio'], correta: 0, dica: new Audio('audios/quiz5-1Eb.mp3') },
     ] },
   { faixa: 'quiz5-2', titulo: 'Questão 02: Qual a fórmula da base abaixo:', modo: 'nome', revelarEm: 6.12,
     itens: [
@@ -12138,7 +12138,7 @@ const QUIZ5 = [
 ];
 let q5 = { qi: 0, ii: 0, resp: false };
 // (v1.467) dica de erro, uma por questão; o erro não passa pro próximo item: o aluno escolhe de novo, e só o acerto avança
-const q5Dicas = [new Audio('audios/quiz5-1E_v2.mp3'), new Audio('audios/quiz5-2E_v3.mp3'), new Audio('audios/quiz5-3E_v2.mp3'), new Audio('audios/quiz5-4E_v3.mp3')];
+const q5Dicas = [new Audio('audios/quiz5-1E_v3.mp3'), new Audio('audios/quiz5-2E_v3.mp3'), new Audio('audios/quiz5-3E_v2.mp3'), new Audio('audios/quiz5-4E_v3.mp3')];
 const q5MaisEsse = new Audio('audios/maisesse_v2.mp3'), q5SoMaisEsse = new Audio('audios/sómaisesse_v2.mp3');   // (v1.470) transições d) e e)
 let q5DicaTimer = 0;
 // o atalho é digitado conforme a fala do quiz5-3E
@@ -12205,7 +12205,7 @@ function q5RevelarItem(drama) {   // mostra letra + frasco/etiqueta + alternativ
   ['q5frasco', 'q5alts', 'q5letra'].forEach(id => { const e = $id(id); if (e) e.classList.remove('oculto'); });
   if (drama) { const fr = $id('q5frasco'); fr.classList.remove('drama'); void fr.offsetWidth; fr.classList.add('drama'); }
 }
-function q5OcultarItem() { ['q5frasco', 'q5alts', 'q5letra'].forEach(id => { const e = $id(id); if (e) e.classList.add('oculto'); }); }
+function q5OcultarItem() { $id('q5frasco').classList.remove('drama'); ['q5frasco', 'q5alts', 'q5letra'].forEach(id => { const e = $id(id); if (e) e.classList.add('oculto'); }); }
 function q5ProximoItem() { q5AplicarConteudo(); q5RevelarItem(true); }
 function q5MontarQuestao(qi) {
   q5.qi = qi; q5.ii = 0;
