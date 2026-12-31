@@ -2835,7 +2835,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.52.0</div>
+<div id="versao">v1.52.1</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -3217,6 +3217,7 @@
     <div class="qfBtns">
       <button id="q5Refazer" class="qfSec">Refazer</button>
       <button id="q5Sumario" class="qfPrim">Sumário</button>
+      <button id="q5Inicio" class="qfSec">Voltar pro início</button>
     </div>
   </div>
 </div>
@@ -12314,6 +12315,7 @@ function esconderQuiz5() {
 }
 $id('q5Refazer').addEventListener('click', () => { vib18(10); esconderQuiz5(); abrirQuiz5(); });
 $id('q5Sumario').addEventListener('click', () => { vib18(20); Object.values(q5FimAudios).forEach(pararAudioQuiz); abrirSumario(); });
+$id('q5Inicio').addEventListener('click', () => { vib18(10); esconderQuiz5(); $id('homeBtn').click(); });   // (v1.52.1) volta à capa
 function mostrarQuiz5Btn() { const b = $id('quiz5Btn'); if (b) b.classList.add('show'); }
 if ($id('q5alts')) $id('q5alts').querySelectorAll('.q5alt').forEach(b => b.addEventListener('click', () => q5Responder(parseInt(b.dataset.i, 10), b)));
 if ($id('quiz5Btn')) $id('quiz5Btn').addEventListener('click', abrirQuiz5);
