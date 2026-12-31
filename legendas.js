@@ -161,17 +161,17 @@ var LEGENDAS = {
     [16.55, 19.96, "Ela não tem OH na fórmula, mas é uma base."],
     [19.96, 22.44, "E agora você vai entender por quê."]
   ],
-  "quiz5-fim-va_v2": [
+  "quiz5-fim-va_v3": [
     [0.0, 2.8, "Muito bem, você chegou até o fim!"],
-    [2.8, 7.5, "Mas ó, a nomenclatura das bases de NOX variável ainda pode melhorar."],
-    [7.5, 12.93, "Que tal voltar no sumário e revisar os exemplos do ferro, do cobre e do níquel?"],
-    [12.93, 16.77, "Depois, refaz o quiz pra ver como você evoluiu!"]
+    [2.8, 7.68, "Mas ó, a nomenclatura das bases de NOX variável ainda pode melhorar."],
+    [7.68, 12.72, "Que tal voltar no sumário e revisar os exemplos do ferro, do cobre e do níquel?"],
+    [12.72, 16.52, "Depois, refaz o quiz pra ver como você evoluiu!"]
   ],
-  "quiz5-fim-fx": [
-    [0.0, 2.8, "Muito bem, você chegou até o fim!"],
-    [2.8, 7.4, "Mas ó, a nomenclatura das bases de NOX fixo ainda pode melhorar."],
-    [7.4, 10.16, "Que tal voltar no sumário e revisar essa parte?"],
-    [10.16, 13.88, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  "quiz5-fim-fx_v2": [
+    [0.0, 2.72, "Muito bem, você chegou até o fim!"],
+    [2.72, 7.68, "Mas ó, a nomenclatura das bases de NOX fixo ainda pode melhorar."],
+    [7.68, 10.4, "Que tal voltar no sumário e revisar essa parte?"],
+    [10.4, 14.28, "Depois, refaz o quiz pra ver como você evoluiu!"]
   ],
   "quiz4-1Ei_v2": [
     [0.0, 6.52, "Não, calma. As da família 2A são pouco solúveis, menos o berílio e o magnésio."],
@@ -195,11 +195,11 @@ var LEGENDAS = {
     [3.2, 6.04, "e já tá dando nome às bases como um profissional!"],
     [6.04, 7.72, "Tá craque, hein?!"]
   ],
-  "quiz5-fim-nx_v4": [
-    [0.0, 2.72, "Muito bem, você chegou até o fim!"],
-    [2.72, 6.8, "Mas ó, o cálculo do NOX do metal ainda pode melhorar."],
-    [6.8, 13.81, "Que tal voltar no sumário e revisar os exemplos do Fe(OH)₂ e do Fe(OH)₃?"],
-    [13.81, 17.69, "Depois, refaz o quiz pra ver como você evoluiu!"]
+  "quiz5-fim-nx_v5": [
+    [0.0, 2.8, "Muito bem, você chegou até o fim!"],
+    [2.8, 6.96, "Mas ó, o cálculo do NOX do metal ainda pode melhorar."],
+    [6.96, 13.12, "Que tal voltar no sumário e revisar os exemplos do Fe(OH)₂ e do Fe(OH)₃?"],
+    [13.12, 17.08, "Depois, refaz o quiz pra ver como você evoluiu!"]
   ],
   "dialogo4.1_v2": [
     [0.0, 5.12, "Então, galera… chegamos ao fim do nosso aplicativo sobre bases inorgânicas!"],
@@ -229,9 +229,9 @@ var LEGENDAS = {
     [13.68, 16.64, "E o NOX é igual ao número de hidróxidos."],
     [16.64, 18.2, "Tenta de novo."]
   ],
-  "quiz5-3E_v2": [
-    [0.0, 6.0, "Calma. Usa o atalho: o NOX do metal é igual ao número de OH da fórmula."],
-    [6.0, 7.48, "Tenta de novo."]
+  "quiz5-3E_v3": [
+    [0.0, 5.96, "Calma. Usa o atalho: o NOX do metal é igual ao número de OH da fórmula."],
+    [5.96, 7.56, "Tenta de novo."]
   ],
   "quiz4-1": [
     [0.0, 4.08, "Vamo pra questão 1: Organize as bases das prateleiras"],
@@ -262,9 +262,9 @@ var LEGENDAS = {
     [0, 4.16, "Certo, vamo praticar essas regrinhas básicas pra gente ficar craque."],
     [5.22, 9.04, "Questão 1. Qual desses frascos tem um ácido?"]
   ],
-  "quiz5-5": [
-    [0.0, 5.12, "Questão 3: vamos trabalhar com as bases de NOX variável agora."],
-    [5.12, 8.28, "Qual o NOX do metal das bases a seguir?"]
+  "quiz5-5_v2": [
+    [0.0, 5.2, "Questão 3: vamos trabalhar com as bases de NOX variável agora."],
+    [5.2, 8.6, "Qual o NOX do metal das bases a seguir?"]
   ],
   "quiz5-2": [
     [0.0, 5.04, "Questão 2: agora vou te dar o nome e você marca a fórmula da base."],

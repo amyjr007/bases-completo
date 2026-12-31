@@ -2835,7 +2835,7 @@
 </div>
 
 <!-- Selo de versão (canto inferior esquerdo) -->
-<div id="versao">v1.52.2</div>
+<div id="versao">v1.52.3</div>
 
 <!-- Painel de coordenadas da câmera (tecla C) -->
 <div id="camCoords" hidden></div>
@@ -7024,7 +7024,7 @@ const FAIXAS = [
   { id: 'quiz5-1',       arquivo: 'audios/quiz5-1.mp3',       titulo: 'Quiz 5 — Questão 1 (nome, NOX fixo)' },
   { id: 'quiz5-2',       arquivo: 'audios/quiz5-2.mp3',       titulo: 'Quiz 5 — Questão 2 (fórmula)' },
   { id: 'quiz5-4',       arquivo: 'audios/quiz5-4.mp3',       titulo: 'Quiz 5 — Questão 2 b (amônio)' },
-  { id: 'quiz5-5',       arquivo: 'audios/quiz5-5.mp3',       titulo: 'Quiz 5 — Questão 3 (NOX do metal)' },
+  { id: 'quiz5-5',       arquivo: 'audios/quiz5-5_v2.mp3',       titulo: 'Quiz 5 — Questão 3 (NOX do metal)' },
   { id: 'quiz5-6',       arquivo: 'audios/quiz5-6_v3.mp3',          titulo: 'Quiz 5 — Questão 4 (nome, NOX variável)' },
 ];
 
@@ -12118,7 +12118,7 @@ const QUIZ5 = [
       { disp: 'Hidróxido de magnésio', fam: 'Magnésio = 2A', alts: ['MgOH', 'Mn(OH)<sub>2</sub>', 'Mg(OH)<sub>2</sub>'], correta: 2 },
       { disp: 'Hidróxido de amônio',   alts: ['NH<sub>3</sub>', 'NH<sub>4</sub>OH', 'NH<sub>4</sub>(OH)<sub>2</sub>'], correta: 1, faixa: 'quiz5-4', revelarEm: 1.24, dica: new Audio('audios/quiz5-2Eb.mp3') },
     ] },
-  { faixa: 'quiz5-5', titulo: 'Questão 03: Qual o NOX do metal das bases a seguir?', modo: 'frasco', grande: true, revelarEm: 7.0,
+  { faixa: 'quiz5-5', titulo: 'Questão 03: Qual o NOX do metal das bases a seguir?', modo: 'frasco', grande: true, revelarEm: 7.2,
     itens: [
       { disp: 'Fe(OH)3', alts: ['+2', '+3', '+1'], correta: 1 },
       { disp: 'CuOH',    alts: ['+1', '+2', '+3'], correta: 0 },
@@ -12138,11 +12138,11 @@ const QUIZ5 = [
 ];
 let q5 = { qi: 0, ii: 0, resp: false };
 // (v1.467) dica de erro, uma por questão; o erro não passa pro próximo item: o aluno escolhe de novo, e só o acerto avança
-const q5Dicas = [new Audio('audios/quiz5-1E_v3.mp3'), new Audio('audios/quiz5-2E_v3.mp3'), new Audio('audios/quiz5-3E_v2.mp3'), new Audio('audios/quiz5-4E_v3.mp3')];
+const q5Dicas = [new Audio('audios/quiz5-1E_v3.mp3'), new Audio('audios/quiz5-2E_v3.mp3'), new Audio('audios/quiz5-3E_v3.mp3'), new Audio('audios/quiz5-4E_v3.mp3')];
 const q5MaisEsse = new Audio('audios/maisesse_v2.mp3'), q5SoMaisEsse = new Audio('audios/sómaisesse_v2.mp3');   // (v1.470) transições d) e e)
 let q5DicaTimer = 0;
 // o atalho é digitado conforme a fala do quiz5-3E
-const Q5_ATALHO = [[0.88, 1.9, 'Atalho: '], [2.12, 5.6, 'NOX do metal = número de OH']];
+const Q5_ATALHO = [[0.88, 2.0, 'Atalho: '], [2.12, 5.8, 'NOX do metal = número de OH']];
 let q5AtalhoRaf = 0;
 function q5AtalhoDigitar(a) {
   const el = $id('q5atalho'), cheio = Q5_ATALHO.map(x => x[2]).join('');
@@ -12292,7 +12292,7 @@ function q5TrocarQuestao(qi) {   // desliza tudo pra direita; a próxima questã
   }, 520);
 }
 // fim do Quiz 5: card de nota (acerto de primeira) + áudio de retorno conforme a nota e a parte mais fraca
-const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot_v2.mp3'), fx: new Audio('audios/quiz5-fim-fx.mp3'), nx: new Audio('audios/quiz5-fim-nx_v4.mp3'), va: new Audio('audios/quiz5-fim-va_v2.mp3') };
+const q5FimAudios = { ot: new Audio('audios/quiz5-fim-ot_v2.mp3'), fx: new Audio('audios/quiz5-fim-fx_v2.mp3'), nx: new Audio('audios/quiz5-fim-nx_v5.mp3'), va: new Audio('audios/quiz5-fim-va_v3.mp3') };
 let q5FimTimer = null;
 function q5Fim() {
   const alts = $id('q5alts'); if (alts) alts.querySelectorAll('.q5alt').forEach(b => b.disabled = true);
